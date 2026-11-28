@@ -4,6 +4,13 @@ Restaurants send **multi-supplier quote requests** (RFQ) for catalog products. S
 
 **Plan gate:** None — uses existing RBAC (`ORDERS_CREATE`, `CATALOG_VIEW`).
 
+On Restaurant mobile, requests start with the current cart lines. The supplier
+picker searches the server, shows followed suppliers first, and retains
+selections as the search changes. The restaurant can send the request to any
+active supplier it has not blocked. Available quantities, quoted prices, and
+delivery dates appear in the response review when supplied. The restaurant
+must follow the supplier to add the quote-locked lines to the cart.
+
 ## Flow
 
 1. Restaurant selects products + quantities and picks one or more suppliers.

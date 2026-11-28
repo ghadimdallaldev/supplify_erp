@@ -1,5 +1,38 @@
 # Mobile Parity Checklist
 
+## 2026-11-28 — Native Driver dispatch and handoff
+
+- [x] Mirror Driver board, run sheet, directions, location recovery, and handoff behavior in Android and iOS.
+- [x] Localize the Driver updates for English and Arabic.
+- [x] Match all 379 native source files and run 74 suites and 295 tests per platform.
+- [x] Pass both native typechecks and the ERP typecheck, assemble the Android QA APK, and export the iOS bundle.
+- [x] In Android Development, sign in as a Driver, open the overdue and delivered stops, launch the run sheet from More, open a stop, hand off directions to Google Maps, open the proof form, and cancel a staged problem report at confirmation.
+- [ ] Verify delivery confirmation and saved problem reporting with a disposable assignment.
+- [ ] Run the updated Driver workflow on iOS hardware or a simulator and verify location permission recovery and camera capture on hardware.
+
+## 2026-11-28 — Restaurant V4 workflow integration
+
+- [x] Integrate both mobile worktrees with current marketplace visibility and platform categories.
+- [x] Verify the complete `src/` trees match across Android and iOS.
+- [x] Pass Android, iOS, and ERP typechecks, plus 73 Jest suites and 290 tests per mobile platform.
+- [x] Build the integrated Android x86_64 APK and export the integrated iOS bundle.
+- [x] Check Development sign-in, current Home categories, Orders, Messages, receiving review, and the live invoice-to-statement link on the integrated Android build.
+- [x] Verify 34 order, catalog, categories, and chat checks against disposable PostgreSQL, including the chat retry.
+- [x] Open Branches, Your team, and Help & support from the integrated Restaurant Settings.
+- [x] Confirm live cart review, quote supplier search, and the compact Arabic delivery-location layout.
+
+## 2026-11-26 — Restaurant V4 workflow walkthrough
+
+- [x] Mirror Restaurant workflow and role-scoped presentation updates in both native design worktrees.
+- [x] Verify Android receiving filters, quantity entry, quality selection, and discrepancy review with Development data.
+- [x] Verify Android cart quantities, estimated totals, and delivery-date selection with Development catalog data.
+- [x] Check compact Android at 335 dp and 135% text with English receiving and Arabic delivery location.
+- [x] Build an Android x86_64 Gradle APK and open the Restaurant workspace on the emulator.
+- [x] Pass ERP and both native typechecks, focused native and API tests, and the disposable PostgreSQL checkout suite.
+- [ ] Verify a live checkout receipt and final receiving submission against an isolated test order.
+- [ ] Run the new sources on an iOS device or simulator.
+- [ ] Review the remaining device and permission variants in the [workflow tracker](RESTAURANT_V4_WORKFLOW_TRACKER_2026-11-26.md).
+
 ## 2026-11-27 — Platform categories and shelves (release 1)
 
 - [x] Home department rail with icons and a category sheet; search Categories group; `categoryId` everywhere (Android source, iOS mirror, `src/` identical).

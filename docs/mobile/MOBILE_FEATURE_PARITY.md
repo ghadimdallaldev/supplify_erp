@@ -1,5 +1,56 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-11-28 — Native Driver dispatch and handoff
+
+Android and iOS share the updated Driver delivery board, run sheet, stop
+detail, proof of delivery, and problem report. The delivery board separates
+current work, upcoming stops, and delivery history. It prioritizes the
+dispatcher’s next eligible stop, preserves the route sequence, and keeps
+multiple assignments for the same order individually selectable. The run
+sheet opens the same assignment-aware detail from Deliveries and More.
+
+Directions use the saved destination pin or street address. The stop detail
+also shows the delivery window, handoff instructions, and any recorded
+failure reason. The location banner exposes device settings or a retry when
+foreground tracking needs attention. Only one location watcher runs per
+Driver session, with one ping per order in each update.
+
+Proof screens retain an uploaded photo for confirmation retries and offer
+recipient-only confirmation when the upload endpoint reports that photo
+uploads are disabled. Problem reports require a selected reason and a
+confirmation before sending the existing failed status. The API contracts,
+permission keys, feature flags, and location privacy rules are unchanged.
+Both apps include the same English and Arabic strings.
+
+## 2026-11-28 — Restaurant V4 workflow integration
+
+The paired `design/v4-restaurant-integration` worktrees implement the Restaurant cart
+review and receipt, receiving queue and discrepancy review, invoice details
+and supplier statements, reservation day controls and form feedback, staff
+roster details, contract prices, delivery-pin selection, recipe ingredients
+and costing, quotes, disputes, guest management, and Restaurant account
+screens. Shared account and dispute presentation changes are selected by
+Restaurant role. Checkout idempotency, receiving audit writes, permission
+checks, and workspace switching continue through the existing APIs.
+
+Restaurant dispute creation now sends the existing API's camel-case
+contract and supports selecting actual order lines. Branch delivery-pin
+editing uses the existing scoped branch endpoint. Native invoice and recipe
+details read the existing tenant-scoped endpoints. Statement balances use the
+currency groups returned by the server. See the
+[workflow tracker](RESTAURANT_V4_WORKFLOW_TRACKER_2026-11-26.md) for
+device evidence, browser handoffs, and outstanding checks.
+
+The integration builds on Android `5c1945a`, iOS `36a2f94`, and ERP
+`9ee9b42e`. It retains marketplace follow, category and shelf contracts.
+Checkout uses the current follow-required panel and receipt route. The quote
+picker uses followed-first server search. Invoice details reuse the existing
+scoped invoice query, and statement links carry the billed supplier ID.
+Receiving and workspace switching keep the current parser and session flow.
+Restaurant Settings links to the current Branches, Your team, and Help &
+support routes and uses the existing gates for team access.
+The ERP changes in this pass are documentation.
+
 ## 2026-11-27 — Platform categories and shelves (release 1)
 
 Plan [platform categories and shelves](../superpowers/plans/2026-11-25-platform-categories-and-shelves.md), branch `feat/platform-categories` in all three repos. Model and API: [platform-categories-and-shelves.md](../features/platform-categories-and-shelves.md).
