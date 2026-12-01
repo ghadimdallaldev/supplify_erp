@@ -410,7 +410,7 @@
     "unitPrice": "Unit Price:",
     "supplier": "Supplier:",
     "location": "Location:",
-    "lineTotal": "{{quantity}} × ${{price}}"
+    "lineTotal": "{{quantity}} × {{price}}"
   },
   "pickingTab": {
     "title": "Picking Notes & Labels",

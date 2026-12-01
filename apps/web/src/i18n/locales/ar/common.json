@@ -1,4 +1,7 @@
 {
+  "tableDensity": {
+    "compact": "عرض مكثف"
+  },
   "actions": {
     "save": "حفظ",
     "cancel": "إلغاء",

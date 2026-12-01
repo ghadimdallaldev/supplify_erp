@@ -21,30 +21,50 @@ const Command = React.forwardRef<
 ))
 Command.displayName = CommandPrimitive.displayName
 
-const CommandDialog = ({ children, ...props }: DialogProps) => (
-  <Dialog {...props}>
-    <DialogContent
-      size="md"
-      className="erp-instant overflow-hidden p-0 shadow-2xl duration-0 data-[state=open]:animate-none data-[state=closed]:animate-none [&>button]:hidden"
-    >
-      <DialogTitle className="sr-only">Command palette</DialogTitle>
-      <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-[var(--text-muted)] [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-4 [&_[cmdk-input-wrapper]_svg]:w-4 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-2.5 [&_[cmdk-item]_svg]:h-4 [&_[cmdk-item]_svg]:w-4">
-        {children}
-      </Command>
-    </DialogContent>
-  </Dialog>
-)
+const CommandDialog = ({
+  children,
+  title = 'Command palette',
+  ...props
+}: DialogProps & { title?: string }) => {
+  const previousFocus = React.useRef<HTMLElement | null>(null)
+
+  return (
+    <Dialog {...props}>
+      <DialogContent
+        size="md"
+        scroll="split"
+        className="erp-instant workspace-command-dialog top-[min(18dvh,10rem)] max-h-[72dvh] translate-y-0 rounded-2xl p-0 data-[state=open]:animate-none data-[state=closed]:animate-none [&>button]:hidden"
+        onOpenAutoFocus={() => {
+          previousFocus.current =
+            document.activeElement instanceof HTMLElement ? document.activeElement : null
+        }}
+        onCloseAutoFocus={(event) => {
+          if (previousFocus.current?.isConnected) {
+            event.preventDefault()
+            previousFocus.current.focus()
+          }
+        }}
+      >
+        <DialogTitle className="sr-only">{title}</DialogTitle>
+        <Command className="workspace-command flex min-h-0 flex-1">{children}</Command>
+      </DialogContent>
+    </Dialog>
+  )
+}
 
 const CommandInput = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Input>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
 >(({ className, ...props }, ref) => (
-  <div className="flex items-center border-b border-[var(--app-border)] px-3" cmdk-input-wrapper="">
-    <Search className="me-2 h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+  <div
+    className="flex shrink-0 items-center border-b border-[var(--app-border)] px-4"
+    cmdk-input-wrapper=""
+  >
+    <Search className="me-3 h-5 w-5 shrink-0 text-[var(--text-muted)]" aria-hidden />
     <CommandPrimitive.Input
       ref={ref}
       className={cn(
-        'flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-[var(--text-muted)] disabled:cursor-not-allowed disabled:opacity-50',
+        'flex h-14 w-full rounded-md bg-transparent py-3 text-base outline-none placeholder:text-[var(--text-muted)] disabled:cursor-not-allowed disabled:opacity-50',
         className
       )}
       {...props}
@@ -59,7 +79,10 @@ const CommandList = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <CommandPrimitive.List
     ref={ref}
-    className={cn('max-h-[min(60vh,400px)] overflow-y-auto overflow-x-hidden p-2', className)}
+    className={cn(
+      'min-h-0 max-h-[min(56dvh,25rem)] flex-1 overflow-y-auto overflow-x-hidden overscroll-contain p-2',
+      className
+    )}
     {...props}
   />
 ))
@@ -111,8 +134,8 @@ const CommandItem = React.forwardRef<
   <CommandPrimitive.Item
     ref={ref}
     className={cn(
-      'relative flex cursor-default select-none items-center gap-2 rounded-md px-2 py-2 text-sm outline-none',
-      'aria-selected:bg-[var(--brand-ultra)] aria-selected:text-[var(--text)]',
+      'relative flex min-h-10 cursor-pointer select-none items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm outline-none',
+      'aria-selected:bg-[var(--brand-pale)] aria-selected:text-[var(--text)]',
       'data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50',
       className
     )}

@@ -19,6 +19,7 @@ type SidebarNavSectionProps = {
   section: SidebarNavSectionConfig
   pathname: string
   badges: SidebarNavBadgeContext
+  collapsed?: boolean
   onNavigate?: () => void
 }
 
@@ -36,6 +37,7 @@ export function SidebarNavSection({
   section,
   pathname,
   badges,
+  collapsed = false,
   onNavigate,
 }: SidebarNavSectionProps) {
   const { t } = useTranslation('navigation')
@@ -50,27 +52,35 @@ export function SidebarNavSection({
     badges
 
   return (
-    <div className="mb-3 first:mb-2">
+    <div className="workspace-nav-section mb-2">
       <button
         type="button"
         aria-expanded={expanded}
         aria-controls={contentId}
         onClick={() => setExpanded((value) => !value)}
-        className="section-label flex min-h-10 w-full items-center justify-between gap-2 rounded-md px-2 text-start text-[var(--sidebar-section)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+        className="workspace-nav-heading flex min-h-8 w-full items-center justify-between gap-2 rounded-md px-2 text-start text-xs font-semibold text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
       >
         {sectionLabel}
         <ChevronDown
           size={14}
           aria-hidden
-          className={cn('shrink-0 transition-transform', !expanded && '-rotate-90')}
+          className={cn(
+            'shrink-0 motion-safe:transition-transform',
+            !expanded && '-rotate-90 rtl:rotate-90'
+          )}
         />
       </button>
-      <div id={contentId} hidden={!expanded}>
+      <div
+        id={contentId}
+        hidden={!expanded && !collapsed}
+        className={cn(!expanded && collapsed && 'hidden lg:block')}
+      >
         {section.items.map((item) => (
           <SidebarNavLink
             key={item.testId ?? item.href}
             item={item}
             label={resolveNavItemLabel(item, t)}
+            collapsed={collapsed}
             isActive={isNavItemActive(pathname, item.href)}
             pendingOrders={pendingOrders}
             unreadCount={unreadCount}
@@ -88,6 +98,7 @@ export function SidebarNavSection({
 function SidebarNavLink({
   item,
   label,
+  collapsed,
   isActive,
   pendingOrders,
   unreadCount,
@@ -98,6 +109,7 @@ function SidebarNavLink({
 }: {
   item: SidebarNavItem
   label: string
+  collapsed: boolean
   isActive: boolean
   pendingOrders: number
   unreadCount: number
@@ -115,23 +127,27 @@ function SidebarNavLink({
     <Link
       to={item.href}
       aria-current={isActive ? 'page' : undefined}
+      title={collapsed ? label : undefined}
       data-active={isActive ? 'true' : undefined}
       onMouseEnter={() => prefetchRouteChunk(item.href)}
       onFocus={() => prefetchRouteChunk(item.href)}
       onClick={() => onNavigate?.()}
       data-testid={item.testId || `nav-${label.toLowerCase().replace(/\s+/g, '-')}`}
       className={cn(
-        'sidebar-nav-item relative mb-0.5 flex min-h-10 items-center gap-2 rounded-md px-2.5 py-2 text-[13px] no-underline',
+        'sidebar-nav-item relative mb-0.5 flex min-h-10 items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] no-underline lg:min-h-9',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)]/30 focus-visible:ring-offset-1',
         isActive ? 'font-semibold text-[var(--text)]' : 'font-medium text-[var(--text-muted)]'
       )}
     >
       <item.icon
         size={15}
-        className={cn('shrink-0', isActive ? 'text-[var(--brand)]' : 'text-[var(--text-muted)]')}
+        className={cn(
+          'shrink-0',
+          isActive ? 'text-[var(--brand-action)]' : 'text-[var(--text-muted)]'
+        )}
         aria-hidden
       />
-      <span className="min-w-0 flex-1 break-words">{label}</span>
+      <span className="workspace-nav-label min-w-0 flex-1 break-words">{label}</span>
       {showPendingBadge && (
         <NavCountBadge count={pendingOrders} variant="amber" title={t('badge.pendingOrders')} />
       )}
@@ -154,7 +170,7 @@ function SidebarNavLink({
         <span
           title={t('badge.dailyOrdersUsed')}
           className={cn(
-            'min-w-[18px] rounded-md px-1.5 py-px text-center text-[10px] font-semibold',
+            'workspace-nav-badge min-w-[18px] rounded-md px-1.5 py-px text-center text-[10px] font-semibold',
             orderUsageBadge.atLimit
               ? 'bg-[var(--red)] text-white'
               : orderUsageBadge.nearLimit
@@ -184,7 +200,7 @@ function NavCountBadge({
     <span
       title={title}
       className={cn(
-        'min-w-[18px] rounded-md px-1.5 py-px text-center text-[10px] font-semibold',
+        'workspace-nav-badge min-w-[18px] rounded-md px-1.5 py-px text-center text-[10px] font-semibold',
         variant === 'red' ? 'bg-[var(--red)] text-white' : 'bg-[var(--amber-mid)] text-black'
       )}
     >

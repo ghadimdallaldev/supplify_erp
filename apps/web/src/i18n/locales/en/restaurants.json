@@ -25,6 +25,7 @@
       "new": "New"
     },
     "sort": {
+      "label": "Sort restaurants",
       "name": "Sort by Name",
       "orders": "Sort by Orders",
       "revenue": "Sort by Revenue",

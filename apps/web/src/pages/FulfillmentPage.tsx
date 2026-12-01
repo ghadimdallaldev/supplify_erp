@@ -92,7 +92,7 @@ export function FulfillmentPage() {
         )}
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-          <TabsList className="h-auto w-full gap-1 sm:flex sm:flex-wrap">
+          <TabsList slidingIndicator className="h-auto w-full gap-1 sm:flex sm:flex-wrap">
             <TabsTrigger value="dispatch" className="gap-1.5 text-xs sm:text-sm">
               <Truck className="h-3.5 w-3.5 shrink-0" aria-hidden />
               {t('page.tabs.dispatch')}

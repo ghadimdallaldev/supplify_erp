@@ -1,9 +1,17 @@
 import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Bot, Copy, History, Loader2, Paperclip, Send, Sparkles, X } from 'lucide-react'
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '../ui/sheet'
+import { Bot, Check, Copy, History, Loader2, Paperclip, Send, Sparkles, X } from 'lucide-react'
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '../ui/sheet'
 import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 import { cn } from '../../lib/utils'
 import { ensureNamespace } from '../../i18n'
 import { isEntitlementFeatureEnabled } from '../../lib/planLimits'
@@ -113,59 +121,60 @@ export function AssistantFab() {
   if (!user || !planHasAi || !scopeAllowsAssistant) return null
 
   return (
-    <>
-      <button
-        type="button"
-        data-testid="assistant-fab"
-        aria-label={t('openAria')}
-        onClick={() => setOpen(true)}
-        className={cn(
-          'fixed z-40 flex h-12 w-12 items-center justify-center rounded-full',
-          'bottom-[calc(5rem+env(safe-area-inset-bottom))] end-4 lg:bottom-6',
-          'bg-[var(--brand-mid)] text-white shadow-lg',
-          'transition hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-[var(--brand-mid)]/40'
-        )}
-      >
-        <Sparkles className="h-5 w-5" />
-      </button>
-
-      <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent
-          side="right"
-          width="default"
-          className="flex h-full flex-col gap-0 p-0 sm:max-w-xl"
-          data-testid="assistant-sheet"
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <button
+          type="button"
+          data-testid="assistant-fab"
+          aria-label={t('openAria')}
+          className={cn(
+            'workspace-assistant-fab fixed z-40 flex h-12 w-12 items-center justify-center rounded-full',
+            'bottom-[calc(5rem+env(safe-area-inset-bottom))] end-4 lg:bottom-6',
+            'erp-pressable bg-[var(--brand)] text-white shadow-lg ring-1 ring-inset ring-white/20',
+            'hover:bg-[var(--brand-mid)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-action)]'
+          )}
         >
-          <SheetHeader className="border-b border-[var(--app-border)] px-4 py-3 pe-12">
-            <SheetTitle className="flex items-center gap-2 text-base">
-              <Bot className="h-4 w-4 text-[var(--brand-mid)]" />
-              {t('title')}
-            </SheetTitle>
-            <SheetDescription className="text-xs text-[var(--text-muted)]">
-              {t('subtitle')}
-              {tenantName && <span className="mt-1 block font-medium">{tenantName}</span>}
-            </SheetDescription>
-          </SheetHeader>
+          <Sparkles className="h-5 w-5" aria-hidden />
+        </button>
+      </SheetTrigger>
 
-          <AssistantChatBody
-            key={scopeKey}
-            isCurrentScope={() => activeScope.current === scopeKey}
-            enabled={Boolean(caps?.enabled)}
-            reason={caps?.reason}
-            tools={caps?.tools || []}
-            quotaRemaining={caps?.quotaRemaining}
-            loadingCaps={capsLoading && !caps}
-            role={effectiveRole || user.role}
-            conversationId={conversationScope === scopeKey ? conversationId : null}
-            setConversationId={setConversationId}
-            localMessages={conversationScope === scopeKey ? localMessages : []}
-            setLocalMessages={setLocalMessages}
-            draft={conversationScope === scopeKey ? draft : ''}
-            setDraft={setDraft}
-          />
-        </SheetContent>
-      </Sheet>
-    </>
+      <SheetContent
+        side="right"
+        width="default"
+        className="flex h-dvh flex-col gap-0 overflow-hidden p-0 sm:max-w-xl"
+        data-testid="assistant-sheet"
+      >
+        <SheetHeader className="bg-[var(--app-bg-subtle)] border-b border-[var(--app-border)] px-4 py-4 pe-14 sm:px-5 sm:pe-14">
+          <SheetTitle className="flex items-center gap-2 text-base">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--brand-pale)] text-[var(--brand-action)]">
+              <Bot className="size-4" aria-hidden />
+            </span>
+            {t('title')}
+          </SheetTitle>
+          <SheetDescription className="text-xs leading-relaxed text-[var(--text-muted)]">
+            {t('subtitle')}
+            {tenantName && <span className="mt-1 block font-medium">{tenantName}</span>}
+          </SheetDescription>
+        </SheetHeader>
+
+        <AssistantChatBody
+          key={scopeKey}
+          isCurrentScope={() => activeScope.current === scopeKey}
+          enabled={Boolean(caps?.enabled)}
+          reason={caps?.reason}
+          tools={caps?.tools || []}
+          quotaRemaining={caps?.quotaRemaining}
+          loadingCaps={capsLoading && !caps}
+          role={effectiveRole || user.role}
+          conversationId={conversationScope === scopeKey ? conversationId : null}
+          setConversationId={setConversationId}
+          localMessages={conversationScope === scopeKey ? localMessages : []}
+          setLocalMessages={setLocalMessages}
+          draft={conversationScope === scopeKey ? draft : ''}
+          setDraft={setDraft}
+        />
+      </SheetContent>
+    </Sheet>
   )
 }
 
@@ -208,12 +217,14 @@ function AssistantChatBody({
   const [before, setBefore] = useState<string | undefined>()
   const [olderMessages, setOlderMessages] = useState<LocalMsg[]>([])
   const [copiedId, setCopiedId] = useState<string | null>(null)
+  const copyReset = useRef<number | undefined>()
   const [uiError, setUiError] = useState('')
   const mounted = useRef(true)
   useEffect(() => {
     mounted.current = true
     return () => {
       mounted.current = false
+      window.clearTimeout(copyReset.current)
     }
   }, [])
   const [conversationOffset, setConversationOffset] = useState(0)
@@ -247,7 +258,7 @@ function AssistantChatBody({
   }, [history?.messages, localMessages, olderMessages])
 
   useEffect(() => {
-    const savedLast = history?.messages.at(-1)
+    const savedLast = history?.messages?.at(-1)
     const localLast = localMessages.at(-1)
     if (
       !isLoading &&
@@ -437,7 +448,7 @@ function AssistantChatBody({
         </div>
       )}
 
-      <div className="flex-1 space-y-3 overflow-y-auto px-4 py-3">
+      <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-[var(--bg)] px-4 py-4 sm:px-5">
         {history?.hasMore && (
           <Button
             variant="outline"
@@ -452,14 +463,14 @@ function AssistantChatBody({
           </Button>
         )}
         {!messages.length && (
-          <div className="space-y-3">
-            <p className="text-sm text-[var(--text-muted)]">{t('empty')}</p>
+          <div className="space-y-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4">
+            <p className="text-sm leading-relaxed text-[var(--text-mid)]">{t('empty')}</p>
             <div className="flex flex-wrap gap-2">
               {suggestions.map((key) => (
                 <button
                   key={key}
                   type="button"
-                  className="rounded-full border border-[var(--app-border)] bg-[var(--surface)] px-3 py-1.5 text-start text-xs hover:border-[var(--brand-mid)]"
+                  className="erp-pressable min-h-9 rounded-lg border border-[var(--app-border)] bg-[var(--app-bg-subtle)] px-3 py-1.5 text-start text-xs font-medium hover:border-[var(--brand-mid)] disabled:opacity-50"
                   onClick={() => onSend(t(`suggestions.${key}`))}
                   disabled={isLoading || isUploading || quotaRemaining === 0}
                 >
@@ -474,7 +485,7 @@ function AssistantChatBody({
           <div
             key={m.id}
             className={cn(
-              'max-w-[90%] rounded-2xl px-3 py-2 text-sm',
+              'max-w-[92%] rounded-xl px-3.5 py-2.5 text-sm leading-relaxed',
               m.role === 'user'
                 ? 'ms-auto bg-[var(--brand-mid)] text-white'
                 : 'me-auto border border-[var(--app-border)] bg-[var(--surface)]'
@@ -535,16 +546,27 @@ function AssistantChatBody({
                   ))}
                 <button
                   type="button"
-                  className="inline-flex min-h-9 items-center gap-1 text-xs"
-                  onClick={() => {
-                    void navigator.clipboard
-                      ?.writeText(m.content)
-                      .then(() => setCopiedId(m.id))
-                      .catch(() => setUiError(t('copyFailed')))
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-[var(--text-mid)] hover:bg-[var(--app-bg-subtle)]"
+                  data-copied={copiedId === m.id}
+                  aria-label={t('copy')}
+                  onClick={async () => {
+                    setUiError('')
+                    try {
+                      await navigator.clipboard.writeText(m.content)
+                      if (!mounted.current) return
+                      window.clearTimeout(copyReset.current)
+                      setCopiedId(m.id)
+                      copyReset.current = window.setTimeout(() => setCopiedId(null), 1600)
+                    } catch {
+                      if (mounted.current) setUiError(t('copyFailed'))
+                    }
                   }}
                 >
-                  <Copy className="h-3.5 w-3.5" />
-                  {t(copiedId === m.id ? 'copied' : 'copy')}
+                  <span className="assistant-copy-icons" aria-hidden>
+                    <Copy className="h-3.5 w-3.5" />
+                    <Check className="h-3.5 w-3.5 text-[var(--mint)]" />
+                  </span>
+                  <span aria-hidden>{t(copiedId === m.id ? 'copied' : 'copy')}</span>
                 </button>
               </div>
             )}
@@ -552,11 +574,17 @@ function AssistantChatBody({
         ))}
 
         {isLoading && (
-          <div className="me-auto flex items-center gap-2 rounded-2xl border border-[var(--app-border)] px-3 py-2 text-xs text-[var(--text-muted)]">
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          <div
+            role="status"
+            className="me-auto flex items-center gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--text-muted)]"
+          >
+            <Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" aria-hidden />
             {t('thinking')}
           </div>
         )}
+        <span className="sr-only" role="status">
+          {copiedId ? t('copied') : ''}
+        </span>
         <div ref={bottomRef} />
       </div>
 
@@ -568,7 +596,7 @@ function AssistantChatBody({
         }}
       >
         {uiError && (
-          <p role="alert" className="text-xs text-red-700">
+          <p role="alert" className="text-xs text-[var(--red)]">
             {uiError}
           </p>
         )}
@@ -631,12 +659,13 @@ function AssistantChatBody({
           >
             <Paperclip className="h-4 w-4" />
           </Button>
-          <input
+          <Input
             value={draft}
             maxLength={4000}
             onChange={(e) => setDraft(e.target.value)}
             placeholder={t('placeholder')}
-            className="min-w-0 flex-1 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[var(--brand-mid)]/30"
+            aria-label={t('placeholder')}
+            className="h-11 min-w-0 flex-1 text-base sm:text-sm"
             disabled={isLoading || isUploading}
             data-testid="assistant-input"
           />
@@ -653,7 +682,7 @@ function AssistantChatBody({
             data-testid="assistant-send"
           >
             {isUploading ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden />
             ) : (
               <Send className="h-4 w-4" />
             )}

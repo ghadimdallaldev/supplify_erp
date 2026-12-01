@@ -17,8 +17,6 @@ import {
   Search,
   BarChart3,
   ShoppingCart,
-  TrendingUp,
-  DollarSign,
   Grid3x3,
   List,
   Users,
@@ -38,7 +36,8 @@ import {
 } from '../components/ui/card-layout'
 import { PageHeader } from '../components/ui/page-header'
 import { PageShell } from '../components/ui/page-shell'
-import { KpiCard } from '../components/ui/kpi-card'
+import { SummaryStrip } from '../components/ui/app-panel'
+import { ErrorState } from '../components/ui/error-state'
 import { ensureNamespace } from '../i18n'
 
 export function RestaurantsPage() {
@@ -60,6 +59,7 @@ export function RestaurantsPage() {
     data: restaurantsData,
     isLoading,
     error,
+    refetch,
   } = useGetRestaurantsQuery({
     limit: 100,
     offset: 0,
@@ -249,9 +249,14 @@ export function RestaurantsPage() {
 
   if (error) {
     return (
-      <div className="text-center py-12">
-        <p className="text-[var(--red)]">{t('list.loadError')}</p>
-      </div>
+      <ErrorState
+        title={t('list.loadError')}
+        action={
+          <Button variant="outline" onClick={() => refetch()}>
+            {t('common:actions.retry')}
+          </Button>
+        }
+      />
     )
   }
 
@@ -261,23 +266,25 @@ export function RestaurantsPage() {
         title={t('list.titleSupplier')}
         description={t('list.descriptionSupplier')}
         actions={
-          <div className="flex flex-wrap gap-2 shrink-0">
+          <div className="flex flex-wrap gap-1 rounded-lg border border-[var(--app-border)] bg-[var(--surface)] p-1">
             <Button
-              variant={viewMode === 'grid' ? 'default' : 'outline'}
+              variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
+              aria-pressed={viewMode === 'grid'}
               size="sm"
               className="whitespace-normal"
               onClick={() => setViewMode('grid')}
             >
-              <Grid3x3 className="h-4 w-4 mr-1 shrink-0" />
+              <Grid3x3 className="me-1 h-4 w-4 shrink-0" aria-hidden />
               {t('list.grid')}
             </Button>
             <Button
-              variant={viewMode === 'list' ? 'default' : 'outline'}
+              variant={viewMode === 'list' ? 'secondary' : 'ghost'}
+              aria-pressed={viewMode === 'list'}
               size="sm"
               className="whitespace-normal"
               onClick={() => setViewMode('list')}
             >
-              <List className="h-4 w-4 mr-1 shrink-0" />
+              <List className="me-1 h-4 w-4 shrink-0" aria-hidden />
               {t('list.list')}
             </Button>
           </div>
@@ -286,53 +293,54 @@ export function RestaurantsPage() {
 
       {/* Statistics Cards */}
       {isSupplier && (
-        <div className="dashboard-kpi-grid" data-testid="restaurants-stats">
-          <KpiCard
-            label={t('list.stats.total')}
-            value={stats.total}
-            icon={Building2}
-            tone="brand"
-            description={t('list.stats.totalHint')}
-          />
-          <KpiCard
-            label={t('list.stats.totalOrders')}
-            value={stats.totalOrders}
-            icon={ShoppingCart}
-            tone="success"
-            description={t('list.stats.totalOrdersHint')}
-          />
-          <KpiCard
-            label={t('list.stats.totalRevenue')}
-            value={formatCurrency(stats.totalRevenue, { maximumFractionDigits: 0 })}
-            icon={DollarSign}
-            tone="brand"
-            description={t('list.stats.totalRevenueHint')}
-          />
-          <KpiCard
-            label={t('list.stats.avgOrderValue')}
-            value={formatCurrency(stats.avgOrderValue, { maximumFractionDigits: 0 })}
-            icon={TrendingUp}
-            tone="warning"
-            description={t('list.stats.avgOrderValueHint')}
-          />
-        </div>
+        <SummaryStrip
+          testId="restaurants-stats"
+          metrics={[
+            {
+              label: t('list.stats.total'),
+              value: stats.total,
+              tone: 'brand',
+              hint: t('list.stats.totalHint'),
+            },
+            {
+              label: t('list.stats.totalOrders'),
+              value: stats.totalOrders,
+              hint: t('list.stats.totalOrdersHint'),
+            },
+            {
+              label: t('list.stats.totalRevenue'),
+              value: formatCurrency(stats.totalRevenue, { maximumFractionDigits: 0 }),
+              hint: t('list.stats.totalRevenueHint'),
+            },
+            {
+              label: t('list.stats.avgOrderValue'),
+              value: formatCurrency(stats.avgOrderValue, { maximumFractionDigits: 0 }),
+              hint: t('list.stats.avgOrderValueHint'),
+            },
+          ]}
+        />
       )}
 
       {/* Search and Filters */}
-      <div className="min-w-0 space-y-4">
+      <div className="min-w-0 space-y-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3 sm:p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative min-w-0 flex-1">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transform text-[var(--text-muted)]" />
+            <Search
+              className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+              aria-hidden
+            />
             <Input
               placeholder={t('list.searchPlaceholder')}
+              aria-label={t('list.searchPlaceholder')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-10"
+              className="ps-10"
             />
           </div>
           <div className="w-full sm:w-64">
             <Input
               placeholder={t('list.cityPlaceholder')}
+              aria-label={t('list.cityPlaceholder')}
               value={cityFilter}
               onChange={(e) => setCityFilter(e.target.value)}
             />
@@ -342,6 +350,7 @@ export function RestaurantsPage() {
         <div className="flex items-center gap-2 flex-wrap">
           <Button
             variant={filterBy === 'all' ? 'default' : 'outline'}
+            aria-pressed={filterBy === 'all'}
             size="sm"
             onClick={() => setFilterBy('all')}
           >
@@ -349,25 +358,27 @@ export function RestaurantsPage() {
           </Button>
           <Button
             variant={filterBy === 'active' ? 'default' : 'outline'}
+            aria-pressed={filterBy === 'active'}
             size="sm"
             onClick={() => setFilterBy('active')}
           >
-            <Clock className="h-3 w-3 mr-1" />
+            <Clock className="me-1 h-3 w-3" aria-hidden />
             {t('list.filters.active')}
           </Button>
           <Button
             variant={filterBy === 'new' ? 'default' : 'outline'}
+            aria-pressed={filterBy === 'new'}
             size="sm"
             onClick={() => setFilterBy('new')}
           >
-            <Sparkles className="h-3 w-3 mr-1" />
+            <Sparkles className="me-1 h-3 w-3" aria-hidden />
             {t('list.filters.new')}
           </Button>
           <div className="flex-1" />
           <div className="flex items-center gap-2">
             <ArrowUpDown className="h-4 w-4 text-[var(--text-muted)]" />
             <Select value={sortBy} onValueChange={(value) => setSortBy(value as any)}>
-              <SelectTrigger className="w-auto">
+              <SelectTrigger className="w-auto" aria-label={t('list.sort.label')}>
                 <option value="name">{t('list.sort.name')}</option>
                 <option value="orders">{t('list.sort.orders')}</option>
                 <option value="revenue">{t('list.sort.revenue')}</option>

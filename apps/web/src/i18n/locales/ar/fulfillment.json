@@ -14,6 +14,17 @@
     }
   },
   "driverDeliveries": {
+    "header": {
+      "title": "تسليمات اليوم",
+      "description": "اطّلع على المحطة التالية وحدّث حالتها عند الوصول.",
+      "stopSharing": "إيقاف مشاركة الموقع",
+      "startSharing": "مشاركة الموقع",
+      "refresh": "تحديث التسليمات",
+      "active": "جارية",
+      "completed": "مكتملة",
+      "pendingLocations": "تحديثات الموقع بانتظار المزامنة · {{count}}",
+      "lastSync": "آخر مزامنة {{time}}"
+    },
     "permissionTitle": "تسليماتي",
     "locationPermissionNeeded": "يلزم إذن الموقع. فعّل الموقع في إعدادات هاتفك ليتمكن المطاعم من رؤية تقدّمك.",
     "locationNotUpdating": "الموقع لا يُحدَّث. تحقق من الإشارة أو حاول التحديث.",

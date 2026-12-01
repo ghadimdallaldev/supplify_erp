@@ -14,6 +14,17 @@
     }
   },
   "driverDeliveries": {
+    "header": {
+      "title": "Today's deliveries",
+      "description": "Check your next stop and update its status when you arrive.",
+      "stopSharing": "Stop sharing",
+      "startSharing": "Start sharing",
+      "refresh": "Refresh deliveries",
+      "active": "Active",
+      "completed": "Completed",
+      "pendingLocations": "Pending location updates · {{count}}",
+      "lastSync": "Last sync {{time}}"
+    },
     "permissionTitle": "my deliveries",
     "locationPermissionNeeded": "Location permission needed. Turn on location in your phone settings so restaurants can see your progress.",
     "locationNotUpdating": "Location not updating. Check your signal or try refreshing.",

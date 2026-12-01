@@ -21,7 +21,9 @@ import { OpenDisputeDialog } from '../components/disputes/OpenDisputeDialog'
 import { RequirePermission } from '../components/RequirePermission'
 import { Badge } from '../components/ui/badge'
 import { Button } from '../components/ui/button'
+import { SummaryStrip } from '../components/ui/app-panel'
 import { DetailPageSkeleton } from '../components/ui/detail-page-skeleton'
+import { ErrorState } from '../components/ui/error-state'
 import { PageHeader } from '../components/ui/page-header'
 import { PageShell } from '../components/ui/page-shell'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
@@ -32,6 +34,8 @@ import { toast } from 'sonner'
 import { DeclineOrderDialog } from '../components/orders/DeclineOrderDialog'
 import { formatOrderRef, isDisputeReplacementOrder, orderShortId } from '../lib/orderPlacement'
 import { LazyTabMount } from '../components/LazyTabMount'
+import { formatCurrency } from '../utils/format'
+import { formatDate } from '../i18n/formatters'
 import {
   VALID_ORDER_TABS,
   getOrderStatusColor,
@@ -159,11 +163,19 @@ export function OrderDetailPage() {
     return <DetailPageSkeleton rows={6} />
   }
 
-  if (error || !data || !id) {
+  if (error || !data?.order || !id) {
     return (
-      <div className="text-center py-12">
-        <p className="text-[var(--red)]">{t('detail.notFound')}</p>
-      </div>
+      <PageShell>
+        <ErrorState
+          title={t('detail.notFound')}
+          icon={<AlertCircle className="h-5 w-5" aria-hidden />}
+          action={
+            <Button asChild variant="outline">
+              <Link to="/app/orders">{t('detail.backToOrders')}</Link>
+            </Button>
+          }
+        />
+      </PageShell>
     )
   }
 
@@ -239,9 +251,9 @@ export function OrderDetailPage() {
 
         <PageHeader
           breadcrumb={
-            <Button variant="outline" size="sm" className="self-start shrink-0" asChild>
+            <Button variant="ghost" size="sm" className="-ms-2 self-start shrink-0 px-2" asChild>
               <Link to="/app/orders">
-                <ArrowLeft className="h-4 w-4 mr-2" />
+                <ArrowLeft className="me-2 h-4 w-4 rtl:rotate-180" aria-hidden />
                 {t('detail.backToOrders')}
               </Link>
             </Button>
@@ -255,7 +267,7 @@ export function OrderDetailPage() {
                   {t('detail.replacement')}
                 </Badge>
               )}
-              <Badge variant={getOrderStatusColor(order.status)} className="text-lg px-3 py-1">
+              <Badge variant={getOrderStatusColor(order.status)} className="px-2.5 py-1 text-xs">
                 {statusLabel}
               </Badge>
               {!isSupplier && order.status === 'PLACED' && (
@@ -265,7 +277,7 @@ export function OrderDetailPage() {
                   onClick={handleSendReminder}
                   disabled={isSendingReminder}
                 >
-                  <AlertCircle className="h-4 w-4 mr-2" />
+                  <AlertCircle className="me-2 h-4 w-4" aria-hidden />
                   {isSendingReminder
                     ? t('detail.sending')
                     : order.reminder_count > 0
@@ -284,7 +296,7 @@ export function OrderDetailPage() {
                 )}
               {canLeaveReview && (
                 <Button size="sm" variant="outline" onClick={() => setShowReviewModal(true)}>
-                  <Star className="h-4 w-4 mr-2" />
+                  <Star className="me-2 h-4 w-4" aria-hidden />
                   {t('detail.leaveReview')}
                 </Button>
               )}
@@ -294,7 +306,7 @@ export function OrderDetailPage() {
                 </Button>
               )}
               {isSupplier && (
-                <div className="flex gap-2 ml-4">
+                <div className="flex min-w-0 flex-wrap gap-2">
                   {order.status === 'PLACED' && (
                     <>
                       <Button size="sm" onClick={() => handleStatusUpdate('ACKNOWLEDGED')}>
@@ -367,7 +379,7 @@ export function OrderDetailPage() {
                         <>{t('detail.updating')}</>
                       ) : (
                         <>
-                          <Check className="h-4 w-4 mr-1" />
+                          <Check className="me-1 h-4 w-4" aria-hidden />
                           {t('detail.delivered')}
                         </>
                       )}
@@ -379,8 +391,23 @@ export function OrderDetailPage() {
           }
         />
 
+        <SummaryStrip
+          testId="order-detail-summary"
+          metrics={[
+            {
+              label: t('detailsTab.total'),
+              value: formatCurrency(order.total_amount, { currency: order.currency || undefined }),
+              tone: 'brand',
+            },
+            {
+              label: t('detailsTab.created'),
+              value: formatDate(order.created_at) || '—',
+            },
+          ]}
+        />
+
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-          <TabsList>
+          <TabsList slidingIndicator aria-label={t('detailsTab.orderInformation')}>
             <TabsTrigger value="timeline">{t('detail.tabs.timeline')}</TabsTrigger>
             <TabsTrigger value="details">{t('detail.tabs.details')}</TabsTrigger>
             <TabsTrigger value="items">{t('detail.tabs.items')}</TabsTrigger>

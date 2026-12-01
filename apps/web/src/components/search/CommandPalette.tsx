@@ -1,19 +1,8 @@
-import { useCallback, useEffect, useMemo } from 'react'
+import { useEffect } from 'react'
+import { ArrowDown, ArrowUp, CornerDownLeft } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-import {
-  CalendarDays,
-  Gift,
-  LayoutDashboard,
-  Package,
-  Settings,
-  ShoppingBasket,
-  ShoppingCart,
-  Truck,
-  Users,
-  UtensilsCrossed,
-} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { usePermissions } from '../../hooks/usePermissions'
+import type { SidebarNavSectionConfig } from '../sidebar/sidebarNavConfig'
 import {
   CommandDialog,
   CommandEmpty,
@@ -23,142 +12,99 @@ import {
   CommandList,
 } from '../ui/command'
 
-const NAV_ITEMS = [
-  {
-    labelKey: 'dashboard',
-    href: '/app/dashboard',
-    icon: LayoutDashboard,
-    keywordsKey: 'dashboard',
-    anyOf: ['ORDERS_VIEW', 'INVOICES_VIEW'] as const,
-  },
-  {
-    labelKey: 'products',
-    href: '/app/products',
-    icon: Package,
-    keywordsKey: 'products',
-    permission: 'CATALOG_VIEW' as const,
-  },
-  {
-    labelKey: 'orders',
-    href: '/app/orders',
-    icon: ShoppingCart,
-    keywordsKey: 'orders',
-    permission: 'ORDERS_VIEW' as const,
-  },
-  {
-    labelKey: 'fulfillment',
-    href: '/app/fulfillment',
-    icon: Truck,
-    keywordsKey: 'fulfillment',
-    permission: 'FULFILLMENT_VIEW' as const,
-  },
-  {
-    labelKey: 'reservations',
-    href: '/app/reservations',
-    icon: CalendarDays,
-    keywordsKey: 'reservations',
-    permission: 'RESERVATIONS_VIEW' as const,
-  },
-  {
-    labelKey: 'staff',
-    href: '/app/staff',
-    icon: Users,
-    keywordsKey: 'staff',
-    permission: 'STAFF_VIEW' as const,
-  },
-  {
-    labelKey: 'guestMenu',
-    href: '/app/consumer-menu',
-    icon: UtensilsCrossed,
-    keywordsKey: 'guestMenu',
-    permission: 'CATALOG_VIEW' as const,
-  },
-  {
-    labelKey: 'guestOrders',
-    href: '/app/consumer-orders',
-    icon: ShoppingBasket,
-    keywordsKey: 'guestOrders',
-    permission: 'ORDERS_VIEW' as const,
-  },
-  {
-    labelKey: 'guestRewards',
-    href: '/app/consumer-loyalty',
-    icon: Gift,
-    keywordsKey: 'guestRewards',
-    permission: 'CATALOG_VIEW' as const,
-  },
-  {
-    labelKey: 'settings',
-    href: '/app/settings',
-    icon: Settings,
-    keywordsKey: 'settings',
-    permission: 'SETTINGS_VIEW' as const,
-  },
-] as const
-
 type CommandPaletteProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
+  sections: SidebarNavSectionConfig[]
+  shortcutDisabled?: boolean
 }
 
-export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
+export function CommandPalette({
+  open,
+  onOpenChange,
+  sections,
+  shortcutDisabled = false,
+}: CommandPaletteProps) {
   const navigate = useNavigate()
   const { t } = useTranslation('navigation')
-  const { can, canAny } = usePermissions()
-
-  const visibleItems = useMemo(
-    () =>
-      NAV_ITEMS.filter((item) => {
-        if ('anyOf' in item && item.anyOf?.length) return canAny(...item.anyOf)
-        if ('permission' in item && item.permission) return can(item.permission)
-        return true
-      }),
-    [can, canAny]
-  )
 
   useEffect(() => {
+    if (shortcutDisabled) return
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'k' && (event.metaKey || event.ctrlKey)) {
-        event.preventDefault()
-        onOpenChange(!open)
-      }
+      if (
+        event.defaultPrevented ||
+        event.repeat ||
+        event.isComposing ||
+        event.altKey ||
+        event.shiftKey ||
+        event.key.toLowerCase() !== 'k' ||
+        !(event.metaKey || event.ctrlKey)
+      )
+        return
+      event.preventDefault()
+      onOpenChange(!open)
     }
 
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [open, onOpenChange])
-
-  const runCommand = useCallback(
-    (href: string) => {
-      onOpenChange(false)
-      navigate(href)
-    },
-    [navigate, onOpenChange]
-  )
+  }, [open, onOpenChange, shortcutDisabled])
 
   return (
-    <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <CommandInput placeholder={t('command.searchPages')} />
+    <CommandDialog open={open} onOpenChange={onOpenChange} title={t('header.openCommandPalette')}>
+      <CommandInput aria-label={t('command.searchPages')} placeholder={t('command.searchPages')} />
       <CommandList>
         <CommandEmpty>{t('command.noResults')}</CommandEmpty>
-        <CommandGroup heading={t('command.navigate')}>
-          {visibleItems.map(({ labelKey, href, icon: Icon, keywordsKey }) => {
-            const label = t(labelKey)
-            const keywords = t(`command.keywords.${keywordsKey}`)
-
-            return (
-              <CommandItem
-                key={href}
-                value={`${label} ${keywords}`}
-                onSelect={() => runCommand(href)}
-              >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden />
-                {label}
-              </CommandItem>
-            )
-          })}
-        </CommandGroup>
+        {sections.map((section) => {
+          const group = section.labelKey ? t(section.labelKey) : section.label
+          return (
+            <CommandGroup key={section.labelKey ?? section.label} heading={group}>
+              {section.items.map(({ nameKey, name, href, icon: Icon }) => {
+                const label = nameKey ? t(nameKey) : name
+                const keywords = nameKey
+                  ? t(`command.keywords.${nameKey}`, { defaultValue: '' })
+                  : ''
+                return (
+                  <CommandItem
+                    key={href}
+                    value={href}
+                    keywords={[label ?? '', keywords, group ?? '']}
+                    onSelect={() => {
+                      onOpenChange(false)
+                      navigate(href)
+                    }}
+                  >
+                    <span className="command-item-icon" aria-hidden>
+                      <Icon size={16} />
+                    </span>
+                    <span className="min-w-0 break-words">{label}</span>
+                  </CommandItem>
+                )
+              })}
+            </CommandGroup>
+          )
+        })}
       </CommandList>
+      <div className="workspace-command-hints hidden sm:flex" aria-hidden>
+        <span>
+          <kbd>
+            <ArrowUp size={12} />
+          </kbd>
+          <kbd>
+            <ArrowDown size={12} />
+          </kbd>
+          {t('command.navigate')}
+        </span>
+        <span>
+          <kbd>
+            <CornerDownLeft size={12} />
+          </kbd>
+          {t('command.select')}
+        </span>
+        <span className="ms-auto">
+          <kbd>Esc</kbd>
+          {t('command.close')}
+        </span>
+      </div>
     </CommandDialog>
   )
 }

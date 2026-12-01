@@ -57,6 +57,7 @@
       "onSale": "On sale now"
     },
     "sort": {
+      "label": "Sort suppliers",
       "name": "Name",
       "products": "Products",
       "recent": "Recent",
