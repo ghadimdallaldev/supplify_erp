@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Button } from '../components/ui/button'
-import { Card, CardContent, CardHeader } from '../components/ui/card'
-import { PageHeader } from '../components/ui/page-header'
+import { EntryLayout } from '../components/auth/EntryLayout'
 import { Input } from '../components/ui/input'
 import { Label } from '../components/ui/label'
 import { Alert, AlertDescription } from '../components/ui/alert'
@@ -39,6 +38,7 @@ function isUnauthorized(error: unknown): boolean {
 
 export function RegisterCompletePage() {
   const { t } = useTranslation('onboarding')
+  const { t: entryT } = useTranslation('auth')
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const referralToken = searchParams.get('ref') || undefined
@@ -47,6 +47,7 @@ export function RegisterCompletePage() {
     data: user,
     isLoading: userLoading,
     error: userError,
+    refetch: refetchUser,
   } = useGetMeQuery(undefined, {
     refetchOnMountOrArgChange: false,
     refetchOnFocus: false,
@@ -56,6 +57,7 @@ export function RegisterCompletePage() {
     isLoading: statusLoading,
     isError: statusIsError,
     error: statusError,
+    refetch: refetchStatus,
   } = useGetRegisterStatusQuery(undefined, {
     skip: !user,
     refetchOnMountOrArgChange: false,
@@ -80,6 +82,7 @@ export function RegisterCompletePage() {
 
   useEffect(() => {
     void ensureNamespace('onboarding')
+    void ensureNamespace('auth')
   }, [])
 
   useEffect(() => {
@@ -192,105 +195,118 @@ export function RegisterCompletePage() {
   const loadError =
     statusIsError && !isUnauthorized(statusError) ? t('registerComplete.errors.statusVerify') : null
 
-  const showSpinner = userLoading || !user || (statusLoading && !status)
-
-  if (showSpinner) {
+  if (userError && !user && !isUnauthorized(userError)) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="h-10 w-10 animate-spin text-[var(--brand-mid)]" />
-      </div>
+      <EntryLayout>
+        <h1 className="entry-title">{t('registerComplete.title')}</h1>
+        <Alert variant="destructive" className="entry-alert">
+          <AlertDescription>{t('registerComplete.errors.statusVerify')}</AlertDescription>
+        </Alert>
+        <Button className="mt-4" onClick={() => void refetchUser()}>
+          {entryT('entry.retrySetup')}
+        </Button>
+      </EntryLayout>
+    )
+  }
+
+  if (userLoading || !user || (statusLoading && !status)) {
+    return (
+      <EntryLayout>
+        <p role="status">{entryT('entry.loadingSetup')}</p>
+      </EntryLayout>
     )
   }
 
   if (user.emailVerified === false) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--brand-ultra)] via-[var(--surface)] to-[var(--brand-ultra)] p-6">
-        <Card className="w-full max-w-xl border-2 shadow-xl">
-          <CardHeader className="pb-0">
-            <PageHeader
-              title={t('registerComplete.verifyEmailTitle')}
-              description={t('registerComplete.verifyEmailDescription', { email: user.email })}
-              className="text-center sm:flex-col sm:items-center [&_p]:mx-auto"
-            />
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <Button type="button" className="w-full" onClick={() => redirectToLogout()}>
-              {t('registerComplete.verifyEmailCta')}
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
+      <EntryLayout>
+        <h1 className="entry-title">{t('registerComplete.verifyEmailTitle')}</h1>
+        <p className="entry-description">
+          {t('registerComplete.verifyEmailDescription', { email: user.email })}
+        </p>
+        <Button type="button" className="mt-6 w-full" onClick={() => redirectToLogout()}>
+          {t('registerComplete.verifyEmailCta')}
+        </Button>
+      </EntryLayout>
     )
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--brand-ultra)] via-[var(--surface)] to-[var(--brand-ultra)] p-6">
-      <Card className="w-full max-w-xl border-2 shadow-xl">
-        <CardHeader className="pb-0">
-          <PageHeader
-            title={t('registerComplete.title')}
-            description={t('registerComplete.description')}
-            className="text-center sm:flex-col sm:items-center [&_p]:mx-auto"
-          />
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {(error || loadError) && (
-              <Alert variant="destructive">
-                <AlertDescription>{error || loadError}</AlertDescription>
-              </Alert>
-            )}
+    <EntryLayout>
+      <h1 className="entry-title">{t('registerComplete.title')}</h1>
+      <p className="entry-description">{t('registerComplete.description')}</p>
+      <form onSubmit={handleSubmit} className="mt-7 space-y-6">
+        {(error || loadError) && (
+          <Alert variant="destructive">
+            <AlertDescription>{error || loadError}</AlertDescription>
+          </Alert>
+        )}
+        {loadError && (
+          <Button variant="outline" type="button" onClick={() => void refetchStatus()}>
+            {entryT('entry.retrySetup')}
+          </Button>
+        )}
 
-            <div className="space-y-2">
-              <Label>{t('registerComplete.accountTypeLabel')}</Label>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <button
-                  type="button"
-                  onClick={() => setAccountType('RESTAURANT')}
-                  className={`flex flex-col items-center gap-2 rounded-lg border-2 p-4 transition-colors ${
-                    accountType === 'RESTAURANT'
-                      ? 'border-[var(--brand)] bg-[var(--brand-pale)]'
-                      : 'border-[var(--app-border)] hover:border-[var(--brand)]/40'
-                  }`}
-                >
-                  <Store className="h-6 w-6" />
-                  <span className="text-sm font-medium">{t('registerComplete.restaurant')}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAccountType('SUPPLIER')}
-                  className={`flex flex-col items-center gap-2 rounded-lg border-2 p-4 transition-colors ${
-                    accountType === 'SUPPLIER'
-                      ? 'border-[var(--brand)] bg-[var(--brand-pale)]'
-                      : 'border-[var(--app-border)] hover:border-[var(--brand)]/40'
-                  }`}
-                >
-                  <Truck className="h-6 w-6" />
-                  <span className="text-sm font-medium">{t('registerComplete.supplier')}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAccountType('CONSUMER')}
-                  className={
-                    accountType === 'CONSUMER'
-                      ? 'flex flex-col items-center gap-2 rounded-lg border-2 border-[var(--brand)] bg-[var(--brand-pale)] p-4'
-                      : 'flex flex-col items-center gap-2 rounded-lg border-2 border-[var(--app-border)] p-4'
-                  }
-                >
-                  <UserRound className="h-6 w-6" />
-                  <span className="text-sm font-medium">Personal shopper</span>
-                </button>
-              </div>
-            </div>
+        <fieldset className="min-w-0 space-y-2">
+          <legend className="font-medium">{t('registerComplete.accountTypeLabel')}</legend>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <button
+              type="button"
+              aria-pressed={accountType === 'RESTAURANT'}
+              onClick={() => setAccountType('RESTAURANT')}
+              className={`flex flex-col items-center gap-2 rounded-lg border-2 p-4 transition-colors ${
+                accountType === 'RESTAURANT'
+                  ? 'border-[var(--brand)] bg-[var(--brand-pale)]'
+                  : 'border-[var(--app-border)] hover:border-[var(--brand)]/40'
+              }`}
+            >
+              <Store className="h-6 w-6" />
+              <span className="text-sm font-medium">{t('registerComplete.restaurant')}</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={accountType === 'SUPPLIER'}
+              onClick={() => setAccountType('SUPPLIER')}
+              className={`flex flex-col items-center gap-2 rounded-lg border-2 p-4 transition-colors ${
+                accountType === 'SUPPLIER'
+                  ? 'border-[var(--brand)] bg-[var(--brand-pale)]'
+                  : 'border-[var(--app-border)] hover:border-[var(--brand)]/40'
+              }`}
+            >
+              <Truck className="h-6 w-6" />
+              <span className="text-sm font-medium">{t('registerComplete.supplier')}</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={accountType === 'CONSUMER'}
+              onClick={() => setAccountType('CONSUMER')}
+              className={
+                accountType === 'CONSUMER'
+                  ? 'flex flex-col items-center gap-2 rounded-lg border-2 border-[var(--brand)] bg-[var(--brand-pale)] p-4'
+                  : 'flex flex-col items-center gap-2 rounded-lg border-2 border-[var(--app-border)] p-4'
+              }
+            >
+              <UserRound className="h-6 w-6" />
+              <span className="text-sm font-medium">{entryT('entry.shopper')}</span>
+            </button>
+          </div>
+        </fieldset>
 
+        {accountType && (
+          <>
+            <h2 className="text-lg font-semibold">{entryT('entry.setupStep')}</h2>
             {accountType !== 'CONSUMER' && (
               <div className="space-y-2">
                 <Label htmlFor="businessName">{t('registerComplete.businessNameLabel')}</Label>
                 <div className="relative">
-                  <Building2 className="absolute left-3 top-3 h-4 w-4 text-[var(--text-muted)]" />
+                  <Building2
+                    className="absolute start-3 top-3 h-4 w-4 text-[var(--text-muted)]"
+                    aria-hidden
+                  />
                   <Input
                     id="businessName"
-                    className="pl-9"
+                    className="ps-9"
+                    autoComplete="organization"
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
                     placeholder={t('registerComplete.businessNamePlaceholder')}
@@ -305,6 +321,8 @@ export function RegisterCompletePage() {
               <Label htmlFor="phone">{t('registerComplete.phoneLabel')}</Label>
               <Input
                 id="phone"
+                type="tel"
+                autoComplete="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder={t('registerComplete.phonePlaceholder')}
@@ -324,7 +342,7 @@ export function RegisterCompletePage() {
             <Button
               type="submit"
               className="w-full"
-              disabled={submitting || !accountType || !legalComplete}
+              disabled={submitting || !!loadError || !legalComplete}
             >
               {submitting ? (
                 <>
@@ -335,9 +353,9 @@ export function RegisterCompletePage() {
                 t('registerComplete.submit')
               )}
             </Button>
-          </form>
-        </CardContent>
-      </Card>
-    </div>
+          </>
+        )}
+      </form>
+    </EntryLayout>
   )
 }

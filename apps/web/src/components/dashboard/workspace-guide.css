@@ -1,0 +1,29 @@
+.workspace-guide {
+  border-color: var(--app-border);
+  background: linear-gradient(140deg, var(--brand-ultra), var(--surface) 54%);
+}
+
+.workspace-guide-progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 100px;
+  background: var(--brand-pale);
+}
+
+.workspace-guide-progress::-webkit-progress-bar {
+  background: var(--brand-pale);
+}
+
+.workspace-guide-progress::-webkit-progress-value {
+  border-radius: 100px;
+  background: var(--brand);
+}
+
+.workspace-guide-progress::-moz-progress-bar {
+  border-radius: 100px;
+  background: var(--brand);
+}
