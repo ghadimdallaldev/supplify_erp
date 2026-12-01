@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 372" fill="none">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" stroke="#fff" stroke-opacity=".09"/>
+    </pattern>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#544162"/><stop offset="1" stop-color="#30213e"/>
+    </linearGradient>
+    <linearGradient id="route" x1="70" y1="280" x2="570" y2="85" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d8e5a2"/><stop offset=".5" stop-color="#fed8a8"/><stop offset="1" stop-color="#d2b7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="372" rx="28" fill="url(#grid)"/>
+  <path d="M60 276h109c98 0 80-86 151-86h28c98 0 88-93 156-93h77" stroke="url(#route)" stroke-width="11" opacity=".12"/>
+  <path d="M60 276h109c98 0 80-86 151-86h28c98 0 88-93 156-93h77" stroke="url(#route)" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round"/>
+  <path d="M99 310v25h431v-88M135 59h205v80M500 128l27 22" stroke="#cdb4ed" stroke-opacity=".23" stroke-width="1"/>
+  <circle cx="207" cy="269" r="5" fill="#e1eab3"/>
+  <circle cx="425" cy="154" r="5" fill="#ffd9af"/>
+  <circle cx="581" cy="97" r="5" fill="#ddc4ff"/>
+  <rect x="45" y="205" width="120" height="110" rx="22" fill="url(#card)" stroke="#8b759d"/>
+  <rect x="60" y="220" width="90" height="80" rx="13" fill="#dee8a8"/>
+  <g stroke="#35412b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m76 256 29-21 29 21v31H76zM85 285v-23h40v23M85 271h40m-40 7h40"/>
+    <path d="M99 249h12m-6-6v12"/>
+  </g>
+  <rect x="250" y="130" width="142" height="118" rx="23" fill="url(#card)" stroke="#957a9c"/>
+  <rect x="267" y="146" width="108" height="84" rx="13" fill="#f0ba9e"/>
+  <g stroke="#603b47" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M293 174h36v34h-41v-29h5zm36 10h15l11 11v13h-26m15-23v11h11m-61-13h22m-17 7h17"/>
+    <circle cx="301" cy="208" r="6" fill="#f0ba9e"/><circle cx="343" cy="208" r="6" fill="#f0ba9e"/>
+  </g>
+  <rect x="476" y="37" width="120" height="111" rx="22" fill="url(#card)" stroke="#9e85b0"/>
+  <rect x="491" y="52" width="90" height="81" rx="13" fill="#d5beef"/>
+  <g stroke="#4f3566" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M511 89h50v27h-50zM508 89l6-17h44l6 17m-43 0 3-17m12 17V72m14 17-3-17m-19 44v-15h16v15"/>
+    <path d="M508 89c0 10 13 10 13 0 0 10 15 10 15 0 0 10 14 10 14 0 0 10 14 10 14 0"/>
+  </g>
+</svg>

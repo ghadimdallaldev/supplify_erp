@@ -661,11 +661,11 @@ export function requireRole(allowedRoles) {
 
 /**
  * Assign default owner role to a user for a tenant when they have no roles.
- * Idempotent: uses ON CONFLICT DO NOTHING.
+ * Repeated calls leave an existing owner assignment in place.
  * @param {string} userId - app_user.id
  * @param {string} tenantId - restaurant or supplier id
  * @param {string} tenantType - 'RESTAURANT' | 'SUPPLIER'
- * @returns {Promise<boolean>} true if an insert was done (or already had role)
+ * @returns {Promise<boolean>} true when the owner assignment was provisioned
  */
 export async function assignDefaultRoleForTenant(userId, tenantId, tenantType) {
   return bootstrapVerifiedTenantOwner(userId, tenantId, tenantType)

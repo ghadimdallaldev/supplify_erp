@@ -19,6 +19,7 @@ import {
   finishInviteAcceptNavigation,
 } from '../lib/invite-session'
 import { InviteEmailMismatchCard } from '../components/invite/InviteEmailMismatchCard'
+import { EntryLayout } from '../components/auth/EntryLayout'
 import { InviteSignupEmailField } from '../components/invite/InviteSignupEmailField'
 import {
   LegalAcceptancePanel,
@@ -369,15 +370,15 @@ function InvitePageLayout({
   className?: string
 }) {
   return (
-    <div className={`min-h-screen flex items-center justify-center p-6 ${className}`}>
-      {children}
-    </div>
+    <EntryLayout>
+      <div className={className}>{children}</div>
+    </EntryLayout>
   )
 }
 
 function Card({ children }: { children: ReactNode }) {
   return (
-    <div className="max-w-xl w-full space-y-4 border border-[var(--app-border)] rounded-lg p-6">
+    <div className="w-full space-y-4 rounded-2xl border bg-[var(--surface)] p-4 sm:p-6">
       {children}
     </div>
   )
