@@ -1,5 +1,27 @@
 # Mobile Parity Checklist
 
+## 2026-11-30 — Supplier V4 parity (round 11)
+
+- [x] Supplier tab bar, drawer and Menu screen on the shared Restaurant V4 components; every old More destination kept with the same gates.
+- [x] Supplier Home, Orders, Order detail, Dispatch root, Chat list/thread and Notifications on V4 components (Android source, iOS mirror, `src/` identical).
+- [x] V4 search and filter controls on the remaining supplier list screens (adapter; bodies unchanged).
+- [x] Restaurant regression on Android (Home, drawer, Orders, Messages, Notifications).
+- [x] `tsc` and jest in both worktrees (76 suites, 304 tests each).
+- [x] Shared primitives (headers, rows, groups, cards, metrics, filters, search, icons, theme) moved to V4, so no V3 presentation remains in Supplier or Restaurant.
+- [x] Supplier detail screens (customer, invoice, dispute, pick wave, warehouse stock, shelves) and Restaurant invoices, receiving and my prices restyled.
+- [x] Committed on `feat/supplier-mobile-v4` and merged to `dev` in both repos (includes the 2026-11-28 Driver V4 commits); EAS builds finished (Android `demo` APK, iOS `demo-simulator`).
+- [ ] iOS visual verification.
+
+## 2026-11-28 — Native Driver dispatch and handoff
+
+- [x] Mirror Driver board, run sheet, directions, location recovery, and handoff behavior in Android and iOS.
+- [x] Localize the Driver updates for English and Arabic.
+- [x] Match all 379 native source files and run 74 suites and 295 tests per platform.
+- [x] Pass both native typechecks and the ERP typecheck, assemble the Android QA APK, and export the iOS bundle.
+- [x] In Android Development, sign in as a Driver, open the overdue and delivered stops, launch the run sheet from More, open a stop, hand off directions to Google Maps, open the proof form, and cancel a staged problem report at confirmation.
+- [ ] Verify delivery confirmation and saved problem reporting with a disposable assignment.
+- [ ] Run the updated Driver workflow on iOS hardware or a simulator and verify location permission recovery and camera capture on hardware.
+
 ## 2026-11-27 — Platform categories and shelves (release 1)
 
 - [x] Home department rail with icons and a category sheet; search Categories group; `categoryId` everywhere (Android source, iOS mirror, `src/` identical).

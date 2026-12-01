@@ -319,6 +319,28 @@ drops the excess. It reports `TRACKING_ACTIVE` only after a fix actually reaches
 server, and surfaces upload failures instead of swallowing them — the UI must never claim
 location is being shared when it is not.
 
+### Native Driver workflow
+
+Open **Today** to see the next actionable delivery and filter the assignment
+list by **Today**, **Upcoming**, or **History**. Today includes overdue stops
+and deliveries already on the road. The **Run sheet** shows dispatch sequence,
+estimated arrival times when present, and the status of each stop. Open a
+delivery to see its reference, delivery window, items, and handoff notes. If
+an order has multiple active assignments, select the intended assignment in
+the list.
+
+The **Directions** action uses the delivery pin or saved street address and
+hands off to Google Maps. Return to Supplify for status changes and proof.
+The live location banner has a retry or settings action when the device
+requires attention. Native live tracking uses foreground location permission.
+
+Use **Report problem** to select a reason and confirm to mark a stop as failed.
+The confirmation displays the selected reason and returns to the updated
+route. For completed deliveries, take a proof photo and record the recipient
+when available. If photo uploads are disabled for the account, confirm with
+the recipient's name. An interrupted confirmation can reuse a photo that
+already uploaded during the current visit to the proof screen.
+
 ### Proof of delivery
 
 A driver assignment that is not tied to a warehouse leg can dispatch, complete, or fail the order only when there is at most one open warehouse leg. Several open legs require `warehouse_assignment_id`, so one driver cannot commit or release every warehouse. Completing a route stop updates only that route driver's legs, and the route must have a driver before its stops can change. When a stop leaves the warehouse, only that driver's live tracking session moves to the stop. The dispatch board's proof flag and live route follow that driver assignment. A single legacy proof with no assignment still covers an order that has only one driver assignment. `GET /api/orders/:id/proof-of-delivery` returns every proof for the order (`proof` remains the latest). A driver account only receives proofs for that driver's legs. The missing-proof check uses the same rule. An open fulfillment exception is one per driver leg and warehouse, so a second failed or missing-proof leg is still listed.

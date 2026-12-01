@@ -1,5 +1,39 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-11-30 — Supplier V4 parity (round 11)
+
+Presentation-only pass in both `supplify-mobile` and `supplify-mobile-ios` (worktrees `.worktrees/supplier-v4-android` / `-ios`, branch `feat/supplier-mobile-v4`, `src/` identical, committed and pushed on that branch). Round notes, tracker and screenshots: [round-11 README](../../design-audit/mobile/round-11-supplier-v4-parity/README.md).
+
+- **Reuse, not a second system.** The Restaurant V4 tab bar, drawer (`MenuDrawer`, extracted from `RestaurantDrawer`), Home sections, workspace band, order card, timeline, inbox (`ChatInbox`, extracted from `RestaurantInbox`), thread and notifications screen now serve both roles. Restaurant wrappers pass the old values, so Restaurant output is unchanged (re-checked on Android).
+- **Supplier screens.** Tab bar (Home, Orders, Dispatch, Chat, Menu) and drawer driven by `useSupplierMenu()` (every old More destination, same permission and plan-feature gates; `SupplierMenu.test.tsx`). Home, Orders, Order detail, Dispatch root, Chat list/thread and Notifications are on the V4 components; the other supplier list screens use the V4 search and filter controls through `supplier/ui/v4Controls.tsx`.
+- **No V3 left in either role (phase 2).** The remaining V3 came from shared primitives, so they moved to V4 in place and every Supplier and Restaurant screen that uses them changed together: the stack header and `Screen` header (round back chip, 25pt heavy title), `ListRow` / `Group` / `Card` / skeletons (card rows with lilac icon tiles), `WorkspaceListRow`, `TeamListRow`, the V2 product / supplier / order rows, `Metric` tiles, `FilterBar` (V4 chips on a lilac tray), `SearchField`, `DesignIcon` (Phosphor set), and the theme (Inter instead of Manrope, no monospace eyebrows, cool lilac neutrals, deep violet instead of teal). Screen fixes on top: Restaurant Invoices, Receiving and My prices; Supplier Customers, Customer detail, Invoice detail, Dispute detail, Pick wave, Warehouse stock, Shelves, Dispatch headings; the Supplier Assistant now uses the shared V4 assistant workspace.
+- **Chat.** Supplier threads use the shared thread with order chips by id and the relationship access banner; sending is still gated by `composerOpen`.
+- **No contract change.** No API, auth, RBAC, entitlement, order-state, stock, dispatch or notification payload change; no new env var, feature key or permission key.
+- **Strings.** About 60 `ar.json` / `en.json` entries (dual and few plural forms for the new counts), plus Assistant topics `fulfillment` and `warehouse`.
+- **Verification:** `tsc` clean and jest 76/76 suites, 304/304 tests in each worktree. Android release build captured on emulator-5556 (every supplier drawer screen plus detail screens, English, Arabic RTL, 360dp at 1.3x font, Restaurant regression). EAS builds finished: Android `demo` (1.1.0, code 29), iOS `demo-simulator` (1.1.0, build 11; profile added to the iOS `eas.json`). Merged to `dev` in both mobile repos with the 2026-11-28 Driver V4 commits; `tsc` and jest re-run on `dev` (76 suites, 304 tests). iOS not visually verified.
+
+## 2026-11-28 — Native Driver dispatch and handoff
+
+Android and iOS share the updated Driver delivery board, run sheet, stop
+detail, proof of delivery, and problem report. The delivery board separates
+current work, upcoming stops, and delivery history. It prioritizes the
+dispatcher’s next eligible stop, preserves the route sequence, and keeps
+multiple assignments for the same order individually selectable. The run
+sheet opens the same assignment-aware detail from Deliveries and More.
+
+Directions use the saved destination pin or street address. The stop detail
+also shows the delivery window, handoff instructions, and any recorded
+failure reason. The location banner exposes device settings or a retry when
+foreground tracking needs attention. Only one location watcher runs per
+Driver session, with one ping per order in each update.
+
+Proof screens retain an uploaded photo for confirmation retries and offer
+recipient-only confirmation when the upload endpoint reports that photo
+uploads are disabled. Problem reports require a selected reason and a
+confirmation before sending the existing failed status. The API contracts,
+permission keys, feature flags, and location privacy rules are unchanged.
+Both apps include the same English and Arabic strings.
+
 ## 2026-11-27 — Platform categories and shelves (release 1)
 
 Plan [platform categories and shelves](../superpowers/plans/2026-11-25-platform-categories-and-shelves.md), branch `feat/platform-categories` in all three repos. Model and API: [platform-categories-and-shelves.md](../features/platform-categories-and-shelves.md).
