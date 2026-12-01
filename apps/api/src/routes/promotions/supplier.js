@@ -1,3 +1,4 @@
+import { supplierSeesRestaurantSql } from '../../lib/relationship.js'
 import express from 'express'
 import { z } from 'zod'
 import {
@@ -65,7 +66,8 @@ import {
   getRestaurantId,
   loadPromotionForSupplier,
   syncPromotionTargets,
-  syncRestaurantTargets,
+  hasTargetLists,
+  targetLists,
   mapPromotionInsertFields,
   supplierDealsGate,
   BOOST_PRICING_WHERE,
@@ -142,6 +144,7 @@ router.get('/', async (req, res, next) => {
         active_deal_promotion_id: null,
         target_product_ids: [],
         target_category_ids: [],
+        target_shelf_ids: [],
       }))
     }
     res.json({
@@ -223,15 +226,7 @@ router.post('/', promotionsCreateLimitGate, async (req, res, next) => {
       )
       const created = rows[0]
       if (body.appliesTo !== 'all') {
-        await syncPromotionTargets(
-          client,
-          created.id,
-          body.productIds || [],
-          body.categoryIds || []
-        )
-      }
-      if (body.restaurantIds?.length) {
-        await syncRestaurantTargets(client, created.id, body.restaurantIds)
+        await syncPromotionTargets(client, created.id, supplierId, targetLists(body))
       }
       return created
     })
@@ -257,7 +252,7 @@ router.post('/', promotionsCreateLimitGate, async (req, res, next) => {
     }
     res.status(201).json({
       ok: true,
-      data: { promotion: finalPromotion },
+      data: { promotion: await enrichPromotionRow(finalPromotion) },
       error: null,
       requestId: req.requestId,
     })
@@ -332,7 +327,7 @@ router.patch('/:id', async (req, res, next) => {
           }
         }
       }
-      if (!fields.length && !body.productIds && !body.categoryIds && !body.restaurantIds) {
+      if (!fields.length && !hasTargetLists(body)) {
         return existing
       }
       let updated = existing
@@ -352,16 +347,11 @@ router.patch('/:id', async (req, res, next) => {
         )
         updated = rows[0]
       }
-      if (body.productIds || body.categoryIds) {
-        await syncPromotionTargets(
-          client,
-          updated.id,
-          body.productIds || [],
-          body.categoryIds || []
-        )
-      }
-      if (body.restaurantIds) {
-        await syncRestaurantTargets(client, updated.id, body.restaurantIds)
+      if (body.appliesTo === 'all') {
+        // A supplier-wide deal has zero target rows (spec §11.5).
+        await syncPromotionTargets(client, updated.id, supplierId, {})
+      } else if (hasTargetLists(body)) {
+        await syncPromotionTargets(client, updated.id, supplierId, targetLists(body))
       }
       return updated
     })
@@ -373,7 +363,12 @@ router.patch('/:id', async (req, res, next) => {
       target_id: promotion.id,
       payload_json: { resource_type: 'deal' },
     })
-    res.json({ ok: true, data: { promotion }, error: null, requestId: req.requestId })
+    res.json({
+      ok: true,
+      data: { promotion: await enrichPromotionRow(promotion) },
+      error: null,
+      requestId: req.requestId,
+    })
   } catch (err) {
     next(err)
   }
@@ -679,7 +674,10 @@ router.get('/:id/analytics', async (req, res, next) => {
     const analytics = await getDealAnalytics(req.params.id, supplierId)
     const { rows: topRestaurants } = await query(
       `
-      SELECT r.id, r.name, COUNT(*)::int AS usage_count,
+      SELECT
+        CASE WHEN ${supplierSeesRestaurantSql('r.id', '$2')} THEN r.id END AS id,
+        CASE WHEN ${supplierSeesRestaurantSql('r.id', '$2')} THEN r.name ELSE 'Verified restaurant' END AS name,
+        COUNT(*)::int AS usage_count,
         SUM(pu.discount_applied)::numeric AS discount_total
       FROM promotion_usages pu
       JOIN restaurant r ON r.id = pu.restaurant_id
@@ -688,7 +686,7 @@ router.get('/:id/analytics', async (req, res, next) => {
       ORDER BY usage_count DESC
       LIMIT 10
       `,
-      [req.params.id]
+      [req.params.id, supplierId]
     )
     res.json({
       ok: true,

@@ -68,6 +68,7 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
       <div className="admin-shell-main">
         <AdminTopBar
           selectedTab={nav?.selectedTab}
+          canAdminTab={nav?.canAdminTab}
           onOpenMobileNav={() => setMobileNavOpen(true)}
         />
         <main

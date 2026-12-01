@@ -17,12 +17,23 @@ import { PageHeader } from '../components/ui/page-header'
 import { PageShell } from '../components/ui/page-shell'
 import { toast } from 'sonner'
 import { ArrowLeft, Send } from 'lucide-react'
-import type { Product } from '../types'
+import type { Product, Supplier } from '../types'
 import { ensureNamespace } from '../i18n'
+import { Badge } from '../components/ui/badge'
+import { SummaryStrip } from '../components/ui/app-panel'
+import { useDebouncedSearch } from '../hooks/useDebouncedSearch'
+import { useAccumulatedPages } from '../hooks/useAccumulatedPages'
+
+const PICKER_PAGE_SIZE = 20
 
 type PrefillState = {
   items?: Array<{ productId: string; quantity: number }>
   supplierIds?: string[]
+}
+
+function quoteSupplierId(supplier: Supplier) {
+  // The marketplace lists organizations. Quote invitations target a supplier tenant.
+  return supplier.tenant_id || supplier.id
 }
 
 export function CreateQuoteRequestPage() {
@@ -36,27 +47,58 @@ export function CreateQuoteRequestPage() {
   const location = useLocation()
   const prefill = (location.state as { prefill?: PrefillState } | null)?.prefill
 
-  const [search, setSearch] = useState('')
+  const { search, setSearch, debouncedSearch: productQuery } = useDebouncedSearch('', 250)
+  const {
+    search: supplierSearch,
+    setSearch: setSupplierSearch,
+    debouncedSearch: supplierQuery,
+  } = useDebouncedSearch('', 250)
+  const [productOffset, setProductOffset] = useState(0)
+  const [supplierOffset, setSupplierOffset] = useState(0)
   const [selectedProductIds, setSelectedProductIds] = useState<Set<string>>(new Set())
   const [quantities, setQuantities] = useState<Record<string, number>>({})
   const [selectedSupplierIds, setSelectedSupplierIds] = useState<Set<string>>(new Set())
   const [note, setNote] = useState('')
   const [neededBy, setNeededBy] = useState('')
 
-  const { data: productsData, isLoading: loadingProducts } = useGetProductsQuery({
-    q: search || undefined,
-    limit: 50,
-    offset: 0,
+  // Both pickers search and page on the server (quotes may go to any supplier, spec §11.4);
+  // followed suppliers come first and are marked.
+  useEffect(() => setProductOffset(0), [productQuery])
+  useEffect(() => setSupplierOffset(0), [supplierQuery])
+  const {
+    data: productsData,
+    isLoading: loadingProducts,
+    isFetching: fetchingProducts,
+  } = useGetProductsQuery({
+    q: productQuery || undefined,
+    limit: PICKER_PAGE_SIZE,
+    offset: productOffset,
   })
-  const { data: suppliersData, isLoading: loadingSuppliers } = useGetSuppliersQuery({
-    limit: 50,
-    offset: 0,
+  const {
+    data: suppliersData,
+    isLoading: loadingSuppliers,
+    isFetching: fetchingSuppliers,
+  } = useGetSuppliersQuery({
+    q: supplierQuery || undefined,
+    sort: 'followed',
+    limit: PICKER_PAGE_SIZE,
+    offset: supplierOffset,
   })
 
   const [createQuoteRequest, { isLoading: submitting }] = useCreateQuoteRequestMutation()
 
-  const products = productsData?.products ?? []
-  const suppliers = suppliersData?.suppliers ?? []
+  const products = useAccumulatedPages<Product>(productsData?.products, productOffset, productQuery)
+  const suppliers = useAccumulatedPages<Supplier>(
+    suppliersData?.suppliers,
+    supplierOffset,
+    supplierQuery
+  )
+  const productsTotal = Number(productsData?.pagination?.total ?? 0)
+  const suppliersTotal = Number(suppliersData?.pagination?.total ?? 0)
+  const hasMoreProducts =
+    productOffset + PICKER_PAGE_SIZE < productsTotal ||
+    Boolean(productsData?.pagination?.nextCursor)
+  const hasMoreSuppliers = supplierOffset + PICKER_PAGE_SIZE < suppliersTotal
 
   useEffect(() => {
     if (!prefill) return
@@ -99,8 +141,11 @@ export function CreateQuoteRequestPage() {
     products.length > 0 && products.every((product) => selectedProductIds.has(product.id))
   const someProductsSelected = products.some((product) => selectedProductIds.has(product.id))
   const allSuppliersSelected =
-    suppliers.length > 0 && suppliers.every((supplier) => selectedSupplierIds.has(supplier.id))
-  const someSuppliersSelected = suppliers.some((supplier) => selectedSupplierIds.has(supplier.id))
+    suppliers.length > 0 &&
+    suppliers.every((supplier) => selectedSupplierIds.has(quoteSupplierId(supplier)))
+  const someSuppliersSelected = suppliers.some((supplier) =>
+    selectedSupplierIds.has(quoteSupplierId(supplier))
+  )
 
   const productSelectAllRef = useRef<HTMLInputElement>(null)
   const supplierSelectAllRef = useRef<HTMLInputElement>(null)
@@ -142,9 +187,9 @@ export function CreateQuoteRequestPage() {
     setSelectedSupplierIds((prev) => {
       const next = new Set(prev)
       if (checked) {
-        suppliers.forEach((supplier) => next.add(supplier.id))
+        suppliers.forEach((supplier) => next.add(quoteSupplierId(supplier)))
       } else {
-        suppliers.forEach((supplier) => next.delete(supplier.id))
+        suppliers.forEach((supplier) => next.delete(quoteSupplierId(supplier)))
       }
       return next
     })
@@ -183,21 +228,31 @@ export function CreateQuoteRequestPage() {
   }
 
   return (
-    <PageShell maxWidth="focused" className="space-y-6" data-testid="create-quote-request-page">
+    <PageShell maxWidth="focused" data-testid="create-quote-request-page">
       <PageHeader
         title={t('create.title')}
         description={t('create.description')}
         breadcrumb={
-          <Button variant="ghost" size="sm" className="-ml-2" asChild>
+          <Button variant="ghost" size="sm" className="-ms-2" asChild>
             <Link to="/app/quote-requests">
-              <ArrowLeft className="h-4 w-4 mr-1" />
+              <ArrowLeft className="me-1 h-4 w-4 rtl:rotate-180" aria-hidden />
               {t('common.back')}
             </Link>
           </Button>
         }
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div aria-live="polite" aria-atomic="true">
+        <SummaryStrip
+          testId="quote-selection-summary"
+          metrics={[
+            { label: t('create.selectedProducts'), value: selectedProductIds.size },
+            { label: t('create.selectedSuppliers'), value: selectedSupplierIds.size },
+          ]}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2 lg:gap-6">
         <Card>
           <CardHeader>
             <CardTitle className="text-base">{t('create.productsTitle')}</CardTitle>
@@ -206,8 +261,10 @@ export function CreateQuoteRequestPage() {
           <CardContent className="space-y-3">
             <Input
               placeholder={t('create.searchProductsPlaceholder')}
+              aria-label={t('create.searchProductsPlaceholder')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
+              data-testid="quote-product-search"
             />
             {loadingProducts ? (
               <p className="text-sm text-[var(--text-muted)]">{t('create.loadingProducts')}</p>
@@ -235,31 +292,27 @@ export function CreateQuoteRequestPage() {
                       ({t('create.visibleCount', { count: products.length })})
                     </span>
                   </label>
-                  {someProductsSelected && (
-                    <span className="shrink-0 text-xs text-[var(--text-muted)]">
-                      {t('create.selectedCount', { count: selectedProductIds.size })}
-                    </span>
-                  )}
                 </div>
-                <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
+                <div className="max-h-80 divide-y divide-[var(--app-border)] overflow-y-auto rounded-lg border border-[var(--app-border)]">
                   {products.map((product) => {
                     const checked = selectedProductIds.has(product.id)
                     return (
                       <div
                         key={product.id}
-                        className="flex items-start gap-3 rounded-lg border border-[var(--app-border)] p-3"
+                        className="flex items-start gap-3 p-3 data-[checked=true]:bg-[var(--brand-ultra)]"
+                        data-checked={checked}
                       >
                         <input
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleProduct(product)}
                           id={`product-${product.id}`}
-                          className="mt-1 rounded"
+                          className="mt-1 accent-[var(--brand-action)]"
                         />
                         <div className="flex-1 min-w-0">
                           <label
                             htmlFor={`product-${product.id}`}
-                            className="text-sm font-medium cursor-pointer"
+                            className="block cursor-pointer break-words text-sm font-medium"
                           >
                             {product.name}
                           </label>
@@ -292,6 +345,18 @@ export function CreateQuoteRequestPage() {
                 </div>
               </div>
             )}
+            {hasMoreProducts && products.length > 0 ? (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="w-full"
+                disabled={fetchingProducts}
+                onClick={() => setProductOffset(productOffset + PICKER_PAGE_SIZE)}
+              >
+                {t('create.loadMoreProducts')}
+              </Button>
+            ) : null}
           </CardContent>
         </Card>
 
@@ -301,7 +366,14 @@ export function CreateQuoteRequestPage() {
               <CardTitle className="text-base">{t('create.suppliersTitle')}</CardTitle>
               <CardDescription>{t('create.suppliersDescription')}</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="space-y-3">
+              <Input
+                placeholder={t('create.searchSuppliersPlaceholder')}
+                aria-label={t('create.searchSuppliersPlaceholder')}
+                value={supplierSearch}
+                onChange={(e) => setSupplierSearch(e.target.value)}
+                data-testid="quote-supplier-search"
+              />
               {loadingSuppliers ? (
                 <p className="text-sm text-[var(--text-muted)]">{t('create.loadingSuppliers')}</p>
               ) : suppliers.length === 0 ? (
@@ -328,34 +400,52 @@ export function CreateQuoteRequestPage() {
                         ({t('create.visibleCount', { count: suppliers.length })})
                       </span>
                     </label>
-                    {someSuppliersSelected && (
-                      <span className="shrink-0 text-xs text-[var(--text-muted)]">
-                        {t('create.selectedCount', { count: selectedSupplierIds.size })}
-                      </span>
-                    )}
                   </div>
-                  <div className="max-h-64 space-y-2 overflow-y-auto pr-1">
-                    {suppliers.map((supplier) => (
-                      <div
-                        key={supplier.id}
-                        className="flex items-center gap-3 rounded-lg border border-[var(--app-border)] p-3"
-                      >
-                        <input
-                          type="checkbox"
-                          checked={selectedSupplierIds.has(supplier.id)}
-                          onChange={() => toggleSupplier(supplier.id)}
-                          id={`supplier-${supplier.id}`}
-                          className="rounded"
-                        />
-                        <label
-                          htmlFor={`supplier-${supplier.id}`}
-                          className="text-sm font-medium cursor-pointer flex-1"
+                  <div className="max-h-64 divide-y divide-[var(--app-border)] overflow-y-auto rounded-lg border border-[var(--app-border)]">
+                    {suppliers.map((supplier) => {
+                      const targetId = quoteSupplierId(supplier)
+                      const checked = selectedSupplierIds.has(targetId)
+                      return (
+                        <div
+                          key={supplier.id}
+                          className="flex items-center gap-3 p-3 data-[checked=true]:bg-[var(--brand-ultra)]"
+                          data-checked={checked}
+                          data-testid={`quote-supplier-${supplier.id}`}
                         >
-                          {supplier.name}
-                        </label>
-                      </div>
-                    ))}
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleSupplier(targetId)}
+                            id={`supplier-${supplier.id}`}
+                            className="accent-[var(--brand-action)]"
+                          />
+                          <label
+                            htmlFor={`supplier-${supplier.id}`}
+                            className="min-w-0 flex-1 cursor-pointer break-words text-sm font-medium"
+                          >
+                            {supplier.name}
+                          </label>
+                          {supplier.is_followed ? (
+                            <Badge variant="secondary" className="shrink-0">
+                              {t('common:marketplace.following')}
+                            </Badge>
+                          ) : null}
+                        </div>
+                      )
+                    })}
                   </div>
+                  {hasMoreSuppliers ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="w-full"
+                      disabled={fetchingSuppliers}
+                      onClick={() => setSupplierOffset(supplierOffset + PICKER_PAGE_SIZE)}
+                    >
+                      {t('create.loadMoreSuppliers')}
+                    </Button>
+                  ) : null}
                 </div>
               )}
             </CardContent>
@@ -386,7 +476,7 @@ export function CreateQuoteRequestPage() {
                 />
               </div>
               <Button className="w-full" disabled={submitting} onClick={handleSubmit}>
-                <Send className="h-4 w-4 mr-2" />
+                <Send className="me-2 h-4 w-4 rtl:-scale-x-100" aria-hidden />
                 {submitting ? t('common.sending') : t('create.sendQuoteRequest')}
               </Button>
             </CardContent>

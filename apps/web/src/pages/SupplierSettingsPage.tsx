@@ -157,7 +157,7 @@ export function SupplierSettingsPage() {
         }
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-          <TabsList className="justify-start">
+          <TabsList slidingIndicator aria-label={t('settings.title')} className="justify-start">
             <TabsTrigger value="profile">{t('settings.tabs.profile')}</TabsTrigger>
             {CONTACTS_TAB_ENABLED && (
               <TabsTrigger value="contacts">{t('settings.tabs.contacts')}</TabsTrigger>

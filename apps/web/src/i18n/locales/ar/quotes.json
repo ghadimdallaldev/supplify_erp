@@ -35,6 +35,8 @@
     "compareOffers": "مقارنة العروض"
   },
   "create": {
+    "selectedProducts": "المنتجات المحددة",
+    "selectedSuppliers": "الموردون المحددون",
     "title": "طلب أفضل سعر",
     "description": "اختر المنتجات والموردين. يمكن لكل مورد الرد بالسعر والتوفر.",
     "productsTitle": "المنتجات",
@@ -60,7 +62,10 @@
     "selectAllProducts": "تحديد كل المنتجات",
     "selectAllSuppliers": "تحديد كل الموردين",
     "visibleCount": "{{count}} معروض",
-    "selectedCount": "{{count}} محدد"
+    "selectedCount": "{{count}} محدد",
+    "searchSuppliersPlaceholder": "ابحث عن الموردين…",
+    "loadMoreSuppliers": "تحميل المزيد من الموردين",
+    "loadMoreProducts": "تحميل المزيد من المنتجات"
   },
   "detail": {
     "notFoundTitle": "طلب عرض السعر غير موجود",

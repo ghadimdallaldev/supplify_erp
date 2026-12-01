@@ -2,6 +2,7 @@ import { useState, useEffect, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { ensureNamespace } from '../i18n'
+import { formatDate } from '../i18n/formatters'
 import {
   useGetSupplierRunSheetQuery,
   useSendInvoiceReminderMutation,
@@ -41,21 +42,18 @@ function todayIsoDate() {
 }
 
 function formatRunSheetDate(date: string) {
-  const parsed = new Date(`${date}T12:00:00`)
-  if (Number.isNaN(parsed.getTime())) return date
-  return parsed.toLocaleDateString(undefined, {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
-  })
+  return (
+    formatDate(`${date}T12:00:00`, {
+      weekday: 'long',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+    }) || date
+  )
 }
 
 function formatShortTime(iso: string | undefined) {
-  if (!iso) return null
-  const parsed = new Date(iso)
-  if (Number.isNaN(parsed.getTime())) return null
-  return parsed.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+  return iso ? formatDate(iso, { hour: 'numeric', minute: '2-digit' }) : ''
 }
 
 export function SupplierRunSheetPage() {
@@ -125,7 +123,7 @@ export function SupplierRunSheetPage() {
                   onClick={() => setDate(todayIsoDate())}
                   className="text-[var(--text-muted)]"
                 >
-                  <RotateCcw className="h-3.5 w-3.5 mr-1" aria-hidden />
+                  <RotateCcw className="me-1 h-3.5 w-3.5" aria-hidden />
                   {t('runSheet.today')}
                 </Button>
               )}
@@ -137,7 +135,7 @@ export function SupplierRunSheetPage() {
                 aria-label={t('runSheet.dateAria')}
               />
               <Button variant="outline" size="sm" onClick={() => window.print()}>
-                <Printer className="h-4 w-4 mr-1.5" aria-hidden />
+                <Printer className="me-1.5 h-4 w-4" aria-hidden />
                 {t('runSheet.print')}
               </Button>
             </div>
@@ -146,7 +144,7 @@ export function SupplierRunSheetPage() {
 
         <div
           className={cn(
-            'mb-6 flex items-center gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] px-3.5 py-2.5',
+            'flex flex-wrap items-center gap-2 rounded-lg bg-[var(--brand-pale)] px-3.5 py-2.5',
             'print:mb-4 print:border-0 print:bg-transparent print:px-0 print:py-0'
           )}
         >
@@ -160,14 +158,14 @@ export function SupplierRunSheetPage() {
           >
             {formattedDate}
             {!isToday && sheet && (
-              <span className="ml-2 font-normal text-[var(--text-muted)] print:hidden">
+              <span className="ms-2 font-normal text-[var(--text-muted)] print:hidden">
                 {t('runSheet.viewingOtherDay')}
               </span>
             )}
           </p>
           <Link
             to="/app/command-center"
-            className="ml-auto text-xs font-medium text-[var(--brand)] no-underline hover:underline print:hidden"
+            className="ms-auto text-xs font-medium text-[var(--brand)] underline-offset-4 hover:underline focus-visible:underline print:hidden"
           >
             {t('runSheet.commandCenter')}
           </Link>
@@ -222,7 +220,12 @@ export function SupplierRunSheetPage() {
               </section>
             )}
 
-            <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 print:break-inside-avoid">
+            <section
+              className={cn(
+                'grid grid-cols-2 gap-2.5 print:break-inside-avoid',
+                canViewFinance ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+              )}
+            >
               <KpiTile
                 icon={Package}
                 label={t('runSheet.kpis.ordersToPrepare')}
@@ -273,7 +276,7 @@ export function SupplierRunSheetPage() {
                   title={t('runSheet.pickQueue.title', { count: sheet.ordersToPick.count })}
                   action={
                     <Link
-                      to="/app/fulfillment"
+                      to="/app/fulfillment?tab=picklists"
                       className="text-xs font-medium text-[var(--brand)] no-underline hover:underline print:hidden"
                     >
                       {t('runSheet.pickQueue.pickLists')}
@@ -303,7 +306,7 @@ export function SupplierRunSheetPage() {
                             }
                             action={
                               <Link
-                                to={`/app/orders/${o.orderId}`}
+                                to={`/app/orders/${o.orderId}?tab=picking`}
                                 className="text-xs font-medium text-[var(--brand)] no-underline hover:underline print:hidden"
                               >
                                 {t('runSheet.pickQueue.open')}
@@ -659,12 +662,12 @@ function KpiTile({
       to={href}
       data-testid={testId}
       className={cn(
-        'group flex min-h-[88px] flex-col gap-2 rounded-xl border bg-[var(--surface)] p-3.5 no-underline transition-all',
-        'hover:border-[var(--brand-light)] hover:shadow-sm print:pointer-events-none',
+        'group flex min-h-20 min-w-0 flex-col justify-between gap-2 rounded-lg border bg-[var(--surface)] p-3 no-underline transition-colors',
+        'hover:border-[var(--brand-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)] print:pointer-events-none',
         highlight ? 'border-amber-200/80 bg-amber-50/30' : 'border-[var(--app-border)]'
       )}
     >
-      <div className="flex items-center justify-between">
+      <div className="flex items-start justify-between gap-2">
         <span className="text-xs font-semibold text-[var(--text-muted)]">{label}</span>
         <Icon
           size={16}
@@ -677,7 +680,7 @@ function KpiTile({
       </div>
       <span
         className={cn(
-          'text-xl font-extrabold',
+          'break-words text-lg font-semibold tabular-nums sm:text-xl',
           highlight ? 'text-amber-950' : 'text-[var(--text)]'
         )}
       >

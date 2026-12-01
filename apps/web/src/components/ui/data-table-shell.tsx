@@ -1,6 +1,8 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { Rows } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { cn } from '../../lib/utils'
-import { tableHeadCellClass } from './table-scroll'
+import { Button } from './button'
 
 /**
  * Consistent wrapper for data tables: a toolbar row with search, filters, and
@@ -20,6 +22,7 @@ export function DataTableShell({
   children,
   className,
   stickyHeader = false,
+  densityControl = false,
   'data-testid': testId,
 }: {
   search?: ReactNode
@@ -30,30 +33,55 @@ export function DataTableShell({
   className?: string
   /** Keep column headers visible while scrolling table content. */
   stickyHeader?: boolean
+  densityControl?: boolean
   'data-testid'?: string
 }) {
-  const hasToolbar = Boolean(search || filters || actions)
+  const { t } = useTranslation('common')
+  const [compact, setCompact] = useState(false)
+  const hasToolbar = Boolean(search || filters || actions || densityControl)
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-lg border border-[var(--app-border)] bg-[var(--surface)] shadow-sm',
+        'workspace-data-table min-w-0 overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]',
         className
       )}
       data-testid={testId}
+      data-density={compact ? 'compact' : 'comfortable'}
     >
       {hasToolbar && (
-        <div className="flex flex-col gap-3 border-b border-[var(--app-border)] p-3 sm:flex-row sm:flex-wrap sm:items-end lg:p-4">
-          {search && <div className="min-w-0 flex-1 sm:max-w-sm">{search}</div>}
-          {filters && (
-            <div className="flex min-w-0 flex-wrap items-end gap-3 sm:basis-full">{filters}</div>
+        <div className="flex flex-wrap items-end gap-2.5 border-b border-[var(--app-border)] p-3 sm:gap-3">
+          {search && (
+            <div className="min-w-0 basis-full sm:min-w-48 sm:max-w-sm sm:flex-1">{search}</div>
           )}
-          {actions && <div className="flex flex-wrap items-center gap-2 sm:ms-auto">{actions}</div>}
+          {filters && (
+            <div className="flex min-w-0 flex-1 flex-wrap items-end gap-2.5 sm:flex-initial">
+              {filters}
+            </div>
+          )}
+          {(actions || densityControl) && (
+            <div className="flex max-w-full flex-wrap items-center gap-2 sm:ms-auto">
+              {actions}
+              {densityControl && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={compact ? 'secondary' : 'ghost'}
+                  className="hidden min-h-10 lg:inline-flex"
+                  aria-pressed={compact}
+                  onClick={() => setCompact((value) => !value)}
+                >
+                  <Rows size={16} aria-hidden className="me-1.5" />
+                  {t('tableDensity.compact')}
+                </Button>
+              )}
+            </div>
+          )}
         </div>
       )}
       <div
         className={cn(
           'overflow-x-auto',
-          '[&_th]:text-xs [&_th]:font-medium [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-[var(--text-muted)]',
+          '[&_th]:bg-[var(--app-bg-subtle)] [&_th]:text-xs [&_th]:font-semibold [&_th]:text-[var(--text-muted)]',
           '[&_tbody_tr]:border-b [&_tbody_tr]:border-[var(--app-border)]',
           '[&_tbody_tr]:transition-colors [&_tbody_tr]:hover:bg-[var(--brand-ultra)]',
           '[&_tbody_tr[data-state=selected]]:bg-[var(--brand-pale)]',
@@ -71,4 +99,4 @@ export function DataTableShell({
 }
 
 /** Shared class for manual table header cells (prefer TableScroll defaults). */
-export { tableHeadCellClass }
+export { tableHeadCellClass } from './table-scroll'

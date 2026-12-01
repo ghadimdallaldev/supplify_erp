@@ -42,6 +42,7 @@ import { DealsPerformanceSummary } from '../../components/promotions/DealsPerfor
 import { useWorkspaceRole } from '../../hooks/useWorkspaceRole'
 import { Plus, Send } from 'lucide-react'
 import { EmptyState } from '../../components/ui/empty-state'
+import { ErrorState } from '../../components/ui/error-state'
 import { SUPPLIER_CTA_TYPES, SUPPLIER_DEAL_TYPES } from '../../lib/dealDisplayLabels'
 
 export function PromotionsPage() {
@@ -128,6 +129,7 @@ export function PromotionsPage() {
     appliesTo: 'all',
     productIds: [],
     categoryIds: [],
+    shelfIds: [],
     restaurantTypes: [],
     areas: [],
   })
@@ -174,6 +176,7 @@ export function PromotionsPage() {
     appliesTo: targeting.appliesTo,
     productIds: targeting.appliesTo === 'specific_products' ? targeting.productIds : undefined,
     categoryIds: targeting.appliesTo === 'specific_categories' ? targeting.categoryIds : undefined,
+    shelfIds: targeting.appliesTo === 'specific_shelves' ? targeting.shelfIds : undefined,
     targetRestaurantTypes: targeting.restaurantTypes?.length
       ? targeting.restaurantTypes
       : undefined,
@@ -229,6 +232,10 @@ export function PromotionsPage() {
       toast.error(t('promotions.toastSelectCategory'))
       return false
     }
+    if (targeting.appliesTo === 'specific_shelves' && targeting.shelfIds.length === 0) {
+      toast.error(t('promotions.toastSelectShelf'))
+      return false
+    }
     return true
   }
 
@@ -243,6 +250,7 @@ export function PromotionsPage() {
       appliesTo: 'all',
       productIds: [],
       categoryIds: [],
+      shelfIds: [],
       restaurantTypes: [],
       areas: [],
     })
@@ -259,6 +267,7 @@ export function PromotionsPage() {
         appliesTo: 'all',
         productIds: [],
         categoryIds: [],
+        shelfIds: [],
         restaurantTypes: [],
         areas: [],
       })
@@ -284,6 +293,7 @@ export function PromotionsPage() {
         appliesTo: 'all',
         productIds: [],
         categoryIds: [],
+        shelfIds: [],
         restaurantTypes: [],
         areas: [],
       })
@@ -345,9 +355,15 @@ export function PromotionsPage() {
           </div>
 
           {error ? (
-            <p className="px-4 py-8 text-sm text-[var(--red)] sm:px-5">
-              {t('promotions.loadError')}
-            </p>
+            <ErrorState
+              className="m-4 sm:m-5"
+              title={t('promotions.loadError')}
+              action={
+                <Button variant="outline" size="sm" onClick={() => refetch()}>
+                  {t('common:actions.retry')}
+                </Button>
+              }
+            />
           ) : isLoading ? (
             <div className="divide-y divide-[var(--app-border)]">
               {Array.from({ length: 4 }).map((_, i) => (

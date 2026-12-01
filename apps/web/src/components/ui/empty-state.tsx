@@ -17,23 +17,27 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'animate-fade-in flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--app-border)] bg-[var(--app-bg-subtle)] px-5 py-10 text-center sm:px-8 sm:py-12',
+        'flex min-w-0 flex-col items-center justify-center rounded-lg border border-dashed border-[var(--app-border-mid)] bg-[var(--app-bg-subtle)] px-4 py-7 text-center sm:px-6 sm:py-9',
         className
       )}
-      role="status"
     >
-      {icon && (
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--brand-pale)] text-[var(--brand-mid)] ring-8 ring-[var(--brand-pale)]/40">
-          {icon}
-        </div>
-      )}
-      <p className="text-base font-semibold text-[var(--text)]">{title}</p>
-      {description && (
-        <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--text-muted)]">
-          {description}
-        </p>
-      )}
-      {action && <div className="action-bar mt-5 justify-center">{action}</div>}
+      <div role="status" className="min-w-0 break-words">
+        {icon && (
+          <div
+            className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--app-border)] bg-[var(--brand-pale)] text-[var(--brand-mid)]"
+            aria-hidden
+          >
+            {icon}
+          </div>
+        )}
+        <p className="text-sm font-semibold text-[var(--text)]">{title}</p>
+        {description && (
+          <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-[var(--text-mid)]">
+            {description}
+          </p>
+        )}
+      </div>
+      {action && <div className="action-bar mt-4 justify-center">{action}</div>}
     </div>
   )
 }
