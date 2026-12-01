@@ -301,11 +301,11 @@ pnpm build
 
 ### Railway deployment
 
-Promote and push release branches — Railway deploys automatically:
+Prepare local release candidates and submit the reviewed changes through a pull request. Railway deploys the merged release branch.
 
 ```bash
-pnpm promote:preprod   # dev → preprod
-pnpm promote:prod      # preprod → prod
+pnpm promote:preprod
+pnpm promote:prod --uat-commit "$APPROVED_PREPROD_SHA"
 ```
 
 See [railway-environments.md](../operations/railway-environments.md).

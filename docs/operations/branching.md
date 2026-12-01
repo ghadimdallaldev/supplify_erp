@@ -22,8 +22,8 @@ From a clean **`dev`** working tree:
 # 1) UAT environment
 node scripts/promote-release.mjs --tier preprod
 
-# 2) After preprod UAT passes
-node scripts/promote-release.mjs --tier prod
+# 2) After preprod UAT passes, use the full SHA that was tested
+node scripts/promote-release.mjs --tier prod --uat-commit <approved-preprod-sha>
 ```
 
 Each promote:
@@ -31,9 +31,11 @@ Each promote:
 1. Merges the **source** branch (`dev` → preprod, `preprod` → prod)
 2. Syncs `apps/` + migrations from that source
 3. Runs `scripts/prune-release-tree.mjs` (removes docs, tests, seeds, e2e, local docker, etc.)
-4. Commits the pruned tree and pushes
+4. Commits the pruned tree on a local `release/<tier>-<sha>` branch
 
-Railway deploys automatically from the pushed branch. See [railway-environments.md](./railway-environments.md).
+Review the candidate diff, push the candidate branch, and open a pull request into the target branch. A production candidate requires the fetched preprod tip to match the UAT-approved SHA. Railway deploys when the reviewed pull request is merged into its tracked branch. [Railway environments](./railway-environments.md)
+
+Repository administrators should protect `dev`, `main`, `preprod`, and `prod` with a ruleset that blocks deletion and force pushes and requires pull requests. Require review and the CI checks that actually run against the candidate and target branch. Verify the release-tree check on a sample preprod/prod pull request before making it required. Require UAT evidence and approval for the production merge. Confirm the active rules by reading each branch's effective rules after applying the ruleset.
 
 ## What the prune script removes (preprod & prod)
 

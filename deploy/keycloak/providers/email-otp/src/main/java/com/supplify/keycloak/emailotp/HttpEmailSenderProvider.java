@@ -14,7 +14,7 @@ import org.keycloak.util.JsonSerialization;
 /** Uses the existing authenticated API mail channel for Keycloak-rendered links. */
 final class HttpEmailSenderProvider implements EmailSenderProvider {
     private static final String OTP_SUFFIX = "/auth/otp/email";
-    private final String endpoint;
+    private final URI endpoint;
     private final String secret;
     private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
 
@@ -22,7 +22,11 @@ final class HttpEmailSenderProvider implements EmailSenderProvider {
         if (!otpUrl.endsWith(OTP_SUFFIX) || secret == null || secret.isBlank()) {
             throw new IllegalArgumentException("Keycloak HTTP mail integration is not configured");
         }
-        this.endpoint = otpUrl.substring(0, otpUrl.length() - OTP_SUFFIX.length()) + "/auth/keycloak/email";
+        this.endpoint = URI.create(otpUrl.substring(0, otpUrl.length() - OTP_SUFFIX.length()) + "/auth/keycloak/email");
+        if (endpoint.getHost() == null || endpoint.getUserInfo() != null ||
+            !("http".equalsIgnoreCase(endpoint.getScheme()) || "https".equalsIgnoreCase(endpoint.getScheme()))) {
+            throw new IllegalArgumentException("Keycloak HTTP mail requires an HTTP or HTTPS endpoint");
+        }
         this.secret = secret;
     }
 
@@ -34,7 +38,7 @@ final class HttpEmailSenderProvider implements EmailSenderProvider {
         body.put("text", textBody);
         body.put("html", htmlBody);
         try {
-            HttpRequest request = HttpRequest.newBuilder(URI.create(endpoint))
+            HttpRequest request = HttpRequest.newBuilder(endpoint)
                 .timeout(Duration.ofSeconds(20))
                 .header("Content-Type", "application/json")
                 .header("Authorization", "Bearer " + secret)
@@ -53,6 +57,11 @@ final class HttpEmailSenderProvider implements EmailSenderProvider {
             // Do not include rendered links, recipients, or credentials in logs.
             throw new EmailException("Keycloak HTTP mail delivery failed");
         }
+    }
+
+    @Override
+    public void validate(Map<String, String> config) {
+        // This provider uses the validated service URL and secret, independently of realm SMTP settings.
     }
 
     @Override public void close() {}

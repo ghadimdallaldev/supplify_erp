@@ -1,5 +1,25 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-12-01 — Security and reliability remediation
+
+Redis outage handling, rate-limit accounting, startup readiness, and the delivery schema change are server implementation changes. Valid API requests use the existing response shapes. The chat event, payload, channel preferences, and tenant checks are preserved. Catalog import accepts the same supported file and form fields. Keycloak retains the mobile client ID, S256 PKCE and callback URIs. The Android and iOS client contracts require no source changes. Hosted browser and signed-device authentication still require preprod approval and verification.
+
+## 2026-12-01 — Security and performance audit
+
+Reviewed Android `8c7d719` and iOS `ea57262`. The tracked `src` trees and `pnpm` lockfiles matched. Each platform passed TypeScript and all 76 Jest suites covering 304 tests, and both platform-specific Expo exports succeeded. Reviewed PKCE, secure token storage, session scope, and driver GPS. Signed-device workflow and performance verification remain open. See the [platform audit](../audits/PLATFORM_SECURITY_PERFORMANCE_2026-12-01.md).
+
+The audit follow-up refreshed two ERP PostgreSQL test suites against the existing marketplace visibility and manual-order denial contracts. Those changes are test-only and require no mobile client update. The installed emulator APK passed signature verification with the Android debug signing identity, and its packaged backup rules exclude SecureStore. Expo confirmed the build for iOS `ea57262` used the simulator profile. The latest finished Android production-profile build uses older source, and the linked iOS project returned zero finished `production` profile builds. Both store-signed artifact checks remain open.
+
+Offline matching found the same `zod` and `minimatch` advisory candidates in both native Development lockfiles. Both release-mode Development exports produced Hermes source maps, and neither package appeared in either emitted JavaScript module list. The local Git-history scanner reported zero matches in both native repositories.
+
+The local runtime audit exercised the existing mobile bearer and verified-email contracts through the ERP API using isolated PostgreSQL, Redis, and a fixture OIDC issuer. It also measured the shared session, catalog, search, orders, invoices, and delivery endpoints. This pass adds audit evidence only. Signed-device and hosted authentication checks remain open.
+
+Five cold emulator launches of Android build `31` to sign-in recorded median initial display of 433 ms and median process PSS of 126.1 MiB. This sample covers the unauthenticated activity on an API 35 emulator. Physical Android and iOS workflow traces remain open.
+
+The downloaded Expo production Android AAB for build `29` passed offline upload-signature verification. It uses older source than the audited Android revision. The Play-delivered signing identity and an iOS signed-device build still need evidence.
+
+PostgreSQL 18.7 passed the standalone integrity suite after the warehouse test accepted PostgreSQL 16 and later. This test-only adjustment preserves existing API and mobile behavior.
+
 ## 2026-11-30 — Supplier V4 parity (round 11)
 
 Presentation-only pass in both `supplify-mobile` and `supplify-mobile-ios` (worktrees `.worktrees/supplier-v4-android` / `-ios`, branch `feat/supplier-mobile-v4`, `src/` identical, committed and pushed on that branch). Round notes, tracker and screenshots: [round-11 README](../../design-audit/mobile/round-11-supplier-v4-parity/README.md).

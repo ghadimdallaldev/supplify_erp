@@ -1210,8 +1210,12 @@ export async function notifyMessageReceived(
           const throttleKey = `chat_email_throttle:${recipientUserId}`
           // SET NX returns 'OK' when the key was freshly created (first email in window),
           // null when the key already existed (throttled).
-          const setResult = await redis.set(throttleKey, '1', 'EX', 7200, 'NX')
-          canSendEmail = setResult === 'OK'
+          try {
+            canSendEmail = (await redis.set(throttleKey, '1', 'EX', 7200, 'NX')) === 'OK'
+          } catch {
+            // Continue in-app and push delivery while the shared external-channel quota is unknown.
+            canSendEmail = false
+          }
         }
 
         const userLocale = localesByUser.get(recipientUserId) || DEFAULT_LOCALE

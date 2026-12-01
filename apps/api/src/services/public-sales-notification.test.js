@@ -33,7 +33,37 @@ vi.mock('./notification/in-app.js', () => ({
 vi.mock('../lib/socket.js', () => ({ getIO: vi.fn(() => null) }))
 vi.mock('../lib/cache.js', () => ({ getRedisClient: vi.fn(() => null) }))
 
-import { notifyOrderStatusChange } from './notification/templates.js'
+import { query } from '../lib/db.js'
+import { getRedisClient } from '../lib/cache.js'
+import { listTenantUserIds } from './notification/in-app.js'
+import { notifyMessageReceived, notifyOrderStatusChange } from './notification/templates.js'
+
+describe('chat delivery when its shared email throttle is offline', () => {
+  it('passes the authorised recipient to normal delivery with email and WhatsApp suppressed', async () => {
+    vi.clearAllMocks()
+    vi.mocked(query).mockResolvedValueOnce({
+      rows: [{ supplier_id: 'supplier-1', restaurant_id: 'restaurant-1', is_blocked: false }],
+    })
+    vi.mocked(listTenantUserIds).mockResolvedValueOnce(['user-1'])
+    const set = vi.fn().mockRejectedValue(new Error('Redis offline'))
+    vi.mocked(getRedisClient).mockReturnValueOnce({ set })
+    mocks.sendNotification.mockResolvedValueOnce({ id: 'notification-1' })
+
+    await expect(
+      notifyMessageReceived({ conversationId: 'conversation-1', senderType: 'RESTAURANT' })
+    ).resolves.toEqual({ id: 'notification-1' })
+    expect(set).toHaveBeenCalledWith('chat_email_throttle:user-1', '1', 'EX', 7200, 'NX')
+    expect(mocks.sendNotification).toHaveBeenCalledWith(
+      expect.objectContaining({
+        userId: 'user-1',
+        userType: 'SUPPLIER',
+        tenantId: 'supplier-1',
+        notificationType: 'MESSAGE',
+        metadata: { conversationId: 'conversation-1', skipEmail: true, skipWhatsapp: true },
+      })
+    )
+  })
+})
 
 describe('public order notification routing', () => {
   beforeEach(() => {

@@ -175,7 +175,8 @@ async function blockedBy(pid, blocker) {
 
 describe('real PostgreSQL warehouse and access integrity', () => {
   beforeAll(async () => {
-    expect((await pool.query('SELECT version()')).rows[0].version).toContain('PostgreSQL 16')
+    const { rows } = await pool.query('SHOW server_version_num')
+    expect(Number(rows[0].server_version_num)).toBeGreaterThanOrEqual(160000)
   })
 
   it('rejects cross-supplier stock and contradictory warehouse ownership', async () => {

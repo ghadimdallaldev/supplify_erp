@@ -61,6 +61,8 @@ See [`docs/operations/runbooks/keycloak-session-configuration.md`](../../docs/op
 
 `docker-compose.yml` imports `realm-export.json` (realm **Supplify**). Preprod/prod exports are for hosted environments only.
 
+The shared realm export provisions no user accounts. For local demo workflows, first point `KEYCLOAK_BASE_URL` and the API database configuration at your local services, then run `pnpm --filter @supplify/api seed:demo-users`. Existing hosted realms retain their users across an image update. Administrators must review previously imported accounts separately and disable identified seeds or replace and rotate credentials for any account with a verified owner.
+
 **B2C diner signup** (guest ordering rewards at `/order/:slug/account`) does **not** use Keycloak — no realm or client changes. Diner sessions are API JWT cookies signed with `CONSUMER_AUTH_SECRET` (see [consumer-ordering.md](../../docs/features/consumer-ordering.md)).
 
 ## Railway recovery (no Admin UI)

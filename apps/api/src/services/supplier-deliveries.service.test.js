@@ -17,7 +17,6 @@ vi.mock('../lib/delivery-board-schema.js', () => ({
     hasPodExpr: 'FALSE',
     driverNameExpr: 'd.full_name',
   })),
-  resetDeliveryBoardSqlCacheForTests: vi.fn(),
 }))
 
 vi.mock('./driver-location.service.js', () => ({

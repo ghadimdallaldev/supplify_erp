@@ -353,8 +353,6 @@ Updated Product,SKU2,20,3`
   describe('getSupplierDeliveryBoard', () => {
     it('groups orders by delivery area', async () => {
       vi.mocked(db.query).mockReset()
-      const { resetDeliveryBoardSqlCacheForTests } = await import('../lib/delivery-board-schema.js')
-      resetDeliveryBoardSqlCacheForTests()
       db.query
         .mockResolvedValueOnce({
           rows: [
@@ -420,7 +418,9 @@ Updated Product,SKU2,20,3`
         .mockResolvedValueOnce({ rows: [] })
 
       const { getSupplierDeliveryBoard } = await import('./supplier-deliveries.service.js')
+      const { ensureDeliverySchema } = await import('../lib/ensure-delivery-schema.js')
       const board = await getSupplierDeliveryBoard('supplier-1')
+      expect(ensureDeliverySchema).not.toHaveBeenCalled()
       expect(board.orders.length).toBe(2)
       expect(board.stats.total).toBe(2)
       expect(board.routeSummary.some((r) => r.area === 'Downtown')).toBe(true)

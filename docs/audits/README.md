@@ -15,6 +15,9 @@ Active audit reports, route inventories, and performance/cache analysis. Histori
 
 ## Feature & platform audits
 
+- [Platform security and performance audit - 2026-12-01](./PLATFORM_SECURITY_PERFORMANCE_2026-12-01.md)
+  covers ERP, Android, iOS, PostgreSQL and hosted evidence, with prioritized findings and remaining verification.
+
 - [Full supplier code and feature audit - active](./SUPPLIER_FULL_AUDIT_2026-11-17.md)
   tracks all supplier feature areas, reproduced summary/delivery/route/rollover/quote/checkout/calendar defects,
   and outstanding source/runtime evidence.

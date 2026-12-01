@@ -201,9 +201,11 @@ Port comes from `docker/.env` → `REDIS_PORT` (default `6379`).
 | Railway egress warning on Redis       | Change API `REDIS_URL` to `${{redis-xxx.REDIS_URL}}`; remove `REDIS_PUBLIC_URL` refs |
 | `redis.connected: false` on `/health` | Set `REDIS_URL` on API; check service name in `${{...}}` reference; redeploy         |
 | `ENOTFOUND redis.railway.internal`    | Keep private `REDIS_URL`; redeploy API (app sets ioredis `family: 0`)                |
-| Chat works sometimes, not always      | Multiple API replicas without Redis — add Redis or scale API to 1 instance           |
-| `ECONNREFUSED` in API logs            | Wrong URL (use Railway reference, not `localhost`)                                   |
-| Works locally, not on Railway         | Add Redis plugin in that Railway environment; do not reuse dev Redis URL in prod     |
+
+During a Redis interruption, HTTP requests retain per-instance rate limits. The API logs entry into and recovery from this mode. REST requests can continue while cross-instance Socket.IO delivery is degraded. In-app chat notifications still persist in PostgreSQL, and the shared throttle suppresses optional chat email and WhatsApp while Redis is unavailable.
+| Chat works sometimes, not always | Multiple API replicas without Redis — add Redis or scale API to 1 instance |
+| `ECONNREFUSED` in API logs | Wrong URL (use Railway reference, not `localhost`) |
+| Works locally, not on Railway | Add Redis plugin in that Railway environment; do not reuse dev Redis URL in prod |
 
 ## J. Postgres per environment
 

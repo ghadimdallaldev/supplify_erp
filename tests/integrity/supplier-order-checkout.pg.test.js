@@ -646,8 +646,8 @@ describe('supplier order checkout over HTTP with real PostgreSQL', () => {
       .post('/api/orders/manual')
       .set('Idempotency-Key', key)
       .send(body)
-    expect(foreign.status).toBe(400)
-    expect(foreign.body.data).toBeNull()
+    expect(foreign.status).toBe(404)
+    expect(foreign.body).toMatchObject({ data: null, error: { name: 'RESTAURANT_NOT_AVAILABLE' } })
   })
   it('allows independent suppliers to use the same key for the same restaurant', async () => {
     const ids = await fixture(),
@@ -702,8 +702,8 @@ describe('supplier order checkout over HTTP with real PostgreSQL', () => {
       .post('/api/orders/manual')
       .set('Idempotency-Key', key)
       .send(body)
-    expect(foreign.status).toBe(400)
-    expect(foreign.body.data).toBeNull()
+    expect(foreign.status).toBe(404)
+    expect(foreign.body).toMatchObject({ data: null, error: { name: 'RESTAURANT_NOT_AVAILABLE' } })
   })
 
   it('keeps successful manual retries valid after quote closure and rejects key reuse with different quantities', async () => {

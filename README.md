@@ -228,8 +228,8 @@ pnpm local:down
 ### Release & deploy
 
 ```bash
-pnpm promote:preprod  # promote dev → preprod branch
-pnpm promote:prod     # promote preprod → prod branch
+pnpm promote:preprod  # prepare a local preprod PR branch
+pnpm promote:prod --uat-commit "$APPROVED_PREPROD_SHA"
 pnpm railway:keycloak:sync
 pnpm vapid:generate   # Web Push keys
 ```
@@ -258,7 +258,7 @@ Hosted deploys: **Railway** — [docs/operations/railway-environments.md](docs/o
 | `preprod` | Pre-production deploy (pruned tree, no `docs/`)  |
 | `prod`    | Production deploy (pruned tree)                  |
 
-Promote: `pnpm promote:preprod` · `pnpm promote:prod`
+Prepare release candidates with `pnpm promote:preprod` or `pnpm promote:prod --uat-commit "$APPROVED_PREPROD_SHA"`.
 
 ---
 

@@ -1,11 +1,8 @@
 import { query } from './db.js'
 import { buildZoneAddressExprs, warehouseZoneLateralSql } from './delivery-zone-join.js'
-import { ensureDeliverySchema } from './ensure-delivery-schema.js'
 
-/** @type {null | Awaited<ReturnType<typeof loadBoardSqlFragments>>} */
-let cachedBoardSql = null
-
-async function loadBoardSqlFragments() {
+/** Read-only probe. Startup applies schema repair before routes accept traffic. */
+export async function getDeliveryBoardSqlFragments() {
   const { rows: colRows } = await query(
     `
     SELECT table_name, column_name
@@ -219,21 +216,4 @@ async function loadBoardSqlFragments() {
     hasPodExpr,
     driverNameExpr,
   }
-}
-
-/** Fresh schema probe; runs delivery DDL repair first on Railway drift. */
-export async function getDeliveryBoardSqlFragments({ repair = true } = {}) {
-  if (repair) {
-    try {
-      await ensureDeliverySchema()
-    } catch {
-      // Board query still runs with minimal fragments if DDL is blocked (e.g. pooler).
-    }
-  }
-  cachedBoardSql = await loadBoardSqlFragments()
-  return cachedBoardSql
-}
-
-export function resetDeliveryBoardSqlCacheForTests() {
-  cachedBoardSql = null
 }

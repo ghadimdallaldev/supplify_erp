@@ -94,7 +94,7 @@ services:
       - supplify
 
   clamav:
-    image: clamav/clamav:1.4.3_base
+    image: clamav/clamav:1.4.7_base
     container_name: supplify-clamav
     expose:
       - "3310"
@@ -166,7 +166,7 @@ services:
       args:
         REALM_EXPORT_FILE: deploy/keycloak/realm-export.json
         REALM_IMPORT_FILENAME: Supplify-realm.json
-    image: supplify-keycloak:24.0-otp
+    image: supplify-keycloak:26.8.2-otp
     container_name: supplify-keycloak
     environment:
       # Cap JVM heap for local dev (default Keycloak dev mode can exceed 1.5 GiB RSS)
@@ -175,10 +175,10 @@ services:
       KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KEYCLOAK_DB_ADMIN: ${POSTGRES_DB:-supplify}
       KC_DB_USERNAME: ${POSTGRES_USER:-postgres}
       KC_DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       KC_HOSTNAME_STRICT: "false"
-      KC_HOSTNAME_STRICT_HTTPS: "false"
       KC_HTTP_ENABLED: "true"
       KC_HEALTH_ENABLED: "true"
       KC_METRICS_ENABLED: "true"
@@ -203,7 +203,7 @@ services:
       - supplify
 
   keycloak-init:
-    image: quay.io/keycloak/keycloak:24.0
+    image: quay.io/keycloak/keycloak:26.8.2-3
     container_name: supplify-keycloak-init
     entrypoint:
       - /bin/bash

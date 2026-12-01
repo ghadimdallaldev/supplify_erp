@@ -161,6 +161,8 @@ export function createApp() {
     legacyHeaders: false,
   }
   const skipReadOnlyRequests = (req) => ['GET', 'HEAD', 'OPTIONS'].includes(req.method)
+  const isServiceProbe = (req) =>
+    ['GET', 'HEAD'].includes(req.method) && /^\/(health|ready)\/?$/i.test(req.path)
   // Driver GPS pings must not consume the shared per-IP budget (see lib/driver-location-path.js).
 
   function createLimiter(max, message, extra = {}) {
@@ -181,7 +183,9 @@ export function createApp() {
 
   const noopLimiter = (_req, _res, next) => next()
   const limiter = config.RATE_LIMIT_ENABLED
-    ? createLimiter(config.RATE_LIMIT_MAX, rateLimitMessage, { skip: isDriverLocationPing })
+    ? createLimiter(config.RATE_LIMIT_MAX, rateLimitMessage, {
+        skip: (req) => isServiceProbe(req) || isDriverLocationPing(req),
+      })
     : noopLimiter
   const driverLocationLimiter = config.RATE_LIMIT_ENABLED
     ? createLimiter(isProduction ? 1500 : 5000, rateLimitMessage, {
@@ -386,7 +390,6 @@ export function createApp() {
 
   // API routes — blocked until startup SQL migrations finish on this instance
   app.use(requireStartupMigrationsReady)
-  app.use('/auth', authLimiter)
   app.use('/auth', authRoutes)
   app.use('/api/register', authLimiter)
   app.use('/api/register', registerRoutes)

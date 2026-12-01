@@ -781,7 +781,15 @@ const PRODUCT_IMPORT_EXTENSIONS = new Set(['.csv', '.xlsx'])
 
 const productImportUpload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: MAX_UPLOAD_BYTES },
+  limits: {
+    fileSize: MAX_UPLOAD_BYTES,
+    files: 1,
+    fields: 3,
+    parts: 5,
+    fieldNameSize: 64,
+    fieldSize: 1024 * 1024,
+    fieldNestingDepth: 0,
+  },
   fileFilter: (_req, file, cb) => {
     const ext = path.extname(String(file.originalname || '')).toLowerCase()
     if (PRODUCT_IMPORT_EXTENSIONS.has(ext)) {
@@ -796,6 +804,7 @@ function optionalProductImportUpload(req, res, next) {
   const contentType = String(req.headers['content-type'] || '')
   if (contentType.includes('multipart/form-data')) {
     productImportUpload(req, res, (err) => {
+      if (err instanceof multer.MulterError) return next(new ValidationError(err.message))
       if (err) return next(err)
       next()
     })

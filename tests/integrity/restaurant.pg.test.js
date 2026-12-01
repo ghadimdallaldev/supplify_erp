@@ -49,7 +49,7 @@ import {
   hashOrderPlacementPayload,
   lookupOrderPlacementKey,
 } from '../../apps/api/src/services/order-placement-idempotency.service.js'
-import { RESTAURANT_PRODUCT_SUPPLIER_ACCESS_SQL } from '../../apps/api/src/lib/product-supplier-access.js'
+import { catalogVisibleSql } from '../../apps/api/src/lib/relationship.js'
 import { getWasteIntelligence } from '../../apps/api/src/services/restaurant-waste-intelligence.service.js'
 import { getWeeklyIntelligenceSummary } from '../../apps/api/src/services/restaurant-weekly-intelligence-summary.service.js'
 import { createExpiryLot } from '../../apps/api/src/services/inventory-expiry.service.js'
@@ -272,24 +272,23 @@ describe('restaurant purchasing transactions in disposable PostgreSQL', () => {
     expect(await stock(ids.product)).toEqual({ available: 10, reserved: 0 })
   })
 
-  it('allows followed catalog access and denies an unrelated restaurant', async () => {
+  it('limits a private catalog to restaurants following the supplier', async () => {
     const ids = await fixture()
+    await pool.query('UPDATE supplier SET public_catalog_enabled = false WHERE id = $1', [
+      ids.supplier,
+    ])
     await pool.query('INSERT INTO supplier_follow(supplier_id,restaurant_id) VALUES($1,$2)', [
       ids.supplier,
       ids.restaurant,
     ])
-    expect(
-      (await pool.query(RESTAURANT_PRODUCT_SUPPLIER_ACCESS_SQL, [ids.supplier, ids.restaurant]))
-        .rowCount
-    ).toBe(1)
-    expect(
-      (
-        await pool.query(RESTAURANT_PRODUCT_SUPPLIER_ACCESS_SQL, [
-          ids.supplier,
-          ids.otherRestaurant,
-        ])
-      ).rowCount
-    ).toBe(0)
+    const visibleSupplier = `SELECT s.id FROM supplier s
+      WHERE s.id = $1 AND ${catalogVisibleSql('$2::uuid', 's')}`
+    expect((await pool.query(visibleSupplier, [ids.supplier, ids.restaurant])).rows).toEqual([
+      { id: ids.supplier },
+    ])
+    expect((await pool.query(visibleSupplier, [ids.supplier, ids.otherRestaurant])).rows).toEqual(
+      []
+    )
   })
 
   it('executes the real waste intelligence query for a restaurant with no recorded waste', async () => {
