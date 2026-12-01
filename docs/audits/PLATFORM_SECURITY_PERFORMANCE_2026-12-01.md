@@ -189,6 +189,12 @@ OSV-Scanner v2.7.1 matched the lockfiles against the public npm advisory snapsho
 
 Gitleaks 8.30.1 scanned 1,072 ERP commits, 107 Android commits, and 100 iOS commits reachable from local refs. It reported 71 ERP matches and zero for each mobile repository. All ERP matches used the generic API-key rule. Of the 71, 43 occur in historical release output files and match UUID or digest patterns, 21 occur in test fixtures, and seven occur in configuration or documentation. A separate scan of the tracked ERP `HEAD` snapshot found 49 generic matches, 43 of them in generated release outputs. Pay particular attention to the separately verified password-bearing Keycloak import. Validate credential ownership and rotation status through the affected service inventory. [Gitleaks Git scanning](https://github.com/gitleaks/gitleaks#git)
 
+## ClamAV rollout on 2026-12-01
+
+Railway deployed `clamav/clamav:1.4.7_base` in preprod (`c4c61898-dca3-497c-8cc0-c3dd733b3664`) and then in production (`143844ae-4258-4ae8-ac17-d3e9dcb5f0ac`). The patch changed the image reference on each existing private service. Both deployments reported `SUCCESS`, downloaded and validated daily signature database `28198`, and reported a ready `clamd` socket. The publisher registry resolved the tag to image index `sha256:5293d181ec64eb47dc85f5692294a84aaa7fae22dd28a627edff38d8c4a59e1f` and Linux amd64 manifest `sha256:daf2378b7ddeca39091329865aab1735d4879c2d4e0b6fc333415b7d19d9a737`. Railway returned the deployed tag. [ClamAV 1.4.7 release](https://github.com/Cisco-Talos/clamav/releases/tag/clamav-1.4.7)
+
+Nine read-only API, web, and OIDC smoke checks passed in each environment after the rollout. Nine local upload-security tests passed, covering clean files, malware rejection, and scanner failures. An initial preprod OIDC discovery request returned 503 and passed on retry. Authenticated hosted upload checks and a controlled scanner outage remain unverified. The available Railway CLI session had no SSH key for a private scanner probe.
+
 ## Remediation prepared on 2026-12-01
 
 The fixes below are in the local Development checkout. Hosted Development and preprod readiness and OIDC discovery each returned 200 on the deployed versions. Testing the candidate in those environments requires a separately approved rollout.

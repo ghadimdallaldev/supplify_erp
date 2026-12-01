@@ -1,5 +1,15 @@
 # Mobile Parity Checklist
 
+## 2026-12-01 — V5 authentication and onboarding
+
+- [x] Mirror the welcome, workspace setup presentation, role guides and Arabic copy in Android and iOS.
+- [x] Gate guide destinations by the same permissions and feature gates as the existing routes.
+- [x] Require explicit Driver permission prompts and keep existing granted permissions usable.
+- [x] Pass both native typechecks and all 306 tests per platform.
+- [x] Capture Android entry and invitation evidence from the SDK 56 emulator runtime.
+- [ ] Exercise authenticated owner, invited staff and Driver journeys on signed Android and iOS builds.
+- [ ] Verify iOS runtime, device accessibility and device permission dialogs.
+
 ## 2026-11-30 — Supplier V4 parity (round 11)
 
 - [x] Supplier tab bar, drawer and Menu screen on the shared Restaurant V4 components; every old More destination kept with the same gates.

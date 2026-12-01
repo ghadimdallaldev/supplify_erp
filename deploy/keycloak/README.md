@@ -125,6 +125,10 @@ the OTP required action captures and persists an email after password success,
 then verifies its OTP instead of trusting stale `emailVerified` flags or sending
 the user back to a dead-end profile/login form.
 
+The exports and the apply step register `UPDATE_PASSWORD` for password recovery.
+It is enabled and configured as a non-default action. Keycloak invokes it when
+a user follows a valid password-reset link.
+
 The login theme also guards completed single-use authentication pages restored
 by Chrome's back-forward cache. A Back navigation from the authenticated app is
 forwarded to the existing app history entry instead of exposing an expired

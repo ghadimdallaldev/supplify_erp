@@ -23,7 +23,11 @@ import { formatDate } from '../i18n/formatters'
 import { useAppSelector } from '../hooks/redux'
 import { useImpersonation } from '../hooks/useImpersonation'
 import { useWorkspaceRole } from '../hooks/useWorkspaceRole'
-import { featureEnabled, smartReorderHasForecast } from '../lib/planLimits'
+import {
+  featureEnabled,
+  smartReorderHasForecast,
+  warehousesFeatureEnabled,
+} from '../lib/planLimits'
 import { canUseFinanceInvoices } from '../lib/planFeatureGates'
 import {
   getRestaurantDashboardLayout,
@@ -45,7 +49,7 @@ import {
   type SpendTrendPeriodDays,
 } from '../components/dashboard/dashboardShared'
 import { DashboardLoading } from '../components/dashboard/DashboardLoading'
-import { DashboardPostOnboardingBanners } from '../components/dashboard/DashboardPostOnboardingBanners'
+import { WorkspaceGuide, type WorkspaceGuideStep } from '../components/dashboard/WorkspaceGuide'
 import { LazyDashboardWidgetGrid } from '../components/dashboard/lazyDashboardWidgets'
 
 const CalendarView = lazy(() =>
@@ -330,6 +334,56 @@ export function DashboardPage() {
         })
     : baseKpis
 
+  const guideSteps: WorkspaceGuideStep[] = []
+  const guideScope = user?.workspace
+    ? JSON.stringify([
+        user.id,
+        user.workspace.tenantId,
+        effectiveRole,
+        user.workspace.roleName,
+        user.warehouseAccess?.mode,
+        [...(user.warehouseAccess?.warehouseIds ?? [])].sort(),
+      ])
+    : null
+  const canConfigure = !persona.readOnly && can('SETTINGS_MANAGE') && can('SETTINGS_VIEW')
+  const guideVariant = canConfigure ? (isRestaurant ? 'restaurant' : 'supplier') : 'staff'
+  if (isRestaurant) {
+    if (canConfigure) {
+      guideSteps.push(
+        { id: 'profile', to: '/app/onboarding?tab=profile' },
+        { id: 'branches', to: '/app/onboarding?tab=branches' }
+      )
+    }
+    if (can('CATALOG_VIEW') || can('ORDERS_VIEW')) {
+      guideSteps.push({ id: 'suppliers', to: '/app/suppliers' })
+    }
+    if (
+      can('ORDERS_VIEW') &&
+      can('ORDERS_CREATE') &&
+      featureEnabled(entitlementsData?.entitlements?.features?.quick_lists)
+    ) {
+      guideSteps.push({ id: 'lists', to: '/app/quick-lists' })
+    }
+  } else if (isSupplier) {
+    if (canConfigure && user?.warehouseAccess?.mode !== 'assigned') {
+      guideSteps.push({ id: 'profile', to: '/app/supplier-settings?tab=profile' })
+      if (can('WAREHOUSES_VIEW') && warehousesFeatureEnabled(entitlementsData?.entitlements)) {
+        guideSteps.push({ id: 'warehouses', to: '/app/supplier-settings?tab=warehouses' })
+      }
+    }
+    if (can('CATALOG_VIEW') || can('ORDERS_VIEW')) {
+      guideSteps.push({
+        id: 'catalog',
+        to: '/app/products',
+        saved: Number(stats?.totalProducts) > 0,
+      })
+    }
+    if (can('FULFILLMENT_VIEW') || can('FULFILLMENT_MANAGE')) {
+      guideSteps.push({ id: 'fulfillment', to: '/app/fulfillment' })
+    }
+  }
+  if (can('ORDERS_VIEW')) guideSteps.push({ id: 'orders', to: '/app/orders' })
+
   return (
     <ContentReveal>
       <PageShell data-testid="dashboard-page" maxWidth="wide">
@@ -342,14 +396,6 @@ export function DashboardPage() {
           </p>
         )}
 
-        <DashboardPostOnboardingBanners
-          isRestaurant={isRestaurant}
-          isSupplier={isSupplier}
-          showRestaurantCta={showRestaurantSection('showPostOnboardingCta')}
-          totalOrders={stats?.totalOrders ?? 0}
-          totalProducts={stats?.totalProducts ?? 0}
-        />
-
         <PageHeader
           title={dashboardConfig?.title ?? `${greeting}, ${firstName}`}
           description={dashboardConfig?.description ?? formattedDate}
@@ -360,6 +406,18 @@ export function DashboardPage() {
             </div>
           }
         />
+
+        {guideScope && !isImpersonating && (isRestaurant || isSupplier) && (
+          <WorkspaceGuide
+            key={guideScope}
+            scope={guideScope}
+            variant={guideVariant}
+            steps={guideSteps}
+            firstRun={
+              canConfigure && (isRestaurant ? stats?.totalOrders === 0 : stats?.totalProducts === 0)
+            }
+          />
+        )}
 
         <div className="dashboard-kpi-grid" data-testid="dashboard-kpi-grid">
           {kpis.map((kpi) => (

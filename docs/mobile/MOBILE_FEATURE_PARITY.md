@@ -1,5 +1,13 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-12-01 — V5 authentication and onboarding
+
+Android and iOS both use the V5 welcome, role setup, and Restaurant, Supplier and Driver guides. Both clients defer new Driver location and notification prompts until the user asks to enable them. The shared Keycloak theme retains existing client IDs, PKCE, callback URIs and form actions. The guides link to existing API-backed screens and store tutorial progress locally per workspace. See the [implementation and verification matrix](../features/AUTH_ONBOARDING_V5.md).
+
+## 2026-12-01 — Hosted ClamAV upgrade
+
+Preprod and production now use ClamAV `1.4.7_base`. The upgrade changes the private scanner image while preserving the existing upload contract, so Android and iOS require no source updates. See the [rollout evidence](../audits/PLATFORM_SECURITY_PERFORMANCE_2026-12-01.md#clamav-rollout-on-2026-12-01).
+
 ## 2026-12-01 — Security and reliability remediation
 
 Redis outage handling, rate-limit accounting, startup readiness, and the delivery schema change are server implementation changes. Valid API requests use the existing response shapes. The chat event, payload, channel preferences, and tenant checks are preserved. Catalog import accepts the same supported file and form fields. Keycloak retains the mobile client ID, S256 PKCE and callback URIs. The Android and iOS client contracts require no source changes. Hosted browser and signed-device authentication still require preprod approval and verification.
