@@ -32,7 +32,7 @@ All environments share **`deploy/railway/keycloak/Dockerfile`** (realm JSON, `ra
 
 Set **`KC_HOSTNAME`** in `keycloak.env` to the public hostname (no `https://` prefix). Use **`KC_PROXY_HEADERS=xforwarded`** only — do not set deprecated `KC_PROXY=edge`.
 
-## Boot flow (`railway-entrypoint.sh` v3)
+## Boot flow (`railway-entrypoint.sh` v4)
 
 1. Wait for Postgres; create database **`keycloak`** if missing.
 2. Set runtime JDBC: `KC_DB_URL`, `KC_DB_USERNAME`, `KC_DB_PASSWORD`.
@@ -40,6 +40,7 @@ Set **`KC_HOSTNAME`** in `keycloak.env` to the public hostname (no `https://` pr
 4. On `start`:
    - **`KEYCLOAK_USE_OPTIMIZED=true`** (prod): `kc.sh start --optimized` + JDBC args.
    - **`KEYCLOAK_USE_OPTIMIZED=false`** (dev/preprod/staging): `kc.sh start --db=postgres` + JDBC args.
+5. Persist health on the existing application port so Railway can probe `/health/ready` during the version upgrade.
 
 ## Sync variables
 

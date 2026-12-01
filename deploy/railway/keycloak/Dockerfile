@@ -3,9 +3,8 @@
 # `kc.sh build --db=postgres` runs at image build time; entrypoint rebuilds if cache served H2.
 # DB vendor + health/metrics are build-time options; JDBC URL/credentials are runtime (entrypoint).
 #
-# Keycloak 24 image has no microdnf/dnf — install psql via ubi-micro chroot (Keycloak docs).
-# Keycloak 24 SPI jars are Java 17 bytecode; compile with JDK 17.
-FROM maven:3.9-eclipse-temurin-17 AS email-otp-build
+# Install psql via the UBI chroot and build the OTP provider against the server release.
+FROM maven:3.9-eclipse-temurin-21 AS email-otp-build
 COPY deploy/keycloak/providers/email-otp /workspace
 RUN mvn -q -f /workspace/pom.xml -Dmaven.test.skip=true package
 
@@ -16,7 +15,7 @@ RUN mkdir -p /mnt/rootfs \
   && dnf --installroot /mnt/rootfs clean all \
   && rpm --root /mnt/rootfs -e --nodeps setup
 
-FROM quay.io/keycloak/keycloak:24.0
+FROM quay.io/keycloak/keycloak:26.8.2-3
 
 ARG REALM_EXPORT_FILE=deploy/keycloak/realm-export.json
 ARG REALM_IMPORT_FILENAME=Supplify-realm.json
@@ -37,11 +36,12 @@ RUN chmod +x /opt/keycloak/bin/railway-entrypoint.sh
 USER 1000
 
 # kc.db is fixed at build time. Without --db=postgres the optimized image defaults to H2.
-# Do not grep keycloak.conf — Keycloak 24 persists build options separately; build exit code is authoritative.
+# The build persists options separately from keycloak.conf.
 RUN echo "Keycloak build id: ${KEYCLOAK_BUILD_ID}" \
   && /opt/keycloak/bin/kc.sh build \
        --db=postgres \
        --health-enabled=true \
+       --http-management-health-enabled=false \
        --metrics-enabled="${KC_METRICS_ENABLED}" \
   && echo "Keycloak postgres build complete"
 
