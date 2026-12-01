@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, type ReactNode } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useGetSuppliersQuery, useUnfollowSupplierMutation } from '../services/api'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card'
@@ -19,7 +19,6 @@ import {
   TrendingUp,
   ShoppingCart,
   MessageCircle,
-  ArrowUpDown,
   Sparkles,
   Clock,
   X,
@@ -43,63 +42,15 @@ import {
   formatAddressLine,
 } from '../components/ui/card-layout'
 import { EmptyState } from '../components/ui/empty-state'
+import { SummaryStrip } from '../components/ui/app-panel'
+import { SelectTrigger } from '../components/ui/select'
 import { PageHeader } from '../components/ui/page-header'
 import { PageShell } from '../components/ui/page-shell'
 import { ConnectionRequestsPanel } from '../components/supplier/ConnectionRequestsPanel'
 import { SponsorshipOffersPanel } from '../components/supplier/SponsorshipOffersPanel'
 import { SupplierPriceComparisonPanel } from '../components/supplier/SupplierPriceComparisonPanel'
 import { DetailPageSkeleton } from '../components/ui/detail-page-skeleton'
-import { cn } from '../lib/utils'
 import { ensureNamespace } from '../i18n'
-
-function SupplierStatCard({
-  label,
-  value,
-  hint,
-  icon,
-  iconWrapClassName,
-  active,
-  onClick,
-}: {
-  label: string
-  value: number | string
-  hint?: string
-  icon: ReactNode
-  iconWrapClassName: string
-  active?: boolean
-  onClick?: () => void
-}) {
-  const Comp = onClick ? 'button' : 'div'
-  return (
-    <Comp
-      type={onClick ? 'button' : undefined}
-      onClick={onClick}
-      className={cn(
-        'flex w-full items-start justify-between gap-3 rounded-xl border bg-[var(--surface)] p-4 text-left shadow-sm transition',
-        'border-[var(--app-border-mid)]',
-        onClick &&
-          'hover:border-[var(--brand-mid)] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)]',
-        active && 'border-[var(--brand-mid)] ring-2 ring-[var(--brand-pale)]'
-      )}
-    >
-      <div className="min-w-0 flex-1">
-        <p className="text-xs font-medium uppercase tracking-wide text-[var(--text-muted)]">
-          {label}
-        </p>
-        <p className="mt-1 text-2xl font-bold tabular-nums text-[var(--text)]">{value}</p>
-        {hint && <p className="mt-1 text-xs text-[var(--text-muted)] line-clamp-2">{hint}</p>}
-      </div>
-      <div
-        className={cn(
-          'flex h-10 w-10 shrink-0 items-center justify-center rounded-lg',
-          iconWrapClassName
-        )}
-      >
-        {icon}
-      </div>
-    </Comp>
-  )
-}
 
 function isSupplierNew(createdAt: string) {
   const daysSince = (Date.now() - new Date(createdAt).getTime()) / (1000 * 60 * 60 * 24)
@@ -297,7 +248,7 @@ export function SuppliersPage() {
                 onClick={() => setViewMode('grid')}
                 aria-pressed={viewMode === 'grid'}
               >
-                <Grid3x3 className="h-4 w-4 mr-1" />
+                <Grid3x3 className="h-4 w-4 me-1" />
                 {t('list.grid')}
               </Button>
               <Button
@@ -306,7 +257,7 @@ export function SuppliersPage() {
                 onClick={() => setViewMode('list')}
                 aria-pressed={viewMode === 'list'}
               >
-                <List className="h-4 w-4 mr-1" />
+                <List className="h-4 w-4 me-1" />
                 {t('list.list')}
               </Button>
             </div>
@@ -320,54 +271,47 @@ export function SuppliersPage() {
 
       {isRestaurant && (
         <>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-            <SupplierStatCard
-              label={t('list.stats.total')}
-              value={stats.total}
-              hint={t('list.stats.totalHint')}
-              icon={<Building2 className="h-5 w-5 text-[var(--brand-mid)]" />}
-              iconWrapClassName="bg-[var(--brand-pale)]"
-              active={filterBy === 'all' && stats.total > 0}
-              onClick={stats.total > 0 ? () => setFilterBy('all') : undefined}
-            />
-            <SupplierStatCard
-              label={t('list.stats.following')}
-              value={stats.followed}
-              hint={t('list.stats.followingHint')}
-              icon={<Heart className="h-5 w-5 text-[var(--red)]" />}
-              iconWrapClassName="bg-[var(--red-pale)]"
-              active={filterBy === 'followed'}
-              onClick={stats.total > 0 ? () => setFilterBy('followed') : undefined}
-            />
-            <SupplierStatCard
-              label={t('list.stats.withProducts')}
-              value={stats.withProducts}
-              hint={t('list.stats.withProductsHint')}
-              icon={<Package className="h-5 w-5 text-[var(--mint)]" />}
-              iconWrapClassName="bg-[var(--mint)]/15"
-            />
-            <SupplierStatCard
-              label={t('list.stats.totalProducts')}
-              value={stats.totalProducts}
-              hint={
-                stats.newSuppliers > 0
-                  ? t('list.stats.newThisMonth', { count: stats.newSuppliers })
-                  : t('list.stats.acrossAll')
-              }
-              icon={<TrendingUp className="h-5 w-5 text-[var(--amber-mid)]" />}
-              iconWrapClassName="bg-[var(--amber-pale)]"
-              active={filterBy === 'new'}
-              onClick={stats.newSuppliers > 0 ? () => setFilterBy('new') : undefined}
-            />
-          </div>
+          <SummaryStrip
+            metrics={[
+              {
+                label: t('list.stats.total'),
+                value: stats.total,
+                hint: t('list.stats.totalHint'),
+                active: filterBy === 'all',
+                onClick: stats.total > 0 ? () => setFilterBy('all') : undefined,
+              },
+              {
+                label: t('list.stats.following'),
+                value: stats.followed,
+                hint: t('list.stats.followingHint'),
+                active: filterBy === 'followed',
+                onClick: stats.total > 0 ? () => setFilterBy('followed') : undefined,
+              },
+              {
+                label: t('list.stats.withProducts'),
+                value: stats.withProducts,
+                hint: t('list.stats.withProductsHint'),
+              },
+              {
+                label: t('list.stats.totalProducts'),
+                value: stats.totalProducts,
+                hint:
+                  stats.newSuppliers > 0
+                    ? t('list.stats.newThisMonth', { count: stats.newSuppliers })
+                    : t('list.stats.acrossAll'),
+                active: filterBy === 'new',
+                onClick: stats.newSuppliers > 0 ? () => setFilterBy('new') : undefined,
+              },
+            ]}
+          />
 
-          <div className="flex flex-col gap-3 rounded-xl border border-[var(--app-border-mid)] bg-[var(--surface)] p-3 shadow-sm lg:flex-row lg:items-center lg:p-4">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3">
             <SearchHistoryDropdown
               entityType="supplier"
               value={search}
               onChange={setSearch}
               placeholder={t('list.searchPlaceholder')}
-              className="min-w-0 flex-1"
+              className="min-w-0 basis-full md:min-w-48 md:flex-1"
               inputClassName="rounded-lg border-[var(--app-border-mid)]"
               aria-label={t('list.searchAriaLabel')}
             />
@@ -375,7 +319,7 @@ export function SuppliersPage() {
               placeholder={t('list.cityPlaceholder')}
               value={cityFilter}
               onChange={(e) => setCityFilter(e.target.value)}
-              className="h-10 w-full rounded-lg border-[var(--app-border-mid)] lg:w-40"
+              className="h-10 min-w-0 flex-1 rounded-lg border-[var(--app-border-mid)] md:max-w-40"
               aria-label={t('list.cityAriaLabel')}
             />
             <div className="flex flex-wrap gap-2">
@@ -383,11 +327,12 @@ export function SuppliersPage() {
                 variant={filterBy === 'all' ? 'default' : 'outline'}
                 size="sm"
                 className="h-10 rounded-lg"
+                aria-pressed={filterBy === 'all'}
                 onClick={() => setFilterBy('all')}
               >
-                <Filter className="h-4 w-4 mr-1.5" />
+                <Filter className="h-4 w-4 me-1.5" />
                 {t('list.filters.all')}
-                <Badge variant="secondary" className="ml-1.5 px-1.5 py-0 text-[10px]">
+                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-[10px]">
                   {stats.total}
                 </Badge>
               </Button>
@@ -395,11 +340,12 @@ export function SuppliersPage() {
                 variant={filterBy === 'followed' ? 'default' : 'outline'}
                 size="sm"
                 className="h-10 rounded-lg"
+                aria-pressed={filterBy === 'followed'}
                 onClick={() => setFilterBy('followed')}
               >
-                <Heart className="h-4 w-4 mr-1.5" />
+                <Heart className="h-4 w-4 me-1.5" />
                 {t('list.filters.following')}
-                <Badge variant="secondary" className="ml-1.5 px-1.5 py-0 text-[10px]">
+                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-[10px]">
                   {stats.followed}
                 </Badge>
               </Button>
@@ -407,11 +353,12 @@ export function SuppliersPage() {
                 variant={filterBy === 'new' ? 'default' : 'outline'}
                 size="sm"
                 className="h-10 rounded-lg"
+                aria-pressed={filterBy === 'new'}
                 onClick={() => setFilterBy('new')}
               >
-                <Sparkles className="h-4 w-4 mr-1.5" />
+                <Sparkles className="h-4 w-4 me-1.5" />
                 {t('list.filters.new')}
-                <Badge variant="secondary" className="ml-1.5 px-1.5 py-0 text-[10px]">
+                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-[10px]">
                   {stats.newSuppliers}
                 </Badge>
               </Button>
@@ -419,27 +366,26 @@ export function SuppliersPage() {
                 variant={filterBy === 'on_sale' ? 'default' : 'outline'}
                 size="sm"
                 className="h-10 rounded-lg"
+                aria-pressed={filterBy === 'on_sale'}
                 onClick={() => setFilterBy('on_sale')}
               >
-                <Tag className="h-4 w-4 mr-1.5" />
+                <Tag className="h-4 w-4 me-1.5" />
                 {t('list.filters.onSale')}
-                <Badge variant="secondary" className="ml-1.5 px-1.5 py-0 text-[10px]">
+                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-[10px]">
                   {stats.onSale}
                 </Badge>
               </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-10 rounded-lg"
-                onClick={() => {
-                  const order: (typeof sortBy)[] = ['name', 'products', 'recent', 'deals']
-                  const idx = order.indexOf(sortBy)
-                  setSortBy(order[(idx + 1) % order.length])
-                }}
+              <SelectTrigger
+                value={sortBy}
+                onChange={(event) => setSortBy(event.target.value as typeof sortBy)}
+                aria-label={t('list.sort.label')}
               >
-                <ArrowUpDown className="h-4 w-4 mr-1.5" />
-                {sortLabels[sortBy]}
-              </Button>
+                {Object.entries(sortLabels).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </SelectTrigger>
             </div>
           </div>
         </>
@@ -467,13 +413,13 @@ export function SuppliersPage() {
                     setFilterBy('all')
                   }}
                 >
-                  <X className="h-4 w-4 mr-2" />
+                  <X className="h-4 w-4 me-2" />
                   {t('list.empty.clearFilters')}
                 </Button>
               ) : isRestaurant ? (
                 <Button asChild>
                   <Link to="/app/products">
-                    <ShoppingCart className="h-4 w-4 mr-2" />
+                    <ShoppingCart className="h-4 w-4 me-2" />
                     {t('list.browseProducts')}
                   </Link>
                 </Button>
@@ -538,7 +484,7 @@ export function SuppliersPage() {
                       />
                     ) : null}
                     <div
-                      className={`h-12 w-12 rounded-lg bg-gradient-to-br from-[var(--brand)] to-[var(--brand-mid)] flex items-center justify-center text-white font-bold text-lg shadow-md ${supplier.logo_url ? 'hidden' : ''}`}
+                      className={`h-12 w-12 rounded-lg bg-[var(--brand-pale)] text-[var(--brand-action)] flex items-center justify-center font-bold text-lg ${supplier.logo_url ? 'hidden' : ''}`}
                     >
                       {supplier.name.charAt(0).toUpperCase()}
                     </div>
@@ -642,7 +588,7 @@ export function SuppliersPage() {
                     {isRestaurant && supplier.is_followed && (
                       <Button variant="default" size="sm" className={cardActionBtnClass()} asChild>
                         <Link to={`/app/chat?supplier=${supplier.id}`}>
-                          <MessageCircle className="h-4 w-4 mr-1 shrink-0" />
+                          <MessageCircle className="h-4 w-4 me-1 shrink-0" />
                           {t('list.card.message')}
                         </Link>
                       </Button>
@@ -655,7 +601,7 @@ export function SuppliersPage() {
                         onClick={() => handleFollow(supplier.id)}
                         data-testid={`supplier-follow-to-see-${supplier.id}`}
                       >
-                        <Lock className="h-4 w-4 mr-1 shrink-0" />
+                        <Lock className="h-4 w-4 me-1 shrink-0" />
                         {t('common:marketplace.followToSeeCatalog')}
                       </Button>
                     ) : (
@@ -665,13 +611,13 @@ export function SuppliersPage() {
                         className={cardActionBtnClass()}
                         onClick={() => handleViewProducts(supplier.id)}
                       >
-                        <Package className="h-4 w-4 mr-1 shrink-0" />
+                        <Package className="h-4 w-4 me-1 shrink-0" />
                         {t('list.card.products')}
                       </Button>
                     )}
                     <Button variant="outline" size="sm" className={cardActionBtnClass()} asChild>
                       <Link to={`/app/suppliers/${supplier.id}`}>
-                        <Eye className="h-4 w-4 mr-1 shrink-0" />
+                        <Eye className="h-4 w-4 me-1 shrink-0" />
                         {t('list.card.view')}
                       </Link>
                     </Button>
@@ -748,7 +694,7 @@ export function SuppliersPage() {
                       />
                     ) : null}
                     <div
-                      className={`h-16 w-16 rounded-lg bg-gradient-to-br from-[var(--brand)] to-[var(--brand-mid)] flex items-center justify-center text-white font-bold text-xl shadow-md ${supplier.logo_url ? 'hidden' : ''}`}
+                      className={`h-16 w-16 rounded-lg bg-[var(--brand-pale)] text-[var(--brand-action)] flex items-center justify-center font-bold text-xl ${supplier.logo_url ? 'hidden' : ''}`}
                     >
                       {supplier.name.charAt(0).toUpperCase()}
                     </div>
@@ -803,14 +749,14 @@ export function SuppliersPage() {
                     {isRestaurant && supplier.is_followed && (
                       <Button variant="default" size="sm" asChild>
                         <Link to={`/app/chat?supplier=${supplier.id}`}>
-                          <MessageCircle className="h-4 w-4 mr-1" />
+                          <MessageCircle className="h-4 w-4 me-1" />
                           {t('list.card.message')}
                         </Link>
                       </Button>
                     )}
                     {isRestaurant && isPrivateCatalog(supplier) ? (
                       <Button variant="outline" size="sm" onClick={() => handleFollow(supplier.id)}>
-                        <Lock className="h-4 w-4 mr-1" />
+                        <Lock className="h-4 w-4 me-1" />
                         {t('common:marketplace.followToSeeCatalog')}
                       </Button>
                     ) : (
@@ -819,13 +765,13 @@ export function SuppliersPage() {
                         size="sm"
                         onClick={() => handleViewProducts(supplier.id)}
                       >
-                        <Package className="h-4 w-4 mr-1" />
+                        <Package className="h-4 w-4 me-1" />
                         {t('list.card.viewProducts')}
                       </Button>
                     )}
                     <Button variant="outline" size="sm" asChild>
                       <Link to={`/app/suppliers/${supplier.id}`}>
-                        <Eye className="h-4 w-4 mr-1" />
+                        <Eye className="h-4 w-4 me-1" />
                         {t('list.card.details')}
                       </Link>
                     </Button>
@@ -837,7 +783,7 @@ export function SuppliersPage() {
                             variant="outline"
                             onClick={() => handleFollow(supplier.id)}
                           >
-                            <Heart className="h-4 w-4 mr-1" />
+                            <Heart className="h-4 w-4 me-1" />
                             {t('list.card.follow')}
                           </Button>
                         ) : (
@@ -847,7 +793,7 @@ export function SuppliersPage() {
                             onClick={() => handleUnfollow(supplier.id)}
                             className="text-[var(--red)]"
                           >
-                            <Heart className="h-4 w-4 mr-1 fill-current" />
+                            <Heart className="h-4 w-4 me-1 fill-current" />
                             {t('list.card.unfollow')}
                           </Button>
                         )}

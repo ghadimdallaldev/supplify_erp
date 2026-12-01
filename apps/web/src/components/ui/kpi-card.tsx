@@ -5,13 +5,13 @@ import { cn } from '../../lib/utils'
 
 export type KpiTone = 'brand' | 'success' | 'warning' | 'danger' | 'neutral' | 'info'
 
-const toneStyles: Record<KpiTone, { accent: string; icon: string }> = {
-  brand: { accent: 'var(--brand)', icon: 'var(--brand)' },
-  success: { accent: 'var(--mint)', icon: 'var(--mint)' },
-  warning: { accent: 'var(--amber)', icon: 'var(--amber)' },
-  danger: { accent: 'var(--red)', icon: 'var(--red)' },
-  neutral: { accent: 'var(--app-border-mid)', icon: 'var(--text-muted)' },
-  info: { accent: '#2563eb', icon: '#2563eb' },
+const toneStyles: Record<KpiTone, string> = {
+  brand: 'var(--brand-action)',
+  success: 'var(--mint)',
+  warning: 'var(--amber)',
+  danger: 'var(--red)',
+  neutral: 'var(--text-muted)',
+  info: '#2563eb',
 }
 
 export function KpiCard({
@@ -37,39 +37,37 @@ export function KpiCard({
   className?: string
   testId?: string
 }) {
-  const styles = toneStyles[tone]
   const trendContent = trend ?? sparkline
   return (
     <Card
       className={cn(
-        'kpi-card border-l-[3px]',
+        'kpi-card min-w-0 rounded-xl shadow-none',
         size === 'sm' ? 'p-3 sm:p-3.5' : 'p-3.5 xl:p-5',
         className
       )}
       data-testid={testId}
-      style={{ borderLeftColor: styles.accent }}
     >
-      <div className="mb-2.5 flex items-center gap-2.5 xl:mb-3">
+      <div className="mb-2.5 flex items-start justify-between gap-2 xl:mb-3">
+        <span className="min-w-0 break-words pt-1 text-xs font-semibold leading-snug text-[var(--text-muted)]">
+          {label}
+        </span>
         <div
           className={cn(
-            'rounded-md border border-[var(--app-border)] bg-[var(--app-bg-subtle)]',
+            'shrink-0 rounded-lg bg-[var(--app-bg-subtle)]',
             size === 'sm' ? 'p-1.5' : 'p-2'
           )}
         >
           <Icon
             className={cn(size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4')}
-            style={{ color: styles.icon }}
+            style={{ color: toneStyles[tone] }}
             aria-hidden
           />
         </div>
-        <span className="text-[11px] font-semibold uppercase leading-snug text-[var(--text-muted)]">
-          {label}
-        </span>
       </div>
       <p
         className={cn(
-          'font-semibold tabular-nums leading-none text-[var(--text)]',
-          size === 'sm' ? 'text-lg sm:text-xl' : 'text-xl xl:text-2xl'
+          'break-words font-semibold tabular-nums leading-tight tracking-tight text-[var(--text)]',
+          size === 'sm' ? 'text-lg sm:text-xl' : 'text-xl xl:text-[1.75rem]'
         )}
       >
         {value}

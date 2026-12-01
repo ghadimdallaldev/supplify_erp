@@ -78,7 +78,10 @@
   },
   "sidebar": {
     "mainNavAriaLabel": "التنقل الرئيسي",
-    "sectionsAriaLabel": "أقسام التطبيق"
+    "sectionsAriaLabel": "أقسام التطبيق",
+    "collapse": "طي الشريط الجانبي",
+    "expand": "توسيع الشريط الجانبي",
+    "close": "إغلاق قائمة التنقل"
   },
   "header": {
     "upgrade": "ترقية",
@@ -90,6 +93,10 @@
     "searchProducts": "بحث في المنتجات…",
     "notificationsUnread": "الإشعارات، {{count}} غير مقروء",
     "markAllRead": "تعليم الكل كمقروء",
+    "markReadFailed": "تعذّر تعليم الإشعارات كمقروءة.",
+    "loadingNotifications": "جارٍ تحميل الإشعارات…",
+    "notificationsFailed": "تعذّر تحميل الإشعارات.",
+    "retryNotifications": "إعادة المحاولة",
     "closeNotifications": "إغلاق الإشعارات",
     "allCaughtUp": "لا توجد إشعارات جديدة",
     "notificationsEmptyHint": "ستظهر تحديثات الطلبات والتنبيهات هنا.",
@@ -101,9 +108,11 @@
     "workspaceContext": "{{type}}: {{name}}{{rolePart}}"
   },
   "command": {
-    "searchPages": "ابحث في الصفحات...",
+    "searchPages": "ابحث عن صفحة…",
     "noResults": "لا توجد نتائج.",
     "navigate": "تنقل",
+    "select": "فتح",
+    "close": "إغلاق",
     "keywords": {
       "dashboard": "الرئيسية نظرة عامة",
       "products": "كتالوج بحث",

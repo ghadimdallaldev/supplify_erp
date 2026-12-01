@@ -531,7 +531,7 @@ export function SupplierDetailPage() {
       )}
 
       <Tabs defaultValue="products" className="space-y-4">
-        <TabsList>
+        <TabsList slidingIndicator>
           <TabsTrigger value="products">{t('detail.tabs.products')}</TabsTrigger>
           <TabsTrigger value="reviews">{t('detail.tabs.reviews')}</TabsTrigger>
         </TabsList>

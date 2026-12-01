@@ -6,6 +6,7 @@ import { Button } from '../components/ui/button'
 import { Card, CardContent } from '../components/ui/card'
 import { Skeleton } from '../components/ui/skeleton'
 import { EmptyState } from '../components/ui/empty-state'
+import { ErrorState } from '../components/ui/error-state'
 import { DriverDeliveriesHeader } from '../components/driver/DriverDeliveriesHeader'
 import { PageShell } from '../components/ui/page-shell'
 import { DriverDeliveryCard } from '../components/driver/DriverDeliveryCard'
@@ -416,11 +417,16 @@ export function DriverDeliveriesPage() {
         )}
 
         {isError && (
-          <Card data-testid="driver-deliveries-error">
-            <CardContent className="pt-4 text-sm text-red-600">
-              {t('driverDeliveries.loadFailed')}
-            </CardContent>
-          </Card>
+          <div data-testid="driver-deliveries-error">
+            <ErrorState
+              title={t('driverDeliveries.loadFailed')}
+              action={
+                <Button variant="outline" size="sm" onClick={() => refetch()}>
+                  {t('common:actions.retry')}
+                </Button>
+              }
+            />
+          </div>
         )}
 
         {!isLoading && !isError && !hasWork && (
@@ -440,14 +446,16 @@ export function DriverDeliveriesPage() {
         )}
 
         {routeError && (
-          <Card data-testid="driver-route-error">
-            <CardContent className="pt-4 text-sm text-red-600">
-              {t('driverDeliveries.routeLoadFailed')}{' '}
-              <button type="button" className="underline" onClick={() => refetchRoute()}>
-                {t('common:actions.retry')}
-              </button>
-            </CardContent>
-          </Card>
+          <div data-testid="driver-route-error">
+            <ErrorState
+              title={t('driverDeliveries.routeLoadFailed')}
+              action={
+                <Button variant="outline" size="sm" onClick={() => refetchRoute()}>
+                  {t('common:actions.retry')}
+                </Button>
+              }
+            />
+          </div>
         )}
 
         {showBuildRouteCard ? (
@@ -519,6 +527,7 @@ export function DriverDeliveriesPage() {
             <Button
               variant="ghost"
               className="h-auto w-full justify-between px-1 py-2 text-sm text-[var(--text-muted)]"
+              aria-expanded={showCompleted}
               onClick={() => setShowCompleted((open) => !open)}
             >
               <span>

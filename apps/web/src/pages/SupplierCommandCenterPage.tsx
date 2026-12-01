@@ -21,6 +21,7 @@ import {
   Scale,
   Tag,
   ClipboardList,
+  Check,
   ArrowRight,
   BarChart3,
   Percent,
@@ -197,14 +198,18 @@ function KpiCard({
   extra?: ReactNode
 }) {
   const shellClass =
-    'flex min-h-[88px] flex-col gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5'
+    'flex h-full min-h-[94px] min-w-0 flex-col gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5'
   const main = (
     <>
-      <div className="flex items-center justify-between">
+      <div className="flex items-start justify-between gap-2">
         <span className="text-xs font-semibold text-[var(--text-muted)]">{label}</span>
-        <Icon size={16} className="shrink-0 text-[var(--brand)]" />
+        <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[var(--app-bg-subtle)] text-[var(--brand-action)]">
+          <Icon size={15} aria-hidden />
+        </span>
       </div>
-      <span className="text-xl font-extrabold text-[var(--text)]">{value}</span>
+      <span className="break-words text-2xl font-semibold tracking-tight tabular-nums text-[var(--text)]">
+        {value}
+      </span>
     </>
   )
 
@@ -544,17 +549,26 @@ export function SupplierCommandCenterPage() {
             data-testid="todays-priorities"
             className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5"
           >
-            <h2 className="text-[15px] font-extrabold mb-2.5 flex items-center gap-2 text-[var(--text)]">
+            <h2 className="mb-3 flex items-center gap-2 text-base font-semibold tracking-tight text-[var(--text)]">
               <ClipboardList size={16} />
               {t('commandCenter.priorities.title')}
             </h2>
             {todaysPriorities.length === 0 ? (
-              <div data-testid="priorities-empty">
-                <EmptyState
-                  title={t('commandCenter.priorities.emptyTitle')}
-                  description={t('commandCenter.priorities.emptyDescription')}
-                  icon={<ClipboardList className="h-5 w-5" />}
-                />
+              <div
+                data-testid="priorities-empty"
+                className="flex items-center gap-3 rounded-lg bg-[var(--app-bg-subtle)] px-3 py-4"
+              >
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--mint-pale)] text-[var(--mint)]">
+                  <Check size={17} aria-hidden />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold">
+                    {t('commandCenter.priorities.emptyTitle')}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                    {t('commandCenter.priorities.emptyDescription')}
+                  </p>
+                </div>
               </div>
             ) : (
               <ul className="list-none p-0 m-0 flex flex-col gap-2">
@@ -574,7 +588,11 @@ export function SupplierCommandCenterPage() {
                             ),
                           })
                         : item.title}
-                      <ArrowRight size={14} className="text-[var(--text-muted)] shrink-0" />
+                      <ArrowRight
+                        size={14}
+                        className="shrink-0 text-[var(--text-muted)] rtl:rotate-180"
+                        aria-hidden
+                      />
                     </Link>
                   </li>
                 ))}

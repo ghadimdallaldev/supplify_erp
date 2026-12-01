@@ -20,6 +20,7 @@ import { ArrowLeft, Send } from 'lucide-react'
 import type { Product, Supplier } from '../types'
 import { ensureNamespace } from '../i18n'
 import { Badge } from '../components/ui/badge'
+import { SummaryStrip } from '../components/ui/app-panel'
 import { useDebouncedSearch } from '../hooks/useDebouncedSearch'
 import { useAccumulatedPages } from '../hooks/useAccumulatedPages'
 
@@ -28,6 +29,11 @@ const PICKER_PAGE_SIZE = 20
 type PrefillState = {
   items?: Array<{ productId: string; quantity: number }>
   supplierIds?: string[]
+}
+
+function quoteSupplierId(supplier: Supplier) {
+  // The marketplace lists organizations. Quote invitations target a supplier tenant.
+  return supplier.tenant_id || supplier.id
 }
 
 export function CreateQuoteRequestPage() {
@@ -135,8 +141,11 @@ export function CreateQuoteRequestPage() {
     products.length > 0 && products.every((product) => selectedProductIds.has(product.id))
   const someProductsSelected = products.some((product) => selectedProductIds.has(product.id))
   const allSuppliersSelected =
-    suppliers.length > 0 && suppliers.every((supplier) => selectedSupplierIds.has(supplier.id))
-  const someSuppliersSelected = suppliers.some((supplier) => selectedSupplierIds.has(supplier.id))
+    suppliers.length > 0 &&
+    suppliers.every((supplier) => selectedSupplierIds.has(quoteSupplierId(supplier)))
+  const someSuppliersSelected = suppliers.some((supplier) =>
+    selectedSupplierIds.has(quoteSupplierId(supplier))
+  )
 
   const productSelectAllRef = useRef<HTMLInputElement>(null)
   const supplierSelectAllRef = useRef<HTMLInputElement>(null)
@@ -178,9 +187,9 @@ export function CreateQuoteRequestPage() {
     setSelectedSupplierIds((prev) => {
       const next = new Set(prev)
       if (checked) {
-        suppliers.forEach((supplier) => next.add(supplier.id))
+        suppliers.forEach((supplier) => next.add(quoteSupplierId(supplier)))
       } else {
-        suppliers.forEach((supplier) => next.delete(supplier.id))
+        suppliers.forEach((supplier) => next.delete(quoteSupplierId(supplier)))
       }
       return next
     })
@@ -219,21 +228,31 @@ export function CreateQuoteRequestPage() {
   }
 
   return (
-    <PageShell maxWidth="focused" className="space-y-6" data-testid="create-quote-request-page">
+    <PageShell maxWidth="focused" data-testid="create-quote-request-page">
       <PageHeader
         title={t('create.title')}
         description={t('create.description')}
         breadcrumb={
-          <Button variant="ghost" size="sm" className="-ml-2" asChild>
+          <Button variant="ghost" size="sm" className="-ms-2" asChild>
             <Link to="/app/quote-requests">
-              <ArrowLeft className="h-4 w-4 mr-1" />
+              <ArrowLeft className="me-1 h-4 w-4 rtl:rotate-180" aria-hidden />
               {t('common.back')}
             </Link>
           </Button>
         }
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div aria-live="polite" aria-atomic="true">
+        <SummaryStrip
+          testId="quote-selection-summary"
+          metrics={[
+            { label: t('create.selectedProducts'), value: selectedProductIds.size },
+            { label: t('create.selectedSuppliers'), value: selectedSupplierIds.size },
+          ]}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2 lg:gap-6">
         <Card>
           <CardHeader>
             <CardTitle className="text-base">{t('create.productsTitle')}</CardTitle>
@@ -242,6 +261,7 @@ export function CreateQuoteRequestPage() {
           <CardContent className="space-y-3">
             <Input
               placeholder={t('create.searchProductsPlaceholder')}
+              aria-label={t('create.searchProductsPlaceholder')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               data-testid="quote-product-search"
@@ -272,31 +292,27 @@ export function CreateQuoteRequestPage() {
                       ({t('create.visibleCount', { count: products.length })})
                     </span>
                   </label>
-                  {someProductsSelected && (
-                    <span className="shrink-0 text-xs text-[var(--text-muted)]">
-                      {t('create.selectedCount', { count: selectedProductIds.size })}
-                    </span>
-                  )}
                 </div>
-                <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
+                <div className="max-h-80 divide-y divide-[var(--app-border)] overflow-y-auto rounded-lg border border-[var(--app-border)]">
                   {products.map((product) => {
                     const checked = selectedProductIds.has(product.id)
                     return (
                       <div
                         key={product.id}
-                        className="flex items-start gap-3 rounded-lg border border-[var(--app-border)] p-3"
+                        className="flex items-start gap-3 p-3 data-[checked=true]:bg-[var(--brand-ultra)]"
+                        data-checked={checked}
                       >
                         <input
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleProduct(product)}
                           id={`product-${product.id}`}
-                          className="mt-1 rounded"
+                          className="mt-1 accent-[var(--brand-action)]"
                         />
                         <div className="flex-1 min-w-0">
                           <label
                             htmlFor={`product-${product.id}`}
-                            className="text-sm font-medium cursor-pointer"
+                            className="block cursor-pointer break-words text-sm font-medium"
                           >
                             {product.name}
                           </label>
@@ -353,6 +369,7 @@ export function CreateQuoteRequestPage() {
             <CardContent className="space-y-3">
               <Input
                 placeholder={t('create.searchSuppliersPlaceholder')}
+                aria-label={t('create.searchSuppliersPlaceholder')}
                 value={supplierSearch}
                 onChange={(e) => setSupplierSearch(e.target.value)}
                 data-testid="quote-supplier-search"
@@ -383,39 +400,39 @@ export function CreateQuoteRequestPage() {
                         ({t('create.visibleCount', { count: suppliers.length })})
                       </span>
                     </label>
-                    {someSuppliersSelected && (
-                      <span className="shrink-0 text-xs text-[var(--text-muted)]">
-                        {t('create.selectedCount', { count: selectedSupplierIds.size })}
-                      </span>
-                    )}
                   </div>
-                  <div className="max-h-64 space-y-2 overflow-y-auto pr-1">
-                    {suppliers.map((supplier) => (
-                      <div
-                        key={supplier.id}
-                        className="flex items-center gap-3 rounded-lg border border-[var(--app-border)] p-3"
-                        data-testid={`quote-supplier-${supplier.id}`}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={selectedSupplierIds.has(supplier.id)}
-                          onChange={() => toggleSupplier(supplier.id)}
-                          id={`supplier-${supplier.id}`}
-                          className="rounded"
-                        />
-                        <label
-                          htmlFor={`supplier-${supplier.id}`}
-                          className="text-sm font-medium cursor-pointer flex-1"
+                  <div className="max-h-64 divide-y divide-[var(--app-border)] overflow-y-auto rounded-lg border border-[var(--app-border)]">
+                    {suppliers.map((supplier) => {
+                      const targetId = quoteSupplierId(supplier)
+                      const checked = selectedSupplierIds.has(targetId)
+                      return (
+                        <div
+                          key={supplier.id}
+                          className="flex items-center gap-3 p-3 data-[checked=true]:bg-[var(--brand-ultra)]"
+                          data-checked={checked}
+                          data-testid={`quote-supplier-${supplier.id}`}
                         >
-                          {supplier.name}
-                        </label>
-                        {supplier.is_followed ? (
-                          <Badge variant="secondary" className="shrink-0">
-                            {t('common:marketplace.following')}
-                          </Badge>
-                        ) : null}
-                      </div>
-                    ))}
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleSupplier(targetId)}
+                            id={`supplier-${supplier.id}`}
+                            className="accent-[var(--brand-action)]"
+                          />
+                          <label
+                            htmlFor={`supplier-${supplier.id}`}
+                            className="min-w-0 flex-1 cursor-pointer break-words text-sm font-medium"
+                          >
+                            {supplier.name}
+                          </label>
+                          {supplier.is_followed ? (
+                            <Badge variant="secondary" className="shrink-0">
+                              {t('common:marketplace.following')}
+                            </Badge>
+                          ) : null}
+                        </div>
+                      )
+                    })}
                   </div>
                   {hasMoreSuppliers ? (
                     <Button
@@ -459,7 +476,7 @@ export function CreateQuoteRequestPage() {
                 />
               </div>
               <Button className="w-full" disabled={submitting} onClick={handleSubmit}>
-                <Send className="h-4 w-4 mr-2" />
+                <Send className="me-2 h-4 w-4 rtl:-scale-x-100" aria-hidden />
                 {submitting ? t('common.sending') : t('create.sendQuoteRequest')}
               </Button>
             </CardContent>

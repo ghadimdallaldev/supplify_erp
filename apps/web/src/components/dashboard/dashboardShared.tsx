@@ -101,7 +101,12 @@ export function DashboardWidgetPanel({
   testId?: string
 }) {
   return (
-    <AppPanel title={title} titleClassName="section-label" action={action} testId={testId}>
+    <AppPanel
+      title={title}
+      titleClassName="text-base tracking-tight"
+      action={action}
+      testId={testId}
+    >
       {children}
     </AppPanel>
   )

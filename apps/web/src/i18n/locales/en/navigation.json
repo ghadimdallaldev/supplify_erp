@@ -60,13 +60,13 @@
   "orderingDashboard": "Ordering dashboard",
   "financeDashboard": "Finance dashboard",
   "section": {
-    "overview": "OVERVIEW",
-    "operations": "OPERATIONS",
-    "intelligence": "INTELLIGENCE",
-    "account": "ACCOUNT",
-    "admin": "ADMIN",
-    "deliveries": "DELIVERIES",
-    "hospitalityAddOns": "HOSPITALITY ADD-ONS"
+    "overview": "Overview",
+    "operations": "Operations",
+    "intelligence": "Intelligence",
+    "account": "Account",
+    "admin": "Admin",
+    "deliveries": "Deliveries",
+    "hospitalityAddOns": "Hospitality add-ons"
   },
   "openMenu": "Open navigation menu",
   "role": {
@@ -78,7 +78,10 @@
   },
   "sidebar": {
     "mainNavAriaLabel": "Main navigation",
-    "sectionsAriaLabel": "Application sections"
+    "sectionsAriaLabel": "Application sections",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "close": "Close navigation menu"
   },
   "header": {
     "upgrade": "Upgrade",
@@ -90,6 +93,10 @@
     "searchProducts": "Search products…",
     "notificationsUnread": "Notifications, {{count}} unread",
     "markAllRead": "Mark all read",
+    "markReadFailed": "Couldn't mark notifications as read.",
+    "loadingNotifications": "Loading notifications…",
+    "notificationsFailed": "Couldn't load notifications.",
+    "retryNotifications": "Try again",
     "closeNotifications": "Close notifications",
     "allCaughtUp": "You're all caught up",
     "notificationsEmptyHint": "Order updates and alerts will appear here.",
@@ -101,9 +108,11 @@
     "workspaceContext": "{{type}}: {{name}}{{rolePart}}"
   },
   "command": {
-    "searchPages": "Search pages...",
+    "searchPages": "Find a page…",
     "noResults": "No results found.",
     "navigate": "Navigate",
+    "select": "Open",
+    "close": "Close",
     "keywords": {
       "dashboard": "home overview",
       "products": "catalog search",

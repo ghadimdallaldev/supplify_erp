@@ -117,7 +117,13 @@ export function DashboardWidgetGrid(props: any) {
 
   return (
     <>
-      <div className="dashboard-content-grid">
+      <div
+        className={
+          isRestaurant
+            ? 'dashboard-content-grid dashboard-restaurant-grid'
+            : 'dashboard-content-grid'
+        }
+      >
         {/* Col 1 — Recent Orders */}
         {showRestaurantSection('showRecentOrders') && (
           <DashboardWidgetPanel
@@ -149,7 +155,7 @@ export function DashboardWidgetGrid(props: any) {
                   <Link
                     key={o.id}
                     to={`/app/orders/${o.id}`}
-                    className="dashboard-split-row"
+                    className="dashboard-split-row rounded-md hover:bg-[var(--app-bg-subtle)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-action)]"
                     style={{
                       padding: '8px 4px',
                       borderBottom: '1px solid var(--app-border)',

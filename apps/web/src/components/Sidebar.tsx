@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { useAppSelector } from '../hooks/redux'
@@ -13,27 +15,22 @@ import {
 import { useImpersonation } from '../hooks/useImpersonation'
 import { SupplifyLogo } from './SupplifyLogo'
 import { BranchSwitcher } from './BranchSwitcher'
-import {
-  getOrderUsageBadge,
-  isEntitlementFeatureEnabled,
-  meetsIntelligenceTier,
-} from '../lib/planLimits'
+import { getOrderUsageBadge, isEntitlementFeatureEnabled } from '../lib/planLimits'
 import { countActiveDisputes } from '../lib/disputeHelpers'
-import {
-  canUseGlobalReports,
-  canUseSupplierDeals,
-  canUseFinanceInvoices,
-  canUseFulfillment,
-  canUseQuickLists,
-  canUseRecipeCosting,
-  canUseSupplierGrowth,
-  isDefaultOnFeatureEnabled,
-} from '../lib/planFeatureGates'
-import { canViewSupplierGrowth } from '../lib/tenantRoles'
 import { formatPlanDisplayName } from '../lib/planComparison'
 import { cn } from '../lib/utils'
-import { buildSidebarSections } from './sidebar/sidebarNavConfig'
+import { useWorkspaceNavigation } from './sidebar/useWorkspaceNavigation'
 import { SidebarNavSection } from './sidebar/SidebarNavSection'
+
+const COLLAPSED_KEY = 'supplify.workspace.sidebarCollapsed'
+
+function readCollapsed() {
+  try {
+    return window.localStorage.getItem(COLLAPSED_KEY) === '1'
+  } catch {
+    return false
+  }
+}
 
 export function Sidebar({
   mobileOpen = false,
@@ -45,8 +42,9 @@ export function Sidebar({
   const { t } = useTranslation('navigation')
   const location = useLocation()
   const { user } = useAppSelector((state) => state.auth)
-  const { can, canAny } = usePermissions()
-  const { isDriverRole, persona } = useWorkspaceRole()
+  const { can } = usePermissions()
+  const { isDriverRole } = useWorkspaceRole()
+  const [collapsed, setCollapsed] = useState(readCollapsed)
   const {
     isImpersonating,
     isEffectiveRestaurant,
@@ -65,25 +63,13 @@ export function Sidebar({
   })
   const { unreadCount: notificationUnreadCount } = useNotificationBadge({ includeList: false })
 
-  const hasAdminNavAccess = isPlatformAdmin && !isImpersonating
   const isSupplier = isEffectiveSupplier
   const isRestaurant = isEffectiveRestaurant
-  const impersonatingRestaurant = isImpersonating && isEffectiveRestaurant
-  const impersonatingSupplier = isImpersonating && isEffectiveSupplier
 
   const pendingOrders = Number(summaryData?.stats?.pendingOrders) || 0
   const unreadCount = notificationUnreadCount
   const planLabel = entitlementsData?.entitlements?.plan?.name ?? ''
   const planCode = (entitlementsData?.entitlements?.plan?.code ?? 'free').toLowerCase()
-  const reportsEnabled = canUseGlobalReports(entitlementsData?.entitlements)
-  const supplierDealsEnabled = canUseSupplierDeals(entitlementsData?.entitlements)
-  const financeInvoicesEnabled = canUseFinanceInvoices(entitlementsData?.entitlements)
-  const fulfillmentEnabled = canUseFulfillment(entitlementsData?.entitlements)
-  const quickListsEnabled = canUseQuickLists(entitlementsData?.entitlements)
-  const recipeCostingEnabled = canUseRecipeCosting(entitlementsData?.entitlements)
-  // Price intelligence is a deterministic Intelligence-tier surface; the API
-  // enforces the same tier, so this only hides an entry point it would refuse.
-  const priceIntelligenceEnabled = meetsIntelligenceTier(entitlementsData?.entitlements, 'advanced')
   const disputesEnabled = isEntitlementFeatureEnabled(
     entitlementsData?.entitlements,
     'disputes_returns'
@@ -102,37 +88,18 @@ export function Sidebar({
   const activeDisputeCount = countActiveDisputes(
     (isSupplier ? supplierDisputesData?.disputes : restaurantDisputesData?.disputes) ?? []
   )
-  const promotionsEnabled = isEntitlementFeatureEnabled(
-    entitlementsData?.entitlements,
-    'promotions'
-  )
-  const supplierGrowthEnabled =
-    canUseSupplierGrowth(entitlementsData?.entitlements) && canViewSupplierGrowth(user, can)
   const orderUsageBadge = getOrderUsageBadge(entitlementsData?.entitlements)
+  const sections = useWorkspaceNavigation(entitlementsData?.entitlements)
 
-  const sections = buildSidebarSections({
-    can,
-    canAny,
-    persona,
-    isRestaurant,
-    isSupplier,
-    impersonatingRestaurant,
-    impersonatingSupplier,
-    hasAdminNavAccess,
-    isImpersonating,
-    isDriverRole,
-    reportsEnabled,
-    supplierDealsEnabled,
-    financeInvoicesEnabled,
-    fulfillmentEnabled,
-    quickListsEnabled,
-    recipeCostingEnabled,
-    priceIntelligenceEnabled,
-    disputesEnabled,
-    promotionsEnabled,
-    supplierGrowthEnabled,
-    featureOn: (key) => isDefaultOnFeatureEnabled(entitlementsData?.entitlements, key),
-  })
+  function toggleCollapsed() {
+    const next = !collapsed
+    setCollapsed(next)
+    try {
+      window.localStorage.setItem(COLLAPSED_KEY, next ? '1' : '0')
+    } catch {
+      // A blocked storage policy only affects persistence.
+    }
+  }
 
   const initials = (user?.displayName || user?.email || 'U')
     .split(/[\s@]/)
@@ -150,28 +117,61 @@ export function Sidebar({
     unreadCount,
     activeDisputeCount,
     orderUsageBadge,
-    showOrderUsageOnCart: isRestaurant || impersonatingRestaurant,
+    showOrderUsageOnCart: isRestaurant,
   }
 
   return (
     <aside
+      id="workspace-sidebar"
       data-testid="sidebar"
+      data-collapsed={collapsed}
       aria-label={t('sidebar.mainNavAriaLabel')}
+      tabIndex={-1}
       className={[
-        'flex flex-col border-e border-[var(--app-border)] bg-[var(--surface)] font-sans',
-        'h-screen overflow-y-auto',
-        'fixed inset-y-0 start-0 z-50 w-[min(100vw-3rem,14rem)] lg:sticky lg:w-52 lg:translate-x-0 xl:w-56',
-        'transition-transform duration-200',
-        mobileOpen ? 'translate-x-0' : 'max-lg:-translate-x-full max-lg:rtl:translate-x-full',
+        'workspace-sidebar flex h-dvh shrink-0 flex-col border-e border-[var(--app-border)] font-sans',
+        'fixed inset-y-0 start-0 z-50 w-[min(100vw-3rem,16rem)] lg:sticky lg:w-56 lg:translate-x-0 xl:w-[15rem]',
+        'motion-safe:transition-transform motion-safe:duration-200',
+        mobileOpen
+          ? 'translate-x-0'
+          : 'max-lg:invisible max-lg:-translate-x-full max-lg:rtl:translate-x-full',
       ].join(' ')}
-      style={{ fontFamily: "'Inter', system-ui, sans-serif" }}
     >
-      <div className="shrink-0 border-b border-[var(--app-border)] px-3.5 py-3">
-        <SupplifyLogo size={34} variant="lockup" theme="light" tagline={true} />
+      <div className="workspace-sidebar-brand flex min-h-14 shrink-0 items-center gap-2 border-b border-[var(--app-border)] px-3">
+        <span aria-hidden="true">
+          <SupplifyLogo size={28} variant="mark" />
+        </span>
+        <span className="workspace-sidebar-wordmark flex-1 text-base font-bold tracking-tight text-[var(--text)]">
+          Supplify
+        </span>
+        {onMobileClose && (
+          <button
+            type="button"
+            className="workspace-header-icon lg:hidden"
+            onClick={onMobileClose}
+            aria-label={t('sidebar.close')}
+          >
+            <X size={17} aria-hidden />
+          </button>
+        )}
+        <button
+          type="button"
+          className="workspace-sidebar-toggle erp-pressable hidden size-8 shrink-0 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--surface-mid)] hover:text-[var(--text)] lg:inline-flex"
+          aria-label={t(collapsed ? 'sidebar.expand' : 'sidebar.collapse')}
+          aria-controls="workspace-sidebar-sections"
+          title={t(collapsed ? 'sidebar.expand' : 'sidebar.collapse')}
+          onClick={toggleCollapsed}
+        >
+          {collapsed ? (
+            <PanelLeftOpen size={17} aria-hidden />
+          ) : (
+            <PanelLeftClose size={17} aria-hidden />
+          )}
+        </button>
       </div>
 
       <nav
-        style={{ flex: 1, padding: '8px 10px', display: 'flex', flexDirection: 'column' }}
+        id="workspace-sidebar-sections"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 py-2"
         aria-label={t('sidebar.sectionsAriaLabel')}
       >
         {sections.map((section) => (
@@ -180,6 +180,7 @@ export function Sidebar({
             section={section}
             pathname={location.pathname}
             badges={badgeContext}
+            collapsed={collapsed}
             onNavigate={onMobileClose}
           />
         ))}
@@ -189,7 +190,7 @@ export function Sidebar({
         <BranchSwitcher />
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 border-t border-[var(--app-border)] px-3.5 py-2.5">
+      <div className="workspace-sidebar-account flex shrink-0 items-center gap-2 border-t border-[var(--app-border)] px-3.5 py-2.5">
         <div
           style={{
             width: 32,
@@ -208,7 +209,7 @@ export function Sidebar({
         >
           {initials}
         </div>
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div className="workspace-sidebar-identity min-w-0 flex-1">
           <div
             style={{
               fontSize: 12,
@@ -226,7 +227,7 @@ export function Sidebar({
         {planLabel && (
           <span
             className={cn(
-              'shrink-0 rounded-md border px-1.5 py-0.5 text-[9px] font-semibold uppercase',
+              'workspace-sidebar-identity shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold',
               planCode === 'free'
                 ? 'border-[var(--amber-mid)]/40 bg-[var(--amber-pale)] text-[var(--amber)]'
                 : 'border-[var(--app-border)] bg-[var(--app-bg-subtle)] text-[var(--text-mid)]'

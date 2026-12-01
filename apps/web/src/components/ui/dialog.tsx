@@ -2,6 +2,7 @@ import * as React from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import { cn } from '../../lib/utils'
 
@@ -38,7 +39,7 @@ const dialogContentVariants = cva(
     'data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]',
     'data-[state=closed]:duration-150 data-[state=open]:duration-200 motion-reduce:animate-none',
     'motion-reduce:data-[state=closed]:zoom-out-100 motion-reduce:data-[state=open]:zoom-in-100',
-    'sm:w-full sm:rounded-xl',
+    'rounded-xl sm:w-full',
   ],
   {
     variants: {
@@ -82,6 +83,7 @@ const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   DialogContentProps
 >(({ className, children, size, scroll, 'aria-describedby': ariaDescribedBy, ...props }, ref) => {
+  const { t } = useTranslation('common')
   const hasDescription = treeHasDialogDescription(children)
   const describedByProps =
     hasDescription && ariaDescribedBy === undefined
@@ -100,7 +102,7 @@ const DialogContent = React.forwardRef<
         {children}
         <DialogPrimitive.Close className="absolute end-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--surface)] text-[var(--text-muted)] transition-colors hover:bg-[var(--brand-ultra)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-mid)]/40 focus:ring-offset-2 focus:ring-offset-[var(--surface)] disabled:pointer-events-none erp-pressable">
           <X className="h-4 w-4" />
-          <span className="sr-only">Close</span>
+          <span className="sr-only">{t('actions.close')}</span>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>
     </DialogPortal>

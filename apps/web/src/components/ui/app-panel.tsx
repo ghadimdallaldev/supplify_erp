@@ -24,11 +24,11 @@ export function AppPanel({
     <section
       data-testid={testId}
       className={cn(
-        'overflow-hidden rounded-md border border-[var(--app-border)] bg-[var(--surface)] shadow-[0_1px_2px_rgba(15,23,42,0.04)]',
+        'min-w-0 overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]',
         className
       )}
     >
-      <header className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)] px-4 py-3 sm:px-5">
+      <header className="border-b border-[var(--app-border)] px-4 py-3 sm:px-5">
         <div
           className={cn('flex items-center justify-between gap-3', description && 'items-start')}
         >
@@ -79,9 +79,7 @@ export function SummaryMetric({
 
   const content = (
     <>
-      <p className="text-[11px] font-medium uppercase tracking-wide text-[var(--text-mid)]">
-        {label}
-      </p>
+      <p className="text-xs font-medium text-[var(--text-mid)]">{label}</p>
       <p className={cn('mt-1 text-2xl font-semibold tabular-nums leading-none', valueClass)}>
         {value}
       </p>
@@ -98,7 +96,12 @@ export function SummaryMetric({
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} className={cn(shellClass, 'w-full text-start')}>
+      <button
+        type="button"
+        onClick={onClick}
+        aria-pressed={active}
+        className={cn(shellClass, 'w-full text-start')}
+      >
         {content}
       </button>
     )

@@ -38,6 +38,7 @@ import { useWorkspaceRole } from '../hooks/useWorkspaceRole'
 import { usePermissions } from '../hooks/usePermissions'
 import { PageHeader } from '../components/ui/page-header'
 import { EmptyState } from '../components/ui/empty-state'
+import { ErrorState } from '../components/ui/error-state'
 import { Skeleton } from '../components/ui/skeleton'
 
 export function ReservationsPage() {
@@ -162,7 +163,7 @@ export function ReservationsPage() {
 
   return (
     <RequirePermission permission="RESERVATIONS_VIEW" title={tNav('reservations')}>
-      <PageShell maxWidth="wide" className="space-y-4" data-testid="reservations-page">
+      <PageShell maxWidth="wide" data-testid="reservations-page">
         <PageHeader
           title={reservationsTitle}
           description={reservationsDescription}
@@ -173,6 +174,7 @@ export function ReservationsPage() {
                 <Input
                   type="date"
                   value={selectedDate}
+                  aria-label={t('page.bookingDate')}
                   onChange={(event) => setSelectedDate(event.target.value)}
                   className="min-w-0 flex-1 border-none p-0 text-sm focus-visible:ring-0"
                 />
@@ -211,46 +213,15 @@ export function ReservationsPage() {
           }
         />
 
-        {bookingLink ? (
-          <Card className="border border-[var(--app-border)] bg-[var(--surface)]">
-            <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Link2 className="h-4 w-4 text-[var(--brand-mid)]" />
-                {t('page.bookingLinkTitle')}
-              </CardTitle>
-              <CardDescription>{t('page.bookingLinkDescription')}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center">
-              <div
-                className="min-w-0 flex-1 break-all rounded-md border border-[var(--app-border)] bg-[var(--bg)] px-3 py-2 font-mono text-xs text-[var(--text-mid)] sm:text-sm"
-                title={bookingLink}
-              >
-                {bookingLink}
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleCopyBookingLink}
-                className="min-h-[44px] w-full shrink-0 sm:w-auto"
-              >
-                <Copy className="mr-2 h-4 w-4" />
-                {t('page.copyLink')}
-              </Button>
-            </CardContent>
-          </Card>
-        ) : null}
-
         {boardError ? (
-          <Card className="border border-red-200 bg-red-50">
-            <CardContent className="flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm text-red-900">
-                {getApiErrorMessage(boardQueryError, t('page.loadBoardError'))}
-              </p>
+          <ErrorState
+            title={getApiErrorMessage(boardQueryError, t('page.loadBoardError'))}
+            action={
               <Button variant="outline" size="sm" onClick={() => refetch()}>
                 {t('page.retry')}
               </Button>
-            </CardContent>
-          </Card>
+            }
+          />
         ) : null}
 
         <SummaryStrip
@@ -266,6 +237,26 @@ export function ReservationsPage() {
             { label: t('page.summary.currentlySeated'), value: summary.seated, tone: 'brand' },
           ]}
         />
+
+        {boardLoading ? (
+          <div
+            className="space-y-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4"
+            aria-busy="true"
+          >
+            <Skeleton className="h-10 w-full rounded-lg" />
+            <Skeleton className="h-48 w-full rounded-xl" />
+            <Skeleton className="h-32 w-full rounded-xl" />
+          </div>
+        ) : boardError ? null : (
+          <ReservationBoard
+            reservations={reservations}
+            tables={tables}
+            waitlist={waitlist}
+            boardDate={selectedDate}
+            branchId={branchId || undefined}
+            readOnly={!canMutateReservations}
+          />
+        )}
 
         <AppPanel
           title={t('page.waitlistQueue.title')}
@@ -353,24 +344,32 @@ export function ReservationsPage() {
           />
         ) : null}
 
-        {boardLoading ? (
-          <div className="space-y-3 rounded-2xl border border-dashed border-[var(--app-border)] p-4">
-            <Skeleton className="h-10 w-full rounded-lg" />
-            <Skeleton className="h-48 w-full rounded-xl" />
-            <Skeleton className="h-32 w-full rounded-xl" />
-          </div>
-        ) : boardError ? null : (
-          <ReservationBoard
-            reservations={reservations}
-            tables={tables}
-            waitlist={waitlist}
-            boardDate={selectedDate}
-            branchId={branchId || undefined}
-            readOnly={!canMutateReservations}
-          />
-        )}
-
         <div className="space-y-6">
+          {bookingLink ? (
+            <AppPanel
+              title={t('page.bookingLinkTitle')}
+              description={t('page.bookingLinkDescription')}
+            >
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-[var(--app-border)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text-mid)]">
+                  <Link2 className="h-4 w-4 shrink-0 text-[var(--brand-mid)]" aria-hidden />
+                  <bdi className="min-w-0 break-all" dir="ltr">
+                    {bookingLink}
+                  </bdi>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleCopyBookingLink}
+                  className="min-h-11 shrink-0"
+                >
+                  <Copy className="me-2 h-4 w-4" aria-hidden />
+                  {t('page.copyLink')}
+                </Button>
+              </div>
+            </AppPanel>
+          ) : null}
+
           <PublicBookingSettingsCard readOnly={!canMutateReservations} />
 
           <div className="overflow-x-hidden">

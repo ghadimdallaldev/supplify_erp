@@ -517,6 +517,7 @@ export function ProductsPage() {
           <DataTableShell
             data-testid="products-table-shell"
             stickyHeader
+            densityControl={isSupplier}
             search={
               <div className="flex min-w-0 items-center gap-2">
                 <div className="min-w-0 flex-1">
