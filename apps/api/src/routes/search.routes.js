@@ -12,7 +12,13 @@ import { query } from '../lib/db.js'
 import { logger } from '../lib/logger.js'
 import { ValidationError } from '../middlewares/errorHandler.js'
 import { enrichProductsWithResolvedPricing } from '../services/resolve-product-price.service.js'
+import { blockedExistsSql, catalogVisibleSql, followExistsSql } from '../lib/relationship.js'
+import { applyRestaurantStockViewToRows } from '../lib/restaurant-catalog-view.js'
+import { overlayProductRowsWithAuthoritativeStock } from '../services/supplier-stock.service.js'
 import { toContainsPattern, toPrefixTsQuery } from '../lib/search-query.js'
+import { leafCategoryColumnsSql, leafCategoryJoinSql } from '../lib/category-sql.js'
+import { loadPlatformCategories } from '../lib/category-matcher.js'
+import { matchCategoriesForQuery, productQueryCategoryIds } from '../lib/category-tree.js'
 
 const router = express.Router()
 
@@ -84,27 +90,26 @@ const SEARCH_PRODUCT_COLUMNS = `
   p.id,
   p.sku,
   p.name,
-  p.category,
+  ${leafCategoryColumnsSql('lc')},
   p.unit,
   p.supplier_id,
   p.image_url,
   p.image_thumb_url
 `
 
-async function searchProducts(q, limit, restaurantId) {
+async function searchProducts(q, limit, restaurantId, categories) {
   // Search-as-you-type: prefix lexemes ("tom" -> "tom:*") plus a name substring match,
   // so partial words find "Tomatoes". The tsquery string is sanitised in toPrefixTsQuery.
+  // A query naming a category ("خبز", "pain") also returns that category's products.
   const tsQuery = toPrefixTsQuery(q)
   if (!tsQuery) return []
-  const params = [tsQuery, limit, toContainsPattern(q)]
+  const params = [tsQuery, limit, toContainsPattern(q), productQueryCategoryIds(q, categories)]
+  // Restaurants: catalog visibility (not blocked AND (follows OR public catalog)), org-level.
   let blocklistClause = ''
+  let followedExpr = 'false'
   if (restaurantId) {
-    blocklistClause = `
-      AND NOT EXISTS (
-        SELECT 1 FROM supplier_blocklist sb
-        WHERE sb.supplier_id = p.supplier_id AND sb.restaurant_id = $4
-      )
-    `
+    blocklistClause = `AND ${catalogVisibleSql('$5::uuid', 's')}`
+    followedExpr = followExistsSql('$5::uuid', 's')
     params.push(restaurantId)
   }
 
@@ -114,12 +119,15 @@ async function searchProducts(q, limit, restaurantId) {
       ${SEARCH_PRODUCT_COLUMNS},
       s.name AS supplier_name,
       s.slug AS supplier_slug,
+      ${followedExpr} AS is_followed,
       ts_rank(p.search_vector, to_tsquery('simple', $1)) AS search_rank
     FROM product p
     JOIN supplier s ON s.id = p.supplier_id
+    ${leafCategoryJoinSql('p', 'lc')}
     WHERE (
       p.search_vector @@ to_tsquery('simple', $1)
       OR LOWER(p.name) LIKE $3
+      OR lc.id = ANY($4::uuid[])
     )
     ${blocklistClause}
     ORDER BY search_rank DESC, p.name ASC
@@ -129,21 +137,20 @@ async function searchProducts(q, limit, restaurantId) {
   )
 
   if (restaurantId && rows.length > 0) {
-    return enrichProductsWithResolvedPricing(rows, restaurantId)
+    const priced = await enrichProductsWithResolvedPricing(rows, restaurantId)
+    return applyRestaurantStockViewToRows(await overlayProductRowsWithAuthoritativeStock(priced))
   }
   return rows
 }
 
 async function searchSuppliers(q, limit, restaurantId) {
   const params = [`%${q.toLowerCase()}%`, limit]
+  // Blocked organisations are hidden; private-catalog suppliers still appear as a card.
   let blocklistClause = ''
+  let followedExpr = 'false'
   if (restaurantId) {
-    blocklistClause = `
-      AND NOT EXISTS (
-        SELECT 1 FROM supplier_blocklist sb
-        WHERE sb.supplier_id = s.id AND sb.restaurant_id = $3
-      )
-    `
+    blocklistClause = `AND NOT ${blockedExistsSql('$3::uuid', 's')}`
+    followedExpr = followExistsSql('$3::uuid', 's')
     params.push(restaurantId)
   }
 
@@ -151,6 +158,7 @@ async function searchSuppliers(q, limit, restaurantId) {
     `
     SELECT
       s.*,
+      ${followedExpr} AS is_followed,
       COALESCE(stats.product_count, 0) AS product_count
     FROM supplier s
     LEFT JOIN LATERAL (
@@ -172,6 +180,38 @@ async function searchSuppliers(q, limit, restaurantId) {
   return rows
 }
 
+/**
+ * Leaf categories whose name or alias matches `q`, with the caller's visible product count.
+ * Restaurants only see categories that hold at least one catalog-visible product.
+ */
+async function searchCategories(q, restaurantId, supplierId, categories) {
+  const matches = matchCategoriesForQuery(q, categories)
+  if (!matches.length) return []
+  const params = [matches.map((m) => m.id), supplierId]
+  let visibleClause = ''
+  if (restaurantId) {
+    params.push(restaurantId)
+    visibleClause = `AND ${catalogVisibleSql('$3::uuid', 's')}`
+  }
+  const { rows } = await query(
+    `
+    SELECT lc.id, COUNT(DISTINCT p.id)::int AS product_count
+    FROM product p
+    JOIN supplier s ON s.id = p.supplier_id
+    ${leafCategoryJoinSql('p', 'lc')}
+    WHERE lc.id = ANY($1::uuid[])
+      AND ($2::uuid IS NULL OR p.supplier_id = $2)
+      ${visibleClause}
+    GROUP BY lc.id
+    `,
+    params
+  )
+  const counts = new Map(rows.map((r) => [r.id, r.product_count]))
+  return matches
+    .map(({ score: _score, ...m }) => ({ ...m, product_count: counts.get(m.id) ?? 0 }))
+    .filter((m) => !restaurantId || m.product_count > 0)
+}
+
 // Unified search (optional grouped results)
 router.get('/', async (req, res) => {
   try {
@@ -179,13 +219,17 @@ router.get('/', async (req, res) => {
     const tenant = await getRequestTenant(req)
     const restaurantId = tenant?.tenantType === 'RESTAURANT' ? tenant.tenantId : null
 
-    const [products, suppliers] = await Promise.all([
-      searchProducts(params.q, params.limit, restaurantId),
+    const supplierId = tenant?.tenantType === 'SUPPLIER' ? tenant.tenantId : null
+    const categories = await loadPlatformCategories()
+
+    const [products, suppliers, categoryHits] = await Promise.all([
+      searchProducts(params.q, params.limit, restaurantId, categories),
       searchSuppliers(params.q, params.limit, restaurantId),
+      params.grouped ? searchCategories(params.q, restaurantId, supplierId, categories) : [],
     ])
 
     const data = params.grouped
-      ? { products, suppliers }
+      ? { products, suppliers, categories: categoryHits }
       : {
           results: [
             ...products.map((p) => ({ type: 'product', item: p })),
