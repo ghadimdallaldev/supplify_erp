@@ -61,6 +61,8 @@ See [`docs/operations/runbooks/keycloak-session-configuration.md`](../../docs/op
 
 `docker-compose.yml` imports `realm-export.json` (realm **Supplify**). Preprod/prod exports are for hosted environments only.
 
+The shared realm export provisions no user accounts. For local demo workflows, first point `KEYCLOAK_BASE_URL` and the API database configuration at your local services, then run `pnpm --filter @supplify/api seed:demo-users`. Existing hosted realms retain their users across an image update. Administrators must review previously imported accounts separately and disable identified seeds or replace and rotate credentials for any account with a verified owner.
+
 **B2C diner signup** (guest ordering rewards at `/order/:slug/account`) does **not** use Keycloak — no realm or client changes. Diner sessions are API JWT cookies signed with `CONSUMER_AUTH_SECRET` (see [consumer-ordering.md](../../docs/features/consumer-ordering.md)).
 
 ## Railway recovery (no Admin UI)
@@ -122,6 +124,10 @@ priority 40 for general profile recovery. For legacy username-only accounts,
 the OTP required action captures and persists an email after password success,
 then verifies its OTP instead of trusting stale `emailVerified` flags or sending
 the user back to a dead-end profile/login form.
+
+The exports and the apply step register `UPDATE_PASSWORD` for password recovery.
+It is enabled and configured as a non-default action. Keycloak invokes it when
+a user follows a valid password-reset link.
 
 The login theme also guards completed single-use authentication pages restored
 by Chrome's back-forward cache. A Back navigation from the authenticated app is

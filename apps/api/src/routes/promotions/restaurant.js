@@ -1,3 +1,10 @@
+import { canSendMessage } from '../../lib/chat-access.js'
+import {
+  FollowRequiredError,
+  canTransact,
+  lockRelationshipShared,
+  resolveSupplierOrgId,
+} from '../../lib/relationship.js'
 import express from 'express'
 import { z } from 'zod'
 import {
@@ -64,7 +71,6 @@ import {
   getRestaurantId,
   loadPromotionForSupplier,
   syncPromotionTargets,
-  syncRestaurantTargets,
   mapPromotionInsertFields,
   supplierDealsGate,
   BOOST_PRICING_WHERE,
@@ -792,20 +798,36 @@ router.post(
       const deal = await loadDealDetailForRestaurant(req.params.id, restaurantId)
       if (!deal) throw new NotFoundError('Deal not found or not available')
 
+      // Messaging from a deal needs a follow (spec §11.4), even when the deal is visible.
+      const followRequiredError = new FollowRequiredError([
+        { id: deal.supplier_id, name: deal.supplier_name ?? null },
+      ])
+      if (!(await canTransact(restaurantId, deal.supplier_id))) throw followRequiredError
+
       // Shared helper backfills missing participant rows so unread triggers work
       const conversation = await getOrCreateConversation(deal.supplier_id, restaurantId, {
         enforceOpenLimit: false,
       })
 
       const initialMessage = `Hello, I am interested in your deal: ${deal.name}`
-      const { rows: messages } = await query(
-        `
-        INSERT INTO message (conversation_id, sender_type, sender_id, content, message_type)
-        VALUES ($1, 'RESTAURANT', $2, $3, 'TEXT')
-        RETURNING *
-        `,
-        [conversation.id, restaurantId, initialMessage]
-      )
+      const messages = await withTransaction(async (client) => {
+        const orgId = await resolveSupplierOrgId(deal.supplier_id, client)
+        await lockRelationshipShared(client, restaurantId, orgId)
+        const access = await canSendMessage(
+          { conversation, orderId: null, actorRole: 'RESTAURANT' },
+          client
+        )
+        if (!access.allowed) throw followRequiredError
+        const { rows } = await client.query(
+          `
+          INSERT INTO message (conversation_id, sender_type, sender_id, content, message_type)
+          VALUES ($1, 'RESTAURANT', $2, $3, 'TEXT')
+          RETURNING *
+          `,
+          [conversation.id, restaurantId, initialMessage]
+        )
+        return rows
+      })
 
       const activePromo = await getActiveDealPromotion({ query }, deal.id)
       await recordDealInteraction({
@@ -842,10 +864,12 @@ router.get(
       const enriched = await enrichPromotionRow(deal)
       const { rows: targets } = await query(
         `
-        SELECT pt.*, pr.name AS product_name, pc.name AS category_name
+        SELECT pt.*, pr.name AS product_name, pc.name AS category_name,
+               pc.name_ar AS category_name_ar, sh.name AS shelf_name, sh.name_ar AS shelf_name_ar
         FROM promotion_targets pt
         LEFT JOIN product pr ON pr.id = pt.product_id
         LEFT JOIN product_category pc ON pc.id = pt.category_id
+        LEFT JOIN supplier_shelf sh ON sh.id = pt.shelf_id
         WHERE pt.promotion_id = $1
         `,
         [deal.id]

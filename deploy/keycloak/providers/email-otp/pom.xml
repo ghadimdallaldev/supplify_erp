@@ -6,8 +6,8 @@
   <artifactId>email-otp</artifactId>
   <version>1.0.0</version>
   <properties>
-    <maven.compiler.release>17</maven.compiler.release>
-    <keycloak.version>24.0.0</keycloak.version>
+    <maven.compiler.release>21</maven.compiler.release>
+    <keycloak.version>26.8.2</keycloak.version>
   </properties>
   <dependencies>
     <dependency>

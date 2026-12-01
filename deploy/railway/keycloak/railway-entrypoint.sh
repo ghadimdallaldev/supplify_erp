@@ -3,7 +3,7 @@
 # Link the Postgres plugin to this service (PGHOST/PGUSER/PGPASSWORD refs) — see keycloak.env.
 set -euo pipefail
 
-RAILWAY_ENTRYPOINT_VERSION=3
+RAILWAY_ENTRYPOINT_VERSION=4
 echo "Keycloak railway-entrypoint.sh v${RAILWAY_ENTRYPOINT_VERSION}" >&2
 
 KEYCLOAK_DB_NAME="${KEYCLOAK_DB_NAME:-keycloak}"
@@ -130,15 +130,17 @@ SQL
   echo "Keycloak JDBC (runtime): jdbc:postgresql://${PG_HOST}:${PG_PORT}/${KEYCLOAK_DB_NAME}"
 }
 
-optimized_build_is_postgres() {
-  # kc.sh build --db=postgres succeeds even when keycloak.conf has no ^db= line (Keycloak 24).
-  /opt/keycloak/bin/kc.sh show-config 2>/dev/null | grep -qE '(^|[[:space:]])db[= ]postgres'
+optimized_build_is_compatible() {
+  local persisted
+  persisted="$(/opt/keycloak/bin/kc.sh show-config 2>/dev/null)" || return 1
+  grep -Eq '^[[:space:]]*kc\.db[[:space:]]*=[[:space:]]*postgres([[:space:]]|$)' <<< "$persisted" &&
+    grep -Eq '^[[:space:]]*kc\.http-management-health-enabled[[:space:]]*=[[:space:]]*false([[:space:]]|$)' <<< "$persisted"
 }
 
 ensure_postgres_optimized_build() {
   local metrics="${KC_METRICS_ENABLED:-false}"
 
-  if optimized_build_is_postgres; then
+  if optimized_build_is_compatible; then
     echo "Keycloak optimized build: postgres (ready)" >&2
     return 0
   fi
@@ -148,10 +150,11 @@ ensure_postgres_optimized_build() {
     /opt/keycloak/bin/kc.sh build \
       --db=postgres \
       --health-enabled=true \
+      --http-management-health-enabled=false \
       --metrics-enabled="$metrics"
 
-  if ! optimized_build_is_postgres; then
-    echo "ERROR: kc.sh build did not produce db=postgres in /opt/keycloak/conf/keycloak.conf" >&2
+  if ! optimized_build_is_compatible; then
+    echo "ERROR: Keycloak did not persist the required database and health build options" >&2
     exit 1
   fi
   echo "Keycloak optimized build: postgres (complete)" >&2
@@ -176,6 +179,12 @@ strip_start_flags() {
 resolve_postgres
 ensure_keycloak_database
 
+# Keep existing Railway bootstrap credentials compatible with the Keycloak 26 image.
+if [ -n "${KEYCLOAK_ADMIN:-}" ] && [ -n "${KEYCLOAK_ADMIN_PASSWORD:-}" ]; then
+  export KC_BOOTSTRAP_ADMIN_USERNAME="${KC_BOOTSTRAP_ADMIN_USERNAME:-$KEYCLOAK_ADMIN}"
+  export KC_BOOTSTRAP_ADMIN_PASSWORD="${KC_BOOTSTRAP_ADMIN_PASSWORD:-$KEYCLOAK_ADMIN_PASSWORD}"
+fi
+
 if [ "${1:-}" = "start-dev" ]; then
   echo "ERROR: start-dev is forbidden on Railway. Use: start --import-realm" >&2
   exit 1
@@ -184,9 +193,11 @@ fi
 if [ "${1:-}" = "start" ]; then
   shift
   strip_start_flags "$@"
+  # Railway's existing health probe targets the application's HTTP port.
+  extra_args+=(--http-management-health-enabled=false)
 
   # Remove dashboard vars that conflict with CLI or are deprecated.
-  unset KC_DB KC_PROXY KC_HEALTH_ENABLED KC_METRICS_ENABLED || true
+  unset KC_DB KC_PROXY KC_HOSTNAME_STRICT_HTTPS KC_HEALTH_ENABLED KC_METRICS_ENABLED || true
 
   use_optimized="${KEYCLOAK_USE_OPTIMIZED:-false}"
   if [ "$use_optimized" = "true" ]; then
