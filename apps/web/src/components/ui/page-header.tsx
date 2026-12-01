@@ -41,7 +41,7 @@ export function PageHeader({
         {breadcrumb && <div className="mb-1.5 text-xs text-[var(--text-muted)]">{breadcrumb}</div>}
         <h1
           className={cn(
-            'text-lg font-semibold text-[var(--text)] sm:text-xl',
+            'break-words text-[1.5rem] font-semibold leading-tight tracking-[-0.025em] text-[var(--text)] sm:text-[1.875rem]',
             isCompact && 'text-lg sm:text-xl'
           )}
         >

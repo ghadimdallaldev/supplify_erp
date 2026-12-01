@@ -13,13 +13,19 @@ import {
   DEFAULT_ADMIN_PREFERENCES,
   type AdminThemePreference,
 } from '../../../lib/adminPreferences'
-import { adminPortalBasePath, resolveAdminPortal } from './adminNavConfig'
+import { adminPortalBasePath, adminTabPath, resolveAdminPortal } from './adminNavConfig'
 import { getAdminPageHeaderKeys } from '../../../lib/adminPageHeaders'
-import type { AdminTabKey } from '../dashboard/adminDashboardShared'
-import { useAdminPortalLinks, useAdminTabLabels } from './useAdminNavLabels'
+import type { AdminCanTabMap, AdminTabKey } from '../dashboard/adminDashboardShared'
+import {
+  useAdminPlatformNav,
+  useAdminPortalLinks,
+  useAdminTabLabels,
+  useAdminTenantPortalNav,
+} from './useAdminNavLabels'
 
 type AdminTopBarProps = {
   selectedTab?: AdminTabKey
+  canAdminTab?: AdminCanTabMap
   onOpenMobileNav?: () => void
 }
 
@@ -43,10 +49,12 @@ function formatRoleCode(code: string): string {
     .join(' ')
 }
 
-export function AdminTopBar({ selectedTab, onOpenMobileNav }: AdminTopBarProps) {
+export function AdminTopBar({ selectedTab, canAdminTab, onOpenMobileNav }: AdminTopBarProps) {
   const { t } = useTranslation('admin')
   const tabLabels = useAdminTabLabels()
   const portalLinks = useAdminPortalLinks()
+  const platformNav = useAdminPlatformNav()
+  const tenantNav = useAdminTenantPortalNav()
   const { user } = useAppSelector((state) => state.auth)
   const dispatch = useAppDispatch()
   const location = useLocation()
@@ -57,6 +65,23 @@ export function AdminTopBar({ selectedTab, onOpenMobileNav }: AdminTopBarProps) 
   const [updatePreferences] = useUpdateAdminPreferencesMutation()
 
   const portal = resolveAdminPortal(location.pathname)
+  const searchSections = [
+    {
+      label: t('nav.workspaces'),
+      items: portalLinks.map(({ href, icon, label }) => ({ href, icon, name: label })),
+    },
+    ...(canAdminTab
+      ? (portal === 'platform' ? platformNav : tenantNav).map(({ label, items }) => ({
+          label,
+          items: items.flatMap(({ tab, label, icon }) => {
+            const href = adminTabPath(portal, tab)
+            return canAdminTab[tab] === false || portalLinks.some((link) => link.href === href)
+              ? []
+              : [{ href, name: label, icon }]
+          }),
+        }))
+      : []),
+  ].filter(({ items }) => items.length > 0)
   const isSettings = location.pathname.startsWith('/app/settings')
   const headerContext = isSettings ? 'settings' : portal
   const headerKeys = getAdminPageHeaderKeys(headerContext)
@@ -164,7 +189,11 @@ export function AdminTopBar({ selectedTab, onOpenMobileNav }: AdminTopBarProps) 
           <kbd className="admin-topbar-kbd">⌘K</kbd>
         </button>
 
-        <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
+        <CommandPalette
+          open={commandOpen}
+          onOpenChange={setCommandOpen}
+          sections={searchSections}
+        />
 
         <button
           type="button"

@@ -6,12 +6,13 @@ import { CreateQuoteRequestPage } from './CreateQuoteRequestPage'
 
 const mockProducts = vi.fn()
 const mockSuppliers = vi.fn()
+const mockCreateQuoteRequest = vi.fn()
 
 vi.mock('../services/api', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../services/api')>()),
   useGetProductsQuery: (...a: unknown[]) => mockProducts(...a),
   useGetSuppliersQuery: (...a: unknown[]) => mockSuppliers(...a),
-  useCreateQuoteRequestMutation: () => [vi.fn(), { isLoading: false }],
+  useCreateQuoteRequestMutation: () => [mockCreateQuoteRequest, { isLoading: false }],
 }))
 
 const lastArgs = (mock: ReturnType<typeof vi.fn>) =>
@@ -62,5 +63,34 @@ describe('CreateQuoteRequestPage pickers', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /load more suppliers/i }))
     await waitFor(() => expect(lastArgs(mockSuppliers)).toMatchObject({ offset: 20 }))
+  })
+
+  it('sends supplier tenant IDs and supports listings with only a supplier ID', async () => {
+    mockProducts.mockReturnValue({
+      data: { products: [{ id: 'p1', name: 'Tomatoes', supplier_id: 'tenant-1' }] },
+    })
+    mockSuppliers.mockReturnValue({
+      data: {
+        suppliers: [
+          { id: 'org-1', tenant_id: 'tenant-1', name: 'Fresh Farms' },
+          { id: 'supplier-2', name: 'Fresh Fish Co' },
+        ],
+      },
+    })
+    mockCreateQuoteRequest.mockReturnValue({
+      unwrap: async () => ({ quoteRequest: { id: 'quote-1' } }),
+    })
+    renderWithProviders(<CreateQuoteRequestPage />)
+
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Tomatoes' }))
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Select all suppliers' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Send quote request' }))
+
+    expect(mockCreateQuoteRequest).toHaveBeenCalledWith(
+      expect.objectContaining({
+        items: [{ productId: 'p1', quantity: 1 }],
+        supplierIds: ['tenant-1', 'supplier-2'],
+      })
+    )
   })
 })

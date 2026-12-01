@@ -1,4 +1,7 @@
 {
+  "tableDensity": {
+    "compact": "Compact"
+  },
   "actions": {
     "save": "Save",
     "cancel": "Cancel",

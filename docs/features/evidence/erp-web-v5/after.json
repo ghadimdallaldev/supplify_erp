@@ -1,0 +1,257 @@
+[
+  {
+    "name": "restaurant-home",
+    "width": 1440,
+    "url": "/app/dashboard",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Restaurant dashboard",
+    "errors": []
+  },
+  {
+    "name": "restaurant-home",
+    "width": 390,
+    "url": "/app/dashboard",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Restaurant dashboard",
+    "errors": []
+  },
+  {
+    "name": "restaurant-suppliers",
+    "width": 1440,
+    "url": "/app/suppliers",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Suppliers",
+    "errors": []
+  },
+  {
+    "name": "supplier sorting and following filter",
+    "passed": true
+  },
+  {
+    "name": "restaurant-cart",
+    "width": 1440,
+    "url": "/app/cart",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Shopping cart",
+    "errors": []
+  },
+  {
+    "name": "cart quantity and reorder multiple at 1440px",
+    "passed": true
+  },
+  {
+    "name": "restaurant-cart",
+    "width": 390,
+    "url": "/app/cart",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Shopping cart",
+    "errors": []
+  },
+  {
+    "name": "cart quantity and reorder multiple at 390px",
+    "passed": true
+  },
+  {
+    "name": "restaurant-catalog",
+    "width": 1440,
+    "url": "/app/products",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Products",
+    "errors": []
+  },
+  {
+    "name": "restaurant-catalog",
+    "width": 768,
+    "url": "/app/products",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Products",
+    "errors": []
+  },
+  {
+    "name": "restaurant-orders",
+    "width": 1440,
+    "url": "/app/orders",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Orders inbox",
+    "errors": []
+  },
+  {
+    "name": "command search, Escape, collapse and persistence",
+    "passed": true
+  },
+  {
+    "name": "compact rows, filter dialog and keyboard tabs",
+    "passed": true
+  },
+  {
+    "name": "notifications load and focus return",
+    "passed": true
+  },
+  {
+    "name": "assistant fixture reply, clipboard confirmation and close",
+    "passed": true
+  },
+  {
+    "name": "restaurant-orders",
+    "width": 1280,
+    "url": "/app/orders",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Orders inbox",
+    "errors": []
+  },
+  {
+    "name": "restaurant-orders",
+    "width": 768,
+    "url": "/app/orders",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Orders inbox",
+    "errors": []
+  },
+  {
+    "name": "restaurant-orders",
+    "width": 390,
+    "url": "/app/orders",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Orders inbox",
+    "errors": []
+  },
+  {
+    "name": "restaurant-inventory",
+    "width": 1440,
+    "url": "/app/restaurant-inventory",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Inventory",
+    "errors": []
+  },
+  {
+    "name": "restaurant-invoices",
+    "width": 1440,
+    "url": "/app/invoices",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Invoice dashboard",
+    "errors": []
+  },
+  {
+    "name": "supplier-home",
+    "width": 1440,
+    "url": "/app/command-center",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Command Center",
+    "errors": []
+  },
+  {
+    "name": "supplier-home",
+    "width": 390,
+    "url": "/app/command-center",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Command Center",
+    "errors": []
+  },
+  {
+    "name": "supplier-products",
+    "width": 1440,
+    "url": "/app/products",
+    "direction": "ltr",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "name": "supplier-products",
+    "width": 1280,
+    "url": "/app/products",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Products",
+    "errors": []
+  },
+  {
+    "name": "supplier-products",
+    "width": 768,
+    "url": "/app/products",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Products",
+    "errors": []
+  },
+  {
+    "name": "supplier-products",
+    "width": 390,
+    "url": "/app/products",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Products",
+    "errors": []
+  },
+  {
+    "name": "supplier-orders",
+    "width": 1440,
+    "url": "/app/orders",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Orders Inbox",
+    "errors": []
+  },
+  {
+    "name": "admin",
+    "width": 1440,
+    "url": "/app/admin",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Overview",
+    "errors": []
+  },
+  {
+    "name": "admin portal command search",
+    "passed": true
+  },
+  {
+    "name": "admin",
+    "width": 390,
+    "url": "/app/admin",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Overview",
+    "errors": []
+  },
+  {
+    "name": "staff",
+    "width": 1440,
+    "url": "/app/orders",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Orders",
+    "errors": []
+  },
+  {
+    "name": "restricted staff command destinations",
+    "passed": true
+  },
+  {
+    "name": "arabic",
+    "width": 390,
+    "url": "/app/orders",
+    "direction": "rtl",
+    "overflow": 0,
+    "heading": "صندوق الطلبات",
+    "errors": []
+  },
+  {
+    "name": "Arabic mobile drawer, keyboard focus trap and return",
+    "passed": true
+  }
+]

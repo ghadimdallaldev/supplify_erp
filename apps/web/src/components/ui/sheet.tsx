@@ -2,6 +2,7 @@ import * as React from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import { cn } from '../../lib/utils'
 
@@ -33,16 +34,14 @@ const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = DialogPrimitive.Overlay.displayName
 
 const sheetVariants = cva(
-  'fixed z-50 gap-4 border border-[var(--app-border)] bg-[var(--surface)] p-4 text-[var(--text)] shadow-xl transition-[transform,opacity] ease-[var(--ease-drawer)] data-[state=open]:duration-[var(--duration-drawer)] data-[state=closed]:duration-150 motion-reduce:transition-none motion-reduce:data-[state=closed]:opacity-0 motion-reduce:data-[state=open]:opacity-100',
+  'workspace-sheet fixed z-50 gap-4 border border-[var(--app-border)] bg-[var(--surface)] p-4 text-[var(--text)] shadow-xl',
   {
     variants: {
       side: {
-        top: 'inset-x-0 top-0 border-b data-[state=closed]:-translate-y-full data-[state=open]:translate-y-0',
-        bottom:
-          'inset-x-0 bottom-0 border-t data-[state=closed]:translate-y-full data-[state=open]:translate-y-0',
-        left: 'inset-y-0 start-0 h-full border-e data-[state=closed]:-translate-x-full data-[state=closed]:rtl:translate-x-full data-[state=open]:translate-x-0',
-        right:
-          'inset-y-0 end-0 h-full border-s data-[state=closed]:translate-x-full data-[state=closed]:rtl:-translate-x-full data-[state=open]:translate-x-0',
+        top: 'inset-x-0 top-0 border-b',
+        bottom: 'inset-x-0 bottom-0 border-t',
+        left: 'inset-y-0 start-0 h-full border-e',
+        right: 'inset-y-0 end-0 h-full border-s',
       },
       width: {
         default: 'w-[min(100vw,var(--drawer-default))]',
@@ -63,22 +62,26 @@ interface SheetContentProps
 const SheetContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   SheetContentProps
->(({ side = 'right', width, className, children, ...props }, ref) => (
-  <SheetPortal>
-    <SheetOverlay />
-    <DialogPrimitive.Content
-      ref={ref}
-      className={cn(sheetVariants({ side, width }), className)}
-      {...props}
-    >
-      {children}
-      <DialogPrimitive.Close className="absolute end-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-mid)]/40 focus:ring-offset-2 focus:ring-offset-[var(--surface)] erp-pressable">
-        <X className="h-4 w-4" />
-        <span className="sr-only">Close</span>
-      </DialogPrimitive.Close>
-    </DialogPrimitive.Content>
-  </SheetPortal>
-))
+>(({ side = 'right', width, className, children, ...props }, ref) => {
+  const { t } = useTranslation('common')
+  return (
+    <SheetPortal>
+      <SheetOverlay />
+      <DialogPrimitive.Content
+        ref={ref}
+        data-sheet-side={side}
+        className={cn(sheetVariants({ side, width }), className)}
+        {...props}
+      >
+        {children}
+        <DialogPrimitive.Close className="erp-pressable absolute end-3 top-3 flex size-9 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--app-bg-subtle)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-action)]">
+          <X className="h-4 w-4" />
+          <span className="sr-only">{t('actions.close')}</span>
+        </DialogPrimitive.Close>
+      </DialogPrimitive.Content>
+    </SheetPortal>
+  )
+})
 SheetContent.displayName = DialogPrimitive.Content.displayName
 
 const SheetHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (

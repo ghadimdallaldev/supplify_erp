@@ -47,7 +47,12 @@ export function useNotificationBadge(options: UseNotificationBadgeOptions = {}) 
     refetchOnReconnect: true,
   })
 
-  const { data: notificationsData } = useGetNotificationsQuery(
+  const {
+    data: notificationsData,
+    isLoading: listLoading,
+    isError: listError,
+    refetch: refetchList,
+  } = useGetNotificationsQuery(
     { limit: 25, offset: 0 },
     {
       skip: !user || !includeList,
@@ -64,5 +69,5 @@ export function useNotificationBadge(options: UseNotificationBadgeOptions = {}) 
       ? notifications.filter((n: { is_read?: boolean }) => !n.is_read).length
       : (unreadData?.unreadCount ?? 0)
 
-  return { notifications, unreadCount }
+  return { notifications, unreadCount, listLoading, listError, refetchList }
 }

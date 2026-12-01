@@ -1,0 +1,30 @@
+[
+  {
+    "name": "restaurant-quote-create",
+    "width": 1440,
+    "url": "/app/quote-requests/new",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Request best price",
+    "errors": []
+  },
+  {
+    "name": "quote selection, quantity payload and detail navigation",
+    "width": 1440,
+    "passed": true
+  },
+  {
+    "name": "restaurant-quote-create",
+    "width": 390,
+    "url": "/app/quote-requests/new",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Request best price",
+    "errors": []
+  },
+  {
+    "name": "quote selection, quantity payload and detail navigation",
+    "width": 390,
+    "passed": true
+  }
+]

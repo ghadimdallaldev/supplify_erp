@@ -25,7 +25,7 @@ vi.mock('../services/api', async (importOriginal) => {
     ...actual,
     useLogoutMutation: () => [vi.fn()],
     useGetNotificationsQuery: () => ({ data: { notifications: [] } }),
-    useMarkAllNotificationsReadMutation: () => [vi.fn()],
+    useMarkAllNotificationsReadMutation: () => [vi.fn(), { isLoading: false }],
     useGetEntitlementsQuery: () => ({
       data: {
         entitlements: {

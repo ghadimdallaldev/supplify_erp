@@ -1,29 +1,27 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAppSelector, useAppDispatch } from '../hooks/redux'
 import {
   useLogoutMutation,
-  useMarkAllNotificationsReadMutation,
   useGetEntitlementsQuery,
   useRecordConversionEventMutation,
   api,
 } from '../services/api'
 import { openBrowseUpgrade } from '../lib/openBrowseUpgrade'
 import { Button } from './ui/button'
-import { Bell, X, TrendingUp, Settings, Menu, Search, LogOut } from 'lucide-react'
+import { ChevronRight, TrendingUp, Settings, Menu, Search, LogOut } from 'lucide-react'
 import { toast } from 'sonner'
 import { BranchSwitcher } from './BranchSwitcher'
 import { useNavigate, useLocation, Link } from 'react-router-dom'
-import { useNotificationBadge } from '../hooks/useNotificationBadge'
 import { useImpersonation } from '../hooks/useImpersonation'
 import { usePermissions } from '../hooks/usePermissions'
 import { CommandPalette } from './search/CommandPalette'
 import { resolveHeaderContextAction } from './headerContextAction'
-import { cn } from '../lib/utils'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover'
 import { Plus } from 'lucide-react'
-import { resolveNotificationUrl } from '../lib/notificationAlerts'
+import { HeaderNotifications } from './HeaderNotifications'
+import { useWorkspaceNavigation } from './sidebar/useWorkspaceNavigation'
 
 const PAGE_NAMES: Record<string, string> = {
   '/app/dashboard': 'dashboard',
@@ -66,7 +64,10 @@ const PAGE_NAMES: Record<string, string> = {
   '/app/customer-growth': 'customerGrowth',
 }
 
-export function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => void } = {}) {
+export function Header({
+  onOpenMobileNav,
+  mobileNavOpen,
+}: { onOpenMobileNav?: (trigger: HTMLButtonElement) => void; mobileNavOpen?: boolean } = {}) {
   const { t } = useTranslation(['navigation', 'common'])
   const { user } = useAppSelector((state) => state.auth)
   const {
@@ -82,39 +83,7 @@ export function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => void } = {
   const [logout] = useLogoutMutation()
   const [commandOpen, setCommandOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
-  const [notificationsMounted, setNotificationsMounted] = useState(false)
-  const [notificationsVisible, setNotificationsVisible] = useState(false)
   const navigate = useNavigate()
-
-  const openCommandPalette = useCallback(() => setCommandOpen(true), [])
-
-  const openNotifications = useCallback(() => {
-    setNotificationsMounted(true)
-    requestAnimationFrame(() => setNotificationsVisible(true))
-  }, [])
-
-  const closeNotifications = useCallback(() => {
-    setNotificationsVisible(false)
-    window.setTimeout(() => setNotificationsMounted(false), 150)
-  }, [])
-
-  const toggleNotifications = useCallback(() => {
-    if (notificationsMounted && notificationsVisible) {
-      closeNotifications()
-    } else {
-      openNotifications()
-    }
-  }, [notificationsMounted, notificationsVisible, closeNotifications, openNotifications])
-
-  useEffect(() => {
-    if (!notificationsVisible) return
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') closeNotifications()
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [notificationsVisible, closeNotifications])
-  const [markAllAsRead] = useMarkAllNotificationsReadMutation()
   const [recordConversionEvent] = useRecordConversionEventMutation()
   const { data: entitlementsData } = useGetEntitlementsQuery(undefined, {
     skip: !shouldLoadTenantEntitlements,
@@ -122,6 +91,7 @@ export function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => void } = {
   const blockedCountLast7d = useAppSelector((state) => state.monetization.blockedCountLast7d)
 
   const e = entitlementsData?.entitlements
+  const sections = useWorkspaceNavigation(e)
   const limits = e?.limits ?? {}
   const usage = e?.usage ?? {}
   const usagePressure = Object.entries(limits)
@@ -158,10 +128,6 @@ export function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => void } = {
       upgradeUrl: settingsPlanTab,
     })
   }
-
-  const { notifications, unreadCount } = useNotificationBadge({
-    includeList: notificationsMounted,
-  })
 
   const handleLogout = async () => {
     try {
@@ -210,33 +176,40 @@ export function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => void } = {
   return (
     <header
       data-testid="header"
-      className="flex h-12 min-h-12 shrink-0 items-center gap-2 border-b border-[var(--app-border)] bg-[var(--surface)] px-3 pt-[env(safe-area-inset-top)] sm:gap-3 sm:px-4 xl:px-6"
-      style={{ fontFamily: "'Inter', system-ui, sans-serif" }}
+      className="workspace-topbar flex min-h-14 shrink-0 items-center gap-2 border-b border-[var(--app-border)] px-3 pt-[env(safe-area-inset-top)] sm:gap-3 sm:px-4 xl:px-6"
     >
       {onOpenMobileNav && !isAdminPortalRoute && (
         <button
           type="button"
           className="flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--app-bg-subtle)] hover:text-[var(--text)] lg:hidden"
           aria-label={t('openMenu')}
-          onClick={onOpenMobileNav}
+          aria-controls="workspace-sidebar"
+          aria-expanded={mobileNavOpen}
+          onClick={(event) => onOpenMobileNav(event.currentTarget)}
         >
           <Menu size={18} />
         </button>
       )}
 
       <div className="flex min-w-0 flex-1 items-center gap-3">
-        <div className="min-w-0">
-          <p
-            className="hidden truncate text-xs font-medium text-[var(--text-muted)] md:block"
-            aria-current="page"
-          >
+        <div className="flex min-w-0 items-center gap-2 text-sm">
+          {user?.workspace?.tenantName && (
+            <>
+              <span className="hidden max-w-36 truncate font-medium text-[var(--text-muted)] xl:inline">
+                {user.workspace.tenantName}
+              </span>
+              <ChevronRight
+                size={13}
+                className="hidden shrink-0 text-[var(--text-muted)] xl:block rtl:rotate-180"
+                aria-hidden
+              />
+            </>
+          )}
+          <span className="truncate font-semibold text-[var(--text)]" aria-current="page">
             {pageName}
-          </p>
-          <h1 className="truncate text-[15px] font-semibold text-[var(--text)] sm:text-base md:hidden">
-            {pageName}
-          </h1>
+          </span>
         </div>
-        {contextAction && contextActionLabel && (
+        {location.pathname !== '/app/orders' && contextAction && contextActionLabel && (
           <Button
             asChild
             size="sm"
@@ -295,169 +268,35 @@ export function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => void } = {
           type="button"
           className="flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--app-bg-subtle)] hover:text-[var(--text)] md:hidden"
           aria-label={t('header.openCommandPalette')}
-          onClick={openCommandPalette}
+          aria-haspopup="dialog"
+          onClick={() => setCommandOpen(true)}
         >
           <Search size={16} />
         </button>
         <button
           type="button"
-          className="hidden h-8 min-w-[130px] cursor-pointer items-center gap-1.5 rounded-md border border-[var(--app-border)] bg-[var(--surface)] px-2.5 text-start transition-colors hover:border-[var(--app-border-mid)] hover:bg-[var(--app-bg-subtle)] md:flex lg:min-w-[160px] xl:min-w-[200px]"
+          className="workspace-command-trigger hidden h-9 min-w-[8rem] items-center gap-2 rounded-lg border px-2.5 text-start md:flex xl:min-w-[12rem]"
           aria-label={t('header.openCommandPalette')}
-          onClick={openCommandPalette}
+          aria-haspopup="dialog"
+          onClick={() => setCommandOpen(true)}
         >
-          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden>
-            <circle cx="5.5" cy="5.5" r="4" stroke="var(--text-muted)" strokeWidth="1.3" />
-            <path
-              d="M9 9l2.5 2.5"
-              stroke="var(--text-muted)"
-              strokeWidth="1.3"
-              strokeLinecap="round"
-            />
-          </svg>
+          <Search size={15} className="shrink-0 text-[var(--text-muted)]" aria-hidden />
           <span className="flex-1 text-xs text-[var(--text-muted)]">
-            {isAdminPortalRoute ? t('header.searchAdmin') : t('header.searchProducts')}
+            {t('command.searchPages')}
           </span>
-          <kbd className="hidden rounded border border-[var(--app-border)]/40 bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-muted)]/80 lg:inline">
-            ⌘K
+          <kbd className="workspace-keycap hidden lg:inline">
+            {/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}
           </kbd>
         </button>
 
-        <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
+        <CommandPalette
+          open={commandOpen}
+          onOpenChange={setCommandOpen}
+          sections={sections}
+          shortcutDisabled={mobileNavOpen}
+        />
 
-        {/* Notification bell */}
-        <div className="relative">
-          <button
-            type="button"
-            className="erp-pressable relative flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--app-bg-subtle)] hover:text-[var(--text)]"
-            aria-label={
-              unreadCount > 0
-                ? t('header.notificationsUnread', { count: unreadCount })
-                : t('notifications')
-            }
-            aria-expanded={notificationsVisible}
-            onClick={toggleNotifications}
-          >
-            <Bell size={16} />
-            {unreadCount > 0 && (
-              <span className="absolute end-1.5 top-1.5 h-1.5 w-1.5 rounded-full border border-[var(--surface)] bg-[var(--red)]" />
-            )}
-          </button>
-
-          {notificationsMounted && (
-            <div
-              data-testid="notifications-dropdown"
-              className={cn(
-                'fixed inset-x-3 top-[calc(3rem+env(safe-area-inset-top))] z-50 max-h-[min(70vh,24rem)] overflow-y-auto rounded-md border border-[var(--app-border)] bg-[var(--surface)] shadow-[0_8px_24px_rgba(15,23,42,0.10)] transition-opacity duration-150 ease-out motion-reduce:transition-none sm:absolute sm:inset-x-auto sm:end-0 sm:top-10 sm:w-[min(100vw-1.5rem,20rem)]',
-                notificationsVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
-              )}
-            >
-              <div className="flex items-center justify-between border-b border-[var(--app-border)] px-4 py-3">
-                <span className="text-[13px] font-semibold text-[var(--text)]">
-                  {t('notifications')}
-                </span>
-                <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  {unreadCount > 0 && (
-                    <button
-                      style={{
-                        fontSize: 11,
-                        color: 'var(--brand)',
-                        background: 'none',
-                        border: 'none',
-                        cursor: 'pointer',
-                        fontFamily: 'inherit',
-                      }}
-                      onClick={async () => {
-                        try {
-                          await markAllAsRead().unwrap()
-                        } catch (error) {
-                          console.error('Failed to mark all as read:', error)
-                        }
-                      }}
-                    >
-                      {t('header.markAllRead')}
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    aria-label={t('header.closeNotifications')}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      color: 'var(--text-muted)',
-                    }}
-                    onClick={closeNotifications}
-                  >
-                    <X size={14} />
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                {notifications.length === 0 ? (
-                  <div className="px-4 py-6 text-center">
-                    <p className="text-sm font-medium text-[var(--text)]">
-                      {t('header.allCaughtUp')}
-                    </p>
-                    <p className="mt-1 text-xs text-[var(--text-muted)]">
-                      {t('header.notificationsEmptyHint')}
-                    </p>
-                  </div>
-                ) : (
-                  notifications.map((notification: any) => (
-                    <div
-                      key={notification.id}
-                      style={{
-                        padding: '12px 16px',
-                        borderBottom: '1px solid var(--app-border)',
-                        cursor: 'pointer',
-                        background: !notification.is_read ? 'var(--brand-ultra)' : 'transparent',
-                      }}
-                      onClick={() => {
-                        if (notification.reference_type === 'DEAL' && notification.reference_id) {
-                          navigate(`/app/deals?highlight=${notification.reference_id}`)
-                          closeNotifications()
-                          return
-                        }
-                        navigate(
-                          resolveNotificationUrl(notification, {
-                            tenantType: isEffectiveSupplier ? 'SUPPLIER' : 'RESTAURANT',
-                          })
-                        )
-                        closeNotifications()
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'flex-start',
-                        }}
-                      >
-                        <div style={{ flex: 1 }}>
-                          <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text)' }}>
-                            {notification.title}
-                          </div>
-                          <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2 }}>
-                            {notification.message}
-                          </div>
-                          <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 3 }}>
-                            {new Date(notification.created_at).toLocaleString()}
-                          </div>
-                        </div>
-                        {!notification.is_read && (
-                          <div className="ms-2 mt-0.5 h-[7px] w-[7px] shrink-0 rounded-full bg-[var(--brand)]" />
-                        )}
-                      </div>
-                    </div>
-                  ))
-                )}
-              </div>
-            </div>
-          )}
-        </div>
+        <HeaderNotifications isSupplier={isEffectiveSupplier} />
 
         <Popover open={userMenuOpen} onOpenChange={setUserMenuOpen}>
           <PopoverTrigger asChild>

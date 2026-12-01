@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '../ui/button'
 import { ChevronDown, Loader2 } from 'lucide-react'
 import { EmptyState } from '../ui/empty-state'
+import { ErrorState } from '../ui/error-state'
 import { Skeleton } from '../ui/skeleton'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../ui/tooltip'
 import { StatusBadge, formatStatusLabel, getStatusTone, type StatusTone } from '../ui/status-badge'
@@ -96,8 +97,11 @@ export function AdminLoadingState({ label }: { label?: string }) {
   const { t } = useTranslation('admin')
   const resolvedLabel = label ?? t('common.loading')
   return (
-    <div className="flex items-center justify-center gap-2 py-10 text-sm text-[var(--text-muted)]">
-      <Loader2 className="h-5 w-5 animate-spin" />
+    <div
+      className="flex items-center justify-center gap-2 py-8 text-sm text-[var(--text-muted)]"
+      role="status"
+    >
+      <Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden />
       {resolvedLabel}
     </div>
   )
@@ -136,17 +140,18 @@ export function AdminErrorState({
   const { t } = useTranslation('admin')
   const resolvedTitle = title ?? t('common.errorDefault')
   return (
-    <div
-      className="rounded-lg border border-[var(--red)]/30 bg-[var(--red-pale)] p-4 text-sm"
-      data-testid="admin-error-state"
-    >
-      <p className="font-semibold text-[var(--red)]">{resolvedTitle}</p>
-      {message && <p className="mt-1 text-[var(--text)]">{message}</p>}
-      {onRetry && (
-        <Button variant="outline" size="sm" className="mt-3" onClick={onRetry}>
-          {t('common.retry')}
-        </Button>
-      )}
+    <div data-testid="admin-error-state">
+      <ErrorState
+        title={resolvedTitle}
+        description={message}
+        action={
+          onRetry ? (
+            <Button variant="outline" size="sm" onClick={onRetry}>
+              {t('common.retry')}
+            </Button>
+          ) : undefined
+        }
+      />
     </div>
   )
 }

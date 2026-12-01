@@ -61,7 +61,7 @@ describe('restaurant host sidebar', () => {
       </MemoryRouter>
     )
     expect(screen.getByTestId('nav-reservations')).toBeInTheDocument()
-    expect(screen.getByText('OVERVIEW')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Overview' })).toBeInTheDocument()
     expect(screen.queryByTestId('nav-staff')).not.toBeInTheDocument()
     expect(screen.queryByTestId('nav-invoices')).not.toBeInTheDocument()
     expect(screen.queryByTestId('nav-orders')).not.toBeInTheDocument()

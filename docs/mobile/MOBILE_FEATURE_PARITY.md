@@ -1,5 +1,13 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-12-02 — ERP Web V5 workflow screens
+
+Order details, quote requests, reservations, staff tabs, supplier settings, customer lists, disputes, the run sheet and driver controls received web layout and keyboard updates. The web quote picker submits the existing supplier tenant ID required by the API. The driver location permission, payloads and actions use the existing workflow. The affected screens qualify for the web-only exception for both Android and iOS. See the [web QA report](../features/ERP_WEB_V5_QA_2026-12-01.md#december-2-screen-pass).
+
+## 2026-12-01 — ERP Web V5 interactions
+
+Android and iOS serve as visual references for the desktop navigation, dashboard, purchasing and table work. This is a web presentation change. It uses the existing API, session, permissions, entitlements and notification payloads, so both native clients are covered by the web-only exception. See the [ERP Web V5 route and workflow tracker](../features/ERP_WEB_V5_COVERAGE_2026-12-01.md).
+
 ## 2026-12-01 — V5 authentication and onboarding
 
 Android and iOS both use the V5 welcome, role setup, and Restaurant, Supplier and Driver guides. Both clients defer new Driver location and notification prompts until the user asks to enable them. The shared Keycloak theme retains existing client IDs, PKCE, callback URIs and form actions. The guides link to existing API-backed screens and store tutorial progress locally per workspace. See the [implementation and verification matrix](../features/AUTH_ONBOARDING_V5.md).

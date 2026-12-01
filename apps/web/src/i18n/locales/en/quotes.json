@@ -61,6 +61,8 @@
     "selectAllSuppliers": "Select all suppliers",
     "visibleCount": "{{count}} shown",
     "selectedCount": "{{count}} selected",
+    "selectedProducts": "Selected products",
+    "selectedSuppliers": "Selected suppliers",
     "searchSuppliersPlaceholder": "Search suppliers…",
     "loadMoreSuppliers": "Load more suppliers",
     "loadMoreProducts": "Load more products"

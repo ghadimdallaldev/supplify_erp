@@ -1,0 +1,432 @@
+[
+  {
+    "name": "restaurant-order-detail",
+    "width": 1440,
+    "url": "/app/orders/order-1",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Order #ORDER-1",
+    "errors": []
+  },
+  {
+    "name": "restaurant-order-detail keyboard tab selection",
+    "width": 1440,
+    "passed": true
+  },
+  {
+    "name": "restaurant-order-detail",
+    "width": 390,
+    "url": "/app/orders/order-1",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Order #ORDER-1",
+    "errors": []
+  },
+  {
+    "name": "restaurant-order-detail keyboard tab selection",
+    "width": 390,
+    "passed": true
+  },
+  {
+    "name": "supplier-order-detail",
+    "width": 1440,
+    "url": "/app/orders/order-1",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Order #ORDER-1",
+    "errors": []
+  },
+  {
+    "name": "supplier-order-detail keyboard tab selection",
+    "width": 1440,
+    "passed": true
+  },
+  {
+    "name": "supplier-order-detail",
+    "width": 390,
+    "url": "/app/orders/order-1",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Order #ORDER-1",
+    "errors": []
+  },
+  {
+    "name": "supplier-order-detail keyboard tab selection",
+    "width": 390,
+    "passed": true
+  },
+  {
+    "name": "restaurant-quote-requests",
+    "width": 1440,
+    "url": "/app/quote-requests",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Quote requests",
+    "errors": []
+  },
+  {
+    "name": "quote requests keep their offer comparison links",
+    "width": 1440,
+    "passed": true
+  },
+  {
+    "name": "restaurant-quote-requests",
+    "width": 390,
+    "url": "/app/quote-requests",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Quote requests",
+    "errors": []
+  },
+  {
+    "name": "quote requests keep their offer comparison links",
+    "width": 390,
+    "passed": true
+  },
+  {
+    "name": "restaurant-staff",
+    "width": 1440,
+    "url": "/app/staff",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Staff",
+    "errors": []
+  },
+  {
+    "name": "staff dashboard moves focus to the selected schedule tab",
+    "width": 1440,
+    "passed": true
+  },
+  {
+    "name": "restaurant-staff",
+    "width": 390,
+    "url": "/app/staff",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Staff",
+    "errors": []
+  },
+  {
+    "name": "staff dashboard moves focus to the selected schedule tab",
+    "width": 390,
+    "passed": true
+  },
+  {
+    "name": "restaurant-settings",
+    "width": 1440,
+    "url": "/app/settings",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Settings",
+    "errors": []
+  },
+  {
+    "name": "restaurant-settings",
+    "width": 390,
+    "url": "/app/settings",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Settings",
+    "errors": []
+  },
+  {
+    "name": "supplier-settings",
+    "width": 1440,
+    "url": "/app/settings",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Supplier Settings",
+    "errors": []
+  },
+  {
+    "name": "supplier-settings",
+    "width": 390,
+    "url": "/app/settings",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Supplier Settings",
+    "errors": []
+  },
+  {
+    "name": "restaurant-receiving",
+    "width": 1440,
+    "url": "/app/receiving",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Receiving desk",
+    "errors": []
+  },
+  {
+    "name": "restaurant-receiving",
+    "width": 390,
+    "url": "/app/receiving",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Receiving desk",
+    "errors": []
+  },
+  {
+    "name": "restaurant-reservations",
+    "width": 1440,
+    "url": "/app/reservations",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Reservations",
+    "errors": []
+  },
+  {
+    "name": "restaurant-reservations form labels, tab order, visible submit and focus return",
+    "width": 1440,
+    "passed": true
+  },
+  {
+    "name": "restaurant-reservations",
+    "width": 390,
+    "url": "/app/reservations",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Reservations",
+    "errors": []
+  },
+  {
+    "name": "restaurant-reservations form labels, tab order, visible submit and focus return",
+    "width": 390,
+    "passed": true
+  },
+  {
+    "name": "restaurant-reports",
+    "width": 1440,
+    "url": "/app/reports",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Purchasing reports",
+    "errors": []
+  },
+  {
+    "name": "restaurant-reports",
+    "width": 390,
+    "url": "/app/reports",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Purchasing reports",
+    "errors": []
+  },
+  {
+    "name": "restaurant-quick-lists",
+    "width": 1440,
+    "url": "/app/quick-lists",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Ordering Lists",
+    "errors": []
+  },
+  {
+    "name": "restaurant-quick-lists",
+    "width": 390,
+    "url": "/app/quick-lists",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Ordering Lists",
+    "errors": []
+  },
+  {
+    "name": "restaurant-recipes",
+    "width": 1440,
+    "url": "/app/recipes",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Recipes",
+    "errors": []
+  },
+  {
+    "name": "restaurant-recipes",
+    "width": 390,
+    "url": "/app/recipes",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Recipes",
+    "errors": []
+  },
+  {
+    "name": "restaurant-deals",
+    "width": 1440,
+    "url": "/app/deals",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Available deals",
+    "errors": []
+  },
+  {
+    "name": "restaurant-deals",
+    "width": 390,
+    "url": "/app/deals",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Available deals",
+    "errors": []
+  },
+  {
+    "name": "restaurant-disputes",
+    "width": 1440,
+    "url": "/app/disputes",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Disputes",
+    "errors": []
+  },
+  {
+    "name": "restaurant-disputes",
+    "width": 390,
+    "url": "/app/disputes",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Disputes",
+    "errors": []
+  },
+  {
+    "name": "supplier-fulfillment",
+    "width": 1440,
+    "url": "/app/fulfillment",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Fulfillment & logistics",
+    "errors": []
+  },
+  {
+    "name": "supplier-fulfillment",
+    "width": 390,
+    "url": "/app/fulfillment",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Fulfillment & logistics",
+    "errors": []
+  },
+  {
+    "name": "supplier-inventory",
+    "width": 1440,
+    "url": "/app/inventory",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Inventory",
+    "errors": []
+  },
+  {
+    "name": "supplier-inventory",
+    "width": 390,
+    "url": "/app/inventory",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Inventory",
+    "errors": []
+  },
+  {
+    "name": "supplier-customers",
+    "width": 1440,
+    "url": "/app/restaurants",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "My Restaurants",
+    "errors": []
+  },
+  {
+    "name": "supplier-customers",
+    "width": 390,
+    "url": "/app/restaurants",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "My Restaurants",
+    "errors": []
+  },
+  {
+    "name": "supplier-run-sheet",
+    "width": 1440,
+    "url": "/app/run-sheet",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Run sheet",
+    "errors": []
+  },
+  {
+    "name": "run sheet routes directly to picking",
+    "width": 1440,
+    "passed": true
+  },
+  {
+    "name": "supplier-run-sheet",
+    "width": 390,
+    "url": "/app/run-sheet",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Run sheet",
+    "errors": []
+  },
+  {
+    "name": "run sheet routes directly to picking",
+    "width": 390,
+    "passed": true
+  },
+  {
+    "name": "supplier-promotions",
+    "width": 1440,
+    "url": "/app/promotions",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Deals",
+    "errors": []
+  },
+  {
+    "name": "supplier-promotions",
+    "width": 390,
+    "url": "/app/promotions",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Deals",
+    "errors": []
+  },
+  {
+    "name": "arabic-reservations",
+    "width": 1440,
+    "url": "/app/reservations",
+    "direction": "rtl",
+    "overflow": 0,
+    "heading": "Reservations",
+    "errors": []
+  },
+  {
+    "name": "arabic-reservations form labels, tab order, visible submit and focus return",
+    "width": 1440,
+    "passed": true
+  },
+  {
+    "name": "arabic-reservations",
+    "width": 390,
+    "url": "/app/reservations",
+    "direction": "rtl",
+    "overflow": 0,
+    "heading": "Reservations",
+    "errors": []
+  },
+  {
+    "name": "arabic-reservations form labels, tab order, visible submit and focus return",
+    "width": 390,
+    "passed": true
+  },
+  {
+    "name": "arabic-staff",
+    "width": 1440,
+    "url": "/app/staff",
+    "direction": "rtl",
+    "overflow": 0,
+    "heading": "الموظفون",
+    "errors": []
+  },
+  {
+    "name": "arabic-staff",
+    "width": 390,
+    "url": "/app/staff",
+    "direction": "rtl",
+    "overflow": 0,
+    "heading": "الموظفون",
+    "errors": []
+  }
+]

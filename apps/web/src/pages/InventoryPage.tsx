@@ -250,6 +250,7 @@ export function InventoryPage() {
                 <DataTableShell
                   data-testid="inventory-table-shell"
                   stickyHeader
+                  densityControl
                   actions={
                     <span className="text-xs text-[var(--text-muted)]">
                       {t('supplierPage.table.productCount', { count: inventory.length })}

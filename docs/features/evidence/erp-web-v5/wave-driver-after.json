@@ -1,0 +1,25 @@
+[
+  {
+    "name": "supplier-driver",
+    "width": 1440,
+    "url": "/app/driver-deliveries",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Today's deliveries",
+    "errors": []
+  },
+  {
+    "name": "supplier-driver",
+    "width": 390,
+    "url": "/app/driver-deliveries",
+    "direction": "ltr",
+    "overflow": 0,
+    "heading": "Today's deliveries",
+    "errors": []
+  },
+  {
+    "name": "driver next-stop actions stay clear of the Assistant",
+    "width": 390,
+    "passed": true
+  }
+]

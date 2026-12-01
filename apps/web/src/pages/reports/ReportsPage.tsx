@@ -357,7 +357,10 @@ export function ReportsPage() {
         />
 
         <Tabs value={activeReport} onValueChange={setActiveReport} className="space-y-4">
-          <TabsList className="tabs-scroll h-auto w-full justify-start gap-1 rounded-lg p-1 sm:w-auto">
+          <TabsList
+            slidingIndicator
+            className="tabs-scroll h-auto w-full justify-start gap-1 rounded-lg p-1 sm:w-auto"
+          >
             {defs.map((def) => {
               const Icon = isRestaurant
                 ? (RESTAURANT_REPORT_ICONS[def.key] ?? BarChart3)
