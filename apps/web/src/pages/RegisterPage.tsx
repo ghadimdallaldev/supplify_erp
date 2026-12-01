@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
-import { PageHeader } from '../components/ui/page-header'
+import { EntryLayout } from '../components/auth/EntryLayout'
 import { redirectToAuth } from '../lib/authRedirect'
 import { storeReferralToken } from '../lib/referralToken'
 import { ensureNamespace } from '../i18n'
@@ -25,14 +25,9 @@ export function RegisterPage() {
   }, [searchParams])
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="flex flex-col items-center gap-3 text-muted-foreground">
-        <Loader2 className="h-8 w-8 animate-spin" />
-        <PageHeader
-          title={t('register.redirecting')}
-          className="text-center text-muted-foreground sm:flex-col sm:items-center [&_h1]:text-sm [&_h1]:font-normal"
-        />
-      </div>
-    </div>
+    <EntryLayout>
+      <h1 className="entry-title">{t('register.redirecting')}</h1>
+      <Loader2 aria-hidden className="mt-4 h-6 w-6 animate-spin motion-reduce:animate-none" />
+    </EntryLayout>
   )
 }
