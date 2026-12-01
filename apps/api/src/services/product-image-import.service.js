@@ -4,6 +4,7 @@ import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 import yauzl from 'yauzl'
 import { query, withTransaction, withSavepoint } from '../lib/db.js'
+import { bumpCatalogVersionSafe } from '../lib/relationship-cache.js'
 import { config } from '../config/env.js'
 import { logger } from '../lib/logger.js'
 import { ValidationError, NotFoundError, ConflictError } from '../middlewares/errorHandler.js'
@@ -716,7 +717,8 @@ async function uploadOptimizedProductImages({ supplierId, productId, fileName, b
   }
 }
 
-export async function importImageFromUrl({ url, supplierId, productId }) {
+/** @param {{ url: string, supplierId: string, productId: string, bumpVersion?: boolean }} args */
+export async function importImageFromUrl({ url, supplierId, productId, bumpVersion = true }) {
   assertSafeImageUrl(url)
 
   try {
@@ -775,6 +777,8 @@ export async function importImageFromUrl({ url, supplierId, productId }) {
       `,
       [uploaded.imageUrl, uploaded.imageThumbUrl, productId, supplierId]
     )
+    // Catalog readers cache images under the catalog version.
+    if (bumpVersion) await bumpCatalogVersionSafe()
 
     return uploaded
   } catch (err) {
@@ -1012,6 +1016,8 @@ export async function processImageImportJob(jobId) {
         })
       })
     }
+
+    if (matched > 0) await bumpCatalogVersionSafe()
 
     await updateJobProgress(jobId, {
       status: 'completed',

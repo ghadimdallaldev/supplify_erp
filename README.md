@@ -1,11 +1,7 @@
 # Supplify (Production branch)
 
-Deploy-only branch — **do not develop here**. On `dev`: `node scripts/promote-release.mjs --tier preprod`, then after UAT `--tier prod` (prod merges **preprod**, not dev).
-
-```bash
-node scripts/promote-release.mjs --tier prod
-```
+Deploy-only branch. From `dev`, prepare a local release candidate and open a pull request. Production candidates require the UAT-approved preprod SHA.
 
 ## Deploy (Railway)
 
-Push to this branch triggers Railway deploy for the matching environment. See `docs/operations/railway-environments.md` on the `dev` branch.
+Merging a pull request into this branch triggers Railway deployment. See `docs/operations/branching.md` on the `dev` branch.
