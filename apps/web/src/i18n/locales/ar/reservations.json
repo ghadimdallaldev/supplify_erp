@@ -137,16 +137,18 @@
     "pickNewTime": "اختر وقتاً جديداً قبل إعادة الجدولة",
     "rescheduled": "تمت إعادة جدولة الحجز",
     "rescheduleFailed": "تعذّت إعادة الجدولة — جرّب وقتاً آخر أو تواصل مع المطعم",
-    "cancelConfirm": "إلغاء هذا الحجز؟ لا يمكن التراجع.",
+    "cancelConfirm": "سيؤدي الإلغاء إلى إتاحة الطاولة من جديد، ولا يمكن التراجع عنه.",
+    "keepReservation": "الإبقاء على الحجز",
     "cancelled": "تم إلغاء الحجز",
     "cancelFailed": "تعذّر إلغاء الحجز"
   },
   "confirmation": {
+    "detailsTitle": "تفاصيل الحجز",
     "title": "تم الحجز",
     "subtitleWithRestaurant": "طاولتك في {{name}} مؤكدة.",
     "subtitleGeneric": "شكراً لحجزك معنا.",
     "loadErrorWithToken": "تعذّر تحميل حجزك. استخدم الرابط من بريد التأكيد أو تواصل مع المطعم.",
-    "loadErrorNoToken": "تم تأكيد حجزك. راجع بريدك للحصول على رابط الإدارة.",
+    "loadErrorNoToken": "افتح الرابط من رسالة التأكيد لعرض حجزك.",
     "status": "الحالة",
     "date": "التاريخ",
     "time": "الوقت",
@@ -157,6 +159,14 @@
     "manageOrCancel": "إدارة أو إلغاء",
     "manageHint": "أعد الجدولة أو ألغِ باستخدام رابط الإدارة الخاص.",
     "bookAnotherTable": "احجز طاولة أخرى"
+  },
+  "slots": {
+    "group": "أوقات الحجز المتاحة",
+    "past": "وقت سابق",
+    "full": "ممتلئ",
+    "available": "متاح",
+    "capacity": "حتى {{seats}} مقاعد",
+    "remaining": "المقاعد المتبقية: {{seats}}"
   },
   "waitlistOffer": {
     "linkRequiredTitle": "الرابط مطلوب",

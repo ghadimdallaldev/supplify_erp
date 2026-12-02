@@ -23,7 +23,8 @@ import { CalendarDays, Clock3, Sparkles, Users } from 'lucide-react'
 import type { PublicAvailabilityResponse } from '../types'
 
 export function PublicReservationPortal() {
-  const { t } = useTranslation('reservations')
+  const { t, i18n } = useTranslation('reservations')
+  const locale = i18n.resolvedLanguage ?? i18n.language
   const { restaurantIdOrSlug } = useParams<{ restaurantIdOrSlug?: string }>()
   const navigate = useNavigate()
 
@@ -249,6 +250,8 @@ export function PublicReservationPortal() {
   if (!restaurantIdOrSlug) {
     return (
       <PublicPageLayout
+        appearance="reservation"
+        icon={<CalendarDays size={23} />}
         centered
         narrow
         title={t('portal.missingLinkTitle')}
@@ -259,8 +262,8 @@ export function PublicReservationPortal() {
 
   if (loadingRestaurant) {
     return (
-      <PublicPageLayout narrow={false}>
-        <div className="mx-auto max-w-3xl space-y-4">
+      <PublicPageLayout appearance="reservation" narrow={false}>
+        <div className="mx-auto max-w-3xl space-y-4" aria-busy="true">
           <Skeleton className="h-14 w-14 rounded-2xl" />
           <Skeleton className="h-8 w-2/3" />
           <Skeleton className="h-48 w-full rounded-xl" />
@@ -272,6 +275,8 @@ export function PublicReservationPortal() {
   if (restaurantNotFound || !restaurant) {
     return (
       <PublicPageLayout
+        appearance="reservation"
+        icon={<CalendarDays size={23} />}
         centered
         narrow
         title={t('portal.restaurantNotFoundTitle')}
@@ -284,6 +289,7 @@ export function PublicReservationPortal() {
 
   return (
     <PublicPageLayout
+      appearance="reservation"
       wide
       title={t('portal.bookAt', { name: restaurantName })}
       subtitle={t('portal.bookAtSubtitle')}
@@ -291,11 +297,11 @@ export function PublicReservationPortal() {
       className="pb-12"
       data-testid="public-reserve-page"
     >
-      <div className="mx-auto grid w-full max-w-3xl gap-5 xl:max-w-5xl xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] xl:items-start xl:gap-6">
+      <div className="grid w-full gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-start lg:gap-6">
         <PublicPanel
           title={t('portal.whenComingTitle')}
           description={t('portal.whenComingDescription')}
-          className="xl:sticky xl:top-6"
+          className="rounded-2xl lg:sticky lg:top-6"
         >
           <div className="space-y-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -348,7 +354,7 @@ export function PublicReservationPortal() {
               variant="default"
               onClick={handleCheckAvailability}
               disabled={loadingAvailability}
-              className="consumer-pressable w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+              className="consumer-pressable min-h-11 w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
             >
               {loadingAvailability ? t('portal.checking') : t('portal.checkAvailability')}
             </Button>
@@ -445,7 +451,7 @@ export function PublicReservationPortal() {
         <PublicPanel
           title={t('portal.yourDetailsTitle')}
           description={t('portal.yourDetailsDescription', { name: restaurantName })}
-          className="lg:min-w-0 lg:flex-1"
+          className="min-w-0 rounded-2xl"
         >
           <form className="space-y-4" onSubmit={handleCreateReservation}>
             <div
@@ -461,7 +467,7 @@ export function PublicReservationPortal() {
                     count: form.partySize,
                     partySize: form.partySize,
                     date: new Date(form.date).toLocaleDateString(),
-                    time: formatTime(selectedSlotDetails.startTime),
+                    time: formatTime(selectedSlotDetails.startTime, locale),
                   })
                 : t('portal.selectTimeHint')}
             </div>
@@ -517,7 +523,9 @@ export function PublicReservationPortal() {
                 <div className="mt-1.5 flex min-h-[44px] items-center rounded-lg border border-[var(--app-border)] px-3 text-sm">
                   {selectedSlotDetails ? (
                     <div className="flex items-center gap-2">
-                      <Badge variant="outline">{formatTime(selectedSlotDetails.startTime)}</Badge>
+                      <Badge variant="outline">
+                        {formatTime(selectedSlotDetails.startTime, locale)}
+                      </Badge>
                       <span>{new Date(form.date).toLocaleDateString()}</span>
                     </div>
                   ) : (
