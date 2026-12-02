@@ -60,6 +60,67 @@
     "allProducts": "كل المنتجات",
     "shelvesAriaLabel": "الرفوف"
   },
+  "shop": {
+    "name": "متجر Supplify",
+    "navigation": "التنقل في المتجر",
+    "nav": {
+      "discover": "استكشاف",
+      "orders": "الطلبات",
+      "notifications": "الإشعارات",
+      "account": "الحساب"
+    },
+    "signIn": "تسجيل الدخول",
+    "discoverTitle": "اكتشف الموردين",
+    "discoverDescription": "تصفح كتالوجات الموردين للتوصيل أو الاستلام.",
+    "search": "ابحث عن مورد",
+    "clearSearch": "امسح البحث عن الموردين",
+    "shopCatalog": "تصفح الكتالوج",
+    "noSearchResults": "لا يوجد موردون يطابقون بحثك",
+    "noSuppliers": "لا توجد كتالوجات متاحة",
+    "loadError": "تعذر تحميل هذه المعلومات",
+    "retry": "حاول مجددًا",
+    "ordersTitle": "طلباتك",
+    "noOrders": "لم تطلب من أي مورد بعد",
+    "orderDetail": "تفاصيل الطلب",
+    "items": "الأصناف",
+    "pickupReady": "جاهز للاستلام",
+    "method": { "DELIVERY": "توصيل", "PICKUP": "استلام" },
+    "status": {
+      "PLACED": "بانتظار التأكيد",
+      "CONFIRMED": "مؤكد",
+      "PREPARING": "قيد التحضير",
+      "PACKED": "تم التغليف",
+      "SHIPPED": "تم الشحن",
+      "DELIVERED": "تم التوصيل",
+      "CANCELLED": "ملغى"
+    },
+    "rebuildCart": "أعد إنشاء السلة",
+    "rebuilding": "جارٍ إنشاء السلة…",
+    "reorderPartial": "أُضيفت {{available}} أصناف إلى السلة. عدد الأصناف غير المتاحة: {{unavailable}}.",
+    "reorderSuccess": "أُعيد إنشاء السلة وفق التوفر والأسعار الحالية.",
+    "noNotifications": "لا توجد إشعارات جديدة",
+    "profile": "الملف الشخصي",
+    "profileName": "الاسم",
+    "saveProfile": "احفظ الملف الشخصي",
+    "profileSaved": "تم حفظ الملف الشخصي",
+    "addresses": "العناوين المحفوظة",
+    "addressHome": "المنزل",
+    "defaultAddress": "افتراضي",
+    "makeDefault": "عيّن كعنوان افتراضي",
+    "deleteAddress": "احذف العنوان",
+    "addAddress": "أضف عنوانًا",
+    "addressSaved": "تم حفظ العنوان",
+    "addressDeleted": "تم حذف العنوان",
+    "saveError": "تعذر حفظ التغيير. حاول مجددًا.",
+    "fields": {
+      "label": "التسمية",
+      "recipientName": "المستلم",
+      "phone": "الهاتف",
+      "line1": "عنوان الشارع",
+      "city": "المدينة",
+      "country": "البلد"
+    }
+  },
   "toastMessages": {
     "addedToCart": "تمت الإضافة إلى سلتك"
   }
