@@ -7,6 +7,8 @@ type PublicPageLayoutProps = {
   subtitle?: string
   logoUrl?: string | null
   logoInitial?: string
+  icon?: ReactNode
+  appearance?: 'standard' | 'reservation'
   headerActions?: ReactNode
   centered?: boolean
   narrow?: boolean
@@ -22,6 +24,8 @@ export function PublicPageLayout({
   subtitle,
   logoUrl,
   logoInitial,
+  icon,
+  appearance = 'standard',
   headerActions,
   centered = false,
   narrow = false,
@@ -32,23 +36,50 @@ export function PublicPageLayout({
 }: PublicPageLayoutProps) {
   const showHero = title || subtitle || logoUrl || logoInitial
   const widthClass = narrow ? 'max-w-xl' : wide ? 'max-w-6xl' : 'max-w-3xl'
+  const reservation = appearance === 'reservation'
 
   return (
     <div
-      className={cn('min-h-dvh bg-[var(--brand-ultra)]', className)}
+      className={cn('min-h-dvh bg-[var(--brand-ultra)]', reservation && 'bg-[#f7f4ed]', className)}
       style={style}
       data-testid={testId}
     >
       {showHero && (
-        <header className="border-b border-[var(--app-border)] bg-[var(--surface)] pwa-safe-top">
-          <div className={cn('mx-auto px-4 py-5 sm:px-6', widthClass, centered && 'text-center')}>
+        <header
+          className={cn(
+            'border-b border-[var(--app-border)] bg-[var(--surface)] pwa-safe-top',
+            reservation && 'border-[#40324d] bg-[#2a2038] text-[#fbf2ed]'
+          )}
+        >
+          <div
+            className={cn(
+              'mx-auto px-4 py-5 sm:px-6',
+              widthClass,
+              centered && 'text-center',
+              reservation && 'py-8 sm:py-12'
+            )}
+          >
             <div
               className={cn(
                 'flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between',
                 centered && 'sm:flex-col sm:items-center'
               )}
             >
-              <div className={cn('flex min-w-0 gap-4', centered && 'flex-col items-center')}>
+              <div
+                className={cn(
+                  'flex min-w-0 gap-4',
+                  centered && 'flex-col items-center',
+                  reservation && 'items-center'
+                )}
+              >
+                {icon && (
+                  <span
+                    aria-hidden
+                    className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#d5beef] text-[#442d61] sm:size-12"
+                  >
+                    {icon}
+                  </span>
+                )}
                 {(logoUrl || logoInitial) &&
                   (logoUrl ? (
                     <img
@@ -67,14 +98,23 @@ export function PublicPageLayout({
                 <div className={cn('min-w-0', centered && 'flex flex-col items-center')}>
                   {title && (
                     <h1
-                      className="text-pretty text-xl font-semibold text-[var(--text)] sm:text-2xl"
+                      className={cn(
+                        'text-pretty text-xl font-semibold text-[var(--text)] sm:text-2xl',
+                        reservation &&
+                          'break-words text-2xl tracking-tight text-inherit sm:text-4xl'
+                      )}
                       style={{ textWrap: 'balance' }}
                     >
                       {title}
                     </h1>
                   )}
                   {subtitle && (
-                    <p className="mt-2 text-base leading-relaxed text-[var(--lead-text-color)]">
+                    <p
+                      className={cn(
+                        'mt-2 text-base leading-relaxed text-[var(--lead-text-color)]',
+                        reservation && 'max-w-[52ch] text-sm text-[#e1d4e8] sm:text-base'
+                      )}
+                    >
                       {subtitle}
                     </p>
                   )}
