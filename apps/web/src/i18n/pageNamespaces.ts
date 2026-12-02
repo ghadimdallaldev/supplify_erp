@@ -72,6 +72,7 @@ export const PAGE_I18N: Record<string, I18nNamespace[]> = {
   CreateQuoteRequestPage: ['quotes'],
   SupplierQuoteInboxPage: ['quotes'],
   SupplierQuoteResponsePage: ['quotes'],
+  ConsumerShell: ['consumer'],
   ConsumerStorefrontPage: ['consumer'],
   ConsumerMenuPage: ['consumer'],
   ConsumerCheckoutPage: ['consumer'],

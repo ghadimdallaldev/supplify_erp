@@ -1,5 +1,9 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-12-02 — Consumer ordering web routes
+
+The web consumer shell, storefront, menu, checkout, track order and receipt pages received layout, navigation and Arabic/English translation updates. Order amounts now render in the order's currency on the client. The existing public storefront, ordering and tracking contracts are unchanged, so Android and iOS qualify for the web-only exception.
+
 ## 2026-12-02 — Account, legal and staff portal web routes
 
 The web Legal Center, policy reader, agreement review, account deletion, error page and staff dashboard received layout and keyboard updates. The web server now serves the Legal Center at its direct URL. The existing agreement payload, document pack, account deletion confirmation, and staff requests are used throughout. Android and iOS qualify for the web-only exception. [Web verification](../features/ERP_WEB_V5_QA_2026-12-01.md#account-legal-and-staff-portal)

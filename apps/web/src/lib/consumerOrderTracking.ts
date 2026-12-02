@@ -1,4 +1,5 @@
 import type { ConsumerFulfillmentType } from '../services/consumerApi'
+import { formatCurrency, formatPrice } from '../utils/format'
 
 export const CONSUMER_ORDER_STATUS_CHAIN = [
   'RECEIVED',
@@ -79,6 +80,13 @@ export function getNextConsumerOrderStatus(current: string): ConsumerOrderTracki
 
 export function isConsumerOrderTerminal(status: string): boolean {
   return (CONSUMER_ORDER_TERMINAL_STATUSES as readonly string[]).includes(status)
+}
+
+export function formatConsumerOrderAmount(amount: number | string, currency?: string) {
+  const code = currency?.trim().toUpperCase()
+  return code && /^[A-Z]{3}$/.test(code)
+    ? formatCurrency(amount, { currency: code })
+    : formatPrice(amount)
 }
 
 export type ConsumerOrderLineModifier = {

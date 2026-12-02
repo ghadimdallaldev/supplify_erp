@@ -9,9 +9,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/ca
 import { Button } from '../../components/ui/button'
 import { Skeleton } from '../../components/ui/skeleton'
 import { PageShell } from '../../components/ui/page-shell'
-import { formatPrice } from '../../utils/format'
-import { isConsumerOrderTerminal, type ConsumerOrderLine } from '../../lib/consumerOrderTracking'
-import { CheckCircle2, Gift } from 'lucide-react'
+import { EmptyState } from '../../components/ui/empty-state'
+import {
+  formatConsumerOrderAmount,
+  isConsumerOrderTerminal,
+  type ConsumerOrderLine,
+} from '../../lib/consumerOrderTracking'
+import { CalendarX2, CheckCircle2, Gift, Receipt } from 'lucide-react'
 import { ensureNamespace } from '../../i18n'
 
 function formatModifiers(line: ConsumerOrderLine): string | null {
@@ -65,22 +69,46 @@ export function ConsumerReceiptPage() {
   }
 
   if (isError || !data?.order) {
-    return <div className="p-6 text-center text-muted-foreground">{t('receipt.notFound')}</div>
+    return (
+      <PageShell className="p-4 sm:p-6">
+        <EmptyState
+          icon={<Receipt size={20} />}
+          title={t('receipt.notFound')}
+          action={
+            <Button variant="outline" asChild>
+              <Link to={`/order/${restaurantSlug}/track`}>{t('receipt.trackAnother')}</Link>
+            </Button>
+          }
+        />
+      </PageShell>
+    )
   }
 
   const { order, lines, history, loyalty } = data
   const delivered = order.status === 'DELIVERED'
+  const cancelled = order.status === 'CANCELLED'
+  const amount = (value: number | string) => formatConsumerOrderAmount(value, order.currency)
   const pointsEarned = loyalty?.pointsEarned
   const showEarnBanner = delivered && pointsEarned != null && pointsEarned > 0
 
   return (
     <PageShell className="space-y-4 p-4 pb-8">
-      <div className="text-center">
-        <CheckCircle2
-          className={`mx-auto mb-2 h-10 w-10 ${delivered ? 'text-green-600' : 'text-[var(--brand-mid)]'}`}
-        />
+      <div
+        className="rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] px-4 py-6 text-center"
+        aria-live="polite"
+      >
+        {cancelled ? (
+          <CalendarX2 className="mx-auto mb-2 size-9 text-[var(--red)]" aria-hidden />
+        ) : (
+          <CheckCircle2
+            className={`mx-auto mb-2 size-9 ${delivered ? 'text-[var(--mint)]' : 'text-[var(--brand-mid)]'}`}
+            aria-hidden
+          />
+        )}
         <h1 className="text-2xl font-semibold tracking-tight text-[var(--text)]">
-          {delivered ? t('receipt.delivered') : t('receipt.confirmed')}
+          {t(
+            cancelled ? 'receipt.cancelled' : delivered ? 'receipt.delivered' : 'receipt.confirmed'
+          )}
         </h1>
         <p className="mt-2 text-base leading-relaxed text-[var(--lead-text-color)]">
           {order.order_number}
@@ -107,7 +135,7 @@ export function ConsumerReceiptPage() {
         </Card>
       )}
 
-      <Card>
+      <Card className="rounded-2xl">
         <CardHeader className="pb-3">
           <CardTitle className="text-base">{t('receipt.liveTracking')}</CardTitle>
         </CardHeader>
@@ -144,7 +172,7 @@ export function ConsumerReceiptPage() {
                   <span>
                     {line.quantity}× {line.item_name}
                   </span>
-                  <span className="shrink-0">{formatPrice(Number(line.line_total))}</span>
+                  <span className="shrink-0 tabular-nums">{amount(line.line_total)}</span>
                 </div>
                 {modifierText && <p className="text-xs text-muted-foreground">+ {modifierText}</p>}
                 {line.notes && (
@@ -158,18 +186,18 @@ export function ConsumerReceiptPage() {
           {Number(order.delivery_fee) > 0 && (
             <div className="flex justify-between">
               <span className="text-muted-foreground">{t('common.delivery')}</span>
-              <span>{formatPrice(Number(order.delivery_fee))}</span>
+              <span className="tabular-nums">{amount(Number(order.delivery_fee))}</span>
             </div>
           )}
           {loyalty && loyalty.discountAmount > 0 && (
             <div className="flex justify-between text-green-700 dark:text-green-400">
               <span>{t('checkout.rewardsDiscount')}</span>
-              <span>-{formatPrice(loyalty.discountAmount)}</span>
+              <span className="tabular-nums">{amount(-loyalty.discountAmount)}</span>
             </div>
           )}
           <div className="flex justify-between border-t pt-2 font-medium">
             <span>{t('common.total')}</span>
-            <span>{formatPrice(Number(order.total_amount))}</span>
+            <span className="tabular-nums">{amount(order.total_amount)}</span>
           </div>
         </CardContent>
       </Card>

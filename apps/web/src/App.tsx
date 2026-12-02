@@ -20,8 +20,9 @@ import { RequirePermission } from './components/RequirePermission'
 import { NotFoundPage, RouteErrorPage } from './pages/ErrorPages'
 import { ConsumerRoleGuard } from './components/public/ConsumerRoleGuard'
 
-const ConsumerShell = lazy(() =>
-  import('./components/consumer/ConsumerShell').then((m) => ({ default: m.ConsumerShell }))
+const ConsumerShell = lazyNamedPage(
+  () => import('./components/consumer/ConsumerShell'),
+  'ConsumerShell'
 )
 const ConsumerShopShell = lazyNamedPage(
   () => import('./components/public/ConsumerShopShell'),
@@ -284,8 +285,7 @@ const ConsumerRewardsPage = lazyNamedPage(
 function ConsumerRouteLayout() {
   const { restaurantSlug } = useParams<{ restaurantSlug: string }>()
   const location = useLocation()
-  const showBranchPicker =
-    location.pathname.includes('/menu') || location.pathname.includes('/checkout')
+  const showBranchPicker = location.pathname.includes('/menu')
   return (
     <ConsumerAuthProvider restaurantSlug={restaurantSlug ?? ''}>
       <Suspense fallback={<PageLoader />}>
