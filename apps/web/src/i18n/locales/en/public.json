@@ -60,6 +60,67 @@
     "allProducts": "All products",
     "shelvesAriaLabel": "Shelves"
   },
+  "shop": {
+    "name": "Supplify Shop",
+    "navigation": "Shop navigation",
+    "nav": {
+      "discover": "Discover",
+      "orders": "Orders",
+      "notifications": "Notifications",
+      "account": "Account"
+    },
+    "signIn": "Sign in",
+    "discoverTitle": "Discover suppliers",
+    "discoverDescription": "Browse supplier catalogs for delivery or pickup.",
+    "search": "Search suppliers",
+    "clearSearch": "Clear supplier search",
+    "shopCatalog": "Shop catalog",
+    "noSearchResults": "No suppliers match your search",
+    "noSuppliers": "No catalogs available",
+    "loadError": "Could not load this information",
+    "retry": "Try again",
+    "ordersTitle": "Your orders",
+    "noOrders": "You haven’t placed any supplier orders yet",
+    "orderDetail": "Order details",
+    "items": "Items",
+    "pickupReady": "Ready for pickup",
+    "method": { "DELIVERY": "Delivery", "PICKUP": "Pickup" },
+    "status": {
+      "PLACED": "Pending confirmation",
+      "CONFIRMED": "Confirmed",
+      "PREPARING": "Preparing",
+      "PACKED": "Packed",
+      "SHIPPED": "Shipped",
+      "DELIVERED": "Delivered",
+      "CANCELLED": "Cancelled"
+    },
+    "rebuildCart": "Rebuild cart",
+    "rebuilding": "Rebuilding cart…",
+    "reorderPartial": "Added {{available}} items to your cart. {{unavailable}} are unavailable.",
+    "reorderSuccess": "Cart rebuilt using current availability and prices.",
+    "noNotifications": "You’re all caught up",
+    "profile": "Profile",
+    "profileName": "Name",
+    "saveProfile": "Save profile",
+    "profileSaved": "Profile saved",
+    "addresses": "Saved addresses",
+    "addressHome": "Home",
+    "defaultAddress": "Default",
+    "makeDefault": "Set as default",
+    "deleteAddress": "Delete address",
+    "addAddress": "Add address",
+    "addressSaved": "Address saved",
+    "addressDeleted": "Address deleted",
+    "saveError": "Could not save the change. Try again.",
+    "fields": {
+      "label": "Label",
+      "recipientName": "Recipient",
+      "phone": "Phone",
+      "line1": "Street address",
+      "city": "City",
+      "country": "Country"
+    }
+  },
   "toastMessages": {
     "addedToCart": "Added to your cart"
   }
