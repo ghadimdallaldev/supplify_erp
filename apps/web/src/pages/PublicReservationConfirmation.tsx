@@ -7,23 +7,23 @@ import { Badge } from '../components/ui/badge'
 import { Skeleton } from '../components/ui/skeleton'
 import { useGetPublicReservationDetailsQuery } from '../services/api'
 import { PublicPageLayout, PublicPanel } from '../components/public/PublicPageLayout'
-import { CalendarCheck, Loader2 } from 'lucide-react'
+import { CalendarCheck, CalendarDays, Loader2 } from 'lucide-react'
 
-function formatWhen(iso: string) {
+function formatWhen(iso: string, locale: string) {
   const d = new Date(iso)
   return {
-    date: d.toLocaleDateString(undefined, {
+    date: d.toLocaleDateString(locale, {
       weekday: 'long',
       month: 'long',
       day: 'numeric',
       year: 'numeric',
     }),
-    time: d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    time: d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }),
   }
 }
 
 export function PublicReservationConfirmation() {
-  const { t } = useTranslation('reservations')
+  const { t, i18n } = useTranslation('reservations')
   const [searchParams] = useSearchParams()
   const token = searchParams.get('token') ?? ''
 
@@ -31,53 +31,60 @@ export function PublicReservationConfirmation() {
     void ensureNamespace('reservations')
   }, [])
 
-  const { data, isLoading, isError } = useGetPublicReservationDetailsQuery(token, {
+  const { data, isLoading, isError, refetch } = useGetPublicReservationDetailsQuery(token, {
     skip: !token,
   })
   const reservation = data?.reservation
   const manageHref = token ? `/reserve/manage/${token}` : null
   const scheduledAt =
     reservation?.scheduled_at ?? (reservation as { scheduledAt?: string })?.scheduledAt
-  const when = scheduledAt ? formatWhen(scheduledAt) : null
+  const when = scheduledAt ? formatWhen(scheduledAt, i18n.resolvedLanguage ?? i18n.language) : null
   const partySize = reservation?.party_size
   const customerName = reservation?.customer_name
   const restaurantName = (reservation as { restaurantName?: string })?.restaurantName
   const restaurantSlug = (reservation as { restaurantSlug?: string })?.restaurantSlug
+  const status = reservation?.status
+  const confirmed = status === 'CONFIRMED'
 
   return (
     <PublicPageLayout
+      appearance="reservation"
+      icon={confirmed ? <CalendarCheck size={23} /> : <CalendarDays size={23} />}
       centered
       narrow
-      title={t('confirmation.title')}
+      title={t(confirmed ? 'confirmation.title' : 'confirmation.detailsTitle')}
       subtitle={
-        restaurantName
+        confirmed && restaurantName
           ? t('confirmation.subtitleWithRestaurant', { name: restaurantName })
-          : t('confirmation.subtitleGeneric')
+          : reservation
+            ? t('confirmation.subtitleGeneric')
+            : undefined
       }
     >
-      <PublicPanel className="w-full">
+      <PublicPanel className="w-full rounded-2xl">
         {isLoading ? (
-          <div className="flex flex-col items-center gap-3 py-6">
-            <Loader2 className="h-6 w-6 animate-spin text-[var(--brand-mid)]" />
+          <div className="flex flex-col items-center gap-3 py-6" aria-busy="true">
+            <Loader2
+              className="h-6 w-6 text-[var(--brand-mid)] motion-safe:animate-spin"
+              aria-hidden
+            />
             <Skeleton className="h-4 w-48" />
           </div>
         ) : isError || !reservation ? (
-          <p className="py-4 text-center text-sm leading-relaxed text-[var(--text-muted)]">
+          <p
+            role={token ? 'alert' : undefined}
+            className="py-4 text-center text-sm leading-relaxed text-[var(--text-muted)]"
+          >
             {token ? t('confirmation.loadErrorWithToken') : t('confirmation.loadErrorNoToken')}
           </p>
         ) : (
           <div className="space-y-4">
-            <div className="flex justify-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--mint-pale)] text-[var(--mint)]">
-                <CalendarCheck className="h-6 w-6" aria-hidden />
-              </span>
-            </div>
             <dl className="divide-y divide-[var(--app-border)] text-sm">
               <div className="flex items-center justify-between gap-3 py-2.5">
                 <dt className="text-[var(--text-muted)]">{t('confirmation.status')}</dt>
                 <dd>
                   <Badge variant="outline" className="capitalize">
-                    {reservation.status?.toLowerCase()}
+                    {status ? t(`board.columns.${status}`, { defaultValue: status }) : '—'}
                   </Badge>
                 </dd>
               </div>
@@ -85,7 +92,7 @@ export function PublicReservationConfirmation() {
                 <>
                   <div className="flex justify-between gap-4 py-2.5">
                     <dt className="text-[var(--text-muted)]">{t('confirmation.date')}</dt>
-                    <dd className="text-right font-medium text-[var(--text)]">{when.date}</dd>
+                    <dd className="text-end font-medium text-[var(--text)]">{when.date}</dd>
                   </div>
                   <div className="flex justify-between gap-4 py-2.5">
                     <dt className="text-[var(--text-muted)]">{t('confirmation.time')}</dt>
@@ -101,13 +108,24 @@ export function PublicReservationConfirmation() {
               </div>
               <div className="flex justify-between gap-4 py-2.5">
                 <dt className="text-[var(--text-muted)]">{t('confirmation.name')}</dt>
-                <dd className="font-medium text-[var(--text)]">{customerName}</dd>
+                <dd className="min-w-0 break-words text-end font-medium text-[var(--text)]">
+                  {customerName}
+                </dd>
               </div>
             </dl>
           </div>
         )}
 
         <div className="mt-6 space-y-3">
+          {token && isError ? (
+            <Button
+              variant="outline"
+              className="consumer-pressable min-h-11 w-full"
+              onClick={() => void refetch()}
+            >
+              {t('page.retry')}
+            </Button>
+          ) : null}
           {manageHref ? (
             <>
               <Button

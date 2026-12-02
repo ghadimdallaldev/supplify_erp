@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { EntryLayout } from '../components/auth/EntryLayout'
 import { Button } from '../components/ui/button'
 import { Alert, AlertDescription } from '../components/ui/alert'
+import { PageLoading } from '../components/ui/page-loading'
 import { redirectToAuth, redirectToLogout, isEmbeddedFrame } from '../lib/authRedirect'
 import { ensureNamespace } from '../i18n'
 import { sanitizeReturnTo } from '../lib/returnTo'
@@ -23,7 +24,7 @@ function getInviteReturnUrl() {
 }
 
 export function LoginPage() {
-  const { t } = useTranslation('auth')
+  const { t, ready } = useTranslation('auth')
   const [pending, setPending] = useState<'login' | 'register' | null>(null)
   const inEmbeddedFrame = isEmbeddedFrame()
   const params = new URLSearchParams(window.location.search)
@@ -50,8 +51,11 @@ export function LoginPage() {
     redirectToAuth(flow, getInviteReturnUrl())
   }
 
+  if (!ready) return <PageLoading />
+
   return (
     <EntryLayout
+      welcome
       footer={
         <>
           <a href="/demo/">{t('entry.demo')}</a>

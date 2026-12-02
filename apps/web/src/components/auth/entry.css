@@ -217,6 +217,65 @@
   outline-offset: 4px;
 }
 
+.entry-layout--welcome .entry-story {
+  gap: clamp(12px, 2.8svh, 38px);
+  padding: clamp(20px, min(5vw, 5.8svh), 86px);
+}
+
+.entry-layout--welcome .entry-story-copy h2 {
+  font-size: clamp(2.25rem, min(5.5vw, 8.7svh), 6.25rem);
+}
+
+.entry-layout--welcome .entry-story-copy p {
+  margin-block-start: clamp(8px, 2svh, 20px);
+}
+
+.entry-layout--welcome .entry-art {
+  width: auto;
+  max-width: 100%;
+  max-height: clamp(85px, 36svh, 372px);
+}
+
+.entry-layout--welcome .entry-panel {
+  padding-block: clamp(14px, 3.5svh, 45px);
+}
+
+.entry-layout--welcome .entry-title {
+  font-size: clamp(2.15rem, min(4.7vw, 8.5svh), 4.75rem);
+}
+
+.entry-layout--welcome .entry-content {
+  padding-block: clamp(16px, 3svh, 34px);
+}
+
+.entry-layout--welcome .entry-actions {
+  margin-block-start: clamp(16px, 3svh, 28px);
+}
+
+.entry-layout--welcome .entry-footer {
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  justify-content: center;
+  column-gap: 20px;
+  row-gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.entry-layout--welcome .entry-footer > p {
+  grid-column: 1 / -1;
+  max-inline-size: 48ch;
+}
+
+@media (min-width: 861px) and (max-height: 700px) {
+  .entry-layout--welcome .entry-story {
+    gap: clamp(12px, 2.3svh, 18px);
+    padding-block: clamp(18px, 4.2svh, 30px);
+  }
+
+  .entry-layout--welcome .entry-art {
+    max-height: clamp(72px, 32svh, 225px);
+  }
+}
+
 @media (max-width: 860px) {
   .entry-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -244,6 +303,51 @@
   }
   .entry-story-copy p {
     margin-top: 10px;
+  }
+
+  .entry-layout--welcome .entry-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 35%);
+    align-items: center;
+    align-content: center;
+    gap: 8px 12px;
+    padding: clamp(14px, 3vw, 20px);
+  }
+
+  .entry-layout--welcome .entry-story-copy h2 {
+    max-width: none;
+    font-size: clamp(1.5rem, 4.2vw, 2.75rem);
+  }
+
+  .entry-layout--welcome .entry-story-copy p {
+    font-size: 0.875rem;
+  }
+
+  .entry-layout--welcome .entry-art {
+    justify-self: end;
+    max-height: min(126px, 16svh);
+  }
+
+  .entry-layout--welcome .entry-stages {
+    grid-column: 1 / -1;
+    gap: 6px 14px;
+    font-size: 0.75rem;
+  }
+
+  .entry-layout--welcome .entry-title {
+    font-size: clamp(1.85rem, 7vw, 2.35rem);
+  }
+
+  .entry-layout--welcome .entry-panel {
+    padding-block: clamp(12px, 2.5svh, 21px);
+  }
+
+  .entry-layout--welcome .entry-content {
+    padding-block: clamp(12px, 2.1svh, 20px);
+  }
+
+  .entry-layout--welcome .entry-actions {
+    margin-block-start: clamp(14px, 2.5svh, 22px);
   }
 }
 
