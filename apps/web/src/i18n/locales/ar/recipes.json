@@ -54,6 +54,7 @@
     "portions": "الحصص / العائد",
     "targetFoodCostPreview": "تكلفة الطعام المستهدفة",
     "ingredientsTitle": "المكونات",
+    "ingredientNumber": "المكوّن {{number}}",
     "ingredientsDesc": "اربط منتجات المورد لحل التكلفة تلقائياً",
     "addIngredient": "إضافة مكون",
     "removeIngredient": "إزالة المكون",
