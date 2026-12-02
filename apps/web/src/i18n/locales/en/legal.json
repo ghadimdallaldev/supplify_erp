@@ -11,6 +11,7 @@
     "signIn": "Sign in"
   },
   "hub": {
+    "categoryNavigation": "Legal document categories",
     "title": "Legal center",
     "description": "Review Supplify's terms, privacy practices, and product policies. Document pack {{version}}, effective {{date}}.",
     "categories": {
@@ -35,6 +36,50 @@
     "saveError": "Could not save your acceptance. Try again.",
     "saving": "Saving…",
     "acceptContinue": "Accept and continue"
+  },
+  "acceptance": {
+    "title": "Legal agreements",
+    "version": "Pack {{version}}",
+    "notice": "By checking the boxes below, you confirm that you have read, understand, and agree to be bound by the linked agreements on behalf of the business you represent. This constitutes your electronic signature under applicable e-signature laws.",
+    "platform": "I agree to the <terms>Terms</terms> and <privacy>Privacy Policy</privacy>.",
+    "policies": "I agree to the <usage>Acceptable Use Policy</usage>, <processing>Data Processing Addendum</processing>, and <cookies>Cookie Policy</cookies>.",
+    "role": "I agree to the <agreement>agreement</agreement> for my organization type.",
+    "mobile": "I agree to the <agreement>Mobile App Terms</agreement> (including mobile web and installable app use).",
+    "electronicConsumer": "I consent to the electronic acceptance of these agreements.",
+    "electronicOrganization": "I confirm I am authorized to bind my organization and consent to electronic signature of these agreements.",
+    "completeRequired": "Accept all required agreements above to continue."
+  },
+  "deletion": {
+    "title": "Delete your Supplify account",
+    "description": "Request permanent deletion of your personal account. Transfer ownership or close any organizations you own before deleting the account.",
+    "checking": "Checking session…",
+    "loading": "Loading deletion details…",
+    "signInTitle": "Sign in to delete your account",
+    "signInDescription": "You can request deletion here from your browser.",
+    "continue": "Sign in to continue",
+    "returnHint": "After signing in you will return to this page to confirm deletion.",
+    "privacy": "Privacy Policy",
+    "done": "Your account deletion request completed. Signing out…",
+    "confirmTitle": "Delete account",
+    "signedIn": "Signed in as {{email}}. Review what happens to your account data.",
+    "retention": {
+      "deleted": "Deleted",
+      "anonymized": "Anonymized",
+      "retained": "Retained for legal, financial or audit purposes"
+    },
+    "ownership": "Transfer ownership or explicitly close each organization you own before deleting your personal account.",
+    "ownerId": "New owner’s user ID (UUID)",
+    "ownerRequired": "Enter the new owner’s user ID (UUID) from your team list.",
+    "transfer": "Transfer ownership",
+    "closeName": "Type the organization name to close it",
+    "close": "Close organization",
+    "confirm": "Type DELETE to confirm permanent account deletion",
+    "finalAction": "Permanently delete my account",
+    "help": "For help, contact privacy@supplify.com or see the",
+    "statusError": "Could not load deletion status",
+    "deleteError": "Could not delete your account",
+    "transferError": "Could not transfer ownership",
+    "closeError": "Could not close the organization"
   },
   "documents": {
     "terms_and_conditions": {
