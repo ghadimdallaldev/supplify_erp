@@ -24,6 +24,14 @@ Supplify is a **shared monorepo**: `pnpm-lock.yaml` and `pnpm-workspace.yaml` li
 
 Inside Docker, installs and builds use pnpm filters (`--filter @supplify/api...`, `--filter @supplify/web build:docker`) so only the target app is built despite the repo-root context.
 
+### Build time and the build cache
+
+The build itself is short (Vite takes about 15 seconds). After each build, Railway uploads the image layers to its cache, and the build log shows "exporting cache to Amazon S3". A 2026-12-02 web deploy spent 487 of its 513 seconds on this upload. The time grows with the size of the layers, so:
+
+- `.dockerignore` excludes `output/` (about 180 MB of QA screenshots and logs that docs link to) and `.agents/`. Exclude any other large folder an image does not need.
+- Each Dockerfile copies `node_modules` once. The web image installs and builds in one stage. The API runtime image takes `node_modules` from the `deps` stage and source files straight from the build context. Avoid adding a stage that copies `node_modules` or the whole repository again.
+- The `watchPatterns` in each `railway.json` only apply when the service's **Config file path** is set in Railway (see the table above). Without it, every push rebuilds the API, web and Keycloak at the same time.
+
 ### Railpack / Nixpacks (API only, optional)
 
 Prefer Docker for both services. Web production requires nginx (see `apps/web/Dockerfile`). If you must use Nixpacks/Railpack for API:

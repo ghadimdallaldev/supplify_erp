@@ -1,5 +1,9 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-12-02 — Smaller Docker build cache
+
+`.dockerignore` excludes `output/` and `.agents/`. The web and API Dockerfiles copy `node_modules` once, which reduces the cache Railway uploads after each build. The image contents and runtime are unchanged. Android and iOS do not need changes because this is a build infrastructure change with no client contract change.
+
 ## 2026-12-02 — ERP dashboard home and workspace guide redesign
 
 The web restaurant and supplier dashboard home has a new header: a greeting, a live status line built from the pending-order count, and a primary action. It also gets a single KPI strip, recent-order rows with counterparty initials, the spend total above the chart, and a full checklist layout for the workspace guide. The guide's step ids, storage keys and endpoint use are unchanged, as are the dashboard summary and entitlement contracts. This is a web presentation change, so Android and iOS qualify for the web-only exception.

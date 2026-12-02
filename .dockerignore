@@ -24,8 +24,11 @@ coverage
 .cursor
 .cursorrules
 .claude
+.agents
 agent-transcripts
 docs
+# QA evidence, screenshots and audit logs (~180 MB). Docs link to it, so it stays in git, but no image needs it.
+output
 .husky
 docker-compose.yml
 scripts/dev-*
