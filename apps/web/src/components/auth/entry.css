@@ -257,6 +257,7 @@
   justify-content: center;
   column-gap: 20px;
   row-gap: 4px;
+  overflow-wrap: anywhere;
 }
 
 .entry-layout--welcome .entry-footer > p {

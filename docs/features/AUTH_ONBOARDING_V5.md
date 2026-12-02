@@ -23,7 +23,7 @@ Keep account and billing obligations clear, and use familiar language for orderi
 
 The entry screens use an original illustration of the order moving from warehouse to truck to kitchen. The same small SVG is bundled in the ERP, the Keycloak theme, Android and iOS. The web entry layout supports keyboard focus and reduced motion. Native entry actions use the existing V4 touch-feedback components and safe areas.
 
-On `/login`, the welcome illustration and spacing scale with the viewport height. At compact widths, the story is arranged beside the illustration below the account actions. The browser can scroll vertically when zoom or a long message needs more space. [Viewport and sign-in verification](./ERP_WEB_V5_QA_2026-12-01.md#welcome-and-guest-reservations)
+On `/login`, the welcome illustration and spacing scale with the viewport height. At compact widths, the story is arranged beside the illustration below the account actions. The welcome waits for its translated labels before displaying the controls. The browser can scroll vertically when zoom or a long message needs more space. [Viewport and sign-in verification](./ERP_WEB_V5_QA_2026-12-01.md#welcome-and-guest-reservations)
 
 ## How guide progress works
 
