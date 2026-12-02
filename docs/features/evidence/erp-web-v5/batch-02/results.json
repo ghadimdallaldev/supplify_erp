@@ -1,0 +1,40 @@
+{
+  "captures": [
+    {
+      "label": "discover",
+      "width": 1440,
+      "lang": "en"
+    },
+    {
+      "label": "shop-ar",
+      "width": 390,
+      "lang": "ar"
+    },
+    {
+      "label": "orders",
+      "width": 390,
+      "lang": "en"
+    },
+    {
+      "label": "order-detail",
+      "width": 1440,
+      "lang": "en"
+    },
+    {
+      "label": "notifications",
+      "width": 768,
+      "lang": "en"
+    },
+    {
+      "label": "notifications-empty",
+      "width": 390,
+      "lang": "en"
+    },
+    {
+      "label": "account",
+      "width": 390,
+      "lang": "en"
+    }
+  ],
+  "failures": []
+}

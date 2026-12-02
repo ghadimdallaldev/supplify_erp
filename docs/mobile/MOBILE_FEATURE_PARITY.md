@@ -1,5 +1,9 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-12-02 — Supplify Shop web routes
+
+The Shop shell and discovery, orders, order detail, notifications and account pages received web layout, keyboard and Arabic updates. The profile and address forms use the existing requests, with feedback tied to their results. The Android and iOS clients qualify for the web-only exception. [Shop web verification](../features/ERP_WEB_V5_QA_2026-12-01.md#supplify-shop)
+
 ## 2026-12-02 — Welcome and public reservations
 
 The web welcome adapts to short and narrow viewports. The guest reservation pages use localized time slots, updated confirmation states and a keyboard-accessible cancellation dialog. These are web presentation changes covered by the exception for Android and iOS. Both clients continue using the existing sign-in and reservation contracts. [Web verification](../features/ERP_WEB_V5_QA_2026-12-01.md#welcome-and-guest-reservations)

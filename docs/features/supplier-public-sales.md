@@ -46,6 +46,8 @@ APIs. Supplier settings continue to use `SETTINGS_VIEW` / `SETTINGS_EDIT`; publi
 order operations use `ORDERS_VIEW` / `ORDERS_MANAGE`. No permission or feature
 key was added.
 
+On the web, `/shop` lists supplier catalogs with debounced search. The Shop navigation opens order history, notifications and account details. Order cards show fulfillment status and totals in the order currency. In Account, consumers can edit their profile, add addresses, choose a default address or delete an address. [Shop browser verification](./ERP_WEB_V5_QA_2026-12-01.md#supplify-shop)
+
 ## Supplier configuration
 
 `GET /api/supplier/public-sales` returns the storefront URL, eligible active
