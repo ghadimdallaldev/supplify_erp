@@ -27,7 +27,7 @@ export function SpendTrendChart({ data }: SpendTrendChartProps) {
   }
   return (
     <div
-      className="h-40 min-w-0"
+      className="h-56 min-w-0"
       dir="ltr"
       role="region"
       aria-label={t('widgets.spendTrend.title')}
@@ -37,7 +37,7 @@ export function SpendTrendChart({ data }: SpendTrendChartProps) {
           accessibilityLayer
           data={data}
           margin={{ top: 8, right: 8, left: 8, bottom: 0 }}
-          maxBarSize={20}
+          maxBarSize={28}
         >
           <CartesianGrid vertical={false} stroke="var(--app-border)" strokeDasharray="3 4" />
           <XAxis
@@ -50,8 +50,8 @@ export function SpendTrendChart({ data }: SpendTrendChartProps) {
           />
           <ChartBar
             dataKey="value"
-            fill="var(--brand-mid)"
-            radius={[3, 3, 0, 0]}
+            fill="var(--brand)"
+            radius={[4, 4, 0, 0]}
             isAnimationActive={false}
           />
           <ChartTooltip

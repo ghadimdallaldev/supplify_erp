@@ -47,13 +47,17 @@
         "label": "Find your orders",
         "description": "Open the orders available to your workspace and role."
       }
-    }
+    },
+    "stepOf": "Step {{current}} of {{total}}",
+    "stateVisited": "Visited",
+    "stateSkipped": "Skipped"
   },
   "greeting": {
     "morning": "Good morning",
     "afternoon": "Good afternoon",
     "evening": "Good evening",
-    "fallbackName": "there"
+    "fallbackName": "there",
+    "withName": "{{greeting}}, {{name}}"
   },
   "error": {
     "loadFailed": "Failed to load dashboard",
@@ -63,16 +67,40 @@
   "kpi": {
     "zeroCurrency": "$0",
     "supplier": {
-      "revenue": { "label": "Revenue", "meta": "All-time" },
-      "orders": { "label": "Orders", "meta": "All orders" },
-      "pending": { "label": "Pending", "meta": "Awaiting fulfillment" },
-      "counterpart": { "label": "Restaurants", "meta": "Active customers" }
+      "revenue": {
+        "label": "Revenue",
+        "meta": "All-time"
+      },
+      "orders": {
+        "label": "Orders",
+        "meta": "All orders"
+      },
+      "pending": {
+        "label": "Pending",
+        "meta": "Awaiting fulfillment"
+      },
+      "counterpart": {
+        "label": "Restaurants",
+        "meta": "Active customers"
+      }
     },
     "restaurant": {
-      "revenue": { "label": "Total Spent", "meta": "All-time" },
-      "orders": { "label": "My Orders", "meta": "All orders" },
-      "pending": { "label": "Pending", "meta": "In progress" },
-      "counterpart": { "label": "Suppliers", "meta": "Active vendors" }
+      "revenue": {
+        "label": "Total Spent",
+        "meta": "All-time"
+      },
+      "orders": {
+        "label": "My Orders",
+        "meta": "All orders"
+      },
+      "pending": {
+        "label": "Pending",
+        "meta": "In progress"
+      },
+      "counterpart": {
+        "label": "Suppliers",
+        "meta": "Active vendors"
+      }
     }
   },
   "onboarding": {
@@ -93,7 +121,8 @@
       "empty": "No recent orders",
       "customerFallback": "Customer",
       "fromSupplier": "From: {{name}}",
-      "supplierFallback": "Supplier"
+      "supplierFallback": "Supplier",
+      "emptyCta": "Browse products"
     },
     "orderStatus": {
       "title": "Order Status",
@@ -156,5 +185,21 @@
     "createQuickListFirst": "Create a quick list first",
     "addedToQuickList": "Added {{productName}} ({{qty}}) to {{listName}}",
     "addToQuickListFailed": "Failed to add to quick list"
+  },
+  "header": {
+    "newOrder": "New order",
+    "openOrders": "Open orders",
+    "restaurant": {
+      "pendingOne": "1 order on the way",
+      "pendingMany": "{{count}} orders on the way",
+      "clear": "Nothing on the way right now",
+      "fresh": "Your kitchen is ready to set up"
+    },
+    "supplier": {
+      "pendingOne": "1 order waiting for fulfillment",
+      "pendingMany": "{{count}} orders waiting for fulfillment",
+      "clear": "Every order is handled",
+      "fresh": "Your catalog is ready to set up"
+    }
   }
 }
