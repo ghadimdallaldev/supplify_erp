@@ -6,6 +6,7 @@ import { Button } from '../components/ui/button'
 import { useAcceptWaitlistOfferMutation, useDeclineWaitlistOfferMutation } from '../services/api'
 import { PublicPageLayout, PublicPanel } from '../components/public/PublicPageLayout'
 import { toast } from 'sonner'
+import { CalendarCheck, CalendarClock, CalendarX2 } from 'lucide-react'
 
 type OfferAction = 'accept' | 'decline'
 
@@ -34,6 +35,8 @@ export function PublicReservationWaitlistOffer({ action }: { action: OfferAction
   if (!token) {
     return (
       <PublicPageLayout
+        appearance="reservation"
+        icon={<CalendarClock size={23} />}
         centered
         narrow
         title={t('waitlistOffer.linkRequiredTitle')}
@@ -45,6 +48,8 @@ export function PublicReservationWaitlistOffer({ action }: { action: OfferAction
   if (expired) {
     return (
       <PublicPageLayout
+        appearance="reservation"
+        icon={<CalendarClock size={23} />}
         centered
         narrow
         title={t('waitlistOffer.expiredTitle')}
@@ -64,6 +69,8 @@ export function PublicReservationWaitlistOffer({ action }: { action: OfferAction
   if (completed) {
     return (
       <PublicPageLayout
+        appearance="reservation"
+        icon={action === 'accept' ? <CalendarCheck size={23} /> : <CalendarX2 size={23} />}
         centered
         narrow
         title={
@@ -130,6 +137,8 @@ export function PublicReservationWaitlistOffer({ action }: { action: OfferAction
 
   return (
     <PublicPageLayout
+      appearance="reservation"
+      icon={action === 'accept' ? <CalendarClock size={23} /> : <CalendarX2 size={23} />}
       centered
       narrow
       title={
@@ -141,10 +150,10 @@ export function PublicReservationWaitlistOffer({ action }: { action: OfferAction
         action === 'accept' ? t('waitlistOffer.acceptSubtitle') : t('waitlistOffer.declineSubtitle')
       }
     >
-      <PublicPanel className="w-full space-y-3">
+      <PublicPanel className="grid w-full gap-3 rounded-2xl">
         {action === 'accept' ? (
           <Button
-            className="consumer-pressable w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+            className="consumer-pressable min-h-11 w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
             disabled={accepting}
             onClick={handleAccept}
           >
@@ -153,7 +162,7 @@ export function PublicReservationWaitlistOffer({ action }: { action: OfferAction
         ) : (
           <Button
             variant="destructive"
-            className="consumer-pressable w-full"
+            className="consumer-pressable min-h-11 w-full"
             disabled={declining}
             onClick={handleDecline}
           >
@@ -162,7 +171,7 @@ export function PublicReservationWaitlistOffer({ action }: { action: OfferAction
         )}
         <Button
           variant="outline"
-          className="consumer-pressable w-full"
+          className="consumer-pressable min-h-11 w-full"
           onClick={() => navigate('/reserve')}
         >
           {t('waitlistOffer.backToBooking')}

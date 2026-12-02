@@ -3,9 +3,18 @@ import { useTranslation } from 'react-i18next'
 import { SupplifyLogo } from '../SupplifyLogo'
 import { LegalFooterLinks } from '../legal/LegalFooterLinks'
 import { changeAppLanguage, ensureNamespace } from '../../i18n'
+import { cn } from '../../lib/utils'
 import './entry.css'
 
-export function EntryLayout({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
+export function EntryLayout({
+  children,
+  footer,
+  welcome = false,
+}: {
+  children: ReactNode
+  footer?: ReactNode
+  welcome?: boolean
+}) {
   const { t, i18n } = useTranslation('auth')
   const arabic = (i18n.resolvedLanguage ?? i18n.language).startsWith('ar')
   useEffect(() => {
@@ -13,7 +22,7 @@ export function EntryLayout({ children, footer }: { children: ReactNode; footer?
   }, [])
 
   return (
-    <main className="entry-layout">
+    <main className={cn('entry-layout', welcome && 'entry-layout--welcome')}>
       <section className="entry-story" aria-labelledby="entry-story-title">
         <SupplifyLogo size={40} theme="dark" tagline={false} />
         <div className="entry-story-copy">

@@ -52,6 +52,7 @@ export function LoginPage() {
 
   return (
     <EntryLayout
+      welcome
       footer={
         <>
           <a href="/demo/">{t('entry.demo')}</a>
