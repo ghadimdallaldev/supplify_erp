@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useId, useMemo, useState } from 'react'
+import { Trans, useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Shield, FileText, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react'
 import {
@@ -42,6 +42,7 @@ export function LegalAcceptancePanel({
 }: Props) {
   const { t } = useTranslation('legal')
   const [expanded, setExpanded] = useState(true)
+  const panelId = useId()
 
   const requiredSlugs = useMemo(() => {
     if (variant === 'invite') return requiredInviteSlugs()
@@ -98,18 +99,21 @@ export function LegalAcceptancePanel({
     >
       <button
         type="button"
-        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left sm:px-5"
+        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-start focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--brand-mid)] sm:px-5"
         onClick={() => setExpanded((e) => !e)}
         aria-expanded={expanded}
+        aria-controls={panelId}
       >
         <span className="flex items-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--brand-pale)]">
             <Shield className="h-5 w-5 text-[var(--brand-mid)]" aria-hidden />
           </span>
           <span>
-            <span className="block text-sm font-semibold text-[var(--text)]">Legal agreements</span>
+            <span className="block text-sm font-semibold text-[var(--text)]">
+              {t('acceptance.title')}
+            </span>
             <span className="block text-xs text-[var(--text-muted)]">
-              Required before creating your account · Pack {LEGAL_PACK_VERSION}
+              {t('acceptance.version', { version: LEGAL_PACK_VERSION })}
             </span>
           </span>
         </span>
@@ -120,121 +124,139 @@ export function LegalAcceptancePanel({
         )}
       </button>
 
-      {expanded && (
-        <div className="space-y-4 border-t border-[var(--app-border)] px-4 py-4 sm:px-5">
-          <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-            By checking the boxes below, you confirm that you have read, understand, and agree to be
-            bound by the linked agreements on behalf of the business you represent. This constitutes
-            your electronic signature under applicable e-signature laws.
-          </p>
+      <div
+        id={panelId}
+        hidden={!expanded}
+        className="space-y-4 border-t border-[var(--app-border)] px-4 py-4 sm:px-5"
+      >
+        <p className="text-xs leading-relaxed text-[var(--text-muted)]">{t('acceptance.notice')}</p>
 
-          <ul className="space-y-1.5 text-xs text-[var(--text-muted)]">
-            {requiredSlugs.map((slug) => (
-              <li key={slug} className="flex items-center gap-2">
-                <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                <Link
-                  to={legalDocumentPath(slug)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-[var(--brand-mid)] hover:underline inline-flex items-center gap-1"
-                >
-                  {t(legalDocumentTitleKey(slug))}
-                  <ExternalLink className="h-3 w-3" aria-hidden />
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <ul className="space-y-1.5 text-xs text-[var(--text-muted)]">
+          {requiredSlugs.map((slug) => (
+            <li key={slug} className="flex items-center gap-2">
+              <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              <Link
+                to={legalDocumentPath(slug)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[var(--brand-mid)] hover:underline inline-flex items-center gap-1"
+              >
+                {t(legalDocumentTitleKey(slug))}
+                <ExternalLink className="h-3 w-3" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-          <div className="space-y-3">
+        <div className="space-y-3">
+          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
+            <input
+              type="checkbox"
+              className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
+              checked={platformOk}
+              disabled={checkboxesDisabled}
+              onChange={(e) => setAttestation('platform', e.target.checked)}
+              data-testid="legal-accept-platform"
+            />
+            <span className="text-sm text-[var(--text)]">
+              <Trans
+                ns="legal"
+                i18nKey="acceptance.platform"
+                components={{
+                  terms: <DocLink slug="terms_and_conditions" />,
+                  privacy: <DocLink slug="privacy_policy" />,
+                }}
+              />
+            </span>
+          </label>
+
+          {!isConsumer && (
             <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
               <input
                 type="checkbox"
                 className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
-                checked={platformOk}
+                checked={policiesOk}
                 disabled={checkboxesDisabled}
-                onChange={(e) => setAttestation('platform', e.target.checked)}
-                data-testid="legal-accept-platform"
+                onChange={(e) => setAttestation('policies', e.target.checked)}
+                data-testid="legal-accept-policies"
               />
               <span className="text-sm text-[var(--text)]">
-                I agree to the <DocLink slug="terms_and_conditions" /> and{' '}
-                <DocLink slug="privacy_policy" />.
+                <Trans
+                  ns="legal"
+                  i18nKey="acceptance.policies"
+                  components={{
+                    usage: <DocLink slug="acceptable_use_policy" />,
+                    processing: <DocLink slug="data_processing_addendum" />,
+                    cookies: <DocLink slug="cookie_policy" />,
+                  }}
+                />
               </span>
             </label>
+          )}
 
-            {!isConsumer && (
-              <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
-                <input
-                  type="checkbox"
-                  className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
-                  checked={policiesOk}
-                  disabled={checkboxesDisabled}
-                  onChange={(e) => setAttestation('policies', e.target.checked)}
-                  data-testid="legal-accept-policies"
-                />
-                <span className="text-sm text-[var(--text)]">
-                  I agree to the <DocLink slug="acceptable_use_policy" />,{' '}
-                  <DocLink slug="data_processing_addendum" />, and <DocLink slug="cookie_policy" />.
-                </span>
-              </label>
-            )}
-
-            {variant === 'registration' && accountType && !isConsumer && (
-              <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
-                <input
-                  type="checkbox"
-                  className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
-                  checked={roleOk}
-                  disabled={disabled}
-                  onChange={(e) => setAttestation('role', e.target.checked)}
-                  data-testid="legal-accept-role"
-                />
-                <span className="text-sm text-[var(--text)]">
-                  I agree to the <DocLink slug={roleDoc} /> for my organization type.
-                </span>
-              </label>
-            )}
-
-            {variant === 'registration' && !isConsumer && (
-              <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
-                <input
-                  type="checkbox"
-                  className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
-                  checked={mobileOk}
-                  disabled={checkboxesDisabled}
-                  onChange={(e) => setAttestation('mobile', e.target.checked)}
-                  data-testid="legal-accept-mobile"
-                />
-                <span className="text-sm text-[var(--text)]">
-                  I agree to the <DocLink slug="mobile_app_terms" /> (including mobile web and
-                  installable app use).
-                </span>
-              </label>
-            )}
-
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg border-2 border-[var(--brand)]/30 bg-[var(--brand-ultra)] p-3 has-[:checked]:border-[var(--brand)]">
+          {variant === 'registration' && accountType && !isConsumer && (
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
               <input
                 type="checkbox"
                 className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
-                checked={electronicSigned}
+                checked={roleOk}
                 disabled={disabled}
-                onChange={(e) => onElectronicSignedChange(e.target.checked)}
-                data-testid="legal-accept-electronic"
+                onChange={(e) => setAttestation('role', e.target.checked)}
+                data-testid="legal-accept-role"
               />
-              <span className="text-sm font-medium text-[var(--text)]">
-                {isConsumer
-                  ? 'I consent to the electronic acceptance of these agreements.'
-                  : 'I confirm I am authorized to bind my organization and consent to electronic signature of these agreements.'}
+              <span className="text-sm text-[var(--text)]">
+                <Trans
+                  ns="legal"
+                  i18nKey="acceptance.role"
+                  components={{ agreement: <DocLink slug={roleDoc} /> }}
+                />
               </span>
             </label>
-          </div>
-
-          {!canSubmit && (accountType || variant === 'invite') && (
-            <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-              Accept all required agreements above to continue.
-            </p>
           )}
+
+          {variant === 'registration' && !isConsumer && (
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
+              <input
+                type="checkbox"
+                className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
+                checked={mobileOk}
+                disabled={checkboxesDisabled}
+                onChange={(e) => setAttestation('mobile', e.target.checked)}
+                data-testid="legal-accept-mobile"
+              />
+              <span className="text-sm text-[var(--text)]">
+                <Trans
+                  ns="legal"
+                  i18nKey="acceptance.mobile"
+                  components={{ agreement: <DocLink slug="mobile_app_terms" /> }}
+                />
+              </span>
+            </label>
+          )}
+
+          <label className="flex cursor-pointer items-start gap-3 rounded-lg border-2 border-[var(--brand)]/30 bg-[var(--brand-ultra)] p-3 has-[:checked]:border-[var(--brand)]">
+            <input
+              type="checkbox"
+              className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
+              checked={electronicSigned}
+              disabled={disabled}
+              onChange={(e) => onElectronicSignedChange(e.target.checked)}
+              data-testid="legal-accept-electronic"
+            />
+            <span className="text-sm font-medium text-[var(--text)]">
+              {t(
+                isConsumer ? 'acceptance.electronicConsumer' : 'acceptance.electronicOrganization'
+              )}
+            </span>
+          </label>
         </div>
-      )}
+
+        {!canSubmit && (accountType || variant === 'invite') && (
+          <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+            {t('acceptance.completeRequired')}
+          </p>
+        )}
+      </div>
     </div>
   )
 }

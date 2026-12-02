@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { getFormatLocale } from '../i18n/formatters'
 import { Button } from '../components/ui/button'
 import { Input } from '../components/ui/input'
 import { Label } from '../components/ui/label'
@@ -106,11 +107,12 @@ function useStaffToken() {
 }
 
 function formatShiftTime(iso: string) {
-  return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  return new Date(iso).toLocaleTimeString(getFormatLocale(), { hour: '2-digit', minute: '2-digit' })
 }
 
 export function StaffSelfServiceDashboard() {
   const { t } = useTranslation('staff')
+  const locale = getFormatLocale()
   const navigate = useNavigate()
   const { token, clearToken } = useStaffToken()
   const magicLinkMode = Boolean(token)
@@ -431,7 +433,7 @@ export function StaffSelfServiceDashboard() {
             <PublicPanel title={t('portal.dashboard.nextShift')}>
               <p className="text-lg font-semibold text-[var(--text)]">{nextShift.role}</p>
               <p className="mt-1 text-sm text-[var(--text-muted)]">
-                {new Date(nextShift.shift_date).toLocaleDateString(undefined, {
+                {new Date(nextShift.shift_date).toLocaleDateString(locale, {
                   weekday: 'long',
                   month: 'short',
                   day: 'numeric',
@@ -444,7 +446,7 @@ export function StaffSelfServiceDashboard() {
                 onClick={() => setActiveTab('schedule')}
               >
                 {t('portal.dashboard.viewAllShifts')}
-                <ChevronRight className="ml-0.5 h-4 w-4" />
+                <ChevronRight className="ms-0.5 h-4 w-4 rtl:rotate-180" aria-hidden />
               </Button>
             </PublicPanel>
           ) : (
@@ -530,7 +532,7 @@ export function StaffSelfServiceDashboard() {
                     <div>
                       <p className="font-medium text-[var(--text)]">{shift.role}</p>
                       <p className="text-sm text-[var(--text-muted)]">
-                        {new Date(shift.shift_date).toLocaleDateString()} ·{' '}
+                        {new Date(shift.shift_date).toLocaleDateString(locale)} ·{' '}
                         {formatShiftTime(shift.starts_at)}
                       </p>
                     </div>
@@ -766,8 +768,8 @@ export function StaffSelfServiceDashboard() {
                     <div>
                       <p className="font-medium text-[var(--text)]">{request.type}</p>
                       <p className="text-xs text-[var(--text-muted)]">
-                        {new Date(request.start_date).toLocaleDateString()} →{' '}
-                        {new Date(request.end_date).toLocaleDateString()}
+                        {new Date(request.start_date).toLocaleDateString(locale)} →{' '}
+                        {new Date(request.end_date).toLocaleDateString(locale)}
                       </p>
                     </div>
                     <Badge variant="outline" className="capitalize">
@@ -797,7 +799,7 @@ export function StaffSelfServiceDashboard() {
                     className="flex items-center justify-between py-3 text-sm first:pt-0 last:pb-0"
                   >
                     <span className="text-[var(--text-muted)]">
-                      {new Date(entry.clockInAt).toLocaleDateString()} ·{' '}
+                      {new Date(entry.clockInAt).toLocaleDateString(locale)} ·{' '}
                       {t('portal.dashboard.timeEntryIn')} {formatShiftTime(entry.clockInAt)}
                       {entry.clockOutAt
                         ? ` → ${t('portal.dashboard.timeEntryOut', { time: formatShiftTime(entry.clockOutAt) })}`
@@ -831,7 +833,7 @@ export function StaffSelfServiceDashboard() {
                       </p>
                       <p className="text-xs text-[var(--text-muted)]">
                         {t('portal.dashboard.uploaded', {
-                          date: new Date(document.uploaded_at).toLocaleDateString(),
+                          date: new Date(document.uploaded_at).toLocaleDateString(locale),
                         })}
                       </p>
                     </div>

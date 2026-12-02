@@ -25,6 +25,8 @@ The entry screens use an original illustration of the order moving from warehous
 
 On `/login`, the welcome illustration and spacing scale with the viewport height. At compact widths, the story is arranged beside the illustration below the account actions. The welcome waits for its translated labels before displaying the controls. The browser can scroll vertically when zoom or a long message needs more space. [Viewport and sign-in verification](./ERP_WEB_V5_QA_2026-12-01.md#welcome-and-guest-reservations)
 
+The Legal Center opens directly at `/legal` and `/legal/`. The web server serves the policy Markdown files underneath the same prefix. Agreement review preserves the required checkboxes and electronic signature. The staff dashboard uses one set of keyboard-operable tabs across desktop and phone layouts. [Account and staff verification](./ERP_WEB_V5_QA_2026-12-01.md#account-legal-and-staff-portal)
+
 ## How guide progress works
 
 - The ERP uses browser storage. The mobile apps use SecureStore on the device. The guide keys use the signed-in user, active workspace and role. Supplier keys include assigned warehouses. The Restaurant guide is shared across delivery branches within a workspace, and the existing setup and checkout screens handle branch details and selection.

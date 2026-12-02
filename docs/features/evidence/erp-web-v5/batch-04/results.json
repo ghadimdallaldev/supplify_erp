@@ -1,0 +1,62 @@
+[
+  {
+    "label": "hub",
+    "path": "/legal",
+    "width": 1440,
+    "lang": "en"
+  },
+  {
+    "label": "document",
+    "path": "/legal/terms_and_conditions",
+    "width": 1440,
+    "lang": "en"
+  },
+  {
+    "label": "document-retry",
+    "path": "/legal/terms_and_conditions",
+    "width": 390,
+    "lang": "en"
+  },
+  {
+    "label": "reaccept",
+    "path": "/legal/reaccept",
+    "width": 390,
+    "lang": "en"
+  },
+  {
+    "label": "reaccept-sign-in",
+    "path": "/legal/reaccept",
+    "width": 390,
+    "lang": "en"
+  },
+  {
+    "label": "deletion",
+    "path": "/account/delete",
+    "width": 390,
+    "lang": "en"
+  },
+  {
+    "label": "deletion-owner",
+    "path": "/account/delete",
+    "width": 1440,
+    "lang": "en"
+  },
+  {
+    "label": "deletion-ar",
+    "path": "/account/delete",
+    "width": 390,
+    "lang": "ar"
+  },
+  {
+    "label": "not-found",
+    "path": "/this-page-does-not-exist",
+    "width": 390,
+    "lang": "en"
+  },
+  {
+    "label": "staff",
+    "path": "/staff/dashboard",
+    "width": 390,
+    "lang": "en"
+  }
+]
