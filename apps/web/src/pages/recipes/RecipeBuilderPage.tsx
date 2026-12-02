@@ -9,6 +9,8 @@ import { Label } from '../../components/ui/label'
 import { Textarea } from '../../components/ui/textarea'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card'
 import { PageHeader } from '../../components/ui/page-header'
+import { ErrorState } from '../../components/ui/error-state'
+import { Skeleton } from '../../components/ui/skeleton'
 import { PageShell } from '../../components/ui/page-shell'
 import { RequirePermission } from '../../components/RequirePermission'
 import { FoodCostBar } from '../../components/recipes/FoodCostBar'
@@ -37,7 +39,12 @@ export function RecipeBuilderPage() {
   const { id } = useParams()
   const isEdit = Boolean(id)
   const navigate = useNavigate()
-  const { data: existing, isLoading: loadingExisting } = useGetRecipeQuery(id!, { skip: !isEdit })
+  const {
+    data: existing,
+    isLoading: loadingExisting,
+    isError,
+    refetch,
+  } = useGetRecipeQuery(id!, { skip: !isEdit })
   const [createRecipe, { isLoading: creating }] = useCreateRecipeMutation()
   const [updateRecipe, { isLoading: updating }] = useUpdateRecipeMutation()
   const { data: productsData } = useGetProductsQuery({ limit: 100 })
@@ -119,20 +126,43 @@ export function RecipeBuilderPage() {
   if (isEdit && loadingExisting) {
     return (
       <PageShell>
-        <p className="p-6 text-muted-foreground">{t('builder.loading')}</p>
+        <div role="status" aria-busy="true" className="grid gap-4 lg:grid-cols-2">
+          <span className="sr-only">{t('builder.loading')}</span>
+          <Skeleton className="h-56 rounded-2xl" />
+          <Skeleton className="h-56 rounded-2xl" />
+        </div>
+      </PageShell>
+    )
+  }
+
+  if (isEdit && (isError || !existing?.recipe)) {
+    return (
+      <PageShell>
+        <ErrorState
+          title={t('detail.notFound')}
+          action={
+            <Button variant="outline" onClick={() => void refetch()}>
+              {tCommon('actions.retry')}
+            </Button>
+          }
+        />
       </PageShell>
     )
   }
 
   return (
     <RequirePermission anyOf={['RECIPES_EDIT', 'RECIPES_MANAGE']} title={t('permission.builder')}>
-      <PageShell maxWidth="wide">
+      <PageShell maxWidth="wide" data-testid="recipe-builder-page">
         <PageHeader
           title={isEdit ? t('builder.editTitle') : t('builder.newTitle')}
           description={t('builder.description')}
         />
-        <form onSubmit={onSubmit} className="mx-auto max-w-3xl space-y-6">
-          <Card>
+        <form
+          onSubmit={onSubmit}
+          aria-busy={creating || updating}
+          className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] xl:gap-5"
+        >
+          <Card className="min-w-0 rounded-2xl xl:col-start-1 xl:row-start-1">
             <CardHeader>
               <CardTitle className="text-base">{t('builder.basicsTitle')}</CardTitle>
               <CardDescription>{t('builder.basicsDesc')}</CardDescription>
@@ -198,8 +228,8 @@ export function RecipeBuilderPage() {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0">
+          <Card className="min-w-0 rounded-2xl xl:col-start-2 xl:row-span-2 xl:row-start-1">
+            <CardHeader className="flex flex-wrap items-start justify-between gap-3 space-y-0 sm:flex-row sm:items-center">
               <div>
                 <CardTitle className="text-base">{t('builder.ingredientsTitle')}</CardTitle>
                 <CardDescription>{t('builder.ingredientsDesc')}</CardDescription>
@@ -215,16 +245,19 @@ export function RecipeBuilderPage() {
             </CardHeader>
             <CardContent className="space-y-3">
               {ingredients.map((ing, index) => (
-                <div
+                <fieldset
                   key={index}
-                  className="relative grid gap-2 rounded-lg border border-[var(--app-border)] p-3 sm:grid-cols-2"
+                  className="relative grid min-w-0 gap-3 rounded-xl border border-[var(--app-border)] p-3 sm:grid-cols-2"
                 >
+                  <legend className="px-1 text-sm font-medium text-[var(--text-mid)]">
+                    {t('builder.ingredientNumber', { number: index + 1 })}
+                  </legend>
                   {ingredients.length > 1 && (
                     <Button
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="absolute right-2 top-2 h-8 w-8 p-0 text-[var(--text-muted)]"
+                      className="absolute end-2 top-1 h-8 w-8 p-0 text-[var(--text-muted)]"
                       onClick={() => setIngredients((rows) => rows.filter((_, i) => i !== index))}
                       aria-label={t('builder.removeIngredient')}
                     >
@@ -232,9 +265,12 @@ export function RecipeBuilderPage() {
                     </Button>
                   )}
                   <div className="space-y-1 sm:col-span-2">
-                    <Label>{t('builder.supplierProduct')}</Label>
+                    <Label htmlFor={`ingredient-${index}-product`}>
+                      {t('builder.supplierProduct')}
+                    </Label>
                     <select
-                      className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                      id={`ingredient-${index}-product`}
+                      className="w-full min-w-0 rounded-md border border-input bg-background px-3 py-2 text-sm"
                       value={ing.productId || ''}
                       onChange={(e) => onProductPick(index, e.target.value)}
                     >
@@ -247,15 +283,17 @@ export function RecipeBuilderPage() {
                     </select>
                   </div>
                   <div className="space-y-1">
-                    <Label>{t('builder.name')}</Label>
+                    <Label htmlFor={`ingredient-${index}-name`}>{t('builder.name')}</Label>
                     <Input
+                      id={`ingredient-${index}-name`}
                       value={ing.displayName}
                       onChange={(e) => updateIngredient(index, { displayName: e.target.value })}
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label>{t('builder.quantity')}</Label>
+                    <Label htmlFor={`ingredient-${index}-quantity`}>{t('builder.quantity')}</Label>
                     <Input
+                      id={`ingredient-${index}-quantity`}
                       type="number"
                       min={0}
                       step="any"
@@ -266,22 +304,29 @@ export function RecipeBuilderPage() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label>{t('builder.recipeUnit')}</Label>
+                    <Label htmlFor={`ingredient-${index}-recipe-unit`}>
+                      {t('builder.recipeUnit')}
+                    </Label>
                     <Input
+                      id={`ingredient-${index}-recipe-unit`}
                       value={ing.recipeUnit}
                       onChange={(e) => updateIngredient(index, { recipeUnit: e.target.value })}
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label>{t('builder.purchaseUnit')}</Label>
+                    <Label htmlFor={`ingredient-${index}-purchase-unit`}>
+                      {t('builder.purchaseUnit')}
+                    </Label>
                     <Input
+                      id={`ingredient-${index}-purchase-unit`}
                       value={ing.purchaseUnit || ''}
                       onChange={(e) => updateIngredient(index, { purchaseUnit: e.target.value })}
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label>{t('builder.wastePct')}</Label>
+                    <Label htmlFor={`ingredient-${index}-waste`}>{t('builder.wastePct')}</Label>
                     <Input
+                      id={`ingredient-${index}-waste`}
                       type="number"
                       min={0}
                       max={99}
@@ -292,8 +337,11 @@ export function RecipeBuilderPage() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label>{t('builder.costSource')}</Label>
+                    <Label htmlFor={`ingredient-${index}-cost-source`}>
+                      {t('builder.costSource')}
+                    </Label>
                     <select
+                      id={`ingredient-${index}-cost-source`}
                       className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                       value={ing.costSource || 'AUTO'}
                       onChange={(e) =>
@@ -312,12 +360,12 @@ export function RecipeBuilderPage() {
                       <option value="MANUAL">{t('builder.costSourceOptions.MANUAL')}</option>
                     </select>
                   </div>
-                </div>
+                </fieldset>
               ))}
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="min-w-0 rounded-2xl xl:col-start-1 xl:row-start-2">
             <CardHeader>
               <CardTitle className="text-base">{t('builder.instructionsNotes')}</CardTitle>
             </CardHeader>
@@ -343,7 +391,7 @@ export function RecipeBuilderPage() {
             </CardContent>
           </Card>
 
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2 rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] p-3 xl:col-span-2">
             <Button type="submit" disabled={creating || updating}>
               {isEdit ? t('builder.saveChanges') : t('builder.createRecipe')}
             </Button>

@@ -6,6 +6,7 @@ import { Button } from '../../components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card'
 import { KpiCard } from '../../components/ui/kpi-card'
 import { PageHeader } from '../../components/ui/page-header'
+import { ErrorState } from '../../components/ui/error-state'
 import { PageShell } from '../../components/ui/page-shell'
 import { RequirePermission } from '../../components/RequirePermission'
 import { RecipeStatusBadge } from '../../components/recipes/RecipeStatusBadge'
@@ -68,7 +69,7 @@ export function RecipePriceImpactPage() {
         )}
 
         {isError && (
-          <EmptyState
+          <ErrorState
             title={t('priceImpact.loadErrorTitle')}
             description={t('priceImpact.loadErrorDesc')}
             action={
@@ -106,7 +107,7 @@ export function RecipePriceImpactPage() {
           </div>
         )}
 
-        {!isLoading && groups.length === 0 && (
+        {!isLoading && !isError && groups.length === 0 && (
           <EmptyState
             title={t('priceImpact.emptyTitle')}
             description={t('priceImpact.emptyDesc')}
@@ -122,16 +123,16 @@ export function RecipePriceImpactPage() {
           {groups.map((group) => {
             const increased = (group.event.changePct ?? 0) > 0
             return (
-              <Card key={group.event.id}>
+              <Card key={group.event.id} className="min-w-0 rounded-2xl">
                 <CardHeader className="pb-3">
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                      <CardTitle className="text-base">
+                      <CardTitle className="break-words text-base">
                         {group.event.productName || t('priceImpact.productPriceChange')}
                       </CardTitle>
                       {canViewCosts && (
                         <CardDescription className="mt-1 flex flex-wrap items-center gap-2">
-                          <span>
+                          <span dir="ltr" className="tabular-nums">
                             {group.event.oldPrice != null ? formatPrice(group.event.oldPrice) : '—'}{' '}
                             → {formatPrice(group.event.newPrice)}
                           </span>
@@ -153,11 +154,11 @@ export function RecipePriceImpactPage() {
                               {group.event.changePct.toFixed(1)}%
                             </span>
                           )}
-                          <span>· {group.event.source}</span>
+                          <span className="text-[var(--text-muted)]">{group.event.source}</span>
                         </CardDescription>
                       )}
                     </div>
-                    <p className="text-sm text-[var(--text-muted)]">
+                    <p className="w-fit rounded-full bg-[var(--brand-ultra)] px-2.5 py-1 text-xs font-medium text-[var(--text-mid)]">
                       {t(
                         group.impactedRecipes.length === 1
                           ? 'priceImpact.recipeCount'
@@ -179,7 +180,7 @@ export function RecipePriceImpactPage() {
                       >
                         <Link
                           to={`/app/recipes/${r.recipeId}`}
-                          className="font-medium hover:underline"
+                          className="break-words font-medium text-[var(--brand-mid)] hover:underline"
                         >
                           {r.recipeName}
                         </Link>
@@ -218,7 +219,7 @@ export function RecipePriceImpactPage() {
                     className="hidden lg:block border-0 rounded-none"
                   >
                     <table className="w-full min-w-[560px] text-sm">
-                      <thead className="bg-[var(--brand-ultra)] text-left">
+                      <thead className="bg-[var(--brand-ultra)] text-start [&_th]:text-start">
                         <tr>
                           <th className="px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]">
                             {t('table.recipe')}

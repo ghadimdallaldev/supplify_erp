@@ -6,6 +6,7 @@ import { Button } from '../../components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/card'
 import { KpiCard } from '../../components/ui/kpi-card'
 import { PageHeader } from '../../components/ui/page-header'
+import { ErrorState } from '../../components/ui/error-state'
 import { PageShell } from '../../components/ui/page-shell'
 import { RequirePermission } from '../../components/RequirePermission'
 import { RecipeAttentionBanner } from '../../components/recipes/RecipeAttentionBanner'
@@ -77,7 +78,7 @@ export function RecipeCostingDashboardPage() {
         )}
 
         {isError && (
-          <EmptyState
+          <ErrorState
             title={t('dashboard.loadErrorTitle')}
             description={t('dashboard.loadErrorDesc')}
             action={
@@ -90,8 +91,11 @@ export function RecipeCostingDashboardPage() {
 
         {dashboard && (
           <div className="space-y-6">
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <button type="button" className="text-left" onClick={() => goRecipes('active=true')}>
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <Link
+                to="/app/recipes?active=true"
+                className="erp-pressable min-w-0 rounded-xl text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]"
+              >
                 <KpiCard
                   label={t('dashboard.activeRecipes')}
                   value={dashboard.stats.activeRecipes}
@@ -100,11 +104,10 @@ export function RecipeCostingDashboardPage() {
                   size="sm"
                   className="h-full cursor-pointer transition hover:shadow-md"
                 />
-              </button>
-              <button
-                type="button"
-                className="text-left"
-                onClick={() => goRecipes('aboveTarget=true')}
+              </Link>
+              <Link
+                to="/app/recipes?aboveTarget=true"
+                className="erp-pressable min-w-0 rounded-xl text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]"
               >
                 <KpiCard
                   label={t('dashboard.aboveTargetFoodCost')}
@@ -114,11 +117,10 @@ export function RecipeCostingDashboardPage() {
                   size="sm"
                   className="h-full cursor-pointer transition hover:shadow-md"
                 />
-              </button>
-              <button
-                type="button"
-                className="text-left"
-                onClick={() => goRecipes('missingCost=true')}
+              </Link>
+              <Link
+                to="/app/recipes?missingCost=true"
+                className="erp-pressable min-w-0 rounded-xl text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]"
               >
                 <KpiCard
                   label={t('dashboard.missingCostData')}
@@ -128,11 +130,10 @@ export function RecipeCostingDashboardPage() {
                   size="sm"
                   className="h-full cursor-pointer transition hover:shadow-md"
                 />
-              </button>
-              <button
-                type="button"
-                className="text-left"
-                onClick={() => goRecipes('recentlyImpacted=true')}
+              </Link>
+              <Link
+                to="/app/recipes?recentlyImpacted=true"
+                className="erp-pressable min-w-0 rounded-xl text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]"
               >
                 <KpiCard
                   label={t('dashboard.recentlyImpacted')}
@@ -142,7 +143,7 @@ export function RecipeCostingDashboardPage() {
                   size="sm"
                   className="h-full cursor-pointer transition hover:shadow-md"
                 />
-              </button>
+              </Link>
             </div>
 
             {canViewCosts && dashboard.stats.averageFoodCostPct != null && (

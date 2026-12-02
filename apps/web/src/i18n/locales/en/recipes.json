@@ -54,6 +54,7 @@
     "portions": "Portions / yield",
     "targetFoodCostPreview": "Target food cost",
     "ingredientsTitle": "Ingredients",
+    "ingredientNumber": "Ingredient {{number}}",
     "ingredientsDesc": "Link supplier products for auto cost resolution",
     "addIngredient": "Add ingredient",
     "removeIngredient": "Remove ingredient",
