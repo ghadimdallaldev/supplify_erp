@@ -93,9 +93,9 @@ export function AccountActivationPage() {
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-2xl items-center justify-center p-6">
-      <Card className="w-full border-2 shadow-lg">
-        <CardHeader className="text-center">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--brand-ultra)] text-[var(--brand-mid)]">
+      <Card className="w-full overflow-hidden rounded-2xl border shadow-lg">
+        <CardHeader className="mb-4 bg-[#2a2038] text-[#fbf2ed]">
+          <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-[#f4e2ff]">
             <Lock className="h-7 w-7" aria-hidden />
           </div>
           <PageHeader
@@ -105,7 +105,7 @@ export function AccountActivationPage() {
                 ? t('activation.descriptionSupplier')
                 : t('activation.descriptionRestaurant')
             }
-            className="text-center sm:flex-col sm:items-center [&_p]:mx-auto"
+            className="[&_h1]:!text-[#fbf2ed] [&_p]:!text-[#eee3f3]"
           />
         </CardHeader>
         <CardContent className="space-y-4">
@@ -128,7 +128,8 @@ export function AccountActivationPage() {
                   <button
                     key={plan.id}
                     type="button"
-                    className={`flex w-full items-center justify-between gap-3 rounded-lg border p-3 text-left transition ${
+                    aria-pressed={selected}
+                    className={`flex w-full items-center justify-between gap-3 rounded-lg border p-3 text-start transition ${
                       selected
                         ? 'border-[var(--brand-mid)] bg-[var(--brand-ultra)] text-[var(--text-strong)]'
                         : 'border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-mid)] hover:border-[var(--brand-mid)]'

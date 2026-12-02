@@ -342,7 +342,10 @@ export function ReceivingPage() {
           {hasAdvancedIntelligence ? <SupplierReliabilityCard /> : null}
 
           <Tabs defaultValue="pending" className="space-y-4">
-            <TabsList className="tabs-scroll h-auto w-full justify-start gap-1 rounded-lg p-1 sm:w-auto">
+            <TabsList
+              slidingIndicator
+              className="tabs-scroll h-auto w-full justify-start gap-1 rounded-lg p-1 sm:w-auto"
+            >
               <TabsTrigger value="pending" className="gap-1.5 text-xs sm:text-sm">
                 <PackageCheck className="h-3.5 w-3.5 shrink-0" aria-hidden />
                 {t('receiving.tabs.pending')}

@@ -4,13 +4,13 @@ import {
   useGetOrdersQuery,
   useUpdateOrderMutation,
   useCreateManualOrderMutation,
-  useGetRestaurantsQuery,
   useGetProductsQuery,
   useSendOrderReminderMutation,
   useGetDisputesQuery,
   useGetIncomingDisputesQuery,
   useGetEntitlementsQuery,
 } from '../services/api'
+import { FollowerRestaurantPicker } from '../components/marketplace/FollowerRestaurantPicker'
 import { Card, CardContent } from '../components/ui/card'
 import { Badge } from '../components/ui/badge'
 import { Button } from '../components/ui/button'
@@ -32,6 +32,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
 } from '../components/ui/dialog'
 import { Label } from '../components/ui/label'
 import { Search, Filter, Plus, AlertCircle } from 'lucide-react'
@@ -65,7 +66,7 @@ const ORDER_STATUS_FILTER_VALUES = [
 ] as const
 
 export function OrdersPage() {
-  const { t } = useTranslation('orders')
+  const { t, i18n } = useTranslation('orders')
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const [restaurantFilter, setRestaurantFilter] = useState(
@@ -101,12 +102,12 @@ export function OrdersPage() {
   const { can } = usePermissions()
   const { isEffectiveSupplier: isSupplier } = useImpersonation()
   const { persona } = useWorkspaceRole()
-  const ordersTitle = isSupplier
-    ? (persona.pageCopy?.orders?.title ?? t('page.supplierTitle'))
-    : (persona.pageCopy?.orders?.title ?? t('page.restaurantTitle'))
-  const ordersDescription = isSupplier
-    ? (persona.pageCopy?.orders?.description ?? t('page.supplierDescription'))
-    : (persona.pageCopy?.orders?.description ?? t('page.restaurantDescription'))
+  const personaCopy = i18n?.language?.startsWith('ar') ? undefined : persona.pageCopy?.orders
+  const ordersTitle =
+    personaCopy?.title ?? t(isSupplier ? 'page.supplierTitle' : 'page.restaurantTitle')
+  const ordersDescription =
+    personaCopy?.description ??
+    t(isSupplier ? 'page.supplierDescription' : 'page.restaurantDescription')
   const canManageOrders = can('ORDERS_MANAGE')
   const canEditOrders = can('ORDERS_EDIT') || canManageOrders
   const canCreateOrders = can('ORDERS_CREATE') || canManageOrders
@@ -169,7 +170,6 @@ export function OrdersPage() {
   const allDisputes =
     (isSupplier ? supplierDisputesData?.disputes : restaurantDisputesData?.disputes) ?? []
 
-  const { data: restaurantsData } = useGetRestaurantsQuery(undefined, { skip: !isSupplier })
   const { data: productsData } = useGetProductsQuery(
     { limit: 50, offset: productOffset, q: debouncedProductSearch || undefined },
     { skip: !isSupplier || !showManualOrderDialog }
@@ -346,8 +346,9 @@ export function OrdersPage() {
     debouncedSearch || status || hasAdvancedFilters || restaurantFilter
   )
 
+  // Name from the orders themselves: a past customer stays on its own orders (spec §6.2).
   const restaurantFilterName =
-    restaurantsData?.restaurants?.find((r: any) => r.id === restaurantFilter)?.name ??
+    (data?.orders ?? []).find((o: any) => o.restaurant_id === restaurantFilter)?.restaurant_name ??
     restaurantFilter
 
   const clearAllFilters = () => {
@@ -435,13 +436,15 @@ export function OrdersPage() {
           <DataTableShell
             data-testid="orders-table-shell"
             stickyHeader
+            densityControl
             search={
               <div className="relative min-w-0">
                 <Search
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                  className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
                   aria-hidden
                 />
                 <Input
+                  type="search"
                   placeholder={
                     isSupplier
                       ? t('page.searchSupplierPlaceholder')
@@ -449,7 +452,7 @@ export function OrdersPage() {
                   }
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className={`${ordersFilterControlClass} pl-11 pr-4`}
+                  className={`${ordersFilterControlClass} ps-9 pe-3`}
                   aria-label={t('page.searchAriaLabel')}
                 />
               </div>
@@ -457,14 +460,14 @@ export function OrdersPage() {
             filters={
               <>
                 <Select
-                  className="w-full sm:w-[12.5rem]"
+                  className="min-w-0 flex-1 sm:w-[10rem] sm:flex-none"
                   value={status}
                   onValueChange={(value) => {
                     setStatus(value)
                     if (value) setActiveTab('all')
                   }}
                 >
-                  <SelectTrigger className="shadow-sm" aria-label={t('page.filterStatusAriaLabel')}>
+                  <SelectTrigger aria-label={t('page.filterStatusAriaLabel')}>
                     <option value="">{t('page.allStatuses')}</option>
                     {ORDER_STATUS_FILTER_VALUES.map((statusValue) => (
                       <option key={statusValue} value={statusValue}>
@@ -473,29 +476,67 @@ export function OrdersPage() {
                     ))}
                   </SelectTrigger>
                 </Select>
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="h-10 shrink-0 gap-2 px-4 whitespace-nowrap"
-                  onClick={() => setMoreFiltersOpen(true)}
-                  aria-expanded={moreFiltersOpen}
-                >
-                  <Filter className="h-4 w-4" />
-                  {t('page.moreFilters')}
-                  {hasAdvancedFilters ? (
-                    <Badge variant="secondary" className="ml-0.5 px-2 py-0 text-xs font-medium">
-                      {t('page.filtersOn')}
-                    </Badge>
-                  ) : null}
-                </Button>
+                <Dialog open={moreFiltersOpen} onOpenChange={setMoreFiltersOpen}>
+                  <DialogTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="h-10 shrink-0 gap-2 px-4 whitespace-nowrap"
+                    >
+                      <Filter className="h-4 w-4" />
+                      {t('page.moreFilters')}
+                      {hasAdvancedFilters ? (
+                        <Badge variant="secondary" className="ms-0.5 px-2 py-0 text-xs font-medium">
+                          {t('page.filtersOn')}
+                        </Badge>
+                      ) : null}
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent size="sm">
+                    <DialogHeader>
+                      <DialogTitle>{t('page.moreFiltersTitle')}</DialogTitle>
+                      <DialogDescription>{t('page.moreFiltersDescription')}</DialogDescription>
+                    </DialogHeader>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <Label htmlFor="orders-date-from">{t('page.placedFrom')}</Label>
+                        <Input
+                          id="orders-date-from"
+                          type="date"
+                          className="mt-1"
+                          value={dateFrom}
+                          onChange={(e) => setDateFrom(e.target.value)}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="orders-date-to">{t('page.placedTo')}</Label>
+                        <Input
+                          id="orders-date-to"
+                          type="date"
+                          className="mt-1"
+                          value={dateTo}
+                          onChange={(e) => setDateTo(e.target.value)}
+                        />
+                      </div>
+                    </div>
+                    <DialogFooter className="gap-2 sm:gap-0">
+                      <Button type="button" variant="outline" onClick={clearAllFilters}>
+                        {t('page.clearAll')}
+                      </Button>
+                      <Button type="button" onClick={() => setMoreFiltersOpen(false)}>
+                        {t('page.apply')}
+                      </Button>
+                    </DialogFooter>
+                  </DialogContent>
+                </Dialog>
               </>
             }
           >
-            <div className="p-4 sm:p-5">
+            <div className="p-3 sm:p-4">
               {hasActiveFilters && (
                 <div className="mb-4 border-b border-[var(--app-border)] pb-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="mr-1 text-xs font-medium uppercase tracking-wide text-[var(--text-muted)]">
+                    <span className="me-1 text-xs font-semibold text-[var(--text-muted)]">
                       {t('page.activeFilters')}
                     </span>
                     {debouncedSearch ? (
@@ -538,48 +579,12 @@ export function OrdersPage() {
                 </div>
               )}
 
-              <Dialog open={moreFiltersOpen} onOpenChange={setMoreFiltersOpen}>
-                <DialogContent size="sm">
-                  <DialogHeader>
-                    <DialogTitle>{t('page.moreFiltersTitle')}</DialogTitle>
-                    <DialogDescription>{t('page.moreFiltersDescription')}</DialogDescription>
-                  </DialogHeader>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <Label htmlFor="orders-date-from">{t('page.placedFrom')}</Label>
-                      <Input
-                        id="orders-date-from"
-                        type="date"
-                        className="mt-1"
-                        value={dateFrom}
-                        onChange={(e) => setDateFrom(e.target.value)}
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="orders-date-to">{t('page.placedTo')}</Label>
-                      <Input
-                        id="orders-date-to"
-                        type="date"
-                        className="mt-1"
-                        value={dateTo}
-                        onChange={(e) => setDateTo(e.target.value)}
-                      />
-                    </div>
-                  </div>
-                  <DialogFooter className="gap-2 sm:gap-0">
-                    <Button type="button" variant="outline" onClick={clearAllFilters}>
-                      {t('page.clearAll')}
-                    </Button>
-                    <Button type="button" onClick={() => setMoreFiltersOpen(false)}>
-                      {t('page.apply')}
-                    </Button>
-                  </DialogFooter>
-                </DialogContent>
-              </Dialog>
-
               {/* Order Tabs */}
               <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-                <TabsList className="h-auto w-full flex-wrap justify-start gap-1 p-1.5">
+                <TabsList
+                  slidingIndicator
+                  className="h-auto w-full flex-wrap justify-start gap-1 p-1"
+                >
                   <TabsTrigger value="all" className="px-3 py-2">
                     {t('page.tabs.all')}
                   </TabsTrigger>
@@ -656,25 +661,15 @@ export function OrdersPage() {
                   {/* Restaurant Selection */}
                   <div className="space-y-2">
                     <Label htmlFor="restaurant">{t('page.restaurantRequired')}</Label>
-                    <Select value={selectedRestaurant} onValueChange={setSelectedRestaurant}>
-                      <SelectTrigger id="restaurant">
-                        <option value="">
-                          {(restaurantsData?.restaurants?.length ?? 0) === 0
-                            ? t('page.noEligibleRestaurants')
-                            : t('page.selectRestaurant')}
-                        </option>
-                        {restaurantsData?.restaurants?.map((restaurant: any) => (
-                          <option key={restaurant.id} value={restaurant.id}>
-                            {restaurant.name}
-                          </option>
-                        ))}
-                      </SelectTrigger>
-                    </Select>
-                    {(restaurantsData?.restaurants?.length ?? 0) === 0 && (
-                      <p className="text-xs text-[var(--text-muted)]">
-                        {t('page.eligibleRestaurantsHint')}
-                      </p>
-                    )}
+                    <FollowerRestaurantPicker
+                      id="restaurant"
+                      value={selectedRestaurant}
+                      onChange={(id) => setSelectedRestaurant(id)}
+                      placeholder={t('page.selectRestaurant')}
+                    />
+                    <p className="text-xs text-[var(--text-muted)]">
+                      {t('page.eligibleRestaurantsHint')}
+                    </p>
                   </div>
 
                   {/* Order Notes */}

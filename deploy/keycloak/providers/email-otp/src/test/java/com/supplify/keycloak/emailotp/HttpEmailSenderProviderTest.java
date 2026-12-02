@@ -10,6 +10,13 @@ import org.keycloak.email.EmailException;
 import static org.junit.jupiter.api.Assertions.*;
 
 class HttpEmailSenderProviderTest {
+    @Test void validatesHttpMailIndependentlyOfRealmSmtpSettings() {
+        var sender = new HttpEmailSenderProvider("https://example.test/auth/otp/email", "test-secret");
+        assertDoesNotThrow(() -> sender.validate(Map.of()));
+        assertThrows(IllegalArgumentException.class,
+            () -> new HttpEmailSenderProvider("file:///auth/otp/email", "test-secret"));
+    }
+
     @Test void sendsRenderedLinksAndSharedSecretThroughTheApi() throws Exception {
         AtomicReference<String> body = new AtomicReference<>();
         AtomicReference<String> auth = new AtomicReference<>();

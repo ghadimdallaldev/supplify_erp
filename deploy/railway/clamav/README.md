@@ -1,6 +1,8 @@
 # Railway private ClamAV service
 
-The API fails closed in preprod and production unless ClamAV is reachable and ready. Create one private ClamAV service per Railway environment using image `clamav/clamav:1.4.3_base`. Railway service names are project-wide; when preprod and production share one project, use `clamav` for preprod and `clamav-prod` for production, and set each API's `MALWARE_SCAN_HOST` to the matching private service name.
+The API fails closed at startup in preprod and production unless ClamAV is reachable and ready. Use `clamav/clamav:1.4.7_base` for the private scanner service in each environment. Railway service names are project-wide. When preprod and production share one project, use `clamav` for preprod and `clamav-prod` for production, and point each API at the matching private DNS name.
+
+For existing Railway services, change the configured image through the approved preprod rollout first. Verify signature freshness and the healthy, rejected, and scanner-unavailable upload outcomes before promoting. Record the deployed image digest and retain the existing scanner until the replacement is ready. [ClamAV security releases](https://blog.clamav.net/)
 
 Configure the service with at least 1 GiB memory and 1 vCPU. Do not add a public TCP port. The API and ClamAV service must share the same Railway private network; use the service's private DNS name for `MALWARE_SCAN_HOST` and port `3310`.
 

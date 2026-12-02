@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-[var(--brand)] text-white border border-[var(--brand)] shadow-none hover:bg-[var(--brand-mid)] hover:border-[var(--brand-mid)]',
+          'erp-pressable bg-[var(--brand)] text-white border border-[var(--brand)] shadow-none hover:bg-[var(--brand-mid)] hover:border-[var(--brand-mid)]',
         destructive:
           'bg-[var(--red)] text-white border border-[var(--red)] shadow-none hover:opacity-90',
         outline:

@@ -25,7 +25,6 @@ import {
   DialogTitle,
 } from '../components/ui/dialog'
 import { LimitExceededBanner } from '../components/LimitExceededBanner'
-import { splitRowClass } from '../components/ui/card-layout'
 import { ShoppingCart, Trash2, Plus, Minus, Save, Calendar, FileText } from 'lucide-react'
 import { useCartActions } from '../hooks/useCartActions'
 import { useWorkspaceRole } from '../hooks/useWorkspaceRole'
@@ -35,11 +34,13 @@ import {
   getDealRedeemGate,
 } from '../lib/planLimits'
 import { openBrowseUpgrade } from '../lib/openBrowseUpgrade'
+import { followRequiredSuppliers } from '../lib/relationshipErrors'
+import { FollowRequiredPanel } from '../components/cart/FollowRequiredPanel'
 import { toast } from 'sonner'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { formatCurrency, formatPrice } from '../utils/format'
+import { formatCurrency } from '../utils/format'
 import { currencyTotals, groupCurrency, DEFAULT_CART_CURRENCY } from '../lib/cartCurrency'
 import { usePermissions } from '../hooks/usePermissions'
 import { useImpersonation } from '../hooks/useImpersonation'
@@ -111,8 +112,33 @@ export function CartPage() {
     loadDraft,
     deleteDraft,
     rehydrateCart,
+    markSupplierFollowed,
   } = useCartActions()
   const [isPlacingOrder, setIsPlacingOrder] = useState(false)
+  // Suppliers checkout refused with FOLLOW_REQUIRED, plus lines already known as not followed.
+  const [serverFollowRequired, setServerFollowRequired] = useState<
+    Array<{ id: string; name: string | null }>
+  >([])
+  const followRequired = useMemo(() => {
+    const byId = new Map<string, { id: string; name: string | null }>()
+    for (const group of groups) {
+      if (
+        group.items.some((i) => i.product.is_followed === false || i.product.can_order === false)
+      ) {
+        byId.set(group.supplierId, { id: group.supplierId, name: group.supplierName })
+      }
+    }
+    for (const supplier of serverFollowRequired) {
+      const group = groups.find((g) => g.supplierId === supplier.id)
+      if (!group) continue
+      byId.set(supplier.id, { id: supplier.id, name: supplier.name ?? group.supplierName })
+    }
+    return [...byId.values()]
+  }, [groups, serverFollowRequired])
+  const handleSupplierFollowed = (supplierId: string) => {
+    markSupplierFollowed(supplierId)
+    setServerFollowRequired((prev) => prev.filter((s) => s.id !== supplierId))
+  }
   const [createOrder] = useCreateOrderMutation()
   const [resolveContractPrices] = useResolveContractPricesMutation()
   const { data: deliveryLocations } = useGetRestaurantDeliveryLocationsQuery()
@@ -219,7 +245,8 @@ export function CartPage() {
   }, [applyResolvedPrices, groups])
 
   const handleUpdateQuantity = async (productId: string, quantity: number) => {
-    updateQuantity(productId, quantity)
+    // A not-followed line can be lowered or removed, not raised; the panel above offers the follow.
+    if (!updateQuantity(productId, quantity).ok) return
     if (quantity <= 0) return
     const item = groups.flatMap((g) => g.items).find((i) => i.productId === productId)
     if (!item?.product.supplier_id || item.quoteResponseItemId) return
@@ -364,6 +391,12 @@ export function CartPage() {
         error?.data?.error?.message || error?.message || t('toast.placeOrderFailed')
       const errorName = error?.data?.error?.name
 
+      if (errorName === 'FOLLOW_REQUIRED') {
+        setShowOrderDetails(false)
+        setServerFollowRequired(followRequiredSuppliers(error))
+        return
+      }
+
       // For limit exceeded errors, show a more helpful message with upgrade suggestion
       if (errorName === 'LIMIT_EXCEEDED') {
         toast.error(errorMessage, {
@@ -465,16 +498,18 @@ export function CartPage() {
           </div>
         )}
 
-        <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 space-y-6">
+        <FollowRequiredPanel suppliers={followRequired} onFollowed={handleSupplierFollowed} />
+
+        <div className="grid min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_19rem] xl:grid-cols-[minmax(0,1fr)_23rem]">
+          <div className="min-w-0 space-y-4">
             {groups.map((group) => (
-              <Card key={group.supplierId}>
-                <CardContent className="space-y-4 pt-6">
+              <Card key={group.supplierId} className="rounded-xl">
+                <CardContent className="space-y-3 pt-4 xl:pt-5">
                   <div>
-                    <div className={splitRowClass}>
-                      <span className="min-w-0 truncate text-base font-semibold text-[var(--text)]">
+                    <div className="flex items-start justify-between gap-2">
+                      <h2 className="min-w-0 break-words text-base font-semibold text-[var(--text)]">
                         {group.supplierName}
-                      </span>
+                      </h2>
                       <Badge variant="secondary" className="shrink-0">
                         {formatMoney(group.subtotal, groupCurrency(group))}
                       </Badge>
@@ -488,28 +523,30 @@ export function CartPage() {
                     return (
                       <div
                         key={item.productId}
-                        className="flex flex-col gap-3 p-4 border rounded-lg sm:flex-row sm:items-center sm:gap-4"
+                        className="flex flex-wrap items-center gap-3 border-t border-[var(--app-border)] py-3 first:border-t-0"
                         data-testid={`cart-item-row-${item.productId}`}
                       >
-                        <div className="w-16 h-16 shrink-0 bg-[var(--brand-ultra)] rounded-lg flex items-center justify-center">
+                        <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-[var(--app-bg-subtle)] sm:size-14">
                           {thumbUrl ? (
                             <img
                               src={thumbUrl}
                               alt={item.product.name}
-                              className="w-full h-full object-cover rounded-lg"
+                              className="size-full rounded-lg object-cover"
                             />
                           ) : (
                             <ShoppingCart className="h-6 w-6 text-[var(--text-muted)]" />
                           )}
                         </div>
 
-                        <div className="flex-1 min-w-0">
-                          <h4 className="font-medium truncate">{item.product.name}</h4>
+                        <div className="min-w-24 flex-1">
+                          <h3 className="break-words text-sm font-semibold">{item.product.name}</h3>
                           <p className="text-sm text-[var(--text-muted)]">
                             {t('page.sku')} {item.product.sku}
                           </p>
                           <p className="text-sm text-[var(--text-muted)]">
-                            {formatPrice(item.product.current_price)}{' '}
+                            {formatCurrency(item.product.current_price, {
+                              currency: groupCurrency(group),
+                            })}{' '}
                             {t('page.perUnit', {
                               unit: item.product.unit || t('page.defaultUnit'),
                             })}
@@ -527,7 +564,7 @@ export function CartPage() {
                           </p>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-3 sm:ml-auto">
+                        <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:ms-auto sm:w-auto sm:justify-end">
                           <div className="flex items-center gap-2">
                             <Button
                               variant="outline"
@@ -558,12 +595,13 @@ export function CartPage() {
                             </Button>
                           </div>
 
-                          <p className="font-medium tabular-nums sm:text-right">
-                            {formatPrice(
+                          <p className="font-medium tabular-nums sm:text-end">
+                            {formatMoney(
                               (typeof item.product.current_price === 'number'
                                 ? item.product.current_price
                                 : parseFloat(String(item.product.current_price ?? '')) || 0) *
-                                item.quantity
+                                item.quantity,
+                              groupCurrency(group)
                             )}
                           </p>
 
@@ -586,12 +624,15 @@ export function CartPage() {
             ))}
           </div>
 
-          <div className="space-y-6">
-            <Card>
-              <CardContent className="space-y-4 pt-6">
-                <h3 className="text-base font-semibold text-[var(--text)]">
+          <aside className="min-w-0 space-y-3" aria-labelledby="cart-summary-heading">
+            <Card className="rounded-xl">
+              <CardContent className="space-y-4 pt-4 xl:pt-5">
+                <h2
+                  id="cart-summary-heading"
+                  className="text-base font-semibold text-[var(--text)]"
+                >
                   {supplierOrderCount > 1 ? t('page.checkoutPreview') : t('page.orderSummary')}
-                </h3>
+                </h2>
                 {supplierOrderCount > 1 && (
                   <div
                     className="rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)]/40 p-3 space-y-2 text-sm"
@@ -656,7 +697,7 @@ export function CartPage() {
                     <span>
                       {supplierOrderCount > 1 ? t('page.combinedTotal') : t('page.total')}
                     </span>
-                    <span>{checkoutTotalLabel}</span>
+                    <span className="text-end tabular-nums">{checkoutTotalLabel}</span>
                   </div>
                 </div>
                 {estimatedPromoDiscount > 0 ? (
@@ -703,11 +744,11 @@ export function CartPage() {
                 {t('page.upgradeForMore')}
               </Button>
             )}
-          </div>
+          </aside>
         </div>
 
         <div
-          className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-[var(--app-border)] bg-[var(--surface)]/95 px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] backdrop-blur-sm lg:hidden"
+          className="cart-checkout-bar fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-[var(--app-border)] bg-[var(--surface)]/95 px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] backdrop-blur-sm lg:hidden"
           data-testid="cart-mobile-checkout-bar"
         >
           <div className="flex items-center justify-between gap-3">

@@ -1,6 +1,7 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import { useTranslation } from 'react-i18next'
 import { Sidebar } from './Sidebar'
 import { Header } from './Header'
 import { ImpersonationBanner } from './ImpersonationBanner'
@@ -50,7 +51,8 @@ function ScrollToHash() {
       if (cancelled) return
       const el = document.getElementById(id)
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' })
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        el.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth' })
         return
       }
       attempts += 1
@@ -66,9 +68,82 @@ function ScrollToHash() {
 }
 
 export function Layout() {
+  const { t } = useTranslation('navigation')
   const location = useLocation()
   const navigate = useNavigate()
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const mobileNavTrigger = useRef<HTMLButtonElement | null>(null)
+
+  useLayoutEffect(() => {
+    const target = mobileNavOpen
+      ? document.getElementById('workspace-sidebar')
+      : mobileNavTrigger.current
+    if (!target) return
+    let frame: number
+    let framesToWait = 24
+    function focusWhenVisible() {
+      if (!target?.isConnected) return
+      if (target.getClientRects().length && getComputedStyle(target).visibility === 'visible') {
+        target.focus({ preventScroll: true })
+        if (!mobileNavOpen) mobileNavTrigger.current = null
+      } else if (--framesToWait > 0) {
+        frame = requestAnimationFrame(focusWhenVisible)
+      }
+    }
+    frame = requestAnimationFrame(focusWhenVisible)
+    return () => cancelAnimationFrame(frame)
+  }, [mobileNavOpen])
+
+  useLayoutEffect(() => {
+    if (!mobileNavOpen) return
+    const sidebar = document.getElementById('workspace-sidebar')
+    if (!sidebar) return
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const previousOverflow = document.body.style.overflow
+    const focusable = () =>
+      Array.from(
+        sidebar.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), select:not([disabled])'
+        )
+      ).filter(
+        (element) =>
+          element.getClientRects().length > 0 && getComputedStyle(element).visibility === 'visible'
+      )
+
+    document.body.style.overflow = 'hidden'
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setMobileNavOpen(false)
+      }
+      if (event.key !== 'Tab') return
+      const controls = focusable()
+      const first = controls[0]
+      const last = controls.at(-1)
+      const limit = event.shiftKey ? first : last
+      if (
+        document.activeElement === limit ||
+        document.activeElement === sidebar ||
+        !sidebar?.contains(document.activeElement)
+      ) {
+        event.preventDefault()
+        const next = event.shiftKey ? last : first
+        next?.focus()
+      }
+    }
+
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setMobileNavOpen(false)
+    }
+    desktop.addEventListener('change', closeOnDesktop)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      desktop.removeEventListener('change', closeOnDesktop)
+      document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = previousOverflow
+    }
+  }, [mobileNavOpen])
 
   useEffect(() => {
     setMobileNavOpen(false)
@@ -298,18 +373,25 @@ export function Layout() {
                 <Outlet />
               </AdminShell>
             ) : (
-              <div className="flex">
+              <div className="workspace-frame flex">
                 {mobileNavOpen && (
                   <button
                     type="button"
-                    className="fixed inset-0 z-40 bg-slate-900/40 lg:hidden"
-                    aria-label="Close navigation menu"
+                    className="workspace-nav-backdrop fixed inset-0 z-40 lg:hidden"
+                    aria-label={t('sidebar.close')}
+                    tabIndex={-1}
                     onClick={() => setMobileNavOpen(false)}
                   />
                 )}
                 <Sidebar mobileOpen={mobileNavOpen} onMobileClose={() => setMobileNavOpen(false)} />
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <Header onOpenMobileNav={() => setMobileNavOpen(true)} />
+                  <Header
+                    onOpenMobileNav={(trigger) => {
+                      mobileNavTrigger.current = trigger
+                      setMobileNavOpen(true)
+                    }}
+                    mobileNavOpen={mobileNavOpen}
+                  />
                   {showTenantBanners && (
                     <LayoutTenantAlerts
                       showOfflineBanner={!isOnline}
@@ -332,7 +414,7 @@ export function Layout() {
                       }}
                     />
                   )}
-                  <main className="flex min-w-0 flex-1 flex-col overflow-x-hidden p-3 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:p-4 lg:pb-6 xl:p-6">
+                  <main className="workspace-content flex min-w-0 flex-1 flex-col overflow-x-hidden p-3 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:p-4 lg:pb-6 xl:p-6">
                     <Outlet />
                   </main>
                 </div>

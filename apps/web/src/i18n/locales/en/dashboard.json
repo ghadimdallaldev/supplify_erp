@@ -1,4 +1,54 @@
 {
+  "guide": {
+    "open": "Workspace guide",
+    "restaurant": "Get your kitchen ready",
+    "supplier": "Get ready for your first order",
+    "staff": "Find your way around",
+    "intro": "Take one step at a time. You can return here whenever you like.",
+    "later": "Maybe later",
+    "progress": "{{reviewed}} of {{total}} guide steps",
+    "progressLabel": "Workspace guide progress",
+    "saved": "Your workspace already has catalog products.",
+    "visit": "Open this workspace page",
+    "skip": "Skip for now",
+    "finished": "You’ve reached the end of the guide.",
+    "replay": "Review the steps again",
+    "revisitSkipped": "Revisit skipped steps",
+    "steps": {
+      "profile": {
+        "label": "Review your business profile",
+        "description": "Check the business name and contact details your team uses."
+      },
+      "branches": {
+        "label": "Review your branches",
+        "description": "Check where your teams work and where orders should be delivered."
+      },
+      "suppliers": {
+        "label": "Find suppliers",
+        "description": "Explore suppliers and browse what they offer."
+      },
+      "lists": {
+        "label": "Build a Quick List",
+        "description": "Save the products your team orders regularly."
+      },
+      "warehouses": {
+        "label": "Review your warehouses",
+        "description": "Check the locations you’ll use to store and dispatch orders."
+      },
+      "catalog": {
+        "label": "Prepare your catalog",
+        "description": "Review what restaurants can see, including listings and prices."
+      },
+      "fulfillment": {
+        "label": "Explore fulfillment",
+        "description": "See where orders are prepared, assigned and sent for delivery."
+      },
+      "orders": {
+        "label": "Find your orders",
+        "description": "Open the orders available to your workspace and role."
+      }
+    }
+  },
   "greeting": {
     "morning": "Good morning",
     "afternoon": "Good afternoon",

@@ -303,11 +303,14 @@ export function DisputesPage() {
           }
         />
 
-        <AppPanel title={t('disputes.filterTitle')}>
-          <div className="flex w-full max-w-md flex-col gap-2">
-            <Label>{t('disputes.statusFilter')}</Label>
+        <AppPanel title={isSupplier ? t('disputes.incomingTitle') : t('disputes.myDisputesTitle')}>
+          <div className="mb-4 flex flex-wrap items-center gap-2 rounded-lg bg-[var(--app-bg-subtle)] px-3 py-2">
+            <Label htmlFor="dispute-status-filter">{t('disputes.statusFilter')}</Label>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="mt-1.5">
+              <SelectTrigger
+                id="dispute-status-filter"
+                className="min-w-32 flex-1 sm:w-44 sm:flex-none"
+              >
                 <option value="">{t('disputes.statusAll')}</option>
                 <option value="open">{t('disputes.statusOpen')}</option>
                 <option value="under_review">{t('disputes.statusUnderReview')}</option>
@@ -316,9 +319,6 @@ export function DisputesPage() {
               </SelectTrigger>
             </Select>
           </div>
-        </AppPanel>
-
-        <AppPanel title={isSupplier ? t('disputes.incomingTitle') : t('disputes.myDisputesTitle')}>
           {isLoading ? (
             <div className="flex items-center justify-center py-10 text-[var(--text-muted)]">
               <Loader2 className="h-6 w-6 animate-spin text-[var(--brand-mid)]" />
@@ -328,6 +328,13 @@ export function DisputesPage() {
               title={t('disputes.emptyTitle')}
               description={statusFilter ? t('disputes.emptyFiltered') : t('disputes.emptyDefault')}
               icon={<Scale className="h-6 w-6" aria-hidden />}
+              action={
+                statusFilter ? (
+                  <Button variant="outline" onClick={() => setStatusFilter('')}>
+                    {t('disputes.statusAll')}
+                  </Button>
+                ) : undefined
+              }
             />
           ) : (
             <>

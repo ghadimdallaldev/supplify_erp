@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useGetOrderQuery } from '../../../services/api'
 import { AppPanel } from '../../ui/app-panel'
 import { Badge } from '../../ui/badge'
-import { formatPrice } from '../../../utils/format'
+import { formatCurrency, formatNumber } from '../../../utils/format'
 import { OrderDetailTabLoading } from './orderDetailShared'
 
 export interface OrderItemsTabProps {
@@ -29,7 +29,7 @@ export function OrderItemsTab({ orderId }: OrderItemsTabProps) {
           {t('itemsTab.multiLocationHint')}
         </div>
       )}
-      <div className="space-y-4">
+      <ul className="divide-y divide-[var(--app-border)]">
         {order.items?.map((item: any, idx: number) => {
           const assignments = ((order as any).warehouseAssignments || []) as Array<{
             order_item_id?: string | null
@@ -40,63 +40,55 @@ export function OrderItemsTab({ orderId }: OrderItemsTabProps) {
             assignments.find((a) => a.order_item_id === item.id) ||
             assignments.find((a) => !a.order_item_id)
           return (
-            <div
+            <li
               key={item.id || idx}
-              className="border rounded-lg p-4 hover:bg-[var(--brand-ultra)]"
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2 py-3 first:pt-0 last:pb-0 sm:gap-x-6"
             >
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2 flex-wrap">
-                    <h4 className="font-semibold text-lg">
-                      {item.product_name || t('itemsTab.productFallback')}
-                    </h4>
-                    <Badge variant="outline">
-                      {t('itemsTab.sku', { sku: item.product_sku || t('itemsTab.notAvailable') })}
+              <div className="min-w-0">
+                <div className="mb-1.5 flex flex-wrap items-center gap-2">
+                  <h3 className="break-words text-sm font-semibold">
+                    {item.product_name || t('itemsTab.productFallback')}
+                  </h3>
+                  <Badge variant="outline">
+                    {t('itemsTab.sku', { sku: item.product_sku || t('itemsTab.notAvailable') })}
+                  </Badge>
+                  {assignment && (
+                    <Badge variant="secondary">
+                      {assignment.warehouse_name} · {assignment.status}
                     </Badge>
-                    {assignment && (
-                      <Badge variant="secondary">
-                        {assignment.warehouse_name} · {assignment.status}
-                      </Badge>
-                    )}
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-[var(--text-muted)]">
-                    <div>
-                      <span className="font-medium">{t('itemsTab.quantity')}</span> {item.quantity}
-                    </div>
-                    <div>
-                      <span className="font-medium">{t('itemsTab.unitPrice')}</span> $
-                      {formatPrice(item.unit_price)}
-                    </div>
-                    {item.supplier_name && (
-                      <div>
-                        <span className="font-medium">{t('itemsTab.supplier')}</span>{' '}
-                        {item.supplier_name}
-                      </div>
-                    )}
-                    {item.location && (
-                      <div>
-                        <span className="font-medium">{t('itemsTab.location')}</span>{' '}
-                        {item.location}
-                      </div>
-                    )}
-                  </div>
+                  )}
                 </div>
-                <div className="text-right">
-                  <p className="text-2xl font-bold text-[var(--brand-mid)]">
-                    ${formatPrice(item.line_total)}
-                  </p>
-                  <p className="text-sm text-[var(--text-muted)]">
-                    {t('itemsTab.lineTotal', {
-                      quantity: item.quantity,
-                      price: formatPrice(item.unit_price),
-                    })}
-                  </p>
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--text-mid)]">
+                  {item.supplier_name && (
+                    <div>
+                      <span className="font-medium">{t('itemsTab.supplier')}</span>{' '}
+                      {item.supplier_name}
+                    </div>
+                  )}
+                  {item.location && (
+                    <div>
+                      <span className="font-medium">{t('itemsTab.location')}</span> {item.location}
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
+              <div className="text-end">
+                <p className="text-sm font-semibold tabular-nums text-[var(--text)] sm:text-base">
+                  {formatCurrency(item.line_total, { currency: order.currency || undefined })}
+                </p>
+                <p className="text-xs tabular-nums text-[var(--text-muted)]">
+                  {t('itemsTab.lineTotal', {
+                    quantity: formatNumber(item.quantity),
+                    price: formatCurrency(item.unit_price, {
+                      currency: order.currency || undefined,
+                    }),
+                  })}
+                </p>
+              </div>
+            </li>
           )
         })}
-      </div>
+      </ul>
     </AppPanel>
   )
 }

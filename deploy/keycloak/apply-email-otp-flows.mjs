@@ -219,6 +219,7 @@ async function main() {
       formsAlias,
       formsRequirement: 'ALTERNATIVE',
       profileRecoveryAction: 'UPDATE_PROFILE',
+      passwordResetAction: 'UPDATE_PASSWORD',
       requiredAction: 'email-otp-verify-email',
       preserveSessionPolicy: true,
     }, null, 2))
@@ -230,6 +231,14 @@ async function main() {
   await ensureAuthenticator(accessToken, browserAlias, 'identity-provider-redirector', 'ALTERNATIVE')
   await ensureFormsSubflow(accessToken, browserAlias, formsAlias, 'ALTERNATIVE')
 
+  await ensureRequiredAction(accessToken, {
+    alias: 'UPDATE_PASSWORD',
+    providerId: 'UPDATE_PASSWORD',
+    name: 'Update Password',
+    enabled: true,
+    defaultAction: false,
+    priority: 30,
+  })
   await ensureRequiredAction(accessToken, {
     alias: 'UPDATE_PROFILE',
     providerId: 'UPDATE_PROFILE',
