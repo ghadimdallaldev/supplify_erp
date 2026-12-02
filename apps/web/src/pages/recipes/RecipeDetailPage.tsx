@@ -22,6 +22,8 @@ import { formatPrice } from '../../utils/format'
 import { getApiBase } from '../../lib/env'
 import { cn } from '../../lib/utils'
 import { Skeleton } from '../../components/ui/skeleton'
+import { ErrorState } from '../../components/ui/error-state'
+import { TableScroll } from '../../components/ui/table-scroll'
 import { ensureNamespace } from '../../i18n'
 
 export function RecipeDetailPage() {
@@ -64,10 +66,14 @@ export function RecipeDetailPage() {
   if (isError || !recipe) {
     return (
       <PageShell>
-        <p className="p-6 text-destructive">{t('detail.notFound')}</p>
-        <Button variant="outline" onClick={() => refetch()}>
-          {tCommon('actions.retry')}
-        </Button>
+        <ErrorState
+          title={t('detail.notFound')}
+          action={
+            <Button variant="outline" onClick={() => void refetch()}>
+              {tCommon('actions.retry')}
+            </Button>
+          }
+        />
       </PageShell>
     )
   }
@@ -89,6 +95,11 @@ export function RecipeDetailPage() {
       <PageShell maxWidth="wide" data-testid="recipe-detail-page">
         <PageHeader
           title={recipe.name}
+          breadcrumb={
+            <Link className="text-[var(--brand-mid)] hover:underline" to="/app/recipes">
+              {t('list.title')}
+            </Link>
+          }
           description={
             [recipe.category, recipe.internalCode].filter(Boolean).join(' · ') ||
             t('detail.titleFallback')
@@ -101,7 +112,7 @@ export function RecipeDetailPage() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <Printer className="h-4 w-4 mr-2" />
+                  <Printer className="h-4 w-4" aria-hidden />
                   {t('detail.print')}
                 </a>
               </Button>
@@ -111,29 +122,37 @@ export function RecipeDetailPage() {
                     variant="outline"
                     onClick={() => navigate(`/app/recipes/${recipe.id}/edit`)}
                   >
-                    <Edit className="h-4 w-4 mr-2" />
+                    <Edit className="h-4 w-4" aria-hidden />
                     {t('detail.edit')}
                   </Button>
                   <Button
                     variant="outline"
                     disabled={duplicating}
                     onClick={async () => {
-                      const res = await duplicate(recipe.id).unwrap()
-                      toast.success(t('toasts.duplicated'))
-                      navigate(`/app/recipes/${res.recipe.id}/edit`)
+                      try {
+                        const res = await duplicate(recipe.id).unwrap()
+                        toast.success(t('toasts.duplicated'))
+                        navigate(`/app/recipes/${res.recipe.id}/edit`)
+                      } catch {
+                        toast.error(t('toasts.saveFailed'))
+                      }
                     }}
                   >
-                    <Copy className="h-4 w-4 mr-2" />
+                    <Copy className="h-4 w-4" aria-hidden />
                     {t('detail.duplicate')}
                   </Button>
                   <Button
                     disabled={recalculating}
                     onClick={async () => {
-                      await recalculate(recipe.id).unwrap()
-                      toast.success(t('toasts.recalculated'))
+                      try {
+                        await recalculate(recipe.id).unwrap()
+                        toast.success(t('toasts.recalculated'))
+                      } catch {
+                        toast.error(t('toasts.saveFailed'))
+                      }
                     }}
                   >
-                    <RefreshCw className="h-4 w-4 mr-2" />
+                    <RefreshCw className="h-4 w-4" aria-hidden />
                     {t('detail.recalculate')}
                   </Button>
                 </>
@@ -155,7 +174,7 @@ export function RecipeDetailPage() {
           </div>
         )}
 
-        <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Card className="p-4 sm:p-5">
             <p className="mb-2 text-xs font-medium text-[var(--text-mid)]">{t('detail.status')}</p>
             <RecipeStatusBadge status={recipe.calcStatus} />
@@ -229,7 +248,7 @@ export function RecipeDetailPage() {
           </Card>
         )}
 
-        <Card>
+        <Card className="min-w-0 rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{t('detail.ingredients')}</CardTitle>
             <CardDescription>
@@ -238,10 +257,10 @@ export function RecipeDetailPage() {
                 : t('detail.ingredientsDesc')}
             </CardDescription>
           </CardHeader>
-          <CardContent className="p-0 sm:p-0">
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead className="bg-[var(--brand-ultra)] text-left">
+          <CardContent>
+            <TableScroll aria-label={t('detail.ingredients')}>
+              <table className="w-full min-w-[22rem] text-sm">
+                <thead className="text-start [&_th]:text-start">
                   <tr>
                     <th className="px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]">
                       {t('table.ingredient')}
@@ -276,9 +295,8 @@ export function RecipeDetailPage() {
                       missingPrice?: boolean
                     }
                     const missing =
-                      row.unitCost == null ||
-                      row.missingPrice ||
-                      (row.warnings && row.warnings.length > 0)
+                      canViewCosts &&
+                      (row.unitCost == null || row.missingPrice || Boolean(row.warnings?.length))
                     return (
                       <tr key={idx} className={cn(missing && 'bg-[var(--red-pale)]/20')}>
                         <td className="px-4 py-4">
@@ -308,14 +326,11 @@ export function RecipeDetailPage() {
                   })}
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
           </CardContent>
         </Card>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button variant="outline" asChild>
-            <Link to="/app/recipes">{t('detail.allRecipes')}</Link>
-          </Button>
           <Button variant="outline" asChild>
             <Link to="/app/recipe-costing">{t('detail.costingDashboard')}</Link>
           </Button>

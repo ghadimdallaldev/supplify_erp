@@ -123,9 +123,10 @@ export function RecipesListPage() {
 
   const isDesktop = useMediaQuery('(min-width: 1024px)', true)
 
-  const applySearch = () => {
+  const applySearch = (value = search) => {
     const next = new URLSearchParams(searchParams)
-    if (search) next.set('search', search)
+    const query = value.trim()
+    if (query) next.set('search', query)
     else next.delete('search')
     setSearchParams(next)
   }
@@ -161,7 +162,7 @@ export function RecipesListPage() {
     }
 
     setSearchParams(next)
-    itemsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    itemsRef.current?.scrollIntoView({ block: 'start' })
   }
 
   const clearFilters = () => {
@@ -225,31 +226,37 @@ export function RecipesListPage() {
           />
         )}
 
-        <Card className="sticky top-2 z-10 bg-[var(--surface)] shadow-sm">
-          <CardContent className="space-y-3 p-4 pt-6">
+        <Card className="rounded-2xl bg-[var(--surface)] lg:sticky lg:top-2 lg:z-10">
+          <CardContent className="space-y-3 p-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] lg:items-end">
               <div className="min-w-0 sm:col-span-2 lg:col-span-1">
                 <label
                   htmlFor="recipe-search"
-                  className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]"
+                  className="mb-1.5 block text-xs font-medium text-[var(--text-mid)]"
                 >
                   {t('filters.search')}
                 </label>
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+                  <Search
+                    aria-hidden
+                    className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                  />
                   <Input
                     id="recipe-search"
                     placeholder={t('filters.searchPlaceholder')}
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && applySearch()}
-                    className="h-10 pl-10 pr-9"
+                    className="h-11 ps-10 pe-11"
                   />
                   {search ? (
                     <button
                       type="button"
-                      onClick={() => setSearch('')}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text)]"
+                      onClick={() => {
+                        setSearch('')
+                        applySearch('')
+                      }}
+                      className="absolute end-1 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--brand-ultra)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-mid)]"
                       aria-label={t('filters.clearSearch')}
                     >
                       <X className="h-4 w-4" />
@@ -260,11 +267,15 @@ export function RecipesListPage() {
 
               {uniqueCategories.length > 0 ? (
                 <div className="min-w-0">
-                  <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <label
+                    htmlFor="recipe-category"
+                    className="mb-1.5 block text-xs font-medium text-[var(--text-mid)]"
+                  >
                     {t('filters.category')}
-                  </span>
+                  </label>
                   <select
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
+                    id="recipe-category"
+                    className="flex h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
                     value={filters.category || 'ALL'}
                     onChange={(e) => {
                       const next = new URLSearchParams(searchParams)
@@ -284,7 +295,11 @@ export function RecipesListPage() {
               ) : null}
 
               <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-1">
-                <Button variant="secondary" onClick={applySearch} className="flex-1 sm:flex-none">
+                <Button
+                  variant="secondary"
+                  onClick={() => applySearch()}
+                  className="flex-1 sm:flex-none"
+                >
                   {t('filters.searchButton')}
                 </Button>
                 <Button
@@ -300,7 +315,7 @@ export function RecipesListPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 border-t border-[var(--app-border)] pt-3 text-sm">
-              <span className="text-[var(--text-muted)]">
+              <span role="status" className="text-[var(--text-muted)]">
                 {t('filters.showing')}{' '}
                 <span className="font-semibold text-[var(--text)]">{recipes.length}</span>{' '}
                 {data?.total != null

@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Lock, TrendingUp } from 'lucide-react'
+import { ArrowRight, Lock, TrendingDown, TrendingUp } from 'lucide-react'
 
 import { Badge } from '../components/ui/badge'
 import { Button } from '../components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card'
 import { EmptyState } from '../components/ui/empty-state'
+import { ErrorState } from '../components/ui/error-state'
+import { KpiCard } from '../components/ui/kpi-card'
 import { PageHeader } from '../components/ui/page-header'
 import { PageShell } from '../components/ui/page-shell'
 import { RequirePermission } from '../components/RequirePermission'
@@ -38,20 +40,21 @@ function formatPct(value: number | null): string {
   return `${sign}${value.toFixed(1)}%`
 }
 
-function formatDate(value: string | null): string {
+function formatDate(value: string | null, locale: string): string {
   if (!value) return '—'
   const parsed = new Date(value)
-  return Number.isNaN(parsed.getTime()) ? '—' : parsed.toLocaleDateString()
+  return Number.isNaN(parsed.getTime()) ? '—' : parsed.toLocaleDateString(locale)
 }
 
 export function PriceIntelligencePage() {
-  const { t } = useTranslation('inventory')
+  const { t, i18n } = useTranslation('inventory')
+  const locale = i18n.resolvedLanguage ?? i18n.language
   const [days, setDays] = useState<(typeof WINDOW_OPTIONS)[number]>(30)
 
   // The payload is `{ entitlements: {...} }`, not the entitlements object.
-  const { data: entitlementsData } = useGetEntitlementsQuery()
+  const entitlements = useGetEntitlementsQuery()
   // The API is authoritative; this only avoids rendering a surface it refuses.
-  const hasAdvanced = meetsIntelligenceTier(entitlementsData?.entitlements, 'advanced')
+  const hasAdvanced = meetsIntelligenceTier(entitlements.data?.entitlements, 'advanced')
 
   useEffect(() => {
     void ensureNamespace('inventory')
@@ -69,7 +72,7 @@ export function PriceIntelligencePage() {
           actions={
             hasAdvanced ? (
               <div
-                className="flex gap-2"
+                className="flex flex-wrap gap-1 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-1"
                 role="group"
                 aria-label={t('priceIntelligence.windowLabel')}
               >
@@ -77,7 +80,8 @@ export function PriceIntelligencePage() {
                   <Button
                     key={option}
                     size="sm"
-                    variant={days === option ? 'default' : 'outline'}
+                    variant={days === option ? 'secondary' : 'ghost'}
+                    className="min-h-10"
                     aria-pressed={days === option}
                     onClick={() => setDays(option)}
                   >
@@ -89,7 +93,19 @@ export function PriceIntelligencePage() {
           }
         />
 
-        {!hasAdvanced && (
+        {entitlements.isLoading && <Skeleton aria-busy="true" className="h-36 rounded-xl" />}
+        {entitlements.isError && (
+          <ErrorState
+            title={t('priceIntelligence.loadErrorTitle')}
+            description={t('priceIntelligence.loadErrorDesc')}
+            action={
+              <Button variant="outline" onClick={() => void entitlements.refetch()}>
+                {t('priceIntelligence.retry')}
+              </Button>
+            }
+          />
+        )}
+        {!entitlements.isLoading && !entitlements.isError && !hasAdvanced && (
           <EmptyState
             icon={<Lock className="h-6 w-6" />}
             title={t('priceIntelligence.upgradeTitle')}
@@ -103,11 +119,29 @@ export function PriceIntelligencePage() {
         )}
 
         {hasAdvanced && (
-          <div className="grid gap-6">
+          <div className="grid min-w-0 gap-5" aria-busy={changes.isFetching || cheaper.isFetching}>
+            {changes.currentData && cheaper.currentData && (
+              <div className="grid grid-cols-2 gap-3">
+                <KpiCard
+                  label={t('priceIntelligence.changes.title')}
+                  value={changes.currentData.alerts.length}
+                  icon={TrendingUp}
+                  tone="warning"
+                  size="sm"
+                />
+                <KpiCard
+                  label={t('priceIntelligence.cheaper.title')}
+                  value={cheaper.currentData.options.length}
+                  icon={TrendingDown}
+                  tone="success"
+                  size="sm"
+                />
+              </div>
+            )}
             {changes.isLoading ? (
               <Skeleton className="h-48 rounded-xl" />
             ) : changes.isError ? (
-              <EmptyState
+              <ErrorState
                 title={t('priceIntelligence.loadErrorTitle')}
                 description={t('priceIntelligence.loadErrorDesc')}
                 action={
@@ -117,7 +151,7 @@ export function PriceIntelligencePage() {
                 }
               />
             ) : (
-              <Card>
+              <Card className="min-w-0 rounded-2xl">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <TrendingUp className="h-4 w-4" />
@@ -131,10 +165,10 @@ export function PriceIntelligencePage() {
                       {t('priceIntelligence.changes.empty')}
                     </p>
                   ) : (
-                    <TableScroll>
-                      <table className="w-full text-sm">
+                    <TableScroll aria-label={t('priceIntelligence.changes.title')}>
+                      <table className="w-full min-w-[42rem] text-sm">
                         <thead>
-                          <tr className="border-b text-left text-muted-foreground">
+                          <tr className="border-b text-start text-muted-foreground [&_th]:text-start">
                             <th className="py-2 pr-4">{t('priceIntelligence.changes.product')}</th>
                             <th className="py-2 pr-4">{t('priceIntelligence.changes.supplier')}</th>
                             <th className="py-2 pr-4">{t('priceIntelligence.changes.was')}</th>
@@ -164,7 +198,7 @@ export function PriceIntelligencePage() {
                               </td>
                               <td className="py-2 pr-4 text-muted-foreground">{alert.source}</td>
                               <td className="py-2 text-muted-foreground">
-                                {formatDate(alert.detectedAt)}
+                                {formatDate(alert.detectedAt, locale)}
                               </td>
                             </tr>
                           ))}
@@ -179,7 +213,7 @@ export function PriceIntelligencePage() {
             {cheaper.isLoading ? (
               <Skeleton className="h-48 rounded-xl" />
             ) : cheaper.isError ? (
-              <EmptyState
+              <ErrorState
                 title={t('priceIntelligence.loadErrorTitle')}
                 description={t('priceIntelligence.loadErrorDesc')}
                 action={
@@ -189,7 +223,7 @@ export function PriceIntelligencePage() {
                 }
               />
             ) : (
-              <Card>
+              <Card className="min-w-0 rounded-2xl">
                 <CardHeader>
                   <CardTitle>{t('priceIntelligence.cheaper.title')}</CardTitle>
                   <CardDescription>{t('priceIntelligence.cheaper.description')}</CardDescription>
@@ -202,7 +236,10 @@ export function PriceIntelligencePage() {
                   ) : (
                     <ul className="grid gap-4">
                       {cheaper.data.options.map((option) => (
-                        <li key={option.productId} className="rounded-lg border p-4">
+                        <li
+                          key={option.productId}
+                          className="min-w-0 rounded-xl border border-[var(--app-border)] p-4"
+                        >
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
                             <span className="font-medium">{option.productName ?? '—'}</span>
                             <span className="text-sm text-muted-foreground">
@@ -216,7 +253,10 @@ export function PriceIntelligencePage() {
                                 key={`${alt.kind}-${alt.productId}`}
                                 className="flex flex-wrap items-center gap-2 text-sm"
                               >
-                                <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+                                <ArrowRight
+                                  className="h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180"
+                                  aria-hidden
+                                />
                                 <Badge variant="outline">
                                   {alt.kind === 'contract_price'
                                     ? t('priceIntelligence.cheaper.contractPrice')
@@ -226,7 +266,7 @@ export function PriceIntelligencePage() {
                                 <span className="font-medium">
                                   {formatObservedPrice(alt.price, alt.currency || option.currency)}
                                 </span>
-                                <span className="text-muted-foreground">
+                                <span className="rounded-full bg-[var(--mint-pale)] px-2 py-0.5 font-medium text-[var(--mint)]">
                                   {t('priceIntelligence.cheaper.saving')}{' '}
                                   {formatObservedPrice(
                                     alt.savingPerUnit,
