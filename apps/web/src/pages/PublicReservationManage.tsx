@@ -19,10 +19,22 @@ import {
 import { PublicPageLayout, PublicPanel } from '../components/public/PublicPageLayout'
 import { ReservationTimeSlotGrid } from '../components/public/ReservationTimeSlotGrid'
 import { localDateKey } from '../lib/invoiceBalance'
+import { CalendarDays } from 'lucide-react'
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '../components/ui/dialog'
 
-function formatDateTime(iso: string) {
-  const date = new Date(iso)
-  return `${date.toLocaleDateString()} ${date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+function formatDateTime(iso: string, locale: string) {
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(
+    new Date(iso)
+  )
 }
 
 function extractApiError(error: unknown, fallback: string) {
@@ -31,7 +43,7 @@ function extractApiError(error: unknown, fallback: string) {
 }
 
 export function PublicReservationManage() {
-  const { t } = useTranslation('reservations')
+  const { t, i18n } = useTranslation('reservations')
   const params = useParams<{ token: string }>()
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
@@ -78,12 +90,15 @@ export function PublicReservationManage() {
   const [rescheduleReservation, { isLoading: rescheduling }] =
     useReschedulePublicReservationMutation()
   const [cancelReservation, { isLoading: cancelling }] = useCancelPublicReservationMutation()
+  const [cancelOpen, setCancelOpen] = useState(false)
 
   const slots = useMemo(() => availability?.slots ?? [], [availability?.slots])
 
   if (!token) {
     return (
       <PublicPageLayout
+        appearance="reservation"
+        icon={<CalendarDays size={23} />}
         centered
         narrow
         title={t('manage.linkRequiredTitle')}
@@ -94,8 +109,8 @@ export function PublicReservationManage() {
 
   if (isLoading) {
     return (
-      <PublicPageLayout narrow title={t('manage.title')}>
-        <Skeleton className="h-48 w-full rounded-xl" />
+      <PublicPageLayout appearance="reservation" narrow title={t('manage.title')}>
+        <Skeleton className="h-48 w-full rounded-xl" aria-busy="true" />
       </PublicPageLayout>
     )
   }
@@ -103,6 +118,8 @@ export function PublicReservationManage() {
   if (!reservation) {
     return (
       <PublicPageLayout
+        appearance="reservation"
+        icon={<CalendarDays size={23} />}
         centered
         narrow
         title={t('manage.notFoundTitle')}
@@ -136,10 +153,10 @@ export function PublicReservationManage() {
   }
 
   const handleCancel = async () => {
-    if (!window.confirm(t('manage.cancelConfirm'))) return
     try {
       await cancelReservation({ token }).unwrap()
       toast.success(t('manage.cancelled'))
+      setCancelOpen(false)
       refetch()
     } catch (error: unknown) {
       toast.error(extractApiError(error, t('manage.cancelFailed')))
@@ -165,28 +182,35 @@ export function PublicReservationManage() {
   }
 
   return (
-    <PublicPageLayout title={t('manage.title')} subtitle={t('manage.subtitle')} className="pb-12">
+    <PublicPageLayout
+      appearance="reservation"
+      icon={<CalendarDays size={23} />}
+      wide
+      title={t('manage.title')}
+      subtitle={t('manage.subtitle')}
+      className="pb-12"
+    >
       {waitlistAccepted && (
         <div className="mx-auto mb-5 max-w-3xl rounded-xl border border-[var(--mint-light)]/40 bg-[var(--mint-pale)] px-4 py-3 text-sm text-[var(--mint)]">
           {t('manage.waitlistAcceptedBanner')}
         </div>
       )}
 
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 lg:flex-row lg:items-start lg:gap-6">
-        <PublicPanel title={t('manage.currentBooking')} className="lg:w-[42%] lg:shrink-0">
+      <div className="grid w-full gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-start lg:gap-6">
+        <PublicPanel title={t('manage.currentBooking')} className="rounded-2xl">
           <dl className="space-y-3 text-sm">
             <div>
               <dt className="text-[var(--text-muted)]">{t('manage.status')}</dt>
               <dd className="mt-1">
                 <Badge variant="outline" className="capitalize">
-                  {reservation.status.toLowerCase()}
+                  {t(`board.columns.${reservation.status}`, { defaultValue: reservation.status })}
                 </Badge>
               </dd>
             </div>
             <div>
               <dt className="text-[var(--text-muted)]">{t('manage.when')}</dt>
               <dd className="mt-1 font-semibold text-[var(--text)]">
-                {formatDateTime(reservation.scheduled_at)}
+                {formatDateTime(reservation.scheduled_at, i18n.resolvedLanguage ?? i18n.language)}
               </dd>
             </div>
             <div>
@@ -206,14 +230,37 @@ export function PublicReservationManage() {
           </dl>
 
           <div className="mt-5 flex flex-col gap-2">
-            <Button
-              variant="destructive"
-              className="consumer-pressable w-full"
-              disabled={cancelling}
-              onClick={handleCancel}
+            <Dialog
+              open={cancelOpen}
+              onOpenChange={(open) => {
+                if (!cancelling) setCancelOpen(open)
+              }}
             >
-              {cancelling ? t('manage.cancelling') : t('manage.cancelReservation')}
-            </Button>
+              <DialogTrigger asChild>
+                <Button
+                  variant="outline"
+                  className="consumer-pressable min-h-11 w-full text-[var(--red)]"
+                >
+                  {t('manage.cancelReservation')}
+                </Button>
+              </DialogTrigger>
+              <DialogContent size="sm">
+                <DialogHeader>
+                  <DialogTitle>{t('manage.cancelReservation')}</DialogTitle>
+                  <DialogDescription>{t('manage.cancelConfirm')}</DialogDescription>
+                </DialogHeader>
+                <DialogFooter>
+                  <DialogClose asChild>
+                    <Button variant="outline" disabled={cancelling}>
+                      {t('manage.keepReservation')}
+                    </Button>
+                  </DialogClose>
+                  <Button variant="destructive" disabled={cancelling} onClick={handleCancel}>
+                    {cancelling ? t('manage.cancelling') : t('manage.cancelReservation')}
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
             <Button
               variant="outline"
               className="consumer-pressable w-full"
@@ -227,7 +274,7 @@ export function PublicReservationManage() {
         <PublicPanel
           title={t('manage.rescheduleTitle')}
           description={t('manage.rescheduleDescription')}
-          className="lg:min-w-0 lg:flex-1"
+          className="rounded-2xl"
         >
           <form className="space-y-4" onSubmit={handleReschedule}>
             <div className="grid gap-3 sm:grid-cols-2">

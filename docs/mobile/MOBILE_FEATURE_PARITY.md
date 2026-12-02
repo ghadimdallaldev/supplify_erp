@@ -1,5 +1,9 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-12-02 — Welcome and public reservations
+
+The web welcome adapts to short and narrow viewports. The guest reservation pages use localized time slots, updated confirmation states and a keyboard-accessible cancellation dialog. These are web presentation changes covered by the exception for Android and iOS. Both clients continue using the existing sign-in and reservation contracts. [Web verification](../features/ERP_WEB_V5_QA_2026-12-01.md#welcome-and-guest-reservations)
+
 ## 2026-12-02 — ERP Web V5 workflow screens
 
 Order details, quote requests, reservations, staff tabs, supplier settings, customer lists, disputes, the run sheet and driver controls received web layout and keyboard updates. The web quote picker submits the existing supplier tenant ID required by the API. The driver location permission, payloads and actions use the existing workflow. The affected screens qualify for the web-only exception for both Android and iOS. See the [web QA report](../features/ERP_WEB_V5_QA_2026-12-01.md#december-2-screen-pass).

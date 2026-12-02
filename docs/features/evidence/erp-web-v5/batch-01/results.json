@@ -1,0 +1,137 @@
+[
+  {
+    "label": "welcome-1756-en",
+    "width": 1756,
+    "height": 868,
+    "lang": "en",
+    "documentHeight": 868,
+    "storyBottom": 854,
+    "illustrationBottom": 732,
+    "signInBottom": 522,
+    "footerBottom": 824
+  },
+  {
+    "label": "welcome-1366-en",
+    "width": 1366,
+    "height": 600,
+    "lang": "en",
+    "documentHeight": 600,
+    "storyBottom": 586,
+    "illustrationBottom": 494,
+    "signInBottom": 332,
+    "footerBottom": 565
+  },
+  {
+    "label": "welcome-1022-en",
+    "width": 1022,
+    "height": 873,
+    "lang": "en",
+    "documentHeight": 873,
+    "storyBottom": 859,
+    "illustrationBottom": 673,
+    "signInBottom": 497,
+    "footerBottom": 828
+  },
+  {
+    "label": "welcome-768-en",
+    "width": 768,
+    "height": 640,
+    "lang": "en",
+    "documentHeight": 640,
+    "storyBottom": 628,
+    "illustrationBottom": 579,
+    "signInBottom": 251,
+    "footerBottom": 438
+  },
+  {
+    "label": "welcome-390-en",
+    "width": 390,
+    "height": 844,
+    "lang": "en",
+    "documentHeight": 844,
+    "storyBottom": 832,
+    "illustrationBottom": 710,
+    "signInBottom": 293,
+    "footerBottom": 525
+  },
+  {
+    "label": "welcome-390-ar",
+    "width": 390,
+    "height": 844,
+    "lang": "ar",
+    "documentHeight": 844,
+    "storyBottom": 832,
+    "illustrationBottom": 720,
+    "signInBottom": 307,
+    "footerBottom": 545
+  },
+  {
+    "label": "welcome-320-en",
+    "width": 320,
+    "height": 740,
+    "lang": "en",
+    "documentHeight": 740,
+    "storyBottom": 728,
+    "illustrationBottom": 628,
+    "signInBottom": 271,
+    "footerBottom": 482
+  },
+  {
+    "label": "welcome-large-text",
+    "width": 320,
+    "height": 740,
+    "lang": "en",
+    "textSize": "200%"
+  },
+  {
+    "label": "reserve-guidance",
+    "width": 390,
+    "height": 844,
+    "lang": "en"
+  },
+  {
+    "label": "booking",
+    "width": 1440,
+    "height": 900,
+    "lang": "en",
+    "submittedFixture": true
+  },
+  {
+    "label": "confirmation",
+    "width": 390,
+    "height": 844,
+    "lang": "en"
+  },
+  {
+    "label": "manage",
+    "width": 390,
+    "height": 844,
+    "lang": "en",
+    "escapeRestoresFocus": true,
+    "cancellationFixture": true
+  },
+  {
+    "label": "waitlist-accept",
+    "width": 768,
+    "height": 900,
+    "lang": "en"
+  },
+  {
+    "label": "waitlist-decline",
+    "width": 390,
+    "height": 844,
+    "lang": "en"
+  },
+  {
+    "label": "waitlist-expired",
+    "width": 390,
+    "height": 844,
+    "lang": "en"
+  },
+  {
+    "label": "booking-ar",
+    "width": 390,
+    "height": 844,
+    "lang": "ar"
+  }
+]
