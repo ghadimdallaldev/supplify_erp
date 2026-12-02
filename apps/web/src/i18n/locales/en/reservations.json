@@ -137,16 +137,18 @@
     "pickNewTime": "Pick a new time before rescheduling",
     "rescheduled": "Reservation rescheduled",
     "rescheduleFailed": "Unable to reschedule — try another time or contact the restaurant",
-    "cancelConfirm": "Cancel this reservation? This cannot be undone.",
+    "cancelConfirm": "Cancelling releases your table and cannot be undone.",
+    "keepReservation": "Keep reservation",
     "cancelled": "Reservation cancelled",
     "cancelFailed": "Unable to cancel reservation"
   },
   "confirmation": {
     "title": "You're booked",
+    "detailsTitle": "Reservation details",
     "subtitleWithRestaurant": "Your table at {{name}} is confirmed.",
     "subtitleGeneric": "Thanks for booking with us.",
     "loadErrorWithToken": "We could not load your reservation. Use the link from your confirmation email or contact the restaurant.",
-    "loadErrorNoToken": "Your reservation is confirmed. Check your email for the manage link.",
+    "loadErrorNoToken": "Open the link from your confirmation email to view your reservation.",
     "status": "Status",
     "date": "Date",
     "time": "Time",
@@ -157,6 +159,14 @@
     "manageOrCancel": "Manage or cancel",
     "manageHint": "Reschedule or cancel using your private manage link.",
     "bookAnotherTable": "Book another table"
+  },
+  "slots": {
+    "group": "Available reservation times",
+    "past": "Past",
+    "full": "Full",
+    "available": "Available",
+    "capacity": "Up to {{seats}} seats",
+    "remaining": "Seats left: {{seats}}"
   },
   "waitlistOffer": {
     "linkRequiredTitle": "Link required",
