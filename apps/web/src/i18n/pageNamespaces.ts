@@ -30,6 +30,7 @@ export const PAGE_I18N: Record<string, I18nNamespace[]> = {
   RecipeDetailPage: ['recipes'],
   RecipeCostingDashboardPage: ['recipes'],
   RecipePriceImpactPage: ['recipes'],
+  PriceIntelligencePage: ['inventory'],
   RestaurantOnboardingPage: ['onboarding'],
   ReceivingPage: ['inventory'],
   SupplierCustomerGrowthPage: ['suppliers'],
