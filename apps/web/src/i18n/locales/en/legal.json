@@ -47,7 +47,8 @@
     "mobile": "I agree to the <agreement>Mobile App Terms</agreement> (including mobile web and installable app use).",
     "electronicConsumer": "I consent to the electronic acceptance of these agreements.",
     "electronicOrganization": "I confirm I am authorized to bind my organization and consent to electronic signature of these agreements.",
-    "completeRequired": "Accept all required agreements above to continue."
+    "completeRequired": "Accept all required agreements above to continue.",
+    "documentsLabel": "Agreements:"
   },
   "deletion": {
     "title": "Delete your Supplify account",

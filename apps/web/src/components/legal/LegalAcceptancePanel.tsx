@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react'
+import { useId, useMemo, useState, type ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Shield, FileText, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react'
@@ -20,6 +20,10 @@ type Props = {
   electronicSigned: boolean
   onElectronicSignedChange: (signed: boolean) => void
   disabled?: boolean
+  /** `entry` renders a flat checklist for the organization-setup page; `card` is the default. */
+  appearance?: 'card' | 'entry'
+  /** Entry appearance only: mark unconfirmed rows after a submit attempt. */
+  showIncomplete?: boolean
 }
 
 type AttestationKey = 'platform' | 'role' | 'policies' | 'mobile'
@@ -39,6 +43,8 @@ export function LegalAcceptancePanel({
   electronicSigned,
   onElectronicSignedChange,
   disabled,
+  appearance = 'card',
+  showIncomplete = false,
 }: Props) {
   const { t } = useTranslation('legal')
   const [expanded, setExpanded] = useState(true)
@@ -91,6 +97,149 @@ export function LegalAcceptancePanel({
   }
 
   const checkboxesDisabled = disabled || (variant === 'registration' && !accountType)
+
+  if (appearance === 'entry') {
+    const rows: Array<{
+      key: string
+      checked: boolean
+      rowDisabled: boolean
+      testId: string
+      onToggle: (checked: boolean) => void
+      content: ReactNode
+      signature?: boolean
+    }> = [
+      {
+        key: 'platform',
+        checked: platformOk,
+        rowDisabled: !!checkboxesDisabled,
+        testId: 'legal-accept-platform',
+        onToggle: (c) => setAttestation('platform', c),
+        content: (
+          <Trans
+            ns="legal"
+            i18nKey="acceptance.platform"
+            components={{
+              terms: <DocLink slug="terms_and_conditions" />,
+              privacy: <DocLink slug="privacy_policy" />,
+            }}
+          />
+        ),
+      },
+    ]
+    if (!isConsumer) {
+      rows.push({
+        key: 'policies',
+        checked: policiesOk,
+        rowDisabled: !!checkboxesDisabled,
+        testId: 'legal-accept-policies',
+        onToggle: (c) => setAttestation('policies', c),
+        content: (
+          <Trans
+            ns="legal"
+            i18nKey="acceptance.policies"
+            components={{
+              usage: <DocLink slug="acceptable_use_policy" />,
+              processing: <DocLink slug="data_processing_addendum" />,
+              cookies: <DocLink slug="cookie_policy" />,
+            }}
+          />
+        ),
+      })
+    }
+    if (variant === 'registration' && accountType && !isConsumer) {
+      rows.push({
+        key: 'role',
+        checked: roleOk,
+        rowDisabled: !!disabled,
+        testId: 'legal-accept-role',
+        onToggle: (c) => setAttestation('role', c),
+        content: (
+          <Trans
+            ns="legal"
+            i18nKey="acceptance.role"
+            components={{ agreement: <DocLink slug={roleDoc} /> }}
+          />
+        ),
+      })
+    }
+    if (variant === 'registration' && !isConsumer) {
+      rows.push({
+        key: 'mobile',
+        checked: mobileOk,
+        rowDisabled: !!checkboxesDisabled,
+        testId: 'legal-accept-mobile',
+        onToggle: (c) => setAttestation('mobile', c),
+        content: (
+          <Trans
+            ns="legal"
+            i18nKey="acceptance.mobile"
+            components={{ agreement: <DocLink slug="mobile_app_terms" /> }}
+          />
+        ),
+      })
+    }
+    rows.push({
+      key: 'electronic',
+      checked: electronicSigned,
+      rowDisabled: !!disabled,
+      testId: 'legal-accept-electronic',
+      onToggle: (c) => onElectronicSignedChange(c),
+      content: t(
+        isConsumer ? 'acceptance.electronicConsumer' : 'acceptance.electronicOrganization'
+      ),
+      signature: true,
+    })
+
+    return (
+      <div data-testid="legal-acceptance-panel" className="legal-entry">
+        <p className="legal-entry-notice">{t('acceptance.notice')}</p>
+        <p className="legal-entry-docs">
+          <span className="legal-entry-docs-label">{t('acceptance.documentsLabel')}</span>{' '}
+          {requiredSlugs.map((slug, index) => (
+            <span key={slug}>
+              <Link
+                to={legalDocumentPath(slug)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="legal-entry-doc"
+              >
+                {t(legalDocumentTitleKey(slug))}
+              </Link>
+              {index < requiredSlugs.length - 1 ? (
+                <span className="legal-entry-sep" aria-hidden>
+                  {' · '}
+                </span>
+              ) : null}
+            </span>
+          ))}
+          <span className="legal-entry-version">
+            {' '}
+            {t('acceptance.version', { version: LEGAL_PACK_VERSION })}
+          </span>
+        </p>
+        <div className="legal-entry-list">
+          {rows.map((row) => (
+            <label
+              key={row.key}
+              className="legal-entry-row"
+              data-signature={row.signature || undefined}
+              data-missing={(showIncomplete && !row.checked) || undefined}
+            >
+              <input
+                type="checkbox"
+                className="legal-entry-check"
+                checked={row.checked}
+                disabled={row.rowDisabled}
+                onChange={(e) => row.onToggle(e.target.checked)}
+                data-testid={row.testId}
+              />
+              <span className="legal-entry-text">{row.content}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div
@@ -259,6 +408,30 @@ export function LegalAcceptancePanel({
       </div>
     </div>
   )
+}
+
+/** Confirmed vs total checkboxes, matching what the panel renders for this variant. */
+export function legalAttestationProgress(
+  variant: 'registration' | 'invite',
+  accountType: 'RESTAURANT' | 'SUPPLIER' | 'CONSUMER' | null,
+  accepted: Set<LegalDocumentSlug>,
+  electronicSigned: boolean
+): { done: number; total: number } {
+  const isConsumer = accountType === 'CONSUMER'
+  const roleDoc: LegalDocumentSlug =
+    accountType === 'SUPPLIER' ? 'supplier_agreement' : 'restaurant_agreement'
+  const checks: boolean[] = [accepted.has('terms_and_conditions') && accepted.has('privacy_policy')]
+  if (!isConsumer) {
+    checks.push(
+      accepted.has('acceptable_use_policy') &&
+        accepted.has('data_processing_addendum') &&
+        accepted.has('cookie_policy')
+    )
+  }
+  if (variant === 'registration' && accountType && !isConsumer) checks.push(accepted.has(roleDoc))
+  if (variant === 'registration' && !isConsumer) checks.push(accepted.has('mobile_app_terms'))
+  checks.push(electronicSigned)
+  return { done: checks.filter(Boolean).length, total: checks.length }
 }
 
 export function isLegalAcceptanceComplete(
