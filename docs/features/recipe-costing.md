@@ -5,6 +5,8 @@ stored yield and costing metrics. Cost and margin fields follow the existing
 `RECIPES_VIEW_COSTS` check. Recipe editing is available in the authenticated
 web workspace.
 
+The web builder groups ingredients into labelled fieldsets and places them alongside recipe details on desktop. The recipe list applies search with Enter or the search button and clears the applied search from the field. The costing dashboard links each metric to its filtered recipe list. [Browser verification](./ERP_WEB_V5_QA_2026-12-01.md#recipes-and-price-intelligence)
+
 > Pricing model note: plan names, prices, limits, and upgrade examples in this document may reflect the legacy tier catalog. Current commercial guidance lives in [../product/four-plan-pricing-model.md](../product/four-plan-pricing-model.md) and [../product/plans-and-limits.md](../product/plans-and-limits.md). Use those documents for current public names, limits, trial behavior, add-ons, AI allowances, and billing status.
 
 ## Audit findings (existing codebase)

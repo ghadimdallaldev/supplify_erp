@@ -1,0 +1,56 @@
+[
+  {
+    "label": "list",
+    "path": "/app/recipes",
+    "width": 1440,
+    "lang": "en"
+  },
+  {
+    "label": "create",
+    "path": "/app/recipes/new",
+    "width": 1440,
+    "lang": "en"
+  },
+  {
+    "label": "edit",
+    "path": "/app/recipes/qa-recipe/edit",
+    "width": 390,
+    "lang": "en"
+  },
+  {
+    "label": "detail",
+    "path": "/app/recipes/qa-recipe",
+    "width": 390,
+    "lang": "en"
+  },
+  {
+    "label": "detail-no-cost",
+    "path": "/app/recipes/qa-recipe",
+    "width": 390,
+    "lang": "en"
+  },
+  {
+    "label": "dashboard",
+    "path": "/app/recipe-costing",
+    "width": 1440,
+    "lang": "en"
+  },
+  {
+    "label": "impact",
+    "path": "/app/recipe-costing/price-impact",
+    "width": 390,
+    "lang": "en"
+  },
+  {
+    "label": "intelligence",
+    "path": "/app/price-intelligence",
+    "width": 1440,
+    "lang": "en"
+  },
+  {
+    "label": "price-ar",
+    "path": "/app/price-intelligence",
+    "width": 390,
+    "lang": "ar"
+  }
+]

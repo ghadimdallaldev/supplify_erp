@@ -1,5 +1,9 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-12-02 — Recipes, costing and price intelligence
+
+Web recipe search, creation, editing, detail and costing now use updated layouts, labelled controls and keyboard navigation. Price intelligence received a responsive summary and window controls. The existing recipe, prices and permission contracts continue to serve both native apps. This batch qualifies for the web-only exception. [Web verification](../features/ERP_WEB_V5_QA_2026-12-01.md#recipes-and-price-intelligence)
+
 ## 2026-12-02 — Supplify Shop web routes
 
 The Shop shell and discovery, orders, order detail, notifications and account pages received web layout, keyboard and Arabic updates. The profile and address forms use the existing requests, with feedback tied to their results. The Android and iOS clients qualify for the web-only exception. [Shop web verification](../features/ERP_WEB_V5_QA_2026-12-01.md#supplify-shop)
