@@ -1,5 +1,5 @@
 import { Suspense, lazy, type ReactNode } from 'react'
-import { lazyNamedPage } from './i18n/lazyPage'
+import { lazyNamedPage, lazyPage } from './i18n/lazyPage'
 import {
   createBrowserRouter,
   RouterProvider,
@@ -23,8 +23,9 @@ import { ConsumerRoleGuard } from './components/public/ConsumerRoleGuard'
 const ConsumerShell = lazy(() =>
   import('./components/consumer/ConsumerShell').then((m) => ({ default: m.ConsumerShell }))
 )
-const ConsumerShopShell = lazy(() =>
-  import('./components/public/ConsumerShopShell').then((m) => ({ default: m.ConsumerShopShell }))
+const ConsumerShopShell = lazyNamedPage(
+  () => import('./components/public/ConsumerShopShell'),
+  'ConsumerShopShell'
 )
 const ConsumerDiscoverPage = lazyNamedPage(
   () => import('./pages/publicSales/ConsumerShopPages'),
@@ -38,17 +39,19 @@ const GuestOrderReceiptPage = lazyNamedPage(
   () => import('./pages/publicSales/ConsumerShopPages'),
   'GuestOrderReceiptPage'
 )
-const SupplierShopOrdersPage = lazyNamedPage(
+const SupplierShopOrdersPage = lazyPage(
   () => import('./pages/publicSales/ConsumerShopPages'),
-  'ConsumerOrdersPage'
+  'ConsumerOrdersPage',
+  ['public']
 )
 const ConsumerOrderDetailPage = lazyNamedPage(
   () => import('./pages/publicSales/ConsumerShopPages'),
   'ConsumerOrderDetailPage'
 )
-const SupplierShopAccountPage = lazyNamedPage(
+const SupplierShopAccountPage = lazyPage(
   () => import('./pages/publicSales/ConsumerShopPages'),
-  'ConsumerAccountPage'
+  'ConsumerAccountPage',
+  ['public']
 )
 const ConsumerNotificationsPage = lazyNamedPage(
   () => import('./pages/publicSales/ConsumerShopPages'),
