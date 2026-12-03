@@ -298,6 +298,14 @@ async function attemptAutoRenewal(subscription) {
         [invoiceRows[0]?.id || null, chargeResult.providerPaymentId, renewalPaymentId]
       )
 
+      // A "Pay now" attempt may have left an open renewal invoice; this charge covers it.
+      await client.query(
+        `UPDATE billing_invoice SET status = 'VOID', updated_at = now()
+         WHERE subscription_id = $1 AND status = 'OPEN'
+           AND metadata->>'type' = 'subscription_renewal'`,
+        [subscription.id]
+      )
+
       return client.query(
         `UPDATE subscription SET
           status = 'ACTIVE',

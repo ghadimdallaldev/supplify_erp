@@ -128,6 +128,7 @@ describe('runSubscriptionBillingJob', () => {
       .mockResolvedValueOnce({ rows: [dueSubscription()] })
       .mockResolvedValueOnce({ rows: [{ id: 'inv-1' }] })
       .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [] }) // void open renewal invoices
       .mockResolvedValueOnce({ rowCount: 1, rows: [] })
       .mockResolvedValueOnce({ rows: [] })
 
@@ -248,6 +249,7 @@ describe('runSubscriptionBillingJob retry and stuck-payment handling', () => {
       .mockResolvedValueOnce({ rows: [dueSubscription()] })
       .mockResolvedValueOnce({ rows: [{ id: 'inv-1' }] })
       .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [] }) // void open renewal invoices
       .mockResolvedValueOnce({ rowCount: 1, rows: [] })
       .mockResolvedValueOnce({ rows: [] })
 

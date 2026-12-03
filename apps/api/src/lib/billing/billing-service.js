@@ -227,7 +227,11 @@ export async function getBillingStatus(tenantId, tenantType) {
       )
     : { baseAmount: 0, addonAmount: 0, totalAmount: 0 }
 
-  const amountDue = openInvoices.reduce((sum, inv) => sum + Number(inv.amount || 0), 0)
+  // A failed auto-renewal leaves no invoice until "Pay now" creates one; show what will be charged.
+  const amountDue =
+    openInvoices.length === 0 && access.isPastDue && isOverdueForRenewal(subscription)
+      ? recurringTotal.totalAmount
+      : openInvoices.reduce((sum, inv) => sum + Number(inv.amount || 0), 0)
 
   return {
     subscription: subscription
@@ -813,22 +817,126 @@ async function applyPaidSubscription(
   await invalidateFeatureFlagCache(tenantId, tenantType).catch(() => {})
 }
 
-export async function payOpenInvoices({ tenantId, tenantType, paymentMethodId, idempotencyKey }) {
-  const { rows: invoices } = await query(
+/** Overdue for a paid plan (not a Free sandbox or pending-activation lock). */
+function isOverdueForRenewal(subscription) {
+  if (!subscription) return false
+  if ((subscription.plan_code || '').toLowerCase() === 'free') return false
+  if (
+    subscription.lock_reason === 'pending_activation' ||
+    subscription.lock_reason === LOCK_REASON_FREE_SANDBOX_EXPIRED
+  ) {
+    return false
+  }
+  return (
+    subscription.status === 'PAST_DUE' ||
+    subscription.status === 'SUSPENDED' ||
+    Boolean(subscription.past_due_since) ||
+    Boolean(subscription.account_locked_at)
+  )
+}
+
+/** Plan price plus active add-ons for one renewal of this subscription. */
+async function renewalTotalFor(subscription, billingTenantId, tenantType) {
+  const addons = await getActiveTenantAddons(billingTenantId, tenantType)
+  return calculateRecurringSubscriptionTotal(
+    {
+      code: subscription.plan_code,
+      price_per_month: subscription.price_per_month,
+      price_per_year: subscription.price_per_year,
+    },
+    subscription.billing_cycle || 'MONTHLY',
+    addons
+  )
+}
+
+/**
+ * A failed auto-renewal marks the subscription overdue but leaves no invoice behind, so
+ * "Pay now" had nothing to pay. Create the renewal invoice on demand. The subscription row
+ * lock stops two clicks from creating two invoices.
+ */
+export async function ensureOverdueRenewalInvoice(
+  client,
+  subscriptionId,
+  billingTenantId,
+  tenantType
+) {
+  const {
+    rows: [subscription],
+  } = await client.query(
+    `SELECT s.*, sp.code AS plan_code, sp.price_per_month, sp.price_per_year
+     FROM subscription s
+     LEFT JOIN subscription_plan sp ON sp.id = s.plan_id
+     WHERE s.id = $1
+     FOR UPDATE OF s`,
+    [subscriptionId]
+  )
+  if (!isOverdueForRenewal(subscription)) return null
+
+  const {
+    rows: [open],
+  } = await client.query(
     `SELECT * FROM billing_invoice
      WHERE tenant_id = $1 AND tenant_type = $2 AND status = 'OPEN'
        AND COALESCE(metadata->>'type', '') <> 'supplier_sponsorship'
-     ORDER BY due_date ASC`,
-    [tenantId, tenantType]
+     ORDER BY due_date ASC
+     LIMIT 1`,
+    [billingTenantId, tenantType]
   )
-  if (invoices.length === 0) {
-    throw Object.assign(new Error('No open invoices'), { name: 'NOT_FOUND' })
-  }
+  if (open) return open
 
+  const total = await renewalTotalFor(subscription, billingTenantId, tenantType)
+  if (!(total.totalAmount > 0)) return null
+  const billingCycle = subscription.billing_cycle || 'MONTHLY'
+  const periodStart = new Date()
+  const periodEnd = billingCycle === 'YEARLY' ? addDays(periodStart, 365) : addDays(periodStart, 30)
+  return createOpenInvoice(client, {
+    subscription,
+    tenantId: billingTenantId,
+    tenantType,
+    amount: total.totalAmount,
+    billingCycle,
+    plan: null,
+    periodStart,
+    periodEnd,
+    metadata: {
+      type: 'subscription_renewal',
+      renewal: true,
+      baseAmount: total.baseAmount,
+      addonAmount: total.addonAmount,
+    },
+  })
+}
+
+export async function payOpenInvoices({ tenantId, tenantType, paymentMethodId, idempotencyKey }) {
   const subscription = await getSubscriptionForBilling(tenantId, tenantType)
   if (!subscription) {
     throw Object.assign(new Error('No subscription'), { name: 'NOT_FOUND' })
   }
+  // Org branches share the main branch's subscription, invoices and saved cards.
+  const { resolveOrgBillingTenantId } = await import('../org-billing-tenant.js')
+  const billingTenantId = await resolveOrgBillingTenantId(tenantId, tenantType)
+
+  const listOpen = async () =>
+    (
+      await query(
+        `SELECT * FROM billing_invoice
+         WHERE tenant_id = $1 AND tenant_type = $2 AND status = 'OPEN'
+           AND COALESCE(metadata->>'type', '') <> 'supplier_sponsorship'
+         ORDER BY due_date ASC`,
+        [billingTenantId, tenantType]
+      )
+    ).rows
+  let invoices = await listOpen()
+  if (invoices.length === 0) {
+    const created = await withTransaction((client) =>
+      ensureOverdueRenewalInvoice(client, subscription.id, billingTenantId, tenantType)
+    )
+    if (created) invoices = await listOpen()
+  }
+  if (invoices.length === 0) {
+    throw Object.assign(new Error('No open invoices'), { name: 'NOT_FOUND' })
+  }
+  tenantId = billingTenantId
 
   const results = []
   for (const invoice of invoices) {

@@ -545,3 +545,91 @@ describe('getBillingStatus org branch billing', () => {
     expect(status.subscription?.planCode).toBe('gold')
   })
 })
+
+describe('overdue renewal without an invoice', () => {
+  const overdueSub = {
+    id: 'sub-1',
+    tenant_id: 't1',
+    tenant_type: 'RESTAURANT',
+    plan_code: 'gold',
+    plan_id: 'plan-gold',
+    plan_name: 'Gold',
+    status: 'PAST_DUE',
+    past_due_since: new Date().toISOString(),
+    grace_period_ends_at: new Date(Date.now() + 6 * 86400000).toISOString(),
+    account_locked_at: null,
+    lock_reason: null,
+    billing_cycle: 'MONTHLY',
+    price_per_month: 49,
+    price_per_year: 490,
+  }
+
+  function mockDb({ subscription = overdueSub, openInvoice = null } = {}) {
+    const inserted = []
+    mockQuery.mockImplementation((sql, params) => {
+      const text = String(sql)
+      if (text.includes('FROM subscription s')) {
+        return Promise.resolve({ rows: subscription ? [subscription] : [] })
+      }
+      if (text.includes('INSERT INTO billing_invoice')) {
+        const row = { id: 'inv-new', amount: params[4], status: 'OPEN', metadata: params[11] }
+        inserted.push(row)
+        return Promise.resolve({ rows: [row] })
+      }
+      if (text.includes('FROM billing_invoice') && text.includes("status = 'OPEN'")) {
+        return Promise.resolve({ rows: openInvoice ? [openInvoice] : [] })
+      }
+      return Promise.resolve({ rows: [] })
+    })
+    return inserted
+  }
+
+  beforeEach(() => {
+    mockQuery.mockReset()
+    mockResolveOrgBillingTenantId.mockReset()
+    mockResolveOrgBillingTenantId.mockImplementation(async (tenantId) => tenantId)
+  })
+
+  it('creates one renewal invoice for the plan price', async () => {
+    const { ensureOverdueRenewalInvoice } = await import('./billing-service.js')
+    const inserted = mockDb()
+    const client = { query: (...args) => mockQuery(...args) }
+    const invoice = await ensureOverdueRenewalInvoice(client, 'sub-1', 't1', 'RESTAURANT')
+    expect(invoice?.id).toBe('inv-new')
+    expect(inserted).toHaveLength(1)
+    expect(Number(inserted[0].amount)).toBe(49)
+    expect(JSON.parse(inserted[0].metadata).type).toBe('subscription_renewal')
+  })
+
+  it('reuses an open invoice instead of creating another', async () => {
+    const { ensureOverdueRenewalInvoice } = await import('./billing-service.js')
+    const inserted = mockDb({ openInvoice: { id: 'inv-open', amount: 49, status: 'OPEN' } })
+    const client = { query: (...args) => mockQuery(...args) }
+    const invoice = await ensureOverdueRenewalInvoice(client, 'sub-1', 't1', 'RESTAURANT')
+    expect(invoice?.id).toBe('inv-open')
+    expect(inserted).toHaveLength(0)
+  })
+
+  it('creates nothing for a subscription that is not overdue', async () => {
+    const { ensureOverdueRenewalInvoice } = await import('./billing-service.js')
+    const inserted = mockDb({
+      subscription: {
+        ...overdueSub,
+        status: 'ACTIVE',
+        past_due_since: null,
+        grace_period_ends_at: null,
+      },
+    })
+    const client = { query: (...args) => mockQuery(...args) }
+    expect(await ensureOverdueRenewalInvoice(client, 'sub-1', 't1', 'RESTAURANT')).toBeNull()
+    expect(inserted).toHaveLength(0)
+  })
+
+  it('billing status shows the renewal amount as due', async () => {
+    const { getBillingStatus } = await import('./billing-service.js')
+    mockDb()
+    const status = await getBillingStatus('t1', 'RESTAURANT')
+    expect(status.access.isPastDue).toBe(true)
+    expect(status.amountDue).toBe(49)
+  })
+})

@@ -1,5 +1,9 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-12-03 — Pay now works after a failed renewal
+
+**Mobile skipped (no client change):** a failed auto-renewal marked the subscription overdue but created no invoice, so "Pay now" answered "No open invoices" and the payment window showed $0. Now `POST /api/billing/pay-now` creates the renewal invoice on demand, `GET /api/billing/status` reports the renewal total as `amountDue`, and a later successful auto-renewal voids that invoice so nobody pays twice. Same endpoints and response shapes, so no mobile change is needed.
+
 ## 2026-12-02 — Production audit fixes
 
 **Implemented in both mobile repos** (branch `fix/prod-audit-2026-12-02`):
