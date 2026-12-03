@@ -663,12 +663,23 @@ async function applyFreePlan(tenantId, tenantType, plan, { trialTargetPlanId = n
   }
 }
 
-async function getPaymentMethodForCharge(client, tenantId, tenantType, paymentMethodId) {
+/**
+ * Cards are saved on the branch that added them. An org branch paying the main branch's
+ * invoice may also use cards saved on the main branch (`billingTenantId`).
+ */
+async function getPaymentMethodForCharge(
+  client,
+  tenantId,
+  tenantType,
+  paymentMethodId,
+  billingTenantId = null
+) {
+  const tenantIds = [...new Set([tenantId, billingTenantId].filter(Boolean).map(String))]
   if (paymentMethodId) {
     const { rows } = await client.query(
       `SELECT * FROM billing_payment_method
-       WHERE id = $1 AND tenant_id = $2 AND tenant_type = $3 AND status = 'ACTIVE'`,
-      [paymentMethodId, tenantId, tenantType]
+       WHERE id = $1 AND tenant_id::text = ANY($2::text[]) AND tenant_type = $3 AND status = 'ACTIVE'`,
+      [paymentMethodId, tenantIds, tenantType]
     )
     if (rows.length === 0)
       throw Object.assign(new Error('Payment method not found'), { name: 'NOT_FOUND' })
@@ -676,9 +687,9 @@ async function getPaymentMethodForCharge(client, tenantId, tenantType, paymentMe
   }
   const { rows } = await client.query(
     `SELECT * FROM billing_payment_method
-     WHERE tenant_id = $1 AND tenant_type = $2 AND status = 'ACTIVE'
-     ORDER BY is_default DESC, created_at DESC LIMIT 1`,
-    [tenantId, tenantType]
+     WHERE tenant_id::text = ANY($1::text[]) AND tenant_type = $2 AND status = 'ACTIVE'
+     ORDER BY (tenant_id::text = $3) DESC, is_default DESC, created_at DESC LIMIT 1`,
+    [tenantIds, tenantType, String(tenantId)]
   )
   if (rows.length === 0) {
     throw Object.assign(new Error('No payment method on file'), { name: 'NO_PAYMENT_METHOD' })
@@ -688,9 +699,15 @@ async function getPaymentMethodForCharge(client, tenantId, tenantType, paymentMe
 
 async function processInvoicePayment(
   client,
-  { invoice, subscription, tenantId, tenantType, paymentMethodId, idempotencyKey }
+  { invoice, subscription, tenantId, tenantType, paymentMethodId, idempotencyKey, billingTenantId }
 ) {
-  const method = await getPaymentMethodForCharge(client, tenantId, tenantType, paymentMethodId)
+  const method = await getPaymentMethodForCharge(
+    client,
+    tenantId,
+    tenantType,
+    paymentMethodId,
+    billingTenantId
+  )
   // Only the gateway that tokenized the stored method may charge it (never a client override).
   const gateway = getBillingGateway(method.provider)
   const amount = Number(invoice.amount)
@@ -912,7 +929,7 @@ export async function payOpenInvoices({ tenantId, tenantType, paymentMethodId, i
   if (!subscription) {
     throw Object.assign(new Error('No subscription'), { name: 'NOT_FOUND' })
   }
-  // Org branches share the main branch's subscription, invoices and saved cards.
+  // Org branches share the main branch's subscription and invoices; cards stay on the branch.
   const { resolveOrgBillingTenantId } = await import('../org-billing-tenant.js')
   const billingTenantId = await resolveOrgBillingTenantId(tenantId, tenantType)
 
@@ -936,7 +953,6 @@ export async function payOpenInvoices({ tenantId, tenantType, paymentMethodId, i
   if (invoices.length === 0) {
     throw Object.assign(new Error('No open invoices'), { name: 'NOT_FOUND' })
   }
-  tenantId = billingTenantId
 
   const results = []
   for (const invoice of invoices) {
@@ -946,6 +962,7 @@ export async function payOpenInvoices({ tenantId, tenantType, paymentMethodId, i
         subscription,
         tenantId,
         tenantType,
+        billingTenantId,
         paymentMethodId,
         idempotencyKey: idempotencyKey
           ? `${idempotencyKey}_${invoice.id}`

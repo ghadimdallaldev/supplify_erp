@@ -625,6 +625,28 @@ describe('overdue renewal without an invoice', () => {
     expect(inserted).toHaveLength(0)
   })
 
+  it('an org branch pays the main branch invoice with a card saved on the branch', async () => {
+    const { payOpenInvoices } = await import('./billing-service.js')
+    mockResolveOrgBillingTenantId.mockResolvedValue('main-branch')
+    const pmLookups = []
+    mockDb({ openInvoice: { id: 'inv-open', amount: 49, status: 'OPEN', currency: 'USD' } })
+    const base = mockQuery.getMockImplementation()
+    mockQuery.mockImplementation((sql, params) => {
+      if (String(sql).includes('FROM billing_payment_method')) {
+        pmLookups.push(params)
+        return Promise.resolve({ rows: [{ id: 'pm-branch', provider: 'stub' }] })
+      }
+      return base(sql, params)
+    })
+    await payOpenInvoices({
+      tenantId: 'child-branch',
+      tenantType: 'RESTAURANT',
+      paymentMethodId: 'pm-branch',
+      idempotencyKey: 'k1',
+    }).catch(() => {})
+    expect(pmLookups[0][1]).toEqual(['child-branch', 'main-branch'])
+  })
+
   it('billing status shows the renewal amount as due', async () => {
     const { getBillingStatus } = await import('./billing-service.js')
     mockDb()
