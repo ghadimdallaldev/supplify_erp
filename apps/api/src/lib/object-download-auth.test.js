@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest'
+import { afterEach, describe, expect, it, vi, beforeEach } from 'vitest'
 
 vi.mock('../config/env.js', () => ({
   config: {
@@ -16,7 +16,12 @@ vi.mock('./rbac.js', () => ({
 }))
 
 import { query } from './db.js'
-import { signObjectAccessParams, verifyObjectAccess } from './object-download-auth.js'
+import {
+  appendObjectAccessSignature,
+  renewStoredImageUrl,
+  signObjectAccessParams,
+  verifyObjectAccess,
+} from './object-download-auth.js'
 
 describe('object-download-auth', () => {
   beforeEach(() => {
@@ -46,5 +51,36 @@ describe('object-download-auth', () => {
     vi.mocked(query).mockResolvedValueOnce({ rows: [{ public_catalog_enabled: false }] })
     const key = 'uploads/supplier-1/products/prod-1/main.webp'
     expect(await verifyObjectAccess(key, { query: {} })).toBe(false)
+  })
+
+  describe('renewStoredImageUrl', () => {
+    const key = 'uploads/user-1/photo one.jpg'
+    const base = `https://api.example.com/api/files/object?key=${encodeURIComponent(key)}`
+    const readable = (value) =>
+      verifyObjectAccess(key, { query: Object.fromEntries(new URL(value).searchParams) })
+
+    afterEach(() => vi.useRealTimers())
+
+    it('renews an expired stored URL so other tenants can still load the image', async () => {
+      vi.useFakeTimers()
+      vi.setSystemTime(new Date('2026-12-01T10:00:00Z'))
+      const stored = appendObjectAccessSignature(base, key)
+      vi.setSystemTime(new Date('2026-12-02T10:00:00Z'))
+      expect(await readable(stored)).toBe(false)
+
+      const body = JSON.parse(
+        JSON.stringify({ product: { image_url: stored, url: stored } }, renewStoredImageUrl)
+      )
+      expect(await readable(body.product.image_url)).toBe(true)
+      expect(body.product.url).toBe(stored)
+    })
+
+    it('never signs a URL this server did not issue', () => {
+      const forged = `${base}&exp=9999999999&sig=${'0'.repeat(64)}`
+      expect(renewStoredImageUrl('image_url', base)).toBe(base)
+      expect(renewStoredImageUrl('image_url', forged)).toBe(forged)
+      const other = appendObjectAccessSignature(base, key).replace('user-1', 'user-2')
+      expect(renewStoredImageUrl('image_url', other)).toBe(other)
+    })
   })
 })

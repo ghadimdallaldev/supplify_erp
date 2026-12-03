@@ -138,6 +138,7 @@ export function boardRowDedupeKey(row) {
 async function queryDeliveryBoardRows(sql, conditions, params) {
   const { rows } = await query(
     `
+    SELECT * FROM (
     SELECT DISTINCT ON (COALESCE(da.id, o.id))
       o.id AS order_id,
       o.status AS order_status,
@@ -172,6 +173,8 @@ async function queryDeliveryBoardRows(sql, conditions, params) {
     ${sql.zoneJoinSql}
     WHERE ${conditions.join(' AND ')}
     ORDER BY COALESCE(da.id, o.id), scheduled_at DESC
+    ) board
+    ORDER BY board.scheduled_at DESC NULLS LAST
     LIMIT 500
   `,
     params
@@ -186,6 +189,7 @@ async function queryMinimalDeliveryBoardRows(sql, conditions, params, { includeZ
     : (sql.fallbackDeliveryAreaExpr ?? "'Unassigned area'")
   const { rows } = await query(
     `
+    SELECT * FROM (
     SELECT DISTINCT ON (COALESCE(da.id, o.id))
       o.id AS order_id,
       o.status AS order_status,
@@ -212,6 +216,8 @@ async function queryMinimalDeliveryBoardRows(sql, conditions, params, { includeZ
     ${includeZones ? sql.zoneJoinSql : ''}
     WHERE ${conditions.join(' AND ')}
     ORDER BY COALESCE(da.id, o.id), scheduled_at DESC
+    ) board
+    ORDER BY board.scheduled_at DESC NULLS LAST
     LIMIT 500
   `,
     params

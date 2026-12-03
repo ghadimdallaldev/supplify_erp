@@ -10,6 +10,7 @@ import { config, allowE2eRoutes } from './config/env.js'
 import { createSessionStore } from './lib/session-store.js'
 import { requestContext } from './middlewares/requestContext.js'
 import { sanitizeServerErrors } from './middlewares/sanitizeServerErrors.js'
+import { renewStoredImageUrl } from './lib/object-download-auth.js'
 import { requestLogger } from './middlewares/requestLogger.js'
 import { impersonationContext } from './middlewares/impersonationContext.js'
 import { activeTenantContext } from './middlewares/activeTenantContext.js'
@@ -104,6 +105,7 @@ export function createApp() {
   if (config.TRUST_PROXY) {
     app.set('trust proxy', 1)
   }
+  app.set('json replacer', renewStoredImageUrl)
 
   // Per-request timing — slow requests (>SLOW_REQUEST_MS) log structured stage breakdown.
   app.use(requestTimingMiddleware)

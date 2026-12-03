@@ -45,6 +45,7 @@ describe('branch-lifecycle-guards', () => {
   it('collects restaurant blockers for staff and central purchasing', async () => {
     query
       .mockResolvedValueOnce({ rows: [] }) // invoices
+      .mockResolvedValueOnce({ rows: [] }) // unpaid trade invoices
       .mockResolvedValueOnce({ rows: [{ '?column?': 1 }] }) // staff
       .mockResolvedValueOnce({ rows: [{ '?column?': 1 }] }) // CP drafts
 

@@ -175,6 +175,18 @@ describe('acceptBranchInvitation role assignment', () => {
     expect(invalidateUserAuthCaches).toHaveBeenCalled()
   })
 
+  it('never resets the password of an account that already exists', async () => {
+    mockAcceptTransaction(VIEWER_ROLE_ID, 'Viewer', 'SUPPLIER', SUPPLIER_ID)
+    await acceptBranchInvitation({
+      token: TOKEN,
+      email: 'invitee@test.com',
+      password: 'password123',
+    })
+    const args = createKeycloakUserWithPassword.mock.calls.at(-1)[0]
+    expect(args.resetPasswordOnExisting).toBeUndefined()
+    expect(args.reuseExisting).toBeUndefined()
+  })
+
   it('assigns Accountant role from invitation record', async () => {
     mockAcceptTransaction(ACCOUNTANT_ROLE_ID, 'Accountant', 'SUPPLIER', SUPPLIER_ID)
 

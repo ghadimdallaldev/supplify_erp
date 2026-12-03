@@ -78,7 +78,6 @@ describe('POST /api/public/staff/request-link', () => {
     queryMock.mockResolvedValueOnce({
       rows: [
         {
-          session_token: VALID_TOKEN,
           expires_at: new Date(Date.now() + 3600000).toISOString(),
         },
       ],
@@ -90,9 +89,21 @@ describe('POST /api/public/staff/request-link', () => {
     expect(sendStaffPortalMagicLink).toHaveBeenCalledWith(
       expect.objectContaining({
         to: 'jane@example.com',
-        sessionToken: VALID_TOKEN,
+        sessionToken: expect.any(String),
       })
     )
+    // The emailed token works, but only its hash is stored.
+    const emailed = vi.mocked(sendStaffPortalMagicLink).mock.calls.at(-1)[0].sessionToken
+    const [, stored] = queryMock.mock.calls.find(([sql]) =>
+      sql.includes('INSERT INTO staff_portal_session')
+    )[1]
+    expect(stored).toMatch(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/)
+    expect(stored).not.toBe(emailed)
+    const { ensureStaffSession } = await import('../services/staff-portal-self.service.js')
+    queryMock.mockResolvedValueOnce({ rows: [{ staff_id: STAFF_ID, session_token: stored }] })
+    const session = await ensureStaffSession(emailed)
+    expect(queryMock.mock.calls.at(-1)[1]).toEqual([stored])
+    expect(session.session_token).toBe(emailed)
     expect(res.body.data.message).toMatch(/sign-in link has been sent/i)
   })
 })
@@ -130,11 +141,15 @@ describe('public.routes – staff portal time entries', () => {
       expect(res.body.ok).toBe(false)
     })
 
+    it('ignores a token in the query string', async () => {
+      await request(app).get(`/api/public/staff/time-entries?token=${VALID_TOKEN}`).expect(400)
+    })
+
     it('returns 401 when session is invalid', async () => {
       queryMock.mockResolvedValueOnce({ rows: [] })
       const res = await request(app)
         .get('/api/public/staff/time-entries')
-        .query({ token: VALID_TOKEN })
+        .set('Authorization', `Bearer ${VALID_TOKEN}`)
         .expect(401)
       expect(res.body.ok).toBe(false)
       expect(res.body.error?.name).toBe('INVALID_SESSION')
@@ -165,7 +180,7 @@ describe('public.routes – staff portal time entries', () => {
       })
       const res = await request(app)
         .get('/api/public/staff/time-entries')
-        .query({ token: VALID_TOKEN })
+        .set('Authorization', `Bearer ${VALID_TOKEN}`)
         .expect(200)
       expect(res.body.ok).toBe(true)
       expect(Array.isArray(res.body.data)).toBe(true)

@@ -1,4 +1,5 @@
 import express from 'express'
+import { assertUserInOrganization } from '../lib/rbac-guards.js'
 import {
   requireAuth,
   requireRole,
@@ -1074,6 +1075,20 @@ router.post('/users/:userId/branches', requireRestaurantOrgOwner, async (req, re
         requestId: req.requestId,
       })
     }
+    try {
+      await assertUserInOrganization(
+        req.params.userId,
+        req.restaurantOrgContext.organizationId,
+        'RESTAURANT'
+      )
+    } catch {
+      return res.status(404).json({
+        ok: false,
+        data: null,
+        error: { name: 'NOT_FOUND', message: 'User is not a member of this organization' },
+        requestId: req.requestId,
+      })
+    }
     await grantRestaurantOrgBranchAccess({
       userId: req.params.userId,
       restaurantId,
@@ -1133,6 +1148,20 @@ router.post('/users/:userId/role', requireRestaurantOrgOwner, async (req, res) =
         ok: false,
         data: null,
         error: { name: 'VALIDATION_ERROR', message: 'roleName is required' },
+        requestId: req.requestId,
+      })
+    }
+    try {
+      await assertUserInOrganization(
+        req.params.userId,
+        req.restaurantOrgContext.organizationId,
+        'RESTAURANT'
+      )
+    } catch {
+      return res.status(404).json({
+        ok: false,
+        data: null,
+        error: { name: 'NOT_FOUND', message: 'User is not a member of this organization' },
         requestId: req.requestId,
       })
     }

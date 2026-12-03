@@ -1,4 +1,5 @@
 import { query, withTransaction } from '../lib/db.js'
+import { assertValidQuantityForUnit } from '../lib/quantity-unit.js'
 import { ValidationError, NotFoundError } from '../middlewares/errorHandler.js'
 import { notifyTenantUsers } from './notification.service.js'
 import { releaseStockForOrder, reserveStockForPlacedOrder } from './supplier-order-stock.service.js'
@@ -160,16 +161,19 @@ export async function applyAmendmentItems(client, orderId, amendmentId) {
   for (const item of items) {
     if (changeType === 'quantity_change' && item.order_item_id && item.requested_quantity != null) {
       // Quantities and prices are server-owned: the client may only choose a positive quantity.
-      const qty = assertPositiveQuantity(item.requested_quantity, 'Requested quantity')
+      let qty = assertPositiveQuantity(item.requested_quantity, 'Requested quantity')
 
       const { rows: orderItems } = await client.query(
-        `SELECT product_id, supplier_id, pricing_source, unit_price FROM order_item WHERE id = $1 AND order_id = $2`,
+        `SELECT oi.product_id, oi.supplier_id, oi.pricing_source, oi.unit_price, p.unit
+         FROM order_item oi JOIN product p ON p.id = oi.product_id
+         WHERE oi.id = $1 AND oi.order_id = $2`,
         [item.order_item_id, orderId]
       )
       if (!orderItems.length) {
         throw new ValidationError('Order item not found on this order')
       }
       const line = orderItems[0]
+      qty = assertValidQuantityForUnit(qty, line.unit, { fieldName: 'Requested quantity' })
 
       // Keep the stored unit_price for qty-only amendments. A missing/zero stored price is
       // re-resolved server-side; the price on the amendment item is never used.
@@ -244,10 +248,11 @@ export async function applyAmendmentItems(client, orderId, amendmentId) {
       )
 
       const { rows: products } = await client.query(
-        `SELECT supplier_id FROM product WHERE id = $1`,
+        `SELECT supplier_id, unit FROM product WHERE id = $1`,
         [item.substitute_product_id]
       )
       if (!products.length) throw new ValidationError('Substitute product not found')
+      assertValidQuantityForUnit(qty, products[0].unit, { fieldName: 'Substitute quantity' })
       // The substitute is fulfilled by the order's supplier; it must not move the line
       // (and its stock reservation) to a different supplier.
       if (products[0].supplier_id !== line.supplier_id) {
@@ -381,7 +386,13 @@ export async function notifyAmendmentParty(order, amendment, action) {
   }
 }
 
-export async function acceptAmendment(amendmentId, orderId, responderUserId, responseNotes) {
+export async function acceptAmendment(
+  amendmentId,
+  orderId,
+  responderUserId,
+  responseNotes,
+  responderSide = null
+) {
   return withTransaction(async (client) => {
     const { rows: orders } = await client.query(
       `SELECT status FROM customer_order WHERE id = $1 FOR UPDATE`,
@@ -403,6 +414,10 @@ export async function acceptAmendment(amendmentId, orderId, responderUserId, res
     }
     if (amendment.requested_by === responderUserId) {
       throw new ValidationError('You cannot accept your own amendment request')
+    }
+    // Consent comes from the other party: a colleague on the requesting side cannot approve it.
+    if (responderSide && amendment.requested_by_role === responderSide) {
+      throw new ValidationError('Only the other party can accept this change request')
     }
 
     // Release pre-amendment reservations, apply line changes, then reserve for new quantities.

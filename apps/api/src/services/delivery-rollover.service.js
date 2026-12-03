@@ -130,6 +130,8 @@ async function findOrCreateRolloverRoute(
   { supplierId, driverId, driverName, vehicleInfo, scheduledDate }
 ) {
   const label = `Rollover ${scheduledDate}`
+  // Same lock nextRouteNumber takes: serializes the lookup, the insert and the stop sequence below.
+  await client.query(`SELECT pg_advisory_xact_lock(hashtext($1))`, [`delivery_route:${supplierId}`])
   const { rows: existing } = await client.query(
     `
     SELECT id FROM delivery_route
@@ -139,6 +141,7 @@ async function findOrCreateRolloverRoute(
       AND route_label = $3
       AND ($4::uuid IS NULL OR driver_id = $4)
     LIMIT 1
+    FOR UPDATE
     `,
     [supplierId, scheduledDate, label, driverId ?? null]
   )

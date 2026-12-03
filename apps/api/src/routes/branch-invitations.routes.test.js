@@ -37,6 +37,36 @@ vi.mock('../lib/db.js', () => ({
   query: vi.fn(),
 }))
 
+const orgOwner = vi.fn()
+const branchPermissions = vi.fn()
+const rolePermissions = vi.fn()
+vi.mock('../lib/rbac-guards.js', async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    userIsOwnerInOrganization: (...args) => orgOwner(...args),
+    getRolePermissionSet: (...args) => rolePermissions(...args),
+    assertRequesterCanGrantRole: async ({
+      requesterPermissions,
+      requesterIsPlatformAdmin,
+      roleId,
+    }) => {
+      if (requesterIsPlatformAdmin) return
+      const perms = await rolePermissions(roleId)
+      if (![...perms].every((p) => requesterPermissions.includes(p))) {
+        throw Object.assign(
+          new Error('You cannot invite someone to a role with permissions you do not have'),
+          { status: 403 }
+        )
+      }
+    },
+  }
+})
+vi.mock('../lib/permissions.js', async (importOriginal) => ({
+  ...(await importOriginal()),
+  getPermissionsForUser: (...args) => branchPermissions(...args),
+}))
+
 vi.mock('../lib/rbac.js', () => ({
   requireAuth: (req, res, next) => next(),
   requireRole: () => (req, res, next) => next(),
@@ -123,6 +153,8 @@ describe('branch-invitations.routes', () => {
     })
     assertSupplierInOrg.mockResolvedValue(true)
     validateBranchRoleForSupplier.mockResolvedValue(true)
+    orgOwner.mockResolvedValue(false)
+    rolePermissions.mockResolvedValue(new Set())
     query.mockReset()
     query.mockImplementation(defaultQueryMock)
 
@@ -268,13 +300,55 @@ describe('branch-invitations.routes', () => {
     expect(res.body.data.invitations).toHaveLength(1)
   })
 
+  describe('branch scope', () => {
+    beforeEach(() => {
+      orgOwner.mockResolvedValue(false)
+      rolePermissions.mockResolvedValue(new Set(['ORDERS_VIEW']))
+      assertSupplierInOrg.mockResolvedValue(true)
+      validateBranchRoleForSupplier.mockResolvedValue(true)
+      createBranchInvitation.mockResolvedValue({
+        invitation: { id: 'inv-2' },
+        invite_url: 'http://x/invite',
+        expires_at: new Date().toISOString(),
+      })
+    })
+
+    const invite = (supplierId) =>
+      request(app)
+        .post('/api/org/invitations')
+        .send({ supplier_id: supplierId, role_id: 'role-1', invited_email: 'a@example.com' })
+
+    it('refuses to invite into a branch where the caller cannot invite', async () => {
+      branchPermissions.mockResolvedValue(['ORDERS_VIEW'])
+      await invite('other-branch').expect(403)
+      expect(createBranchInvitation).not.toHaveBeenCalled()
+    })
+
+    it('refuses a role stronger than the caller', async () => {
+      rolePermissions.mockResolvedValue(new Set(['ORDERS_VIEW', 'SETTINGS_MANAGE']))
+      await invite('branch-1').expect(403)
+      expect(createBranchInvitation).not.toHaveBeenCalled()
+    })
+
+    it('hides invitations of a branch the caller cannot manage', async () => {
+      vi.mocked(query).mockResolvedValue({ rows: [{ supplier_id: 'other-branch' }] })
+      branchPermissions.mockResolvedValue([])
+      await request(app).delete('/api/org/invitations/inv-9').expect(404)
+      await request(app).post('/api/org/invitations/inv-9/regenerate').expect(404)
+      expect(revokeBranchInvitation).not.toHaveBeenCalled()
+      expect(regenerateBranchInvitation).not.toHaveBeenCalled()
+    })
+  })
+
   it('DELETE /:id revokes invitation', async () => {
+    vi.mocked(query).mockResolvedValue({ rows: [{ supplier_id: 'branch-1' }] })
     revokeBranchInvitation.mockResolvedValue({ id: 'inv-1' })
     await request(app).delete('/api/org/invitations/inv-1').expect(200)
     expect(revokeBranchInvitation).toHaveBeenCalledWith('inv-1', 'org-1')
   })
 
   it('POST /:id/regenerate returns new invite_url', async () => {
+    vi.mocked(query).mockResolvedValue({ rows: [{ supplier_id: 'branch-1' }] })
     regenerateBranchInvitation.mockResolvedValue({
       invitation: { id: 'inv-1' },
       invite_url: 'http://localhost:5173/invite/branch?token=new',

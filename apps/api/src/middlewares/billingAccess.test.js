@@ -124,6 +124,19 @@ describe('billingAccessMiddleware', () => {
     expect(getBillingStatus).toHaveBeenCalledWith('t1', 'RESTAURANT')
   })
 
+  it('enforceBillingAccess stops a locked tenant after login and lets others through', async () => {
+    const { enforceBillingAccess } = await import('./billingAccess.js')
+    const req = { method: 'POST', path: '/api/orders', userData: { role: 'RESTAURANT' } }
+    getRequestTenant.mockResolvedValue({ tenantId: 't1', tenantType: 'RESTAURANT' })
+    expect(await enforceBillingAccess(req, mockRes())).toBe(false)
+
+    computeBillingAccessState.mockReturnValue({ isLocked: true })
+    getBillingStatus.mockResolvedValue({ access: { isLocked: true }, amountDue: 0 })
+    const res = mockRes()
+    expect(await enforceBillingAccess(req, res)).toBe(true)
+    expect(res.statusCode ?? res.status.mock?.calls?.[0]?.[0]).toBe(402)
+  })
+
   it('returns 402 when tenant billing access is locked (non-trial)', async () => {
     getRequestTenant.mockResolvedValue({ tenantId: 't1', tenantType: 'RESTAURANT' })
     computeBillingAccessState.mockReturnValue({ isLocked: true, pendingActivation: true })

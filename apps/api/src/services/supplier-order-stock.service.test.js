@@ -203,6 +203,7 @@ describe('supplier-order-stock.service', () => {
       query: vi
         .fn()
         .mockResolvedValueOnce({ rows: [{ id: 'wh-1' }] })
+        .mockResolvedValueOnce({ rows: [] }) // row lock
         .mockResolvedValueOnce({ rows: [{ available_qty: 80, reserved_qty: 0 }] })
         .mockResolvedValueOnce({}),
     }
@@ -221,6 +222,35 @@ describe('supplier-order-stock.service', () => {
     )
     expect(upsert?.[1]?.[2]).toBe(10)
     expect(upsert?.[0]).toMatch(/warehouse_inventory\.quantity_available \+ \$3/)
+  })
+
+  it('keeps existing reservations when only the available quantity is set', async () => {
+    supplierUsesWarehouseInventory.mockResolvedValue(true)
+    const client = {
+      query: vi
+        .fn()
+        .mockResolvedValueOnce({ rows: [{ id: 'wh-1' }] })
+        .mockResolvedValueOnce({ rows: [] }) // row lock
+        .mockResolvedValueOnce({ rows: [{ available_qty: 80, reserved_qty: 20 }] })
+        .mockResolvedValueOnce({}),
+    }
+
+    const result = await syncWarehouseMirrorFromLegacy(client, {
+      supplierId: 'sup-1',
+      productId: 'p-1',
+      availableQty: 90,
+      warehouseId: 'wh-1',
+    })
+
+    expect(result).toEqual({ warehouseId: 'wh-1', available: 90, reserved: 20 })
+    const sqls = client.query.mock.calls.map(([sql]) => String(sql))
+    expect(sqls.findIndex((sql) => sql.includes('FOR UPDATE OF wi'))).toBeLessThan(
+      sqls.findIndex((sql) => sql.includes('COALESCE(SUM'))
+    )
+    const upsert = client.query.mock.calls.find(([sql]) =>
+      String(sql).includes('INSERT INTO warehouse_inventory')
+    )
+    expect(upsert[1].slice(2)).toEqual([10, 0])
   })
 
   it('applies warehouse adjustments from warehouse totals, not a stale inventory row', async () => {

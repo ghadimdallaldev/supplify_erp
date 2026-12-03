@@ -51,6 +51,18 @@ describe('promotions.service', () => {
       { productId: 'p2', categoryId: 'c2', quantity: 2, unitPrice: 25, lineTotal: 50 },
     ]
 
+    it('applies nothing below the minimum order quantity', () => {
+      const promo = {
+        ...basePromo,
+        type: 'fixed_discount',
+        discount_value: 10,
+        applies_to: 'all',
+        min_order_quantity: 20,
+      }
+      expect(calculatePromotionDiscount(promo, 100, lines)).toBe(0)
+      expect(calculatePromotionDiscount({ ...promo, min_order_quantity: 12 }, 100, lines)).toBe(10)
+    })
+
     it('applies percentage discount with cap', () => {
       const discount = calculatePromotionDiscount(
         {

@@ -347,6 +347,37 @@ export async function closeOrganization({
     throw new ValidationError('confirmationName must match the organization name exactly')
   }
 
+  // Closing deactivates every branch, so every branch must pass the single-branch checks.
+  const { rows: branches } = await query(
+    `SELECT id, name FROM ${branchTable} WHERE organization_id = $1 AND COALESCE(is_branch_active, true) = true`,
+    [organizationId]
+  )
+  const guards = await import('../lib/branch-lifecycle-guards.js')
+  const blocked = []
+  for (const branch of branches) {
+    const blockers =
+      workspaceType === 'SUPPLIER'
+        ? await guards.getSupplierDeactivationBlockers(branch.id, {
+            hasPendingOrders: await (
+              await import('../lib/supplier-org.js')
+            ).branchHasPendingOrders(branch.id),
+          })
+        : await guards.getRestaurantDeactivationBlockers(branch.id, {
+            hasPendingOrders: await (
+              await import('../lib/restaurant-org.js')
+            ).restaurantBranchHasPendingOrders(branch.id),
+          })
+    if (blockers.length) blocked.push({ branchId: branch.id, branchName: branch.name, blockers })
+  }
+  if (blocked.length) {
+    const err = new ConflictError(
+      'Finish or cancel open orders, settle invoices and clear open work in every branch before closing the organization'
+    )
+    err.code = 'ORGANIZATION_HAS_OPEN_WORK'
+    err.details = { branches: blocked }
+    throw err
+  }
+
   await withTransaction(async (client) => {
     await client.query(
       `UPDATE ${table}

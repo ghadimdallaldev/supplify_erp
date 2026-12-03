@@ -343,6 +343,7 @@ describe('executeScheduledOrders', () => {
       })
       // product existence
       .mockResolvedValueOnce({ rows: [{ id: 'prod-1', sku: 'SKU-1' }] })
+      .mockResolvedValueOnce({ rows: [{ id: 'sup-1', organization_id: null }] }) // supplier profile
       // insert order
       .mockResolvedValueOnce({
         rows: [{ id: 'ord-1', restaurant_id: 'rest-1', total_amount: 15 }],
@@ -406,6 +407,7 @@ describe('executeScheduledOrders', () => {
         rows: [{ product_id: 'prod-1', supplier_id: 'sup-1', quantity: 2, notes: '' }],
       })
       .mockResolvedValueOnce({ rows: [{ id: 'prod-1', sku: 'SKU-1' }] })
+      .mockResolvedValueOnce({ rows: [{ id: 'sup-1', organization_id: null }] }) // supplier profile
       .mockResolvedValueOnce({ rows: [{ id: 'ord-1', restaurant_id: 'rest-1', total_amount: 15 }] })
       .mockResolvedValueOnce({ rows: [{ id: 'oi-1', product_id: 'prod-1', unit_price: 7.5 }] })
       .mockResolvedValueOnce({ rows: [{ id: 'sup-1' }] })
@@ -444,6 +446,7 @@ describe('executeScheduledOrders', () => {
         ],
       })
       .mockResolvedValueOnce({ rows: [{ id: 'prod-1', sku: 'SKU-1' }] })
+      .mockResolvedValueOnce({ rows: [{ id: 'sup-1', organization_id: null }] }) // supplier profile
       .mockResolvedValueOnce({ rows: [{ id: 'ord-1', restaurant_id: 'rest-1', total_amount: 10 }] })
       .mockResolvedValueOnce({ rows: [{ id: 'oi-1', product_id: 'prod-1', unit_price: 5 }] })
       .mockResolvedValueOnce({ rows: [{ id: 'sup-1' }] })

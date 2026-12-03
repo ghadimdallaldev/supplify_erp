@@ -214,6 +214,7 @@ describe('delivery-rollover.service', () => {
       .mockResolvedValueOnce({ rows: [{ ok: 1 }] })
       .mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [] }) // advisory lock
       .mockResolvedValueOnce({ rows: [{ id: 'route-1' }] })
       .mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [{ next_seq: 1 }] })

@@ -71,13 +71,20 @@ export function useChatRealtime({
     const socket = getAppSocket(userId)
     socketRef.current = socket
 
+    let wasDisconnected = false
     const handleConnect = () => {
       setConnected(true)
+      // Messages sent while the socket was down were never delivered to it.
+      if (wasDisconnected) dispatch(api.util.invalidateTags(['Chat']))
+      wasDisconnected = false
       const conv = selectedRef.current
       if (conv) joinConversation(conv)
     }
 
-    const handleDisconnect = () => setConnected(false)
+    const handleDisconnect = () => {
+      wasDisconnected = true
+      setConnected(false)
+    }
 
     const handleNewMessage = (data: NewMessagePayload) => {
       if (!data?.conversationId) return

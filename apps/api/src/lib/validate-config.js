@@ -8,6 +8,7 @@ const WEAK_SECRETS = new Set([
   'change_me',
   'postgres',
   'minioadmin',
+  'replace-with-openssl-rand-hex-32',
 ])
 
 function isWeakSecret(value) {
@@ -41,6 +42,11 @@ function validateSharedProductionRules(issues) {
   }
   if (config.ACTIVE_TENANT_SECRET && config.ACTIVE_TENANT_SECRET === config.IMPERSONATION_SECRET) {
     issues.push('ACTIVE_TENANT_SECRET must be distinct from IMPERSONATION_SECRET')
+  }
+  for (const name of ['IMPERSONATION_SECRET', 'CONSUMER_AUTH_SECRET']) {
+    if (config[name] && config[name] === config.SESSION_SECRET) {
+      logger.warn(`${name} is the same as SESSION_SECRET; set a separate value`)
+    }
   }
   if (!config.KEYCLOAK_CLIENT_SECRET || config.KEYCLOAK_CLIENT_SECRET === 'changeme') {
     issues.push('KEYCLOAK_CLIENT_SECRET must be set to a strong value')

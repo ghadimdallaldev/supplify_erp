@@ -306,5 +306,44 @@ describe('rbac-guards', () => {
       const role = await assertCanAssignRole(baseArgs)
       expect(role.name).toBe('Viewer')
     })
+
+    describe('changing an Owner', () => {
+      const viewerRole = [
+        'FROM tenant_roles WHERE id',
+        {
+          rows: [
+            {
+              id: 'role-viewer',
+              name: 'Viewer',
+              tenant_id: 'tenant-1',
+              tenant_type: 'RESTAURANT',
+              is_system: true,
+            },
+          ],
+        },
+      ]
+      const ownerQuery = (owners) => [
+        "tr.name = 'Owner' AND tr.is_system = true",
+        (params) => ({ rows: owners.includes(params[0]) ? [{ is_owner: true }] : [] }),
+      ]
+
+      it('refuses a non-Owner demoting an Owner', async () => {
+        mockQueryBySql([
+          viewerRole,
+          ['tenant_role_permissions', { rows: [{ permission: 'ORDERS_VIEW' }] }],
+          ownerQuery(['target-1']),
+        ])
+        await expect(assertCanAssignRole(baseArgs)).rejects.toThrow(/Only an Owner/)
+      })
+
+      it('lets an Owner change another Owner', async () => {
+        mockQueryBySql([
+          viewerRole,
+          ['tenant_role_permissions', { rows: [{ permission: 'ORDERS_VIEW' }] }],
+          ownerQuery(['target-1', 'req-1']),
+        ])
+        await expect(assertCanAssignRole(baseArgs)).resolves.toMatchObject({ name: 'Viewer' })
+      })
+    })
   })
 })

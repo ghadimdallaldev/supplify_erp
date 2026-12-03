@@ -561,7 +561,10 @@ export async function branchHasPendingOrders(supplierId, db = query) {
     FROM customer_order co
     INNER JOIN order_item oi ON oi.order_id = co.id
     WHERE oi.supplier_id = $1
-      AND co.status::text NOT IN ('DELIVERED', 'CANCELLED', 'REJECTED', 'COMPLETED')
+      AND co.status::text NOT IN (
+        'DELIVERED', 'CANCELLED', 'REJECTED', 'COMPLETED',
+        'INVOICED', 'RECEIVED_FULL', 'RECEIVED_PARTIAL', 'RECEIVED_WITH_DISPUTE'
+      )
   `,
     [supplierId]
   )

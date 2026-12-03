@@ -114,7 +114,7 @@ async function offerNextWaitlistEntryIfEnabled(args) {
  * Offer the next waitlist entry for a restaurant/party size (position ASC).
  */
 export async function offerNextWaitlistEntry({ restaurantId, partySize, branchId = null }) {
-  return withTransaction(async (client) => {
+  const offered = await withTransaction(async (client) => {
     const params = [restaurantId, partySize]
     let branchFilter = ''
     if (branchId) {
@@ -157,19 +157,27 @@ export async function offerNextWaitlistEntry({ restaurantId, partySize, branchId
       [next.id, OFFER_DURATION_HOURS]
     )
 
-    const offered = rows[0]
+    return rows[0]
+  })
+  if (!offered) return null
+  // Email and WhatsApp run after commit so the row lock is not held during their HTTP calls.
+  await sendWaitlistOffer(offered, restaurantId)
+  logger.info('Waitlist offer sent', {
+    waitlistId: offered.id,
+    restaurantId,
+    partySize,
+    expiresAt: offered.offer_expires_at,
+  })
+  return offered
+}
+
+async function sendWaitlistOffer(offered, restaurantId) {
+  try {
     const restaurantName = await fetchRestaurantName(restaurantId)
     await notifyGuestWaitlistOffer(offered, restaurantName)
-
-    logger.info('Waitlist offer sent', {
-      waitlistId: offered.id,
-      restaurantId,
-      partySize,
-      expiresAt: offered.offer_expires_at,
-    })
-
-    return offered
-  })
+  } catch (error) {
+    logger.warn('Waitlist offer message failed', { waitlistId: offered.id, error: error.message })
+  }
 }
 
 /**
@@ -198,7 +206,7 @@ export async function handleReservationCancelled(reservation, { cancellationReas
 }
 
 export async function manuallyPromoteWaitlistEntry(waitlistId, restaurantId) {
-  return withTransaction(async (client) => {
+  const offered = await withTransaction(async (client) => {
     const { rows } = await client.query(
       `
         SELECT *
@@ -231,11 +239,10 @@ export async function manuallyPromoteWaitlistEntry(waitlistId, restaurantId) {
       [waitlistId, OFFER_DURATION_HOURS]
     )
 
-    const offered = updated[0]
-    const restaurantName = await fetchRestaurantName(restaurantId)
-    await notifyGuestWaitlistOffer(offered, restaurantName)
-    return offered
+    return updated[0]
   })
+  if (offered) await sendWaitlistOffer(offered, restaurantId)
+  return offered
 }
 
 async function fetchOfferByToken(token, client = null) {

@@ -201,6 +201,14 @@ No new permission keys or roles were added. Full rules:
 
 For ADMIN roles, `tenant_id` is NULL and `tenant_type` is `'ADMIN'`.
 
+## Assignment guards
+
+- An invitation, or a role assignment, can only grant a role whose permissions the actor already holds. Platform admins are exempt.
+- Only an Owner (tenant or organization) can assign the Owner role or change an Owner's role. The last Owner cannot be removed.
+- Supplier branch invitations, revokes and regenerates need `STAFF_MANAGE`, `STAFF_INVITE` or `SETTINGS_MANAGE` in the target branch, or organization ownership.
+- Organization role and branch-access grants only apply to users who already belong to the organization.
+- Accepting an invitation never changes an existing account's password or an admin's app role.
+
 ## Resolving context
 
 ### Tenant context (restaurant/supplier)

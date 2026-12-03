@@ -158,6 +158,32 @@ describe('order-amendments.service', () => {
       expect(reserveStockForPlacedOrder).toHaveBeenCalled()
     })
 
+    it('refuses a colleague on the requesting side', async () => {
+      clientQuery.mockImplementation(async (sql) => {
+        const text = String(sql)
+        if (text.includes('SELECT status FROM customer_order'))
+          return { rows: [{ status: 'PLACED' }] }
+        if (text.includes('FROM order_amendments WHERE id')) {
+          return {
+            rows: [
+              {
+                id: 'am-1',
+                status: 'pending',
+                requested_by: 'user-a',
+                requested_by_role: 'restaurant',
+              },
+            ],
+          }
+        }
+        return { rows: [], rowCount: 1 }
+      })
+      releaseStockForOrder.mockClear()
+      await expect(acceptAmendment('am-1', 'ord-1', 'user-b', null, 'restaurant')).rejects.toThrow(
+        /other party/
+      )
+      expect(releaseStockForOrder).not.toHaveBeenCalled()
+    })
+
     it('re-reserves legacy stock symmetrically with the cancel path (B6c)', async () => {
       clientQuery.mockImplementation(async (sql) => {
         const text = String(sql)

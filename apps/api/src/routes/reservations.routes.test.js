@@ -29,9 +29,16 @@ vi.mock('../lib/rbac.js', async (importOriginal) => {
 })
 
 const queryMock = vi.fn()
+const lockMock = vi.fn()
 const withTransactionMock = vi.fn((handler) =>
   handler({
-    query: (...args) => queryMock(...args),
+    query: async (...args) => {
+      if (/FROM restaurant WHERE id = \$1 FOR UPDATE/.test(args[0])) {
+        lockMock(queryMock.mock.calls.length)
+        return { rows: [] }
+      }
+      return queryMock(...args)
+    },
   })
 )
 
@@ -130,6 +137,8 @@ describe('reservations.routes', () => {
 
     expect(response.status).toBe(400)
     expect(response.body.error.message).toBe('This date is closed: Private event')
+    // The booking lock is taken before anything is read.
+    expect(lockMock).toHaveBeenLastCalledWith(0)
   })
 
   it('returns normalized tables on status update', async () => {

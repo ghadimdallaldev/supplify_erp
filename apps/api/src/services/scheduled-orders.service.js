@@ -17,6 +17,8 @@ import { applySmartQuantitiesToItems } from './quick-list-ai.service.js'
 import { resolveProductPricesBatch } from './resolve-product-price.service.js'
 import { reserveStockForPlacedOrder } from './supplier-order-stock.service.js'
 import { getDefaultTenantTimezone } from '../lib/tenant-timezone.js'
+import { assertLineQuantityRules } from '../lib/order-quantity-rules.js'
+import { resolveSupplierDeliveryDate } from '../lib/supplier-last-order.js'
 import { getZonedParts } from '../lib/delivery-rollover-time.js'
 
 const DUE_LISTS_BATCH_SIZE = 50
@@ -197,7 +199,7 @@ export async function executeScheduledOrders() {
           )
 
           if (outcome === 'failed') {
-            // no notification
+            postCommitNotifications.push({ quickList, notifyType: 'FAILED' })
           }
         }
 
@@ -337,8 +339,11 @@ export async function createOrderFromQuickList(quickList, client, executionDate 
 
     const { rows: products } = await q(
       `
-      SELECT p.id, p.sku
+      SELECT p.id, p.sku, p.unit,
+             COALESCE(pis.moq, 1) AS moq,
+             COALESCE(pis.order_multiple, 1) AS order_multiple
       FROM product p
+      LEFT JOIN product_inventory_settings pis ON pis.product_id = p.id
       WHERE p.id = ANY($1::uuid[])
     `,
       [productIds]
@@ -373,6 +378,23 @@ export async function createOrderFromQuickList(quickList, client, executionDate 
 
       const unitPrice = Number(resolved.unitPrice)
       const quantity = Number(item.quantity)
+      try {
+        // Same quantity rules as checkout; a line that breaks them would never be receivable.
+        assertLineQuantityRules({
+          quantity,
+          moq: product.moq,
+          orderMultiple: product.order_multiple,
+          sku: product.sku,
+          productId: product.id,
+          unit: product.unit ?? null,
+        })
+      } catch (ruleError) {
+        logger.warn('Scheduled order line skipped', {
+          productId: item.product_id,
+          reason: ruleError.message,
+        })
+        continue
+      }
       const lineTotal = unitPrice * quantity
       totalAmount += lineTotal
 
@@ -385,6 +407,7 @@ export async function createOrderFromQuickList(quickList, client, executionDate 
         pricingSource: resolved.source || 'DEFAULT_PRICE',
         contractPriceId: resolved.contractPriceId || null,
         defaultCatalogPrice: resolved.defaultPrice ?? null,
+        currency: resolved.currency || 'USD',
       })
     }
 
@@ -392,17 +415,40 @@ export async function createOrderFromQuickList(quickList, client, executionDate 
       logger.warn(`No valid items for supplier ${supplierId}, skipping order`)
       continue
     }
+    const currencies = [...new Set(orderItems.map((line) => line.currency))]
+    if (currencies.length > 1) {
+      throw new Error(
+        `Mixed currencies in one supplier order are not supported (${currencies.join(', ')})`
+      )
+    }
+    const {
+      rows: [supplierProfile],
+    } = await q(
+      `SELECT id, organization_id, last_order_mode, last_order_cutoff_type, last_order_cutoff_time,
+              last_order_cutoff_minutes, last_order_rollover_days, last_order_timezone
+       FROM supplier WHERE id = $1`,
+      [supplierId]
+    )
+    const deliveryResolution = resolveSupplierDeliveryDate(supplierProfile ?? {}, null)
 
     const {
       rows: [order],
     } = await q(
       `
       INSERT INTO customer_order (
-        restaurant_id, status, total_amount, placed_at, placement_source
-      ) VALUES ($1, 'PLACED', $2, now(), 'scheduled_quick_list')
+        restaurant_id, status, total_amount, placed_at, placement_source,
+        supplier_organization_id, branch_id, currency, requested_delivery_date
+      ) VALUES ($1, 'PLACED', $2, now(), 'scheduled_quick_list', $3, $4, $5, $6::date)
       RETURNING *
     `,
-      [restaurantId, totalAmount]
+      [
+        restaurantId,
+        totalAmount,
+        supplierProfile?.organization_id || null,
+        quickList.branch_id || null,
+        currencies[0] || 'USD',
+        deliveryResolution.deliveryDate,
+      ]
     )
 
     const insertedItems = []

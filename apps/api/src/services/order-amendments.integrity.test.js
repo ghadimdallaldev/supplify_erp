@@ -41,7 +41,7 @@ function amendmentClient({ changeType, amendmentItem, orderLine, substituteProdu
           rows: [{ restaurant_id: 'rest-1', requested_delivery_date: null, currency: 'USD' }],
         }
       }
-      if (text.includes('FROM order_item WHERE id')) {
+      if (text.includes('FROM order_item WHERE id') || text.includes('FROM order_item oi')) {
         return { rows: orderLine ? [orderLine] : [] }
       }
       if (text.includes('FROM product WHERE id')) {

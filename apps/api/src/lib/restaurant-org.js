@@ -463,7 +463,10 @@ export async function restaurantBranchHasPendingOrders(restaurantId, db = query)
     SELECT COUNT(*)::int AS count
     FROM customer_order co
     WHERE co.restaurant_id = $1
-      AND co.status::text NOT IN ('DELIVERED', 'CANCELLED', 'REJECTED', 'COMPLETED')
+      AND co.status::text NOT IN (
+        'DELIVERED', 'CANCELLED', 'REJECTED', 'COMPLETED',
+        'INVOICED', 'RECEIVED_FULL', 'RECEIVED_PARTIAL', 'RECEIVED_WITH_DISPUTE'
+      )
   `,
     [restaurantId]
   )

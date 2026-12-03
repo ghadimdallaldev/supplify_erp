@@ -41,6 +41,21 @@ function isFreeTrialExpiredLock(access) {
  * getBillingStatus (payment methods + invoices) when the account is actually locked,
  * which is the rare path. The common path (not locked) costs 1 DB query.
  */
+/**
+ * Run the billing check from requireAuth, the first point where req.userData exists.
+ * Resolves true when a response was already sent (the caller must stop).
+ */
+export async function enforceBillingAccess(req, res) {
+  let passed = false
+  let failure = null
+  await billingAccessMiddleware(req, res, (err) => {
+    if (err) failure = err
+    else passed = true
+  })
+  if (failure) throw failure
+  return !passed
+}
+
 export async function billingAccessMiddleware(req, res, next) {
   if (req.method === 'OPTIONS') return next()
 

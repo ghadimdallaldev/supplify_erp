@@ -119,6 +119,7 @@ describe('pick-lists.service', () => {
     })
 
     clientQueryMock
+      .mockResolvedValueOnce({ rows: [] }) // advisory lock
       .mockResolvedValueOnce({ rows: [{ n: 0 }] })
       .mockResolvedValueOnce({
         rows: [

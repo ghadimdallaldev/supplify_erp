@@ -27,10 +27,12 @@ vi.mock('../lib/workspace-membership.js', () => ({
 
 vi.mock('../lib/supplier-org.js', () => ({
   assignOrgUserRole: vi.fn().mockResolvedValue(undefined),
+  branchHasPendingOrders: vi.fn(async () => true),
 }))
 
 vi.mock('../lib/restaurant-org.js', () => ({
   assignRestaurantOrgUserRole: vi.fn().mockResolvedValue(undefined),
+  restaurantBranchHasPendingOrders: vi.fn(async () => false),
 }))
 
 describe('account-deletion.service', () => {
@@ -138,6 +140,7 @@ describe('account-deletion.service', () => {
       .mockResolvedValueOnce({
         rows: [{ id: 'org-1', name: 'Acme Foods', closed_at: null }],
       })
+      .mockResolvedValueOnce({ rows: [] }) // active branches
 
     withTransaction.mockImplementation(async (fn) => {
       const client = {
@@ -156,5 +159,31 @@ describe('account-deletion.service', () => {
       confirmationName: 'Acme Foods',
     })
     expect(result.closed).toBe(true)
+  })
+
+  it('refuses to close an organization whose branches still have open orders', async () => {
+    const { closeOrganization } = await import('./account-deletion.service.js')
+    query.mockImplementation(async (sql) => {
+      const text = String(sql)
+      if (text.includes('FROM supplier_organizations')) {
+        return { rows: [{ id: 'org-1', name: 'Acme Foods', closed_at: null }] }
+      }
+      if (text.includes('WHERE organization_id = $1 AND COALESCE(is_branch_active')) {
+        return { rows: [{ id: 'sup-1', name: 'Main' }] }
+      }
+      if (text.includes('COUNT(DISTINCT co.id)')) return { rows: [{ count: 2 }] }
+      return { rows: [{ '?column?': 1 }] }
+    })
+    withTransaction.mockClear()
+
+    await expect(
+      closeOrganization({
+        requesterId: 'user-1',
+        organizationId: '11111111-1111-1111-1111-111111111111',
+        workspaceType: 'SUPPLIER',
+        confirmationName: 'Acme Foods',
+      })
+    ).rejects.toMatchObject({ code: 'ORGANIZATION_HAS_OPEN_WORK' })
+    expect(withTransaction).not.toHaveBeenCalled()
   })
 })

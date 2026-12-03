@@ -6,6 +6,16 @@ import {
 import { ValidationError } from '../middlewares/errorHandler.js'
 
 describe('assertLineQuantityRules', () => {
+  it('refuses quantities that do not fit the product unit', () => {
+    expect(() => assertLineQuantityRules({ quantity: 1.5, unit: 'piece', sku: 'EGG' })).toThrow(
+      ValidationError
+    )
+    expect(() => assertLineQuantityRules({ quantity: 1.25, unit: 'kg', sku: 'RICE' })).toThrow(
+      /increments of 0.1/
+    )
+    expect(() => assertLineQuantityRules({ quantity: 1.5, unit: 'kg', sku: 'RICE' })).not.toThrow()
+  })
+
   it('allows quantities at or above MOQ that match pack multiples', () => {
     expect(() =>
       assertLineQuantityRules({ quantity: 12, moq: 6, orderMultiple: 6, sku: 'SKU-1' })

@@ -1,5 +1,28 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-12-02 — Production audit fixes
+
+**Implemented in both mobile repos** (branch `fix/prod-audit-2026-12-02`):
+
+- Opening the app offline, or losing the network during a token refresh, no longer signs the user out. Tokens are cleared only when the server rejects the session. A launch that cannot reach the server shows a retry screen and recovers when the connection returns.
+- Driver location pings fail fast offline instead of replaying later as a burst of old positions. Uploads no longer overlap, and tracking restarts on reconnect.
+- Chat reconnects with new tokens when the server refuses an expired one.
+
+**Server or web only, no client contract change:** stored image URLs are renewed in API responses, staff reservation writes take the booking lock, supplier stock edits keep existing reservations, rollover routes and wave numbers are serialized, restaurant stock counts write a movement row, chat sends are limited per socket (`RATE_LIMITED` on the existing `chat_error` event), staff portal tokens are stored hashed, consumer sign-in is rate limited and consumer passwords need 8 characters, consumer reviews accept a session for the member's own orders.
+
+Not done: the mobile restaurant cart and its checkout key are still lost if the app is killed.
+
+**Second batch (2026-12-03), server only, no client contract change:**
+
+- Accepting an invitation never resets the password of an existing account. That account must sign in first; mobile already requires this, and web shows "account exists".
+- The billing lock now runs after login, so locked tenants get the existing `402 ACCOUNT_LOCKED`, which both apps already handle.
+- Inviting needs a role no stronger than the inviter's own. Only an Owner can change an Owner's role. Supplier branch invitations need invite rights in the target branch. Org role and branch grants only apply to organization members.
+- Change requests must be answered by the other party.
+- Order quantities must fit the product unit (whole pieces, 0.1 kg).
+- A supplier cannot cancel an order once any part is delivered (`409 ORDER_PARTLY_DELIVERED`).
+- Branch deactivation and organization close check open work and unpaid trade invoices (`409 ORGANIZATION_HAS_OPEN_WORK`). Failed scheduled orders notify the restaurant.
+- Restaurants can no longer read supplier stock-adjustment history.
+
 ## 2026-12-02 — Smaller Docker build cache
 
 `.dockerignore` excludes `output/` and `.agents/`. The web and API Dockerfiles copy `node_modules` once, which reduces the cache Railway uploads after each build. The image contents and runtime are unchanged. Android and iOS do not need changes because this is a build infrastructure change with no client contract change.

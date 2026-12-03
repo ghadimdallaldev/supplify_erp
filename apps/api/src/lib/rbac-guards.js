@@ -26,6 +26,53 @@ export async function getRolePermissionSet(roleId, client = null) {
   return new Set(rows.map((r) => r.permission))
 }
 
+function forbidden(message) {
+  return Object.assign(new ForbiddenError(message), { status: 403, statusCode: 403 })
+}
+
+/** Invitations must not hand out more access than the inviter holds. */
+export async function assertRequesterCanGrantRole({
+  requesterPermissions,
+  requesterIsPlatformAdmin = false,
+  roleId,
+  client = null,
+}) {
+  if (requesterIsPlatformAdmin) return
+  const rolePerms = await getRolePermissionSet(roleId, client)
+  if (!isPermissionSubset(requesterPermissions, rolePerms)) {
+    throw forbidden('You cannot invite someone to a role with permissions you do not have')
+  }
+}
+
+/** Org-level user changes only apply to people who already belong to the organization. */
+export async function assertUserInOrganization(
+  userId,
+  organizationId,
+  workspaceType,
+  client = null
+) {
+  const db = client ? (sql, params) => client.query(sql, params) : query
+  const tenantTable = workspaceType === 'SUPPLIER' ? 'supplier' : 'restaurant'
+  const { rows } = await db(
+    `
+    SELECT 1 FROM user_workspace_membership
+    WHERE user_id = $1 AND organization_id = $2 AND workspace_type = $3 AND status = 'active'
+    UNION ALL
+    SELECT 1 FROM tenant_user_roles tur
+    JOIN ${tenantTable} t ON t.id = tur.tenant_id
+    WHERE tur.user_id = $1 AND tur.tenant_type = $3 AND t.organization_id = $2
+    LIMIT 1
+    `,
+    [userId, organizationId, workspaceType]
+  )
+  if (!rows.length) {
+    throw Object.assign(new NotFoundError('User is not a member of this organization'), {
+      status: 404,
+      code: 'NOT_FOUND',
+    })
+  }
+}
+
 export function isPermissionSubset(actorPermissions, targetPermissions) {
   const actor = new Set(actorPermissions || [])
   for (const p of targetPermissions) {
@@ -209,6 +256,21 @@ export async function assertCanAssignRole({
     const rolePerms = await getRolePermissionSet(roleId, client)
     if (!isPermissionSubset(requesterPermissions, rolePerms)) {
       throw new ForbiddenError('You cannot assign a role with permissions you do not have')
+    }
+  }
+
+  // Only an Owner may change an Owner's role.
+  if (targetUserId !== requesterId && !requesterIsPlatformAdmin) {
+    const targetIsOwner = await userHasOwnerRole(targetUserId, tenantId, tenantType, client)
+    if (targetIsOwner) {
+      const requesterIsOwner =
+        (await userHasOwnerRole(requesterId, tenantId, tenantType, client)) ||
+        (organizationId
+          ? await userIsOwnerInOrganization(requesterId, organizationId, tenantType, client)
+          : false)
+      if (!requesterIsOwner) {
+        throw new ForbiddenError("Only an Owner can change another Owner's role")
+      }
     }
   }
 

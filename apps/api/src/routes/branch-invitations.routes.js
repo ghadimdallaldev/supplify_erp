@@ -1,4 +1,44 @@
 import express from 'express'
+import { assertRequesterCanGrantRole, userIsOwnerInOrganization } from '../lib/rbac-guards.js'
+import { getPermissionsForUser, hasPermission } from '../lib/permissions.js'
+import { query as dbQuery } from '../lib/db.js'
+
+const INVITE_PERMISSIONS = ['STAFF_MANAGE', 'STAFF_INVITE', 'SETTINGS_MANAGE']
+
+/**
+ * The org comes from the caller's active branch, so check the target branch separately:
+ * returns the caller's permissions there, or null when they may not manage its invitations.
+ */
+async function branchInvitePermissions(req, supplierId) {
+  if (req.userData.role === 'ADMIN') return { admin: true, permissions: [] }
+  if (await userIsOwnerInOrganization(req.userData.id, req.orgContext.organizationId, 'SUPPLIER')) {
+    return { admin: true, permissions: [] }
+  }
+  const permissions =
+    supplierId === req.tenantContext?.tenantId
+      ? req.tenantContext?.permissions || []
+      : await getPermissionsForUser(req.userData.id, supplierId, 'SUPPLIER')
+  return INVITE_PERMISSIONS.some((key) => hasPermission(permissions, key))
+    ? { admin: false, permissions }
+    : null
+}
+
+async function invitationSupplierId(invitationId, organizationId) {
+  const { rows } = await dbQuery(
+    `SELECT supplier_id FROM branch_invitations WHERE id = $1 AND organization_id = $2`,
+    [invitationId, organizationId]
+  )
+  return rows[0]?.supplier_id ?? null
+}
+
+function invitationNotFound(res, req) {
+  return res.status(404).json({
+    ok: false,
+    data: null,
+    error: { name: 'NOT_FOUND', message: 'Invitation not found' },
+    requestId: req.requestId,
+  })
+}
 import { tenantFeatureGate } from '../lib/tenant-feature-gate.js'
 import {
   requireAuth,
@@ -181,6 +221,21 @@ router.post('/', async (req, res) => {
       })
     }
 
+    const access = await branchInvitePermissions(req, supplierId)
+    if (!access) {
+      return res.status(403).json({
+        ok: false,
+        data: null,
+        error: { name: 'FORBIDDEN', message: 'You cannot invite people to this branch' },
+        requestId: req.requestId,
+      })
+    }
+    await assertRequesterCanGrantRole({
+      requesterPermissions: access.permissions,
+      requesterIsPlatformAdmin: access.admin,
+      roleId,
+    })
+
     const result = await createBranchInvitation({
       supplierId,
       organizationId: req.orgContext.organizationId,
@@ -302,6 +357,13 @@ router.get('/', async (req, res) => {
 
 router.delete('/:id', async (req, res) => {
   try {
+    const targetSupplierId = await invitationSupplierId(
+      req.params.id,
+      req.orgContext.organizationId
+    )
+    if (!targetSupplierId || !(await branchInvitePermissions(req, targetSupplierId))) {
+      return invitationNotFound(res, req)
+    }
     const revoked = await revokeBranchInvitation(req.params.id, req.orgContext.organizationId)
     if (!revoked) {
       return res.status(404).json({
@@ -325,6 +387,13 @@ router.delete('/:id', async (req, res) => {
 
 router.post('/:id/regenerate', async (req, res) => {
   try {
+    const targetSupplierId = await invitationSupplierId(
+      req.params.id,
+      req.orgContext.organizationId
+    )
+    if (!targetSupplierId || !(await branchInvitePermissions(req, targetSupplierId))) {
+      return invitationNotFound(res, req)
+    }
     const result = await regenerateBranchInvitation(req.params.id, req.orgContext.organizationId)
     if (!result) {
       return res.status(404).json({

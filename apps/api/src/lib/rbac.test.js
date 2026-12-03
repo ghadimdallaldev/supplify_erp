@@ -11,6 +11,11 @@ import {
 } from './rbac.js'
 import { config } from '../config/env.js'
 
+vi.mock('../middlewares/billingAccess.js', () => ({
+  enforceBillingAccess: vi.fn().mockResolvedValue(false),
+  billingAccessMiddleware: (_req, _res, next) => next(),
+}))
+
 vi.mock('./db.js', () => ({
   query: vi.fn(),
 }))

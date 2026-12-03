@@ -39,6 +39,11 @@ vi.mock('../services/consumer-reviews.service.js', () => ({
   deleteRestaurantReview: vi.fn(),
 }))
 
+vi.mock('../services/consumer-auth.service.js', () => ({
+  getConsumerAuthCookieName: () => 'consumer_auth_token',
+  verifyConsumerFromCookie: vi.fn().mockResolvedValue({ id: 'member-1' }),
+}))
+
 import { consumerReviewsRoutes } from './consumer-reviews.routes.js'
 import * as consumerReviewsService from '../services/consumer-reviews.service.js'
 
@@ -61,6 +66,40 @@ describe('Consumer Reviews Routes', () => {
       next()
     })
     app.use('/api/consumer-reviews', consumerReviewsRoutes)
+  })
+
+  describe('POST with only a consumer session', () => {
+    const body = {
+      consumerOrderId: '11111111-1111-4111-8111-111111111111',
+      overallRating: 5,
+    }
+    let ownsOrder
+
+    function post() {
+      db.query.mockImplementation(async (sql) =>
+        sql.includes('consumer_member_id')
+          ? { rows: ownsOrder ? [{ id: body.consumerOrderId }] : [] }
+          : { rows: [{ id: 'restaurant-1' }] }
+      )
+      const anonymous = express()
+      anonymous.use(express.json())
+      anonymous.use((req, _res, next) => {
+        req.cookies = { consumer_auth_token: 'token' }
+        next()
+      })
+      anonymous.use('/api/consumer-reviews', consumerReviewsRoutes)
+      return request(anonymous).post('/api/consumer-reviews/restaurants/rest-1').send(body)
+    }
+
+    it('accepts a review of the member own order', async () => {
+      ownsOrder = true
+      expect((await post()).status).toBe(201)
+    })
+
+    it("refuses a review of another diner's order", async () => {
+      ownsOrder = false
+      expect((await post()).status).toBe(403)
+    })
   })
 
   it('GET /restaurants/:id is public', async () => {
