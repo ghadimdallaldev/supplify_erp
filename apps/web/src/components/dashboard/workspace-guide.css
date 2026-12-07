@@ -1,29 +1,320 @@
+/* Workspace guide — first-run setup checklist on the dashboard.
+   Seen rarely, so it owns the dashboard's only authored motion: the current
+   step settles in when it changes, and progress segments fill as steps are visited. */
+
 .workspace-guide {
-  border-color: var(--app-border);
-  background: linear-gradient(140deg, var(--brand-ultra), var(--surface) 54%);
-}
-
-.workspace-guide-progress {
-  appearance: none;
-  display: block;
-  width: 100%;
-  height: 7px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
-  border: 0;
-  border-radius: 100px;
-  background: var(--brand-pale);
+  border: 1px solid var(--app-border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgb(39 36 58 / 0.04),
+    0 8px 24px -12px rgb(39 36 58 / 0.1);
 }
 
-.workspace-guide-progress::-webkit-progress-bar {
-  background: var(--brand-pale);
+@media (min-width: 900px) {
+  .workspace-guide {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
 }
 
-.workspace-guide-progress::-webkit-progress-value {
-  border-radius: 100px;
+/* ── Overview column ─────────────────────────────────────────────────────── */
+
+.workspace-guide-overview {
+  padding: 24px;
+  border-block-end: 1px solid var(--app-border);
+}
+
+@media (min-width: 900px) {
+  .workspace-guide-overview {
+    padding: 28px;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--app-border);
+  }
+}
+
+.workspace-guide-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.workspace-guide-intro {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-mid);
+  max-width: 42ch;
+}
+
+.workspace-guide-meter {
+  display: flex;
+  gap: 4px;
+  margin-top: 22px;
+}
+
+.workspace-guide-segment {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-mid);
+}
+
+.workspace-guide-segment-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms var(--ease-out);
 }
 
-.workspace-guide-progress::-moz-progress-bar {
-  border-radius: 100px;
+[dir='rtl'] .workspace-guide-segment-fill {
+  transform-origin: right center;
+}
+
+.workspace-guide-segment[data-state='visited'] .workspace-guide-segment-fill {
+  transform: scaleX(1);
+}
+
+.workspace-guide-segment[data-state='skipped'] .workspace-guide-segment-fill {
+  transform: scaleX(1);
+  background: var(--app-border-mid);
+}
+
+.workspace-guide-count {
+  margin: 8px 0 0;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.workspace-guide-steps {
+  display: grid;
+  gap: 2px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-guide-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  color: var(--text-mid);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.workspace-guide-step[data-state='current'] {
+  background: var(--brand-ultra);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.workspace-guide-step[data-state='visited'],
+.workspace-guide-step[data-state='skipped'] {
+  color: var(--text-muted);
+}
+
+.workspace-guide-marker {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--app-border-mid);
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  background: var(--surface);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.workspace-guide-step[data-state='current'] .workspace-guide-marker {
+  border-color: var(--brand);
+  color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-pale);
+}
+
+.workspace-guide-step[data-state='visited'] .workspace-guide-marker {
+  border-color: var(--brand);
   background: var(--brand);
+  color: #fff;
+}
+
+.workspace-guide-step-state {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ── Focus column ────────────────────────────────────────────────────────── */
+
+.workspace-guide-focus {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 24px 24px;
+  background: var(--brand-ultra);
+}
+
+@media (min-width: 900px) {
+  .workspace-guide-focus {
+    padding: 20px 28px 32px 40px;
+  }
+
+  [dir='rtl'] .workspace-guide-focus {
+    padding: 20px 40px 32px 28px;
+  }
+}
+
+.workspace-guide-focus-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+}
+
+.workspace-guide-step-of {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.workspace-guide-focus-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+@media (min-width: 900px) {
+  .workspace-guide-focus-body {
+    padding-top: 28px;
+  }
+}
+
+.workspace-guide-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--brand);
+  box-shadow:
+    0 1px 2px rgb(39 36 58 / 0.06),
+    0 4px 12px -6px rgb(101 73 206 / 0.25);
+}
+
+.workspace-guide-icon.is-finished {
+  color: var(--mint);
+}
+
+.workspace-guide-step-title {
+  margin: 20px 0 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.workspace-guide-step-description {
+  margin: 8px 0 0;
+  max-width: 46ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-mid);
+}
+
+.workspace-guide-saved {
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--mint);
+}
+
+.workspace-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+/* Press feedback, scoped to the guide so shared buttons are untouched. */
+.workspace-guide-press,
+.workspace-guide-toggle {
+  transition-property: color, background-color, border-color, transform;
+  transition-duration: var(--duration-press);
+  transition-timing-function: var(--ease-out);
+}
+
+.workspace-guide-press:active,
+.workspace-guide-toggle:active {
+  transform: scale(0.97);
+}
+
+/* The new step settles in: rare surface, so the one authored entrance lives here. */
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-guide-focus-body {
+    animation: workspace-guide-step-in 220ms var(--ease-out) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-guide-focus-body {
+    animation: workspace-guide-fade 160ms ease both;
+  }
+
+  .workspace-guide-segment-fill,
+  .workspace-guide-press,
+  .workspace-guide-toggle {
+    transition-property: color, background-color, border-color;
+  }
+
+  .workspace-guide-press:active,
+  .workspace-guide-toggle:active {
+    transform: none;
+  }
+}
+
+@keyframes workspace-guide-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+}
+
+@keyframes workspace-guide-fade {
+  from {
+    opacity: 0;
+  }
 }

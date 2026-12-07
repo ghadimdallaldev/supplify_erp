@@ -128,6 +128,20 @@ router.post(
             requestId: req.requestId,
           })
         }
+      } else if (consumerMemberId) {
+        // A session alone only covers the member's own orders.
+        const { rows: ownOrders } = await query(
+          `SELECT id FROM consumer_order WHERE id = $1 AND consumer_member_id = $2 LIMIT 1`,
+          [body.consumerOrderId, consumerMemberId]
+        )
+        if (!ownOrders.length) {
+          return res.status(403).json({
+            ok: false,
+            data: null,
+            error: { name: 'FORBIDDEN', message: 'You can only review your own orders' },
+            requestId: req.requestId,
+          })
+        }
       }
 
       const review = await createRestaurantReview({

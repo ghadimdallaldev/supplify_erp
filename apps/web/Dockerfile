@@ -2,8 +2,10 @@
 # Railway: Root Directory = empty; Config file = /apps/web/railway.json; Dockerfile = apps/web/Dockerfile
 FROM node:22-alpine AS base
 
-# Install dependencies only when needed
-FROM base AS deps
+# One build stage: dependencies are installed once and the source is copied on top.
+# (A separate deps stage copied node_modules into a second layer, doubling the build cache
+# Railway uploads after every build.) The install layer stays cached until a manifest changes.
+FROM base AS builder
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
@@ -17,12 +19,7 @@ COPY apps/web/package.json ./apps/web/
 # Install web workspace and its dependency tree only
 RUN pnpm install --frozen-lockfile --filter @supplify/web...
 
-# Rebuild the source code only when needed
-FROM base AS builder
-RUN corepack enable && corepack prepare pnpm@8.15.9 --activate
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
-COPY --from=deps /app/apps/web/node_modules ./apps/web/node_modules
+# Source (node_modules is excluded by .dockerignore, so the install above is kept)
 COPY . .
 
 # Railway: Vite vars from deploy/railway/<env>/web.env (override with Docker build args if set)

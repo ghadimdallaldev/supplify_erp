@@ -489,12 +489,14 @@ router.patch(
       await checkProductOwnership(productId, supplierId)
 
       if (await supplierUsesWarehouseInventory(supplierId)) {
-        await syncWarehouseMirrorFromLegacy(query, {
-          supplierId,
-          productId,
-          availableQty: updateData.availableQty,
+        await withTransaction(async (client) => {
+          await syncWarehouseMirrorFromLegacy(client, {
+            supplierId,
+            productId,
+            availableQty: updateData.availableQty,
+          })
+          await syncLegacyMirrorFromWarehouse(client, { supplierId, productId })
         })
-        await syncLegacyMirrorFromWarehouse(query, { supplierId, productId })
         const { rows } = await query(`SELECT * FROM inventory WHERE product_id = $1`, [productId])
         logger.info('Inventory updated', {
           productId,
@@ -804,8 +806,8 @@ router.get('/product/:productId/adjustments', requireAuth, async (req, res) => {
           requestId: req.requestId,
         })
       }
-      // Stock quantities are for followers only (spec §10 Q2), org-level, block wins.
-      if (!(await canTransact(restaurantId, products[0].supplier_id))) {
+      // Adjustment history (reasons, notes, staff ids) is the supplier's internal record.
+      {
         return res.status(404).json({
           ok: false,
           data: null,

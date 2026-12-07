@@ -393,7 +393,7 @@ async function acceptRestaurantInvitationCore({
       lastName,
       password,
       realmRoleName: keycloakRealmRoleForWorkspace('RESTAURANT'),
-      resetPasswordOnExisting: true,
+      // An existing account must sign in to accept: never reset its password from a link.
       emailVerified: true,
     })
     keycloakSub = kcUserId
@@ -444,7 +444,7 @@ async function acceptRestaurantInvitationCore({
         ON CONFLICT (email) DO UPDATE SET
           keycloak_sub = COALESCE(app_user.keycloak_sub, EXCLUDED.keycloak_sub),
           display_name = EXCLUDED.display_name,
-          role = 'RESTAURANT',
+          role = CASE WHEN app_user.role = 'ADMIN' THEN app_user.role ELSE 'RESTAURANT' END,
           updated_at = NOW()
         RETURNING id, email, keycloak_sub
         `,
@@ -453,7 +453,7 @@ async function acceptRestaurantInvitationCore({
       userId = userRows[0].id
     } else {
       await client.query(
-        `UPDATE app_user SET role = 'RESTAURANT', updated_at = NOW() WHERE id = $1`,
+        `UPDATE app_user SET role = 'RESTAURANT', updated_at = NOW() WHERE id = $1 AND role <> 'ADMIN'`,
         [userId]
       )
     }

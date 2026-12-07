@@ -30,17 +30,13 @@ export async function markReorderForecastDirty(
   try {
     await query(
       `
-      DELETE FROM reorder_forecast_dirty
-      WHERE restaurant_id = $1
-        AND COALESCE(branch_id, $4::uuid) = COALESCE($2::uuid, $4::uuid)
-        AND COALESCE(product_id, $4::uuid) = COALESCE($3::uuid, $4::uuid)
-      `,
-      [restaurantId, branchId, productId, NULL_UUID]
-    )
-    await query(
-      `
       INSERT INTO reorder_forecast_dirty (restaurant_id, branch_id, product_id, reason)
       VALUES ($1, $2, $3, $4)
+      ON CONFLICT (
+        restaurant_id,
+        COALESCE(branch_id, '${NULL_UUID}'::uuid),
+        COALESCE(product_id, '${NULL_UUID}'::uuid)
+      ) DO UPDATE SET reason = EXCLUDED.reason, dirty_at = clock_timestamp()
       `,
       [restaurantId, branchId, productId, reason]
     )

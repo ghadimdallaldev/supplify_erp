@@ -15,6 +15,8 @@ import { toast } from 'sonner'
 import { Skeleton } from '../ui/skeleton'
 import { StatusBadge } from '../ui/status-badge'
 import { formatCurrency } from '../../utils/format'
+import { formatDate } from '../../i18n/formatters'
+import { Button } from '../ui/button'
 import type { ReorderAiRecommendation } from '../../types/reorder'
 import {
   DashboardWidgetPanel,
@@ -27,6 +29,12 @@ import {
 const SpendTrendChart = lazy(() =>
   import('./SpendTrendChart').then((m) => ({ default: m.SpendTrendChart }))
 )
+
+function initialsOf(name: string) {
+  const words = name.trim().split(/\s+/).filter(Boolean)
+  const letters = words.length > 1 ? [words[0][0], words[1][0]] : [...(words[0] ?? '?')].slice(0, 2)
+  return letters.join('').toLocaleUpperCase()
+}
 
 export function DashboardWidgetGrid(props: any) {
   const {
@@ -137,84 +145,52 @@ export function DashboardWidgetGrid(props: any) {
               </Link>
             }
           >
-            {/* Order list */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
-              {orders.length === 0 ? (
-                <p
-                  style={{
-                    fontSize: 12,
-                    color: 'var(--text-muted)',
-                    textAlign: 'center',
-                    padding: '16px 0',
-                  }}
-                >
-                  {t('widgets.recentOrders.empty')}
-                </p>
-              ) : (
-                orders.slice(0, 3).map((o: any) => (
-                  <Link
-                    key={o.id}
-                    to={`/app/orders/${o.id}`}
-                    className="dashboard-split-row rounded-md hover:bg-[var(--app-bg-subtle)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-action)]"
-                    style={{
-                      padding: '8px 4px',
-                      borderBottom: '1px solid var(--app-border)',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    <div style={{ minWidth: 0 }}>
-                      <div
-                        style={{
-                          fontSize: 12,
-                          fontWeight: 700,
-                          color: 'var(--text)',
-                          fontFamily: "'JetBrains Mono', monospace",
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        #{o.id.slice(0, 8).toUpperCase()}
-                      </div>
-                      <div
-                        style={{
-                          fontSize: 11,
-                          color: 'var(--text-muted)',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          whiteSpace: 'nowrap',
-                          marginTop: 1,
-                        }}
-                      >
-                        {isSupplier
-                          ? o.customer_display_name ||
-                            o.restaurant_name ||
-                            o.restaurantName ||
-                            t('widgets.recentOrders.customerFallback')
-                          : t('widgets.recentOrders.fromSupplier', {
-                              name:
-                                o.supplier_name ||
-                                o.supplierName ||
-                                t('widgets.recentOrders.supplierFallback'),
-                            })}
-                      </div>
-                    </div>
-                    <div
-                      style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'flex-end',
-                        gap: 3,
-                        flexShrink: 0,
-                      }}
-                    >
-                      <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--text)' }}>
-                        {formatCurrency(o.total_amount)}
+            {orders.length === 0 ? (
+              <div className="dashboard-empty">
+                <p className="m-0">{t('widgets.recentOrders.empty')}</p>
+                {isRestaurant && can('ORDERS_CREATE') ? (
+                  <Button asChild variant="outline" size="sm">
+                    <Link to="/app/products">{t('widgets.recentOrders.emptyCta')}</Link>
+                  </Button>
+                ) : null}
+              </div>
+            ) : (
+              <div className="dashboard-order-list">
+                {orders.slice(0, 5).map((o: any) => {
+                  const counterparty: string = isSupplier
+                    ? o.customer_display_name ||
+                      o.restaurant_name ||
+                      o.restaurantName ||
+                      t('widgets.recentOrders.customerFallback')
+                    : o.supplier_name ||
+                      o.supplierName ||
+                      t('widgets.recentOrders.supplierFallback')
+                  const placedAt = o.created_at || o.createdAt
+                  return (
+                    <Link key={o.id} to={`/app/orders/${o.id}`} className="dashboard-order-row">
+                      <span className="dashboard-order-avatar" aria-hidden>
+                        {initialsOf(counterparty)}
                       </span>
-                      <StatusBadge status={o.status} />
-                    </div>
-                  </Link>
-                ))
-              )}
-            </div>
+                      <span className="min-w-0 flex-1">
+                        <span className="dashboard-order-name">{counterparty}</span>
+                        <span className="dashboard-order-meta">
+                          #{String(o.id).slice(0, 8).toUpperCase()}
+                          {placedAt
+                            ? ` · ${formatDate(placedAt, { month: 'short', day: 'numeric' })}`
+                            : ''}
+                        </span>
+                      </span>
+                      <span className="dashboard-order-end">
+                        <span className="dashboard-order-amount">
+                          {formatCurrency(o.total_amount)}
+                        </span>
+                        <StatusBadge status={o.status} />
+                      </span>
+                    </Link>
+                  )
+                })}
+              </div>
+            )}
           </DashboardWidgetPanel>
         )}
 
@@ -300,7 +276,7 @@ export function DashboardWidgetGrid(props: any) {
                 <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
                   {t('widgets.orderStatus.totalAllTime')}
                 </span>
-                <span style={{ fontSize: 14, fontWeight: 900, color: 'var(--text)' }}>
+                <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--text)' }}>
                   {stats?.totalOrders ?? 0}
                 </span>
               </div>
@@ -312,7 +288,7 @@ export function DashboardWidgetGrid(props: any) {
             action={
               financeInvoicesEnabled && onPeriodDaysChange ? (
                 <div
-                  className="flex items-center gap-0.5"
+                  className="dashboard-segmented"
                   role="group"
                   aria-label={t('widgets.spendTrend.periodAriaLabel')}
                   data-testid="spend-trend-period-toggle"
@@ -324,12 +300,6 @@ export function DashboardWidgetGrid(props: any) {
                       data-testid={`spend-trend-period-${days}d`}
                       aria-pressed={periodDays === days}
                       onClick={() => onPeriodDaysChange(days as SpendTrendPeriodDays)}
-                      className="cursor-pointer rounded-[5px] border px-1.5 py-0.5 text-[10px] font-bold font-[inherit]"
-                      style={{
-                        borderColor: periodDays === days ? 'var(--brand-mid)' : 'var(--app-border)',
-                        background: periodDays === days ? 'var(--brand-pale)' : 'var(--surface)',
-                        color: periodDays === days ? 'var(--brand)' : 'var(--text-muted)',
-                      }}
                     >
                       {t('widgets.spendTrend.periodDays', { days })}
                     </button>
@@ -338,50 +308,8 @@ export function DashboardWidgetGrid(props: any) {
               ) : undefined
             }
           >
-            {spendTrend.length > 0 ? (
-              <Suspense
-                fallback={
-                  <Skeleton
-                    className="h-[120px] w-full rounded-md"
-                    aria-label={t('widgets.spendTrend.loadingAriaLabel')}
-                  />
-                }
-              >
-                <SpendTrendChart data={spendTrend} />
-              </Suspense>
-            ) : (
-              <p
-                style={{
-                  fontSize: 12,
-                  color: 'var(--text-muted)',
-                  textAlign: 'center',
-                  padding: '32px 0',
-                }}
-              >
-                {typeof stats?.totalSpent === 'number' && stats.totalSpent > 0
-                  ? t('widgets.spendTrend.emptyNoRecent', { days: periodDays })
-                  : t('widgets.spendTrend.emptyNoData')}
-              </p>
-            )}
-            <div
-              style={{
-                marginTop: 8,
-                paddingTop: 10,
-                borderTop: '1px solid var(--app-border)',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: 8,
-              }}
-            >
-              <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-                {spendTrend.length > 0
-                  ? spendTrendSource === 'orders'
-                    ? t('widgets.spendTrend.footerLastDaysOrders', { days: periodDays })
-                    : t('widgets.spendTrend.footerLastDays', { days: periodDays })
-                  : t('widgets.spendTrend.footerAllTimeOrders')}
-              </span>
-              <span style={{ fontSize: 14, fontWeight: 900, color: 'var(--text)' }}>
+            <div className="dashboard-trend-total">
+              <p className="dashboard-trend-value">
                 {formatCurrency(
                   spendTrend.length > 0
                     ? spendTrendPeriodTotal
@@ -389,8 +317,33 @@ export function DashboardWidgetGrid(props: any) {
                       ? stats.totalSpent
                       : 0
                 )}
-              </span>
+              </p>
+              <p className="dashboard-trend-caption">
+                {spendTrend.length > 0
+                  ? spendTrendSource === 'orders'
+                    ? t('widgets.spendTrend.footerLastDaysOrders', { days: periodDays })
+                    : t('widgets.spendTrend.footerLastDays', { days: periodDays })
+                  : t('widgets.spendTrend.footerAllTimeOrders')}
+              </p>
             </div>
+            {spendTrend.length > 0 ? (
+              <Suspense
+                fallback={
+                  <Skeleton
+                    className="h-56 w-full rounded-md"
+                    aria-label={t('widgets.spendTrend.loadingAriaLabel')}
+                  />
+                }
+              >
+                <SpendTrendChart data={spendTrend} />
+              </Suspense>
+            ) : (
+              <p className="dashboard-empty m-0">
+                {typeof stats?.totalSpent === 'number' && stats.totalSpent > 0
+                  ? t('widgets.spendTrend.emptyNoRecent', { days: periodDays })
+                  : t('widgets.spendTrend.emptyNoData')}
+              </p>
+            )}
           </DashboardWidgetPanel>
         ) : null}
 
@@ -492,14 +445,7 @@ export function DashboardWidgetGrid(props: any) {
             ) : isRestaurant ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
                 {(reorderSuggestions?.suggestions?.length ?? 0) === 0 ? (
-                  <p
-                    style={{
-                      fontSize: 12,
-                      color: 'var(--text-muted)',
-                      textAlign: 'center',
-                      padding: '16px 0',
-                    }}
-                  >
+                  <p className="dashboard-empty dashboard-empty-compact m-0">
                     {t('widgets.stockAlerts.noSuggestions')}
                   </p>
                 ) : (

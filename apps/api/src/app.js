@@ -10,6 +10,7 @@ import { config, allowE2eRoutes } from './config/env.js'
 import { createSessionStore } from './lib/session-store.js'
 import { requestContext } from './middlewares/requestContext.js'
 import { sanitizeServerErrors } from './middlewares/sanitizeServerErrors.js'
+import { renewStoredImageUrl } from './lib/object-download-auth.js'
 import { requestLogger } from './middlewares/requestLogger.js'
 import { impersonationContext } from './middlewares/impersonationContext.js'
 import { activeTenantContext } from './middlewares/activeTenantContext.js'
@@ -46,7 +47,6 @@ import adminDashboardRoutes from './routes/admin-dashboard.routes.js'
 import branchesRoutes from './routes/branches.routes.js'
 import orgRoutes from './routes/org.routes.js'
 import warehousesRoutes from './routes/warehouses.routes.js'
-import { billingAccessMiddleware } from './middlewares/billingAccess.js'
 import { billingRoutes } from './routes/billing.routes.js'
 import { staffRoutes } from './routes/staff.routes.js'
 import { publicRoutes } from './routes/public.routes.js'
@@ -103,6 +103,7 @@ export function createApp() {
   if (config.TRUST_PROXY) {
     app.set('trust proxy', 1)
   }
+  app.set('json replacer', renewStoredImageUrl)
 
   // Per-request timing — slow requests (>SLOW_REQUEST_MS) log structured stage breakdown.
   app.use(requestTimingMiddleware)
@@ -323,9 +324,6 @@ export function createApp() {
   // Impersonation: read signed cookie and set req.impersonationContext when admin is "viewing as" a tenant
   app.use(impersonationContext)
   app.use(activeTenantContext)
-
-  // Block locked tenants except billing/subscription read endpoints
-  app.use(billingAccessMiddleware)
 
   // CSRF protection for state-changing operations. Only signature-verified webhooks bypass it here;
   // /api/public and /auth are handled inside csrfProtection (exempt only when not cookie-authenticated).

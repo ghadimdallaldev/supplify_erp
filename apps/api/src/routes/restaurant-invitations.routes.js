@@ -1,4 +1,5 @@
 import express from 'express'
+import { assertRequesterCanGrantRole } from '../lib/rbac-guards.js'
 import {
   requireAuth,
   requireRole,
@@ -174,6 +175,12 @@ membersRouter.post('/', async (req, res) => {
         requestId: req.requestId,
       })
     }
+
+    await assertRequesterCanGrantRole({
+      requesterPermissions: req.tenantContext?.permissions || [],
+      requesterIsPlatformAdmin: req.userData.role === 'ADMIN',
+      roleId,
+    })
 
     const result = await createRestaurantMemberInvitation({
       restaurantId,
@@ -360,6 +367,12 @@ branchesRouter.post('/', async (req, res) => {
       })
     }
 
+    await assertRequesterCanGrantRole({
+      requesterPermissions: req.tenantContext?.permissions || [],
+      requesterIsPlatformAdmin: req.userData.role === 'ADMIN',
+      roleId,
+    })
+
     const result = await createRestaurantBranchInvitation({
       restaurantId,
       organizationId: req.restaurantOrgContext.organizationId,
@@ -381,7 +394,7 @@ branchesRouter.post('/', async (req, res) => {
     })
   } catch (error) {
     logger.error('POST restaurant branch invitation error:', error)
-    res.status(500).json({
+    res.status(error.status || 500).json({
       ok: false,
       data: null,
       error: { name: 'INTERNAL_ERROR', message: error.message || 'Failed to create invitation' },

@@ -497,6 +497,14 @@ router.post('/tables', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), async 
   }
 })
 
+/**
+ * Every booking writer (public and staff) takes this lock first, so two of them cannot both pass
+ * the availability check for the same slot.
+ */
+async function lockRestaurantBookings(client, restaurantId) {
+  await client.query(`SELECT id FROM restaurant WHERE id = $1 FOR UPDATE`, [restaurantId])
+}
+
 async function calculateAvailability(restaurantId, branchId, scheduledAt, durationMinutes, client) {
   const tables = await fetchTables(restaurantId, branchId)
   const totalSeats = tables
@@ -557,6 +565,7 @@ router.post('/', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), async (req, 
     }
 
     const reservation = await withTransaction(async (client) => {
+      await lockRestaurantBookings(client, restaurantId)
       const calendarDate = toCalendarDateString(scheduledAt)
       const blackoutParams = [restaurantId, calendarDate]
       let blackoutBranchSql = 'AND branch_id IS NULL'
@@ -800,77 +809,77 @@ router.patch('/:id/tables', requireRole(['RESTAURANT', 'ADMIN']), async (req, re
     const payload = reservationAssignTablesSchema.parse(req.body)
     const restaurantId = await requireRestaurantId(req)
 
-    const tables = await fetchTables(restaurantId)
-    const { rows: currentRows } = await query(
-      `
-        SELECT id, party_size, scheduled_at, duration_minutes, status
-        FROM reservation
-        WHERE id = $1 AND restaurant_id = $2
-      `,
-      [id, restaurantId]
-    )
-    if (!currentRows.length) {
-      return res.status(404).json({
-        ok: false,
-        data: null,
-        error: { name: 'NOT_FOUND', message: 'Reservation not found' },
-        requestId: req.requestId,
-      })
-    }
-
-    const current = currentRows[0]
-    let others = []
-    if (payload.tableIds.length) {
-      const { rows: otherRows } = await query(
+    const outcome = await withTransaction(async (client) => {
+      await lockRestaurantBookings(client, restaurantId)
+      const tables = await fetchTables(restaurantId)
+      const { rows: currentRows } = await client.query(
         `
-          SELECT id, status, scheduled_at, duration_minutes, tables
+          SELECT id, party_size, scheduled_at, duration_minutes, status
           FROM reservation
-          WHERE restaurant_id = $1
-            AND id <> $2
-            AND status = ANY($3::text[])
-            AND tables && $4::uuid[]
+          WHERE id = $1 AND restaurant_id = $2
         `,
-        [restaurantId, id, CAPACITY_CONSUMING_STATUSES, payload.tableIds]
+        [id, restaurantId]
       )
-      others = otherRows
-    }
+      if (!currentRows.length) {
+        return { failure: { status: 404, name: 'NOT_FOUND', message: 'Reservation not found' } }
+      }
 
-    const assignmentError = getTableAssignmentError({
-      partySize: current.party_size,
-      tableIds: payload.tableIds,
-      tables,
-      scheduledAt: current.scheduled_at,
-      durationMinutes: current.duration_minutes,
-      otherReservations: others,
+      const current = currentRows[0]
+      let others = []
+      if (payload.tableIds.length) {
+        const { rows: otherRows } = await client.query(
+          `
+            SELECT id, status, scheduled_at, duration_minutes, tables
+            FROM reservation
+            WHERE restaurant_id = $1
+              AND id <> $2
+              AND status = ANY($3::text[])
+              AND tables && $4::uuid[]
+          `,
+          [restaurantId, id, CAPACITY_CONSUMING_STATUSES, payload.tableIds]
+        )
+        others = otherRows
+      }
+
+      const assignmentError = getTableAssignmentError({
+        partySize: current.party_size,
+        tableIds: payload.tableIds,
+        tables,
+        scheduledAt: current.scheduled_at,
+        durationMinutes: current.duration_minutes,
+        otherReservations: others,
+      })
+      if (assignmentError) {
+        return { failure: { status: 400, name: 'INVALID_TABLE', message: assignmentError } }
+      }
+
+      const { rows } = await client.query(
+        `
+          UPDATE reservation
+          SET tables = $1::uuid[],
+              updated_at = now()
+          WHERE id = $2 AND restaurant_id = $3
+          RETURNING *
+        `,
+        [payload.tableIds, id, restaurantId]
+      )
+
+      if (!rows.length) {
+        return { failure: { status: 404, name: 'NOT_FOUND', message: 'Reservation not found' } }
+      }
+
+      return { rows }
     })
-    if (assignmentError) {
-      return res.status(400).json({
+    if (outcome.failure) {
+      const { status, name, message } = outcome.failure
+      return res.status(status).json({
         ok: false,
         data: null,
-        error: { name: 'INVALID_TABLE', message: assignmentError },
+        error: { name, message },
         requestId: req.requestId,
       })
     }
-
-    const { rows } = await query(
-      `
-        UPDATE reservation
-        SET tables = $1::uuid[],
-            updated_at = now()
-        WHERE id = $2 AND restaurant_id = $3
-        RETURNING *
-      `,
-      [payload.tableIds, id, restaurantId]
-    )
-
-    if (!rows.length) {
-      return res.status(404).json({
-        ok: false,
-        data: null,
-        error: { name: 'NOT_FOUND', message: 'Reservation not found' },
-        requestId: req.requestId,
-      })
-    }
+    const { rows } = outcome
 
     res.json({
       ok: true,
@@ -889,7 +898,7 @@ router.patch('/:id/tables', requireRole(['RESTAURANT', 'ADMIN']), async (req, re
   }
 })
 
-async function getRestoreCapacityError(restaurantId, reservation) {
+async function getRestoreCapacityError(client, restaurantId, reservation) {
   const tableIds = normalizeUuidArray(reservation.tables)
   const duration = Number(reservation.duration_minutes) || 90
   const params = [restaurantId, reservation.scheduled_at, duration, reservation.id]
@@ -898,7 +907,7 @@ async function getRestoreCapacityError(restaurantId, reservation) {
     params.push(reservation.branch_id)
     branchSql = 'AND (branch_id = $5 OR branch_id IS NULL)'
   }
-  const { rows: others } = await query(
+  const { rows: others } = await client.query(
     `
       SELECT id, status, tables, scheduled_at, duration_minutes, party_size
       FROM reservation
@@ -943,75 +952,76 @@ router.patch('/:id', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), async (r
     const payload = reservationStatusSchema.parse(req.body)
     const restaurantId = await requireRestaurantId(req)
 
-    const { rows: currentRows } = await query(
-      `
-        SELECT id, status, scheduled_at, duration_minutes, tables, party_size, branch_id, guest_id
-        FROM reservation
-        WHERE id = $1 AND restaurant_id = $2
-      `,
-      [id, restaurantId]
-    )
-    if (!currentRows.length) {
-      return res.status(404).json({
-        ok: false,
-        data: null,
-        error: { name: 'NOT_FOUND', message: 'Reservation not found' },
-        requestId: req.requestId,
-      })
-    }
-
-    const transitionError = getReservationTransitionError(currentRows[0].status, payload.status)
-    if (transitionError) {
-      return res.status(400).json({
-        ok: false,
-        data: null,
-        error: { name: 'INVALID_STATUS', message: transitionError },
-        requestId: req.requestId,
-      })
-    }
-    const statusChange = getReservationStatusChange(currentRows[0].status, payload.status)
-    if (entersCapacity(currentRows[0].status, payload.status)) {
-      const capacityError = await getRestoreCapacityError(restaurantId, currentRows[0])
-      if (capacityError) {
-        return res.status(409).json({
-          ok: false,
-          data: null,
-          error: { name: 'TIME_UNAVAILABLE', message: capacityError },
-          requestId: req.requestId,
-        })
-      }
-    }
-
-    const { rows } = await query(
-      `
-          UPDATE reservation
-          SET status = $1,
-              notes = COALESCE($2, notes),
-              waitlist = CASE WHEN $1 = 'WAITLIST' THEN TRUE ELSE waitlist END,
-              cancelled_at = CASE WHEN $1 = 'CANCELLED' THEN COALESCE(cancelled_at, now()) ELSE cancelled_at END,
-              cancellation_reason = CASE
-                WHEN $1 = 'CANCELLED' THEN COALESCE($5, cancellation_reason)
-                ELSE cancellation_reason
-              END,
-              no_show_marked_at = CASE
-                WHEN $1 = 'NO_SHOW' THEN COALESCE(no_show_marked_at, now())
-                ELSE no_show_marked_at
-              END,
-              updated_at = now()
-          WHERE id = $3 AND restaurant_id = $4
-          RETURNING *
+    const outcome = await withTransaction(async (client) => {
+      await lockRestaurantBookings(client, restaurantId)
+      const { rows: currentRows } = await client.query(
+        `
+          SELECT id, status, scheduled_at, duration_minutes, tables, party_size, branch_id, guest_id
+          FROM reservation
+          WHERE id = $1 AND restaurant_id = $2
         `,
-      [payload.status, payload.notes || null, id, restaurantId, payload.cancellationReason || null]
-    )
+        [id, restaurantId]
+      )
+      if (!currentRows.length) {
+        return { failure: { status: 404, name: 'NOT_FOUND', message: 'Reservation not found' } }
+      }
 
-    if (!rows.length) {
-      return res.status(404).json({
+      const transitionError = getReservationTransitionError(currentRows[0].status, payload.status)
+      if (transitionError) {
+        return { failure: { status: 400, name: 'INVALID_STATUS', message: transitionError } }
+      }
+      const statusChange = getReservationStatusChange(currentRows[0].status, payload.status)
+      if (entersCapacity(currentRows[0].status, payload.status)) {
+        const capacityError = await getRestoreCapacityError(client, restaurantId, currentRows[0])
+        if (capacityError) {
+          return { failure: { status: 409, name: 'TIME_UNAVAILABLE', message: capacityError } }
+        }
+      }
+
+      const { rows } = await client.query(
+        `
+            UPDATE reservation
+            SET status = $1,
+                notes = COALESCE($2, notes),
+                waitlist = CASE WHEN $1 = 'WAITLIST' THEN TRUE ELSE waitlist END,
+                cancelled_at = CASE WHEN $1 = 'CANCELLED' THEN COALESCE(cancelled_at, now()) ELSE cancelled_at END,
+                cancellation_reason = CASE
+                  WHEN $1 = 'CANCELLED' THEN COALESCE($5, cancellation_reason)
+                  ELSE cancellation_reason
+                END,
+                no_show_marked_at = CASE
+                  WHEN $1 = 'NO_SHOW' THEN COALESCE(no_show_marked_at, now())
+                  ELSE no_show_marked_at
+                END,
+                updated_at = now()
+            WHERE id = $3 AND restaurant_id = $4
+            RETURNING *
+          `,
+        [
+          payload.status,
+          payload.notes || null,
+          id,
+          restaurantId,
+          payload.cancellationReason || null,
+        ]
+      )
+
+      if (!rows.length) {
+        return { failure: { status: 404, name: 'NOT_FOUND', message: 'Reservation not found' } }
+      }
+
+      return { rows, currentRows, statusChange }
+    })
+    if (outcome.failure) {
+      const { status, name, message } = outcome.failure
+      return res.status(status).json({
         ok: false,
         data: null,
-        error: { name: 'NOT_FOUND', message: 'Reservation not found' },
+        error: { name, message },
         requestId: req.requestId,
       })
     }
+    const { rows, currentRows, statusChange } = outcome
 
     const reservation = rows[0]
 

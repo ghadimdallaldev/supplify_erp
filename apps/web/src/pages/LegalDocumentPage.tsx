@@ -14,6 +14,8 @@ import {
 } from '../lib/legalDocuments'
 import { SupplifyLogo } from '../components/SupplifyLogo'
 import { PageHeader } from '../components/ui/page-header'
+import { Button } from '../components/ui/button'
+import { ErrorState } from '../components/ui/error-state'
 import { ensureNamespace, getActiveLocale } from '../i18n'
 
 const SLUGS = new Set(Object.keys(LEGAL_DOCUMENTS))
@@ -24,10 +26,12 @@ function isLegalSlug(value: string | undefined): value is LegalDocumentSlug {
 
 export function LegalDocumentPage() {
   const { t, i18n } = useTranslation('legal')
+  const { t: common } = useTranslation('common')
   const { slug } = useParams<{ slug: string }>()
   const [markdown, setMarkdown] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
+  const [loadAttempt, setLoadAttempt] = useState(0)
 
   const meta = isLegalSlug(slug) ? LEGAL_DOCUMENTS[slug] : null
 
@@ -43,6 +47,7 @@ export function LegalDocumentPage() {
     let cancelled = false
     setLoading(true)
     setError(null)
+    setMarkdown(null)
     const locale = getActiveLocale()
     const assetUrl = legalDocumentAssetUrl(meta.fileName, locale)
     fetch(assetUrl)
@@ -68,7 +73,7 @@ export function LegalDocumentPage() {
     return () => {
       cancelled = true
     }
-  }, [meta, t, i18n.language])
+  }, [meta, t, i18n.language, loadAttempt])
 
   if (!meta) {
     return (
@@ -100,21 +105,22 @@ export function LegalDocumentPage() {
             to="/legal"
             className="inline-flex items-center gap-1.5 hover:text-[var(--brand-mid)]"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden />
             {t('document.legalCenter')}
           </Link>
         }
         title={t(legalDocumentTitleKey(meta.slug))}
         description={t(legalDocumentDescriptionKey(meta.slug))}
         actions={
-          <button
+          <Button
             type="button"
+            variant="outline"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 rounded-lg border border-[var(--app-border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--brand-ultra)]"
+            disabled={loading || !markdown}
           >
-            <Printer className="h-4 w-4" />
+            <Printer className="h-4 w-4" aria-hidden />
             {t('document.print')}
-          </button>
+          </Button>
         }
         className="mb-2 print:hidden"
       />
@@ -125,8 +131,8 @@ export function LegalDocumentPage() {
         })}
       </p>
 
-      <div className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] shadow-sm">
-        <div className="border-b border-[var(--app-border)] px-6 py-4 print:hidden">
+      <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] print:rounded-none print:border-0">
+        <div className="border-b border-[var(--app-border)] px-4 py-4 sm:px-6 print:hidden">
           <p className="text-xs leading-relaxed text-[var(--text-muted)]">
             {t('document.providedBy', { company: LEGAL_OPERATOR.companyLegalName })}{' '}
             <a
@@ -137,13 +143,25 @@ export function LegalDocumentPage() {
             </a>
           </p>
         </div>
-        <div className="px-6 py-8 sm:px-10 sm:py-10">
+        <div aria-busy={loading} className="min-w-0 px-4 py-6 sm:px-10 sm:py-10 print:p-0">
           {loading && (
             <div className="flex justify-center py-20">
-              <Loader2 className="h-8 w-8 animate-spin text-[var(--brand-mid)]" />
+              <Loader2
+                className="h-8 w-8 text-[var(--brand-mid)] motion-safe:animate-spin"
+                aria-hidden
+              />
             </div>
           )}
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && (
+            <ErrorState
+              title={error}
+              action={
+                <Button variant="outline" onClick={() => setLoadAttempt((n) => n + 1)}>
+                  {common('actions.retry')}
+                </Button>
+              }
+            />
+          )}
           {markdown && !loading && <LegalMarkdown markdown={markdown} />}
         </div>
       </div>
@@ -172,16 +190,35 @@ export function LegalHubPage() {
           version: LEGAL_PACK_VERSION,
           date: LEGAL_OPERATOR.effectiveDate,
         })}
-        className="mb-10 mx-auto max-w-2xl text-center sm:flex-col sm:items-center [&_h1]:text-3xl [&_p]:mx-auto"
+        className="mb-5 [&_h1]:text-3xl sm:[&_h1]:text-4xl"
       />
 
+      <nav aria-label={t('hub.categoryNavigation')} className="mb-8 flex flex-wrap gap-2">
+        {categories.map(({ key, label }) => (
+          <a
+            key={key}
+            href={'#legal-' + key}
+            className="consumer-pressable inline-flex min-h-10 items-center rounded-full border border-[var(--app-border)] bg-[var(--surface)] px-3.5 text-sm font-medium text-[var(--brand-mid)] hover:bg-[var(--brand-ultra)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-mid)]"
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
       <div className="grid gap-8">
         {categories.map(({ key, label }) => {
           const docs = Object.values(LEGAL_DOCUMENTS).filter((d) => d.category === key)
           if (docs.length === 0) return null
           return (
-            <section key={key}>
-              <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+            <section
+              key={key}
+              id={'legal-' + key}
+              className="scroll-mt-20"
+              aria-labelledby={'legal-heading-' + key}
+            >
+              <h2
+                id={'legal-heading-' + key}
+                className="mb-3 text-base font-semibold text-[var(--text)]"
+              >
                 {label}
               </h2>
               <ul className="grid gap-3 sm:grid-cols-2">
@@ -189,9 +226,12 @@ export function LegalHubPage() {
                   <li key={doc.slug}>
                     <Link
                       to={`/legal/${doc.slug}`}
-                      className="group flex items-start gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4 shadow-sm transition-colors hover:border-[var(--brand)]/40 hover:bg-[var(--brand-ultra)]"
+                      className="consumer-pressable group flex h-full min-w-0 items-start gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--brand)]/40 hover:bg-[var(--brand-ultra)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]"
                     >
-                      <FileText className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-mid)]" />
+                      <FileText
+                        className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-mid)]"
+                        aria-hidden
+                      />
                       <span>
                         <span className="block text-sm font-semibold text-[var(--text)] group-hover:text-[var(--brand-mid)]">
                           {t(legalDocumentTitleKey(doc.slug))}
@@ -234,8 +274,8 @@ function LegalShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation('legal')
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[var(--brand-ultra)] to-[var(--bg)]">
-      <div className="border-b border-[var(--app-border)] bg-[var(--surface)]/80 backdrop-blur print:hidden">
+    <div className="min-h-dvh bg-[#f7f4ed] print:bg-white">
+      <header className="sticky top-0 z-10 border-b border-[var(--app-border)] bg-[var(--surface)] print:hidden">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
           <Link to="/login">
             <SupplifyLogo size={32} variant="lockup" theme="light" />
@@ -244,7 +284,7 @@ function LegalShell({ children }: { children: ReactNode }) {
             {t('document.signIn')}
           </Link>
         </div>
-      </div>
+      </header>
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12 print:max-w-none print:px-0">
         {children}
       </main>

@@ -1,7 +1,10 @@
 import express from 'express'
+import rateLimit from 'express-rate-limit'
 import { z } from 'zod'
 import { query } from '../../lib/db.js'
 import { logger } from '../../lib/logger.js'
+import { config } from '../../config/env.js'
+import { createRateLimitStore } from '../../lib/rate-limit-store.js'
 import { resolveRestaurantBySlug } from '../../services/consumer-menu.service.js'
 import {
   signupConsumer,
@@ -27,7 +30,7 @@ function jsonError(res, status, name, message, details) {
 
 const signupSchema = z.object({
   username: z.string().min(3).max(64),
-  password: z.string().min(6).max(128),
+  password: z.string().min(8).max(128),
   displayName: z.string().min(1).max(128).optional(),
   email: z.string().email().optional(),
   phone: z.string().max(32).optional(),
@@ -42,10 +45,33 @@ const loginSchema = z.object({
   password: z.string().min(1),
 })
 
+/** Password guessing: 10 attempts per 15 minutes per IP and account name. */
+const credentialLimiter = config.RATE_LIMIT_ENABLED
+  ? rateLimit({
+      windowMs: 15 * 60 * 1000,
+      limit: 10,
+      standardHeaders: true,
+      legacyHeaders: false,
+      store: createRateLimitStore('rl:consumer-auth:'),
+      keyGenerator: (req) =>
+        `${req.ip}:${String(req.params.restaurantSlug || '').toLowerCase()}:${String(
+          req.body?.username || ''
+        )
+          .trim()
+          .toLowerCase()
+          .slice(0, 64)}`,
+      message: {
+        ok: false,
+        data: null,
+        error: { name: 'RATE_LIMITED', message: 'Too many attempts, please try again later.' },
+      },
+    })
+  : (_req, _res, next) => next()
+
 /** Public routes mounted at /api/public/consumer/:restaurantSlug/auth */
 export const consumerAuthPublicRoutes = express.Router({ mergeParams: true })
 
-consumerAuthPublicRoutes.post('/signup', async (req, res) => {
+consumerAuthPublicRoutes.post('/signup', credentialLimiter, async (req, res) => {
   try {
     const body = signupSchema.parse(req.body)
     const restaurant = await resolveRestaurantBySlug(req.params.restaurantSlug)
@@ -76,7 +102,7 @@ consumerAuthPublicRoutes.post('/signup', async (req, res) => {
   }
 })
 
-consumerAuthPublicRoutes.post('/login', async (req, res) => {
+consumerAuthPublicRoutes.post('/login', credentialLimiter, async (req, res) => {
   try {
     const body = loginSchema.parse(req.body)
     const restaurant = await resolveRestaurantBySlug(req.params.restaurantSlug)

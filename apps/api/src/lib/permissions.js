@@ -144,13 +144,26 @@ export async function getRolesForUser(userId, tenantId, tenantType, req = null) 
  * Get permission codes for a user in a tenant context.
  * Merges tenant named-role permissions with legacy role permissions so access is never reduced.
  */
+const SYSTEM_ROLE_SYNC_INTERVAL_MS = 60 * 60 * 1000
+const systemRoleSyncedAt = new Map()
+
+/** The sync is ~16 sequential queries; owners used to trigger it on every request. */
+function syncSystemRolesOccasionally(tenantId, tenantType) {
+  const key = `${tenantType}:${tenantId}`
+  const now = Date.now()
+  if (now - (systemRoleSyncedAt.get(key) ?? 0) < SYSTEM_ROLE_SYNC_INTERVAL_MS) return
+  if (systemRoleSyncedAt.size > 10_000) systemRoleSyncedAt.clear()
+  systemRoleSyncedAt.set(key, now)
+  ensureTenantSystemRoles(tenantId, tenantType).catch(() => systemRoleSyncedAt.delete(key))
+}
+
 export async function getPermissionsForUser(userId, tenantId, tenantType) {
   try {
     return await (async () => {
       if (tenantType === 'RESTAURANT' || tenantType === 'SUPPLIER') {
         if (await userHasOwnerRole(userId, tenantId, tenantType)) {
           // Owner role is ALL — return the canonical list even if DB role rows lag behind new keys.
-          ensureTenantSystemRoles(tenantId, tenantType).catch(() => {})
+          syncSystemRolesOccasionally(tenantId, tenantType)
           const permissions = getAllPermissionsForTenantType(tenantType)
 
           return permissions

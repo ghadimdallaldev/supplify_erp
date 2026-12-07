@@ -196,7 +196,8 @@ router.post(
         amendmentId,
         orderId,
         req.userData.id,
-        responseNotes
+        responseNotes,
+        resolveRequesterRole(req)
       )
 
       await notifyAmendmentParty(order, amendment, 'accepted')
@@ -242,9 +243,10 @@ router.post(
       UPDATE order_amendments
       SET status = 'rejected', responded_by = $1, response_notes = $2, responded_at = NOW(), updated_at = NOW()
       WHERE id = $3 AND order_id = $4 AND status = 'pending' AND requested_by <> $1
+        AND requested_by_role <> $5
       RETURNING *
       `,
-        [req.userData.id, notes, amendmentId, orderId]
+        [req.userData.id, notes, amendmentId, orderId, resolveRequesterRole(req)]
       )
       if (!rows.length) {
         const { rows: ownPending } = await query(
@@ -254,6 +256,14 @@ router.post(
         )
         if (ownPending.length) {
           throw new ValidationError('You cannot reject your own amendment request')
+        }
+        const { rows: sameSide } = await query(
+          `SELECT id FROM order_amendments
+           WHERE id = $1 AND order_id = $2 AND status = 'pending' AND requested_by_role = $3`,
+          [amendmentId, orderId, resolveRequesterRole(req)]
+        )
+        if (sameSide.length) {
+          throw new ValidationError('Only the other party can reject this change request')
         }
         throw new NotFoundError('Pending amendment not found')
       }
