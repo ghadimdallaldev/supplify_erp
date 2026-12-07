@@ -239,6 +239,11 @@ export function emitNotificationNew(notification) {
   })
 }
 
+const SEND_WINDOW_MS = 10_000
+const TYPING_MIN_INTERVAL_MS = 2_000
+const TYPING_ACCESS_TTL_MS = 60_000
+const SEND_MAX_PER_WINDOW = 20
+
 export async function initializeSocket(server) {
   io = new Server(server, {
     maxHttpBufferSize: 1_000_000,
@@ -347,9 +352,23 @@ export async function initializeSocket(server) {
       logger.info('Client left conversation', { socketId: socket.id, conversationId })
     })
 
+    let sendWindowStart = 0
+    let sendCount = 0
     socket.on('send_message', async (data) => {
       try {
         if (!data || typeof data !== 'object') return
+        const now = Date.now()
+        if (now - sendWindowStart > SEND_WINDOW_MS) {
+          sendWindowStart = now
+          sendCount = 0
+        }
+        if (++sendCount > SEND_MAX_PER_WINDOW) {
+          socket.emit('chat_error', {
+            code: 'RATE_LIMITED',
+            message: 'Too many messages. Please wait a moment and try again.',
+          })
+          return
+        }
         const { conversationId, content } = data
         const senderId = socket.data.userId
         if (typeof content !== 'string' || content.length > 5000) return
@@ -435,15 +454,30 @@ export async function initializeSocket(server) {
       }
     })
 
+    // Typing fires on keystrokes: at most one "typing" per 2 s per conversation, and the access
+    // check is reused for a minute instead of costing ~10 queries per keystroke.
+    const typingSentAt = new Map()
+    const typingAccess = new Map()
     socket.on('typing', async (data) => {
       try {
         if (!data || typeof data !== 'object') return
         const { conversationId, isTyping } = data
-        const allowed = await userCanAccessConversation(socket.data.userId, conversationId, {
-          tenantId: socket.data.tenantId,
-          role: socket.data.role,
-          requiredPermission: 'CHAT_VIEW',
-        })
+        if (typeof conversationId !== 'string') return
+        const now = Date.now()
+        if (isTyping && now - (typingSentAt.get(conversationId) ?? 0) < TYPING_MIN_INTERVAL_MS)
+          return
+        typingSentAt.set(conversationId, now)
+        const cached = typingAccess.get(conversationId)
+        let allowed = cached && now - cached.at < TYPING_ACCESS_TTL_MS ? cached.allowed : null
+        if (allowed === null) {
+          allowed = await userCanAccessConversation(socket.data.userId, conversationId, {
+            tenantId: socket.data.tenantId,
+            role: socket.data.role,
+            requiredPermission: 'CHAT_VIEW',
+          })
+          if (typingAccess.size > 200) typingAccess.clear()
+          typingAccess.set(conversationId, { allowed, at: now })
+        }
         if (!allowed) return
 
         await emitAuthorizedRoom(

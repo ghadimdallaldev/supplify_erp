@@ -1,4 +1,4 @@
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 import {
   useGetDashboardSummaryQuery,
@@ -15,7 +15,16 @@ import { usePermissions } from '../hooks/usePermissions'
 import { ContentReveal, Skeleton } from '../components/ui/skeleton'
 import { ErrorState } from '../components/ui/error-state'
 import { Button } from '../components/ui/button'
-import { ShoppingCart, Users, Building2, DollarSign, AlertTriangle, TrendingUp } from 'lucide-react'
+import {
+  ShoppingCart,
+  Users,
+  Building2,
+  DollarSign,
+  AlertTriangle,
+  TrendingUp,
+  Plus,
+  Inbox,
+} from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ensureNamespace } from '../i18n'
@@ -33,16 +42,11 @@ import {
   getRestaurantDashboardLayout,
   shouldShowDashboardCalendar,
 } from '../lib/workspaceRoleProfile'
-import { formatPlanDisplayName } from '../lib/planComparison'
 import { formatCurrency } from '../utils/format'
-import { PageHeader } from '../components/ui/page-header'
 import { PageShell } from '../components/ui/page-shell'
-import { Badge } from '../components/ui/badge'
-import { KpiCard } from '../components/ui/kpi-card'
 import {
   DASHBOARD_CALENDAR_EXTRA_GAP,
   buildOrderSpendTrend,
-  dashboardKpiTone,
   resolvePersonaKpiValue,
   SPEND_TREND_DAYS,
   type KpiCardProps,
@@ -50,6 +54,8 @@ import {
 } from '../components/dashboard/dashboardShared'
 import { DashboardLoading } from '../components/dashboard/DashboardLoading'
 import { WorkspaceGuide, type WorkspaceGuideStep } from '../components/dashboard/WorkspaceGuide'
+import { DashboardKpiStrip } from '../components/dashboard/DashboardKpiStrip'
+import '../components/dashboard/dashboard.css'
 import { LazyDashboardWidgetGrid } from '../components/dashboard/lazyDashboardWidgets'
 
 const CalendarView = lazy(() =>
@@ -157,10 +163,6 @@ export function DashboardPage() {
     {
       skip: !isRestaurant || !financeInvoicesEnabled || !showRestaurantSection('showSpendTrend'),
     }
-  )
-  const planName = formatPlanDisplayName(
-    entitlementsData?.entitlements?.plan?.code,
-    entitlementsData?.entitlements?.plan?.name
   )
   const firstName =
     (user?.displayName || user?.email || '').split(/[\s@]/)[0] || t('greeting.fallbackName')
@@ -384,6 +386,24 @@ export function DashboardPage() {
   }
   if (can('ORDERS_VIEW')) guideSteps.push({ id: 'orders', to: '/app/orders' })
 
+  // ── Header status line: what needs attention right now ───────────────────
+  const statusScope = isSupplier ? 'supplier' : 'restaurant'
+  const pendingNow = Number(stats?.pendingOrders) || 0
+  const hasActivity = Number(stats?.totalOrders) > 0
+  const statusTone = pendingNow > 0 ? 'active' : hasActivity ? 'clear' : 'fresh'
+  const statusText =
+    statusTone === 'active'
+      ? pendingNow === 1
+        ? t(`header.${statusScope}.pendingOne`)
+        : t(`header.${statusScope}.pendingMany`, { count: pendingNow })
+      : t(`header.${statusScope}.${statusTone}`)
+  const primaryAction =
+    isRestaurant && can('ORDERS_CREATE') && !persona.readOnly
+      ? { to: '/app/products', label: t('header.newOrder'), Icon: Plus }
+      : can('ORDERS_VIEW')
+        ? { to: '/app/orders', label: t('header.openOrders'), Icon: Inbox }
+        : null
+
   return (
     <ContentReveal>
       <PageShell data-testid="dashboard-page" maxWidth="wide">
@@ -396,42 +416,47 @@ export function DashboardPage() {
           </p>
         )}
 
-        <PageHeader
-          title={dashboardConfig?.title ?? `${greeting}, ${firstName}`}
-          description={dashboardConfig?.description ?? formattedDate}
-          actions={
-            <div className="flex flex-wrap items-center gap-1.5">
-              <Badge variant="outline">{persona.roleLabel}</Badge>
-              <Badge variant="default">{planName}</Badge>
+        <div className="dashboard-top">
+          <div className="dashboard-greeting">
+            <h1>{t('greeting.withName', { greeting, name: firstName })}</h1>
+            <p className="dashboard-status">
+              <span className="dashboard-status-live" data-tone={statusTone}>
+                <span className="dashboard-status-dot" aria-hidden />
+                {statusText}
+              </span>
+              <span className="dashboard-status-sep" aria-hidden>
+                ·
+              </span>
+              <span>{formattedDate}</span>
+            </p>
+          </div>
+
+          {primaryAction && (
+            <div className="dashboard-actions">
+              <Button asChild className="gap-2">
+                <Link to={primaryAction.to}>
+                  <primaryAction.Icon size={16} aria-hidden />
+                  {primaryAction.label}
+                </Link>
+              </Button>
             </div>
-          }
-        />
+          )}
 
-        {guideScope && !isImpersonating && (isRestaurant || isSupplier) && (
-          <WorkspaceGuide
-            key={guideScope}
-            scope={guideScope}
-            variant={guideVariant}
-            steps={guideSteps}
-            firstRun={
-              canConfigure && (isRestaurant ? stats?.totalOrders === 0 : stats?.totalProducts === 0)
-            }
-          />
-        )}
-
-        <div className="dashboard-kpi-grid" data-testid="dashboard-kpi-grid">
-          {kpis.map((kpi) => (
-            <KpiCard
-              key={kpi.kpiKey}
-              label={kpi.label}
-              value={kpi.value}
-              icon={kpi.Icon}
-              tone={dashboardKpiTone(kpi.kpiKey)}
-              description={kpi.meta}
-              testId={`dashboard-kpi-${kpi.kpiKey}`}
+          {guideScope && !isImpersonating && (isRestaurant || isSupplier) && (
+            <WorkspaceGuide
+              key={guideScope}
+              scope={guideScope}
+              variant={guideVariant}
+              steps={guideSteps}
+              firstRun={
+                canConfigure &&
+                (isRestaurant ? stats?.totalOrders === 0 : stats?.totalProducts === 0)
+              }
             />
-          ))}
+          )}
         </div>
+
+        <DashboardKpiStrip kpis={kpis} />
 
         <Suspense
           fallback={

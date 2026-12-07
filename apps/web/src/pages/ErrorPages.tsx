@@ -1,6 +1,7 @@
 import { Link, isRouteErrorResponse, useRouteError } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { SupplifyLogo } from '../components/SupplifyLogo'
+import { Button } from '../components/ui/button'
 
 function ErrorShell({
   code,
@@ -14,34 +15,43 @@ function ErrorShell({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-[var(--app-bg,#fafaf9)] p-8 text-center">
-      <SupplifyLogo size={56} variant="mark" />
-      <p className="text-6xl font-bold tracking-tight text-[var(--primary)]">{code}</p>
-      <div className="space-y-2">
-        <h1 className="text-xl font-semibold">{title}</h1>
-        <p className="mx-auto max-w-md text-sm text-[var(--text-muted)]">{description}</p>
-      </div>
-      <div className="flex flex-wrap items-center justify-center gap-3">{children}</div>
-    </div>
+    <main className="grid min-h-dvh place-items-center bg-[#f7f4ed] px-4 py-8">
+      <section
+        className="w-full max-w-lg rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] p-6 sm:p-9"
+        aria-labelledby="route-error-title"
+      >
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <SupplifyLogo size={34} tagline={false} />
+          <p className="rounded-full bg-[var(--brand-pale)] px-3 py-1 text-sm font-semibold tabular-nums text-[var(--brand-mid)]">
+            {code}
+          </p>
+        </div>
+        <h1
+          id="route-error-title"
+          className="text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl"
+        >
+          {title}
+        </h1>
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--text-mid)]">
+          {description}
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-2">{children}</div>
+      </section>
+    </main>
   )
 }
-
-const primaryButton =
-  'rounded-md bg-[var(--primary)] px-4 py-2 text-sm font-medium text-white hover:opacity-90'
-const secondaryButton =
-  'rounded-md border border-[var(--app-border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium hover:bg-[var(--app-bg)]'
 
 export function NotFoundPage() {
   const { t } = useTranslation('common')
 
   return (
     <ErrorShell code="404" title={t('notFound.title')} description={t('notFound.description')}>
-      <Link to="/" className={primaryButton}>
-        {t('notFound.goHome')}
-      </Link>
-      <button type="button" className={secondaryButton} onClick={() => window.history.back()}>
+      <Button asChild>
+        <Link to="/">{t('notFound.goHome')}</Link>
+      </Button>
+      <Button type="button" variant="outline" onClick={() => window.history.back()}>
         {t('notFound.goBack')}
-      </button>
+      </Button>
     </ErrorShell>
   )
 }
@@ -68,12 +78,12 @@ export function RouteErrorPage() {
       title={t('serverError.title')}
       description={t('serverError.description')}
     >
-      <button type="button" className={primaryButton} onClick={() => window.location.reload()}>
+      <Button type="button" onClick={() => window.location.reload()}>
         {t('actions.reload')}
-      </button>
-      <Link to="/" className={secondaryButton}>
-        {t('notFound.goHome')}
-      </Link>
+      </Button>
+      <Button variant="outline" asChild>
+        <Link to="/">{t('notFound.goHome')}</Link>
+      </Button>
     </ErrorShell>
   )
 }

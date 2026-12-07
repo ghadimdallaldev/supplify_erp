@@ -152,8 +152,8 @@ export async function signupConsumer(restaurantId, payload) {
       )
     : null
 
-  if (password.length < 6) {
-    throw Object.assign(new Error('Password must be at least 6 characters'), {
+  if (password.length < 8) {
+    throw Object.assign(new Error('Password must be at least 8 characters'), {
       name: 'INVALID_PASSWORD',
     })
   }

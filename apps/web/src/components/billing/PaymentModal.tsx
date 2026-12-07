@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAppDispatch, useAppSelector } from '../../hooks/redux'
 import { closePaymentModal } from '../../features/billing/billingSlice'
@@ -38,22 +38,27 @@ export function PaymentModal() {
     { skip: !paymentModalOpen }
   )
 
-  const [addPaymentMethod, { isLoading: addingMethod }] = useAddBillingPaymentMethodMutation()
-  const [checkout, { isLoading: checkingOut }] = useBillingCheckoutMutation()
-  const [payNow, { isLoading: paying }] = useBillingPayNowMutation()
+  const [addPaymentMethod] = useAddBillingPaymentMethodMutation()
+  const [checkout] = useBillingCheckoutMutation()
+  const [payNow] = useBillingPayNowMutation()
   const [setAutoRenew] = useSetBillingAutoRenewMutation()
 
   const [billingCycle, setBillingCycle] = useState<BillingCycle>('MONTHLY')
   const [autoRenew, setAutoRenewLocal] = useState(true)
   const [selectedMethodId, setSelectedMethodId] = useState<string | null>(null)
-  const [showNewCard, setShowNewCard] = useState(false)
+  const [useNewCard, setUseNewCard] = useState<boolean | null>(null)
   const [cardNumber, setCardNumber] = useState('')
   const [expMonth, setExpMonth] = useState('')
   const [expYear, setExpYear] = useState('')
   const [cardName, setCardName] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  const submitting = useRef(false)
+  const paymentAttempt = useRef<{ request: string; key: string } | null>(null)
+  const addedCardMethod = useRef<string | null>(null)
 
   const methods = useMemo(() => methodsData?.paymentMethods ?? [], [methodsData?.paymentMethods])
+  const showNewCard = useNewCard ?? methods.length === 0
   const isPayOverdue = paymentModalMode === 'pay_overdue'
   const plan = paymentModalPlan
 
@@ -76,7 +81,7 @@ export function PaymentModal() {
     setAutoRenewLocal(billingStatus?.access?.autoRenew !== false)
     const def = methods.find((m) => m.is_default) ?? methods[0]
     setSelectedMethodId(def?.id ?? null)
-    setShowNewCard(methods.length === 0)
+    setUseNewCard(null)
     refetchStatus()
     refetchMethods()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -91,6 +96,7 @@ export function PaymentModal() {
 
   const handleClose = () => {
     dispatch(closePaymentModal())
+    addedCardMethod.current = null
     setCardNumber('')
     setExpMonth('')
     setExpYear('')
@@ -100,6 +106,7 @@ export function PaymentModal() {
 
   const ensurePaymentMethod = async (): Promise<string> => {
     if (selectedMethodId && !showNewCard) return selectedMethodId
+    if (addedCardMethod.current) return addedCardMethod.current
 
     const digits = cardNumber.replace(/\D/g, '')
     if (digits.length < 13) {
@@ -114,43 +121,45 @@ export function PaymentModal() {
         expYear,
       },
     }).unwrap()
+    addedCardMethod.current = res.paymentMethod.id
     return res.paymentMethod.id
   }
 
   const handleSubmit = async () => {
+    if (submitting.current) return
+    if (!isPayOverdue && !plan?.planId) {
+      setError('Plan not selected')
+      return
+    }
+    submitting.current = true
+    setBusy(true)
     setError(null)
     try {
-      const idempotencyKey =
-        typeof crypto !== 'undefined' && crypto.randomUUID
-          ? crypto.randomUUID()
-          : `pay_${Date.now()}`
+      const paymentMethodId = isFreeCheckout ? undefined : await ensurePaymentMethod()
+      const request = JSON.stringify([
+        paymentModalMode,
+        plan?.planId,
+        billingCycle,
+        paymentMethodId,
+      ])
+      if (paymentAttempt.current?.request !== request) {
+        const key = globalThis.crypto?.randomUUID?.() ?? `pay_${Date.now()}`
+        paymentAttempt.current = { request, key }
+      }
+      const idempotencyKey = paymentAttempt.current.key
 
       if (isPayOverdue) {
-        const paymentMethodId = await ensurePaymentMethod()
         await setAutoRenew({ autoRenew }).unwrap()
         await payNow({ paymentMethodId, idempotencyKey }).unwrap()
         toast.success(t('toast.paymentReceivedAccountRestored'))
-      } else {
-        if (!plan?.planId) {
-          setError('Plan not selected')
-          return
-        }
-        if (!isFreeCheckout) {
-          const paymentMethodId = await ensurePaymentMethod()
-          await setAutoRenew({ autoRenew }).unwrap()
-          await checkout({
-            planId: plan.planId,
-            billingCycle,
-            paymentMethodId,
-            idempotencyKey,
-          }).unwrap()
-        } else {
-          await checkout({
-            planId: plan.planId,
-            billingCycle,
-            idempotencyKey,
-          }).unwrap()
-        }
+      } else if (plan?.planId) {
+        if (!isFreeCheckout) await setAutoRenew({ autoRenew }).unwrap()
+        await checkout({
+          planId: plan.planId,
+          billingCycle,
+          paymentMethodId,
+          idempotencyKey,
+        }).unwrap()
         toast.success(
           isFreeCheckout
             ? t('toast.freePlanActive')
@@ -159,20 +168,28 @@ export function PaymentModal() {
       }
 
       await refetchAppSession(dispatch)
+      paymentAttempt.current = null
       handleClose()
     } catch (e: unknown) {
-      const msg =
-        (e as { data?: { error?: { message?: string } } })?.data?.error?.message ||
-        (e as Error)?.message ||
-        'Payment failed. Check your card and try again.'
-      setError(msg)
+      const responseError = (e as { data?: { error?: { name?: string; message?: string } } })?.data
+        ?.error
+      if (responseError?.name === 'PAYMENT_FAILED') paymentAttempt.current = null
+      setError(
+        responseError?.message ||
+          (e as Error)?.message ||
+          'Payment failed. Check your card and try again.'
+      )
+    } finally {
+      submitting.current = false
+      setBusy(false)
     }
   }
 
-  const busy = addingMethod || checkingOut || paying
-
   return (
-    <Dialog open={paymentModalOpen} onOpenChange={(open) => !open && handleClose()}>
+    <Dialog
+      open={paymentModalOpen}
+      onOpenChange={(open) => !open && !submitting.current && handleClose()}
+    >
       <DialogContent size="xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
@@ -275,7 +292,7 @@ export function PaymentModal() {
                       checked={selectedMethodId === m.id && !showNewCard}
                       onChange={() => {
                         setSelectedMethodId(m.id)
-                        setShowNewCard(false)
+                        setUseNewCard(false)
                       }}
                     />
                     <CreditCard className="h-4 w-4 text-[var(--text-muted)]" />
@@ -292,7 +309,7 @@ export function PaymentModal() {
             <button
               type="button"
               className="text-sm font-medium text-[var(--brand-mid)] underline hover:no-underline"
-              onClick={() => setShowNewCard((v) => !v)}
+              onClick={() => setUseNewCard(!showNewCard)}
             >
               {showNewCard ? 'Use saved card' : '+ Add new card'}
             </button>
@@ -313,7 +330,10 @@ export function PaymentModal() {
                   <Input
                     id="cardNumber"
                     value={cardNumber}
-                    onChange={(e) => setCardNumber(e.target.value.replace(/[^\d\s]/g, ''))}
+                    onChange={(e) => {
+                      addedCardMethod.current = null
+                      setCardNumber(e.target.value.replace(/[^\d\s]/g, ''))
+                    }}
                     placeholder="4242 4242 4242 4242"
                     inputMode="numeric"
                     autoComplete="cc-number"
@@ -325,7 +345,10 @@ export function PaymentModal() {
                     <Input
                       id="expMonth"
                       value={expMonth}
-                      onChange={(e) => setExpMonth(e.target.value)}
+                      onChange={(e) => {
+                        addedCardMethod.current = null
+                        setExpMonth(e.target.value)
+                      }}
                       placeholder="MM"
                       maxLength={2}
                       autoComplete="cc-exp-month"
@@ -336,7 +359,10 @@ export function PaymentModal() {
                     <Input
                       id="expYear"
                       value={expYear}
-                      onChange={(e) => setExpYear(e.target.value)}
+                      onChange={(e) => {
+                        addedCardMethod.current = null
+                        setExpYear(e.target.value)
+                      }}
                       placeholder="YYYY"
                       maxLength={4}
                       autoComplete="cc-exp-year"

@@ -59,6 +59,20 @@ export async function tenantHasOpenBillingInvoices(tenantId, tenantType, db = qu
   return rows.length > 0
 }
 
+/** Unpaid trade invoices: receivables for a supplier, payables for a restaurant. */
+export async function tenantHasUnpaidTradeInvoices(tenantId, tenantType, db = query) {
+  const column = tenantType === 'SUPPLIER' ? 'supplier_id' : 'restaurant_id'
+  const { rows } = await db(
+    `SELECT 1 FROM invoice
+     WHERE ${column} = $1
+       AND status IN ('ISSUED', 'PARTIALLY_PAID', 'OVERDUE')
+       AND balance_due > 0
+     LIMIT 1`,
+    [tenantId]
+  )
+  return rows.length > 0
+}
+
 export async function restaurantHasScheduledStaff(restaurantId, db = query) {
   const { rows } = await db(
     `
@@ -108,7 +122,10 @@ export async function getSupplierDeactivationBlockers(
       message: deactivationBlockerMessage(DEACTIVATION_BLOCKER.ACTIVE_WAREHOUSE_RESERVATIONS),
     })
   }
-  if (await tenantHasOpenBillingInvoices(supplierId, 'SUPPLIER', db)) {
+  if (
+    (await tenantHasOpenBillingInvoices(supplierId, 'SUPPLIER', db)) ||
+    (await tenantHasUnpaidTradeInvoices(supplierId, 'SUPPLIER', db))
+  ) {
     blockers.push({
       code: DEACTIVATION_BLOCKER.OPEN_INVOICES,
       message: deactivationBlockerMessage(DEACTIVATION_BLOCKER.OPEN_INVOICES),
@@ -131,7 +148,10 @@ export async function getRestaurantDeactivationBlockers(
       message: deactivationBlockerMessage(DEACTIVATION_BLOCKER.PENDING_ORDERS),
     })
   }
-  if (await tenantHasOpenBillingInvoices(restaurantId, 'RESTAURANT', db)) {
+  if (
+    (await tenantHasOpenBillingInvoices(restaurantId, 'RESTAURANT', db)) ||
+    (await tenantHasUnpaidTradeInvoices(restaurantId, 'RESTAURANT', db))
+  ) {
     blockers.push({
       code: DEACTIVATION_BLOCKER.OPEN_INVOICES,
       message: deactivationBlockerMessage(DEACTIVATION_BLOCKER.OPEN_INVOICES),

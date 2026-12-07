@@ -165,6 +165,7 @@ router.post(
         p.supplier_id,
         s.organization_id,
         p.sku,
+        p.unit,
         ${leafCategoryIdSql('p')} AS category_id,
         ${productShelfIdsSql('p')} AS shelf_ids,
         p.name,
@@ -316,6 +317,7 @@ router.post(
           orderMultiple: product.order_multiple,
           sku: product.sku,
           productId: product.id,
+          unit: product.unit ?? null,
         })
         if (!supplierGroups.has(product.supplier_id)) {
           supplierGroups.set(product.supplier_id, [])
@@ -1038,6 +1040,14 @@ router.post(
           }
 
           const product = products[0]
+          assertLineQuantityRules({
+            quantity: item.quantity,
+            moq: product.moq,
+            orderMultiple: product.order_multiple,
+            sku: product.sku,
+            productId: product.id,
+            unit: product.unit ?? null,
+          })
           const resolved = manualResolvedMap.get(item.productId)
 
           if (resolved?.unitPrice == null) {

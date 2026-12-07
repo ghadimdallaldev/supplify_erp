@@ -1,4 +1,17 @@
 {
+  "shell": {
+    "home": "الرئيسية",
+    "menu": "القائمة",
+    "track": "تتبّع",
+    "account": "الحساب",
+    "navigation": "التنقّل في طلبات المطعم",
+    "orderOnline": "اطلب عبر الإنترنت",
+    "takingOrders": "نستقبل الطلبات",
+    "preordersOpen": "الطلبات المسبقة متاحة",
+    "closed": "مغلق",
+    "rewards": "المكافآت",
+    "join": "انضم"
+  },
   "ordering": {
     "live": "مفتوح للطلبات حتى {{end}}.",
     "preorderOnly": "طلبات مسبقة فقط حتى {{start}}. جدول للطلب في {{start}} أو بعده.",
@@ -6,6 +19,7 @@
     "midnight": "منتصف الليل"
   },
   "menu": {
+    "title": "القائمة",
     "slugRequired": "معرّف المطعم مطلوب.",
     "searchPlaceholder": "ابحث في القائمة…",
     "searchAria": "البحث في القائمة",
@@ -268,6 +282,7 @@
     "cancelledToast": "تم إلغاء الطلب"
   },
   "receipt": {
+    "cancelled": "تم إلغاء الطلب",
     "notFound": "الإيصال غير موجود.",
     "delivered": "تم تسليم الطلب",
     "confirmed": "تم تأكيد الطلب",

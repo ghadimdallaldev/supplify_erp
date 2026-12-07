@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Button } from '../components/ui/button'
@@ -14,12 +14,15 @@ import {
 } from '../services/api'
 import { refetchAppSession, hasStaleRegistrationState } from '../lib/refetchAppSession'
 import { useAppDispatch } from '../hooks/redux'
-import { Building2, Loader2, Store, Truck, UserRound } from 'lucide-react'
+import { ArrowRight, Building2, Check, Loader2, Store, Truck, UserRound } from 'lucide-react'
 import type { FetchBaseQueryError } from '@reduxjs/toolkit/query'
 import {
   LegalAcceptancePanel,
   isLegalAcceptanceComplete,
+  legalAttestationProgress,
 } from '../components/legal/LegalAcceptancePanel'
+import { cn } from '../lib/utils'
+import '../components/auth/setup.css'
 import { buildLegalAcceptancePayload, type LegalDocumentSlug } from '../lib/legalDocuments'
 import { clearReferralToken } from '../lib/referralToken'
 import { redirectToLogout } from '../lib/authRedirect'
@@ -72,6 +75,8 @@ export function RegisterCompletePage() {
   const [electronicSigned, setElectronicSigned] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [submitMessage, setSubmitMessage] = useState('')
+  const [attempted, setAttempted] = useState(false)
+  const errorRef = useRef<HTMLDivElement>(null)
 
   const legalComplete = isLegalAcceptanceComplete(
     'registration',
@@ -83,7 +88,13 @@ export function RegisterCompletePage() {
   useEffect(() => {
     void ensureNamespace('onboarding')
     void ensureNamespace('auth')
+    void ensureNamespace('legal')
   }, [])
+
+  // Errors render next to the submit button; move focus there so they are announced and seen.
+  useEffect(() => {
+    if (error) errorRef.current?.focus()
+  }, [error])
 
   useEffect(() => {
     if (!user || user.role === 'ADMIN') return
@@ -119,6 +130,7 @@ export function RegisterCompletePage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
+    setAttempted(true)
     if (!accountType) {
       setError(t('registerComplete.errors.chooseAccountType'))
       return
@@ -231,131 +243,215 @@ export function RegisterCompletePage() {
     )
   }
 
+  const roles: Array<{
+    value: AccountType
+    label: string
+    description: string
+    Icon: typeof Store
+  }> = [
+    {
+      value: 'RESTAURANT',
+      label: t('registerComplete.restaurant'),
+      description: t('registerComplete.roles.restaurant'),
+      Icon: Store,
+    },
+    {
+      value: 'SUPPLIER',
+      label: t('registerComplete.supplier'),
+      description: t('registerComplete.roles.supplier'),
+      Icon: Truck,
+    },
+    {
+      value: 'CONSUMER',
+      label: entryT('entry.shopper'),
+      description: t('registerComplete.roles.shopper'),
+      Icon: UserRound,
+    },
+  ]
+  const detailsDone =
+    accountType === 'CONSUMER' || (accountType !== null && businessName.trim().length >= 2)
+  const legalProgress = legalAttestationProgress(
+    'registration',
+    accountType,
+    acceptedLegal,
+    electronicSigned
+  )
+  const stepState = (done: boolean, reachable: boolean) =>
+    done ? 'done' : reachable ? 'current' : 'upcoming'
+
   return (
-    <EntryLayout>
-      <h1 className="entry-title">{t('registerComplete.title')}</h1>
+    <EntryLayout setup>
+      <h1 className="entry-title setup-title">{t('registerComplete.title')}</h1>
       <p className="entry-description">{t('registerComplete.description')}</p>
-      <form onSubmit={handleSubmit} className="mt-7 space-y-6">
-        {(error || loadError) && (
-          <Alert variant="destructive">
-            <AlertDescription>{error || loadError}</AlertDescription>
-          </Alert>
-        )}
+      <form onSubmit={handleSubmit} className="setup-form">
         {loadError && (
-          <Button variant="outline" type="button" onClick={() => void refetchStatus()}>
-            {entryT('entry.retrySetup')}
-          </Button>
+          <div className="setup-load-error">
+            <Alert variant="destructive">
+              <AlertDescription>{loadError}</AlertDescription>
+            </Alert>
+            <Button variant="outline" type="button" onClick={() => void refetchStatus()}>
+              {entryT('entry.retrySetup')}
+            </Button>
+          </div>
         )}
 
-        <fieldset className="min-w-0 space-y-2">
-          <legend className="font-medium">{t('registerComplete.accountTypeLabel')}</legend>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <button
-              type="button"
-              aria-pressed={accountType === 'RESTAURANT'}
-              onClick={() => setAccountType('RESTAURANT')}
-              className={`flex flex-col items-center gap-2 rounded-lg border-2 p-4 transition-colors ${
-                accountType === 'RESTAURANT'
-                  ? 'border-[var(--brand)] bg-[var(--brand-pale)]'
-                  : 'border-[var(--app-border)] hover:border-[var(--brand)]/40'
-              }`}
-            >
-              <Store className="h-6 w-6" />
-              <span className="text-sm font-medium">{t('registerComplete.restaurant')}</span>
-            </button>
-            <button
-              type="button"
-              aria-pressed={accountType === 'SUPPLIER'}
-              onClick={() => setAccountType('SUPPLIER')}
-              className={`flex flex-col items-center gap-2 rounded-lg border-2 p-4 transition-colors ${
-                accountType === 'SUPPLIER'
-                  ? 'border-[var(--brand)] bg-[var(--brand-pale)]'
-                  : 'border-[var(--app-border)] hover:border-[var(--brand)]/40'
-              }`}
-            >
-              <Truck className="h-6 w-6" />
-              <span className="text-sm font-medium">{t('registerComplete.supplier')}</span>
-            </button>
-            <button
-              type="button"
-              aria-pressed={accountType === 'CONSUMER'}
-              onClick={() => setAccountType('CONSUMER')}
-              className={
-                accountType === 'CONSUMER'
-                  ? 'flex flex-col items-center gap-2 rounded-lg border-2 border-[var(--brand)] bg-[var(--brand-pale)] p-4'
-                  : 'flex flex-col items-center gap-2 rounded-lg border-2 border-[var(--app-border)] p-4'
-              }
-            >
-              <UserRound className="h-6 w-6" />
-              <span className="text-sm font-medium">{entryT('entry.shopper')}</span>
-            </button>
-          </div>
-        </fieldset>
+        <ol className="setup-steps">
+          <li className="setup-step" data-state={stepState(accountType !== null, true)}>
+            <StepMarker index={1} />
+            <fieldset className="setup-step-body">
+              <legend className="setup-step-title">{t('registerComplete.steps.role')}</legend>
+              <div className="setup-roles">
+                {roles.map(({ value, label, description, Icon }) => (
+                  <label
+                    key={value}
+                    className="setup-role"
+                    data-role={value.toLowerCase()}
+                    data-selected={accountType === value || undefined}
+                  >
+                    <input
+                      type="radio"
+                      name="accountType"
+                      value={value}
+                      className="setup-role-input"
+                      checked={accountType === value}
+                      onChange={() => setAccountType(value)}
+                      disabled={submitting}
+                    />
+                    <span className="setup-role-icon" aria-hidden>
+                      <Icon size={20} strokeWidth={1.75} />
+                    </span>
+                    <span className="setup-role-copy">
+                      <span className="setup-role-label">{label}</span>
+                      <span className="setup-role-description">{description}</span>
+                    </span>
+                    <span className="setup-role-check" aria-hidden>
+                      <Check size={13} strokeWidth={3} />
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </li>
 
-        {accountType && (
-          <>
-            <h2 className="text-lg font-semibold">{entryT('entry.setupStep')}</h2>
-            {accountType !== 'CONSUMER' && (
-              <div className="space-y-2">
-                <Label htmlFor="businessName">{t('registerComplete.businessNameLabel')}</Label>
-                <div className="relative">
-                  <Building2
-                    className="absolute start-3 top-3 h-4 w-4 text-[var(--text-muted)]"
-                    aria-hidden
-                  />
-                  <Input
-                    id="businessName"
-                    className="ps-9"
-                    autoComplete="organization"
-                    value={businessName}
-                    onChange={(e) => setBusinessName(e.target.value)}
-                    placeholder={t('registerComplete.businessNamePlaceholder')}
-                    required
-                    minLength={2}
+          <li className="setup-step" data-state={stepState(detailsDone, accountType !== null)}>
+            <StepMarker index={2} />
+            <div className="setup-step-body">
+              <h2 className="setup-step-title">
+                {accountType === 'CONSUMER'
+                  ? t('registerComplete.steps.detailsShopper')
+                  : t('registerComplete.steps.details')}
+              </h2>
+              {accountType ? (
+                <div className="setup-reveal setup-fields">
+                  {accountType !== 'CONSUMER' && (
+                    <div className="space-y-2">
+                      <Label htmlFor="businessName">
+                        {t('registerComplete.businessNameLabel')}
+                      </Label>
+                      <div className="relative">
+                        <Building2
+                          className="absolute start-3 top-3 h-4 w-4 text-[var(--text-muted)]"
+                          aria-hidden
+                        />
+                        <Input
+                          id="businessName"
+                          className="ps-9"
+                          autoComplete="organization"
+                          value={businessName}
+                          onChange={(e) => setBusinessName(e.target.value)}
+                          placeholder={t('registerComplete.businessNamePlaceholder')}
+                          required
+                          minLength={2}
+                        />
+                      </div>
+                    </div>
+                  )}
+                  <div className="space-y-2">
+                    <Label htmlFor="phone">{t('registerComplete.phoneLabel')}</Label>
+                    <Input
+                      id="phone"
+                      type="tel"
+                      autoComplete="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder={t('registerComplete.phonePlaceholder')}
+                    />
+                  </div>
+                </div>
+              ) : (
+                <p className="setup-step-locked">{t('registerComplete.steps.locked')}</p>
+              )}
+            </div>
+          </li>
+
+          <li className="setup-step" data-state={stepState(legalComplete, accountType !== null)}>
+            <StepMarker index={3} />
+            <div className="setup-step-body">
+              <div className="setup-step-head">
+                <h2 className="setup-step-title">{t('registerComplete.steps.agreements')}</h2>
+                {accountType ? (
+                  <span className="setup-step-count" aria-live="polite">
+                    {t('registerComplete.steps.progress', legalProgress)}
+                  </span>
+                ) : null}
+              </div>
+              {accountType ? (
+                <div className="setup-reveal setup-reveal--late">
+                  <LegalAcceptancePanel
+                    variant="registration"
+                    appearance="entry"
+                    showIncomplete={attempted}
+                    accountType={accountType}
+                    value={acceptedLegal}
+                    onChange={setAcceptedLegal}
+                    electronicSigned={electronicSigned}
+                    onElectronicSignedChange={setElectronicSigned}
+                    disabled={submitting}
                   />
                 </div>
-              </div>
-            )}
-
-            <div className="space-y-2">
-              <Label htmlFor="phone">{t('registerComplete.phoneLabel')}</Label>
-              <Input
-                id="phone"
-                type="tel"
-                autoComplete="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder={t('registerComplete.phonePlaceholder')}
-              />
-            </div>
-
-            <LegalAcceptancePanel
-              variant="registration"
-              accountType={accountType}
-              value={acceptedLegal}
-              onChange={setAcceptedLegal}
-              electronicSigned={electronicSigned}
-              onElectronicSignedChange={setElectronicSigned}
-              disabled={submitting}
-            />
-
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={submitting || !!loadError || !legalComplete}
-            >
-              {submitting ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  {submitMessage}
-                </>
               ) : (
-                t('registerComplete.submit')
+                <p className="setup-step-locked">{t('registerComplete.steps.locked')}</p>
               )}
-            </Button>
-          </>
-        )}
+            </div>
+          </li>
+        </ol>
+
+        <div className="setup-submit-area">
+          {error && (
+            <div ref={errorRef} tabIndex={-1} className="setup-error">
+              <Alert variant="destructive">
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
+            </div>
+          )}
+          <Button
+            type="submit"
+            className={cn('setup-submit', submitting && 'is-busy')}
+            disabled={submitting || !!loadError}
+          >
+            {submitting ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                {submitMessage}
+              </>
+            ) : (
+              <>
+                {t('registerComplete.submit')}
+                <ArrowRight className="entry-arrow h-4 w-4" aria-hidden />
+              </>
+            )}
+          </Button>
+        </div>
       </form>
     </EntryLayout>
+  )
+}
+
+function StepMarker({ index }: { index: number }) {
+  return (
+    <span className="setup-step-marker" aria-hidden>
+      <span className="setup-step-number">{index}</span>
+      <Check className="setup-step-tick" size={14} strokeWidth={3} />
+    </span>
   )
 }

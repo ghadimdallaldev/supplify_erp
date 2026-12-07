@@ -636,16 +636,48 @@ router.patch(
         throw new ValidationError('Restaurant not found')
       }
 
-      const { rows: existing } = await query(
-        `SELECT ri.quantity, ri.low_stock_threshold, p.name AS product_name
-         FROM restaurant_inventory ri
-         JOIN product p ON p.id = ri.product_id
-         WHERE ri.restaurant_id = $1 AND ri.product_id = $2`,
-        [restaurantId, productId]
-      )
-      if (!existing.length) {
-        throw new NotFoundError('Product not found in inventory')
-      }
+      const { existing, updated } = await withTransaction(async (client) => {
+        const { rows: existing } = await client.query(
+          `SELECT ri.quantity, ri.low_stock_threshold, p.name AS product_name
+           FROM restaurant_inventory ri
+           JOIN product p ON p.id = ri.product_id
+           WHERE ri.restaurant_id = $1 AND ri.product_id = $2
+           FOR UPDATE OF ri`,
+          [restaurantId, productId]
+        )
+        if (!existing.length) {
+          throw new NotFoundError('Product not found in inventory')
+        }
+
+        const { rows: updated } = await client.query(
+          `UPDATE restaurant_inventory
+           SET quantity = COALESCE($3, quantity),
+               low_stock_threshold = COALESCE($4, low_stock_threshold),
+               updated_at = now()
+           WHERE restaurant_id = $1 AND product_id = $2
+           RETURNING *`,
+          [restaurantId, productId, payload.quantity ?? null, payload.lowStockThreshold ?? null]
+        )
+
+        const balanceBefore = Number(existing[0].quantity)
+        if (payload.quantity !== undefined && payload.quantity !== balanceBefore) {
+          await client.query(
+            `INSERT INTO inventory_movement_log (
+               restaurant_id, product_id, type, quantity,
+               balance_before, balance_after, reason, reference_type
+             ) VALUES ($1, $2, 'COUNT', $3, $4, $5, $6, 'COUNT')`,
+            [
+              restaurantId,
+              productId,
+              payload.quantity - balanceBefore,
+              balanceBefore,
+              payload.quantity,
+              `Stock count set by user ${req.userData.id}`,
+            ]
+          )
+        }
+        return { existing, updated }
+      })
 
       const nextQty =
         payload.quantity !== undefined ? payload.quantity : Number(existing[0].quantity)
@@ -653,16 +685,6 @@ router.patch(
         payload.lowStockThreshold !== undefined
           ? payload.lowStockThreshold
           : Number(existing[0].low_stock_threshold || 0)
-
-      const { rows: updated } = await query(
-        `UPDATE restaurant_inventory
-         SET quantity = COALESCE($3, quantity),
-             low_stock_threshold = COALESCE($4, low_stock_threshold),
-             updated_at = now()
-         WHERE restaurant_id = $1 AND product_id = $2
-         RETURNING *`,
-        [restaurantId, productId, payload.quantity ?? null, payload.lowStockThreshold ?? null]
-      )
 
       await maybeNotifyRestaurantLowStock({
         restaurantId,

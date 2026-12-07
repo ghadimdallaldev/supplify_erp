@@ -74,10 +74,11 @@ export async function createGrowthInvitation(supplierId, prospectId, { channel, 
 
   if (req) {
     await writeAuditLog(req, {
-      action: 'growth.invite_sent',
-      entityType: 'supplier_growth_invitation',
-      entityId: rows[0].id,
-      metadata: { prospectId, channel },
+      action_type: 'growth.invite_sent',
+      tenant_type: 'SUPPLIER',
+      tenant_id: supplierId,
+      target_id: rows[0].id,
+      payload_json: { resource_type: 'supplier_growth_invitation', prospectId, channel },
     })
   }
 

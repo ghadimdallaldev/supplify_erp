@@ -1,3 +1,4 @@
+import { createHash, randomUUID } from 'node:crypto'
 import { query } from '../lib/db.js'
 import {
   findApprovedTimeOffError,
@@ -6,6 +7,30 @@ import {
 } from '../routes/staff/staff.shared.js'
 import { notifyStaffPtoRequest, notifyStaffSwapRequest } from './notification.service.js'
 import { logger } from '../lib/logger.js'
+
+/** SHA-256 of the token, cut to 128 bits so it fits the uuid column. Only this is stored. */
+function hashStaffSessionToken(token) {
+  const hex = createHash('sha256').update(String(token).toLowerCase()).digest('hex')
+  return [
+    hex.slice(0, 8),
+    hex.slice(8, 12),
+    hex.slice(12, 16),
+    hex.slice(16, 20),
+    hex.slice(20, 32),
+  ].join('-')
+}
+
+/** The raw token exists only in the returned value (and the email it is sent in). */
+export async function createStaffSession(staffId, expiresAt) {
+  const sessionToken = randomUUID()
+  const { rows } = await query(
+    `INSERT INTO staff_portal_session (staff_id, session_token, expires_at)
+     VALUES ($1, $2, $3)
+     RETURNING expires_at`,
+    [staffId, hashStaffSessionToken(sessionToken), expiresAt.toISOString()]
+  )
+  return { sessionToken, expiresAt: rows[0].expires_at }
+}
 
 export async function ensureStaffSession(token) {
   const { rows } = await query(
@@ -18,12 +43,12 @@ export async function ensureStaffSession(token) {
         AND sm.status = 'ACTIVE'
         AND sm.portal_access_enabled = true
     `,
-    [token]
+    [hashStaffSessionToken(token)]
   )
   if (!rows.length) {
     return null
   }
-  return rows[0]
+  return { ...rows[0], session_token: token }
 }
 
 export function mapTimeEntryRow(row) {

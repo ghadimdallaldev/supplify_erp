@@ -14,6 +14,11 @@ function todayDateString() {
 
 async function nextWaveNumber(supplierId, scheduledDate, client) {
   const db = client ? (sql, p) => client.query(sql, p) : query
+  if (client) {
+    await client.query(`SELECT pg_advisory_xact_lock(hashtext($1))`, [
+      `delivery_wave:${supplierId}`,
+    ])
+  }
   const { rows } = await db(
     `
     SELECT COUNT(*)::int AS n

@@ -285,7 +285,7 @@ export async function acceptBranchInvitation({
       lastName,
       password,
       realmRoleName: keycloakRealmRoleForWorkspace('SUPPLIER'),
-      resetPasswordOnExisting: true,
+      // An existing account must sign in to accept: never reset its password from a link.
       emailVerified: true,
     })
     keycloakUserMs = Math.round(performance.now() - keycloakStart)
@@ -338,7 +338,7 @@ export async function acceptBranchInvitation({
         ON CONFLICT (email) DO UPDATE SET
           keycloak_sub = COALESCE(app_user.keycloak_sub, EXCLUDED.keycloak_sub),
           display_name = EXCLUDED.display_name,
-          role = 'SUPPLIER',
+          role = CASE WHEN app_user.role = 'ADMIN' THEN app_user.role ELSE 'SUPPLIER' END,
           updated_at = NOW()
         RETURNING id, email, keycloak_sub
         `,
@@ -347,7 +347,7 @@ export async function acceptBranchInvitation({
       userId = userRows[0].id
     } else {
       await client.query(
-        `UPDATE app_user SET role = 'SUPPLIER', updated_at = NOW() WHERE id = $1`,
+        `UPDATE app_user SET role = 'SUPPLIER', updated_at = NOW() WHERE id = $1 AND role <> 'ADMIN'`,
         [userId]
       )
     }

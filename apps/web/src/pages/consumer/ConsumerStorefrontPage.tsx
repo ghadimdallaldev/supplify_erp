@@ -10,6 +10,7 @@ import {
 import { useConsumerAuth } from '../../contexts/ConsumerAuthContext'
 import { Button } from '../../components/ui/button'
 import { PageHeader } from '../../components/ui/page-header'
+import { ErrorState } from '../../components/ui/error-state'
 import { PageShell } from '../../components/ui/page-shell'
 import { Skeleton } from '../../components/ui/skeleton'
 import { orderingStatusFromBranch, formatMinutesToTime } from '../../lib/consumerOrderingHours'
@@ -95,6 +96,7 @@ export function ConsumerStorefrontPage() {
     data: storefront,
     isLoading,
     isError,
+    refetch,
   } = useGetPublicConsumerStorefrontQuery(slug, {
     skip: !slug,
   })
@@ -176,15 +178,22 @@ export function ConsumerStorefrontPage() {
   if (isError || !restaurant) {
     return (
       <PageShell className="p-6">
-        <p className="text-center text-[var(--text-muted)]">{t('common.restaurantNotFound')}</p>
+        <ErrorState
+          title={t('common.restaurantNotFound')}
+          action={
+            <Button variant="outline" onClick={() => void refetch()}>
+              {t('menu.retry')}
+            </Button>
+          }
+        />
       </PageShell>
     )
   }
 
   return (
     <PageShell maxWidth="full" className="pb-6">
-      <section className="border-b border-[var(--app-border)] bg-[var(--surface)]">
-        <div className="mx-auto max-w-3xl px-4 py-5">
+      <section className="mx-4 mt-4 rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] sm:mx-6 sm:mt-6">
+        <div className="mx-auto px-4 py-5 sm:px-6 sm:py-7">
           <div className="flex items-start gap-4">
             {restaurant.logoUrl ? (
               <img
@@ -201,7 +210,7 @@ export function ConsumerStorefrontPage() {
               </div>
             )}
             <div className="min-w-0 flex-1 pt-0.5">
-              <PageHeader title={restaurant.name} description={orderingMessage} size="compact" />
+              <PageHeader title={restaurant.name} description={orderingMessage} />
               {fulfillmentLabels.length > 0 && (
                 <p className="mt-2 text-xs text-[var(--text-muted)]">
                   {t('storefront.cashPayment', {
@@ -213,7 +222,7 @@ export function ConsumerStorefrontPage() {
           </div>
 
           {activeBranch && (
-            <dl className="mt-5 grid grid-cols-3 divide-x divide-[var(--app-border)] rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)]">
+            <dl className="mt-5 grid grid-cols-3 divide-x divide-[var(--app-border)] rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)] rtl:divide-x-reverse">
               <div className="px-3 py-3 text-center">
                 <dt className="text-xs font-medium text-[var(--text-muted)]">
                   {t('storefront.prep')}
@@ -249,7 +258,7 @@ export function ConsumerStorefrontPage() {
             className="consumer-pressable mt-5 h-12 w-full bg-[var(--brand-mid)] text-base hover:bg-[var(--brand)]"
           >
             <Link to={menuHref}>
-              <ShoppingBag className="mr-2 h-5 w-5" />
+              <ShoppingBag className="h-5 w-5" aria-hidden />
               {menuItemCount > 0
                 ? t('storefront.browseMenuWithCount', { count: menuItemCount })
                 : t('storefront.browseMenu')}
@@ -274,7 +283,7 @@ export function ConsumerStorefrontPage() {
               className="inline-flex shrink-0 items-center gap-0.5 text-sm font-medium text-[var(--brand-mid)] hover:text-[var(--brand)]"
             >
               {t('storefront.seeAll')}
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
             </Link>
           </div>
 

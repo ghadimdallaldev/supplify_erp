@@ -1,0 +1,391 @@
+/* Dashboard home — scoped styles. Shared components (KpiCard, AppPanel, Button)
+   are left untouched; everything here is keyed to dashboard-only class names.
+   The daily dashboard deliberately carries no entrance motion. */
+
+/* ── Header: greeting + live status + actions; the guide toggle joins the row ── */
+
+.dashboard-top {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 8px;
+}
+
+.dashboard-top > .dashboard-greeting {
+  grid-column: 1 / -1;
+}
+
+.dashboard-top > .workspace-guide {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+}
+
+@media (min-width: 768px) {
+  .dashboard-top {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: end;
+    gap: 16px 8px;
+  }
+
+  .dashboard-top > .dashboard-greeting {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .dashboard-top > .dashboard-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .dashboard-top > .workspace-guide-toggle {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .dashboard-top > .workspace-guide {
+    grid-row: 2;
+    margin-top: 12px;
+  }
+}
+
+.dashboard-greeting h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .dashboard-greeting h1 {
+    font-size: 2.125rem;
+  }
+}
+
+.dashboard-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+  color: var(--text-mid);
+}
+
+.dashboard-status-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.dashboard-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--text-muted);
+}
+
+.dashboard-status-live[data-tone='active'] .dashboard-status-dot {
+  background: var(--amber-mid);
+  box-shadow: 0 0 0 3px var(--amber-pale);
+}
+
+.dashboard-status-live[data-tone='clear'] .dashboard-status-dot {
+  background: var(--mint-mid);
+  box-shadow: 0 0 0 3px var(--mint-pale);
+}
+
+.dashboard-status-live[data-tone='fresh'] .dashboard-status-dot {
+  background: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-pale);
+}
+
+.dashboard-status-sep {
+  color: var(--app-border-mid);
+}
+
+@media (max-width: 767px) {
+  .dashboard-status {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-status-sep {
+    display: none;
+  }
+}
+
+.dashboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── KPI strip ─────────────────────────────────────────────────────────── */
+
+.dashboard-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  background: var(--app-border);
+}
+
+@media (min-width: 1024px) {
+  .dashboard-kpi-strip {
+    grid-template-columns: repeat(var(--kpi-count, 4), minmax(0, 1fr));
+  }
+}
+
+.dashboard-kpi {
+  min-width: 0;
+  padding: 16px;
+  background: var(--surface);
+}
+
+@media (min-width: 640px) {
+  .dashboard-kpi {
+    padding: 20px 22px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .dashboard-kpi:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+.dashboard-kpi-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-mid);
+}
+
+.dashboard-kpi-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--amber-mid);
+}
+
+.dashboard-kpi-value {
+  margin: 10px 0 0;
+  overflow-wrap: break-word;
+  font-size: clamp(1.125rem, 5.4vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+@media (min-width: 640px) {
+  .dashboard-kpi-value {
+    font-size: 2rem;
+  }
+}
+
+.dashboard-kpi[data-empty] .dashboard-kpi-value {
+  color: var(--text-muted);
+}
+
+.dashboard-kpi-meta {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* ── Widget grid: no orphan hole when the third panel wraps ─────────────── */
+
+@media (min-width: 1024px) {
+  .dashboard-restaurant-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .dashboard-restaurant-grid > :nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Recent orders */
+
+.dashboard-order-list {
+  display: grid;
+  margin: -6px -8px;
+}
+
+.dashboard-order-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.dashboard-order-row + .dashboard-order-row::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 56px 8px;
+  height: 1px;
+  background: var(--app-border);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dashboard-order-row:hover {
+    background: var(--app-bg-subtle);
+  }
+
+  .dashboard-order-row:hover::before,
+  .dashboard-order-row:hover + .dashboard-order-row::before {
+    opacity: 0;
+  }
+}
+
+.dashboard-order-row:focus-visible {
+  outline: 2px solid var(--brand-action);
+  outline-offset: -2px;
+}
+
+.dashboard-order-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand-ultra);
+  border: 1px solid var(--app-border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--brand);
+}
+
+.dashboard-order-name {
+  display: block;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.dashboard-order-meta {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.dashboard-order-end {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.dashboard-order-amount {
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.dashboard-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 12px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.dashboard-empty-compact {
+  padding: 8px 12px;
+}
+
+/* Spend trend */
+
+.dashboard-trend-total {
+  margin-bottom: 8px;
+}
+
+.dashboard-trend-value {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.dashboard-trend-caption {
+  margin: 4px 0 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.dashboard-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--app-border);
+  border-radius: 9px;
+  background: var(--app-bg-subtle);
+}
+
+.dashboard-segmented button {
+  min-width: 40px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.dashboard-segmented button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow:
+    0 1px 2px rgb(39 36 58 / 0.08),
+    0 0 0 1px var(--app-border);
+}
+
+.dashboard-segmented button:focus-visible {
+  outline: 2px solid var(--brand-action);
+  outline-offset: 1px;
+}

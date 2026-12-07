@@ -294,6 +294,7 @@ async function loadCheckoutProducts(scope, requestedItems, dbQuery) {
     assertLineQuantityRules({
       quantity: request.quantity,
       moq: row.moq,
+      unit: row.unit ?? null,
       orderMultiple: row.order_multiple,
       sku: row.sku,
       productId: row.id,

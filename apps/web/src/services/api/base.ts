@@ -48,6 +48,8 @@ const baseQueryWithUnwrap = async (args: any, api: any, extraOptions: any) => {
   const rawBaseQuery = fetchBaseQuery({
     baseUrl: API_URL,
     credentials: 'include',
+    // Long enough for imports and AI answers; without it a dead connection spins forever.
+    timeout: 120_000,
     prepareHeaders: (headers) => {
       headers.set('X-Requested-With', 'Supplify')
       return headers
@@ -67,7 +69,10 @@ const baseQueryWithUnwrap = async (args: any, api: any, extraOptions: any) => {
   const requestUrl = requestPath(args)
 
   // Network / offline: do not treat as logout
-  if (result.error && result.error.status === 'FETCH_ERROR') {
+  if (
+    result.error &&
+    (result.error.status === 'FETCH_ERROR' || result.error.status === 'TIMEOUT_ERROR')
+  ) {
     return result
   }
 

@@ -945,11 +945,15 @@ export async function notifyScheduledOrderEvent(quickList, action, locale = DEFA
       title:
         action === 'EXECUTED'
           ? nt('scheduledOrder.executedTitle', userLocale)
-          : nt('scheduledOrder.reminderTitle', userLocale),
+          : action === 'FAILED'
+            ? nt('scheduledOrder.failedTitle', userLocale)
+            : nt('scheduledOrder.reminderTitle', userLocale),
       message:
         action === 'EXECUTED'
           ? nt('scheduledOrder.executedMessage', userLocale, { name: listName })
-          : nt('scheduledOrder.reminderMessage', userLocale, { name: listName }),
+          : action === 'FAILED'
+            ? nt('scheduledOrder.failedMessage', userLocale, { name: listName })
+            : nt('scheduledOrder.reminderMessage', userLocale, { name: listName }),
     }),
     referenceId: quickList.id,
     referenceType: 'QUICK_LIST',
