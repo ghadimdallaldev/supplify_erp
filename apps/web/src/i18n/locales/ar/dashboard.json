@@ -47,13 +47,17 @@
         "label": "اعثر على طلباتك",
         "description": "افتح الطلبات المتاحة لمساحة عملك ودورك."
       }
-    }
+    },
+    "stepOf": "الخطوة {{current}} من {{total}}",
+    "stateVisited": "تمت زيارتها",
+    "stateSkipped": "تم تخطيها"
   },
   "greeting": {
     "morning": "صباح الخير",
     "afternoon": "طاب يومك",
     "evening": "مساء الخير",
-    "fallbackName": "صديقي"
+    "fallbackName": "صديقي",
+    "withName": "{{greeting}}، {{name}}"
   },
   "error": {
     "loadFailed": "فشل تحميل لوحة التحكم",
@@ -63,16 +67,40 @@
   "kpi": {
     "zeroCurrency": "٠ $",
     "supplier": {
-      "revenue": { "label": "الإيرادات", "meta": "طوال الوقت" },
-      "orders": { "label": "الطلبات", "meta": "جميع الطلبات" },
-      "pending": { "label": "قيد الانتظار", "meta": "في انتظار التنفيذ" },
-      "counterpart": { "label": "المطاعم", "meta": "العملاء النشطون" }
+      "revenue": {
+        "label": "الإيرادات",
+        "meta": "طوال الوقت"
+      },
+      "orders": {
+        "label": "الطلبات",
+        "meta": "جميع الطلبات"
+      },
+      "pending": {
+        "label": "قيد الانتظار",
+        "meta": "في انتظار التنفيذ"
+      },
+      "counterpart": {
+        "label": "المطاعم",
+        "meta": "العملاء النشطون"
+      }
     },
     "restaurant": {
-      "revenue": { "label": "إجمالي الإنفاق", "meta": "طوال الوقت" },
-      "orders": { "label": "طلباتي", "meta": "جميع الطلبات" },
-      "pending": { "label": "قيد الانتظار", "meta": "قيد التنفيذ" },
-      "counterpart": { "label": "الموردون", "meta": "البائعون النشطون" }
+      "revenue": {
+        "label": "إجمالي الإنفاق",
+        "meta": "طوال الوقت"
+      },
+      "orders": {
+        "label": "طلباتي",
+        "meta": "جميع الطلبات"
+      },
+      "pending": {
+        "label": "قيد الانتظار",
+        "meta": "قيد التنفيذ"
+      },
+      "counterpart": {
+        "label": "الموردون",
+        "meta": "البائعون النشطون"
+      }
     }
   },
   "onboarding": {
@@ -93,7 +121,8 @@
       "empty": "لا توجد طلبات حديثة",
       "customerFallback": "عميل",
       "fromSupplier": "من: {{name}}",
-      "supplierFallback": "مورد"
+      "supplierFallback": "مورد",
+      "emptyCta": "تصفّح المنتجات"
     },
     "orderStatus": {
       "title": "حالة الطلب",
@@ -156,5 +185,21 @@
     "createQuickListFirst": "أنشئ قائمة سريعة أولًا",
     "addedToQuickList": "تمت إضافة {{productName}} ({{qty}}) إلى {{listName}}",
     "addToQuickListFailed": "فشلت الإضافة إلى القائمة السريعة"
+  },
+  "header": {
+    "newOrder": "طلب جديد",
+    "openOrders": "فتح الطلبات",
+    "restaurant": {
+      "pendingOne": "طلب واحد في الطريق",
+      "pendingMany": "طلبات في الطريق: {{count}}",
+      "clear": "لا شيء في الطريق الآن",
+      "fresh": "مطبخك جاهز للإعداد"
+    },
+    "supplier": {
+      "pendingOne": "طلب واحد بانتظار التجهيز",
+      "pendingMany": "طلبات بانتظار التجهيز: {{count}}",
+      "clear": "تمت معالجة كل الطلبات",
+      "fresh": "كتالوجك جاهز للإعداد"
+    }
   }
 }

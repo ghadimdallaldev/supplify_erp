@@ -11,13 +11,17 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../..
 import { Button } from '../../components/ui/button'
 import { Input } from '../../components/ui/input'
 import { Label } from '../../components/ui/label'
-import { formatPrice } from '../../utils/format'
-import { isConsumerOrderTerminal, type ConsumerOrderLine } from '../../lib/consumerOrderTracking'
+import {
+  formatConsumerOrderAmount,
+  isConsumerOrderTerminal,
+  type ConsumerOrderLine,
+} from '../../lib/consumerOrderTracking'
 import { PageHeader } from '../../components/ui/page-header'
 import { PageShell } from '../../components/ui/page-shell'
 import { ArrowLeft, Search } from 'lucide-react'
 import { toast } from 'sonner'
 import { ensureNamespace } from '../../i18n'
+import { getFormatLocale } from '../../i18n/formatters'
 
 function formatModifiers(line: ConsumerOrderLine): string | null {
   const modifiers = line.modifiers ?? []
@@ -100,24 +104,24 @@ export function ConsumerTrackOrderPage() {
   }
 
   return (
-    <PageShell className="mx-auto max-w-lg space-y-4 p-6">
-      <Button asChild variant="ghost" size="sm" className="-ml-2">
+    <PageShell className="mx-auto max-w-2xl space-y-4 p-4 sm:p-6">
+      <Button asChild variant="ghost" size="sm" className="-ms-2">
         <Link to={`/order/${slug}`}>
-          <ArrowLeft className="mr-1 h-4 w-4" />
+          <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden />
           {t('common.backToStore')}
         </Link>
       </Button>
 
       <PageHeader title={t('track.title')} description={t('track.description')} />
 
-      <Card>
+      <Card className="rounded-2xl">
         <CardHeader>
           <CardTitle className="text-base">{t('track.lookup')}</CardTitle>
           <CardDescription>{t('track.lookupDescription')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <form className="space-y-4" onSubmit={handleSubmit}>
-            <div className="space-y-2">
+          <form aria-busy={isLoading} className="grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit}>
+            <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="orderNumber">{t('track.orderNumber')}</Label>
               <Input
                 id="orderNumber"
@@ -149,8 +153,8 @@ export function ConsumerTrackOrderPage() {
                 autoComplete="tel"
               />
             </div>
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              <Search className="mr-2 h-4 w-4" />
+            <Button type="submit" className="min-h-11 w-full sm:col-span-2" disabled={isLoading}>
+              <Search className="h-4 w-4" aria-hidden />
               {isLoading ? t('track.lookingUp') : t('track.trackOrder')}
             </Button>
           </form>
@@ -158,12 +162,12 @@ export function ConsumerTrackOrderPage() {
       </Card>
 
       {tracked && (
-        <Card>
+        <Card className="rounded-2xl">
           <CardHeader>
             <CardTitle className="text-base">{tracked.order.order_number}</CardTitle>
             <CardDescription>
               {fulfillmentLabel(tracked.order.fulfillment_type, t)} ·{' '}
-              {new Date(tracked.order.created_at).toLocaleString()}
+              {new Date(tracked.order.created_at).toLocaleString(getFormatLocale())}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -180,7 +184,9 @@ export function ConsumerTrackOrderPage() {
                       <span>
                         {line.quantity}× {line.item_name}
                       </span>
-                      <span className="shrink-0">{formatPrice(Number(line.line_total))}</span>
+                      <span className="shrink-0 tabular-nums">
+                        {formatConsumerOrderAmount(line.line_total, tracked.order.currency)}
+                      </span>
                     </div>
                     {modifierText && (
                       <p className="text-xs text-muted-foreground">+ {modifierText}</p>
@@ -190,7 +196,9 @@ export function ConsumerTrackOrderPage() {
               })}
               <div className="flex justify-between border-t pt-2 font-medium">
                 <span>{t('common.total')}</span>
-                <span>{formatPrice(Number(tracked.order.total_amount))}</span>
+                <span className="tabular-nums">
+                  {formatConsumerOrderAmount(tracked.order.total_amount, tracked.order.currency)}
+                </span>
               </div>
             </div>
           </CardContent>

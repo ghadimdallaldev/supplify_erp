@@ -167,11 +167,23 @@ async function attemptAutoRenewal(subscription) {
     return { skipped: true, reason: 'already_charged' }
   }
 
+  // Org branches share the main branch's subscription, but a card is saved on whichever
+  // branch added it. Prefer the main branch's card, then any branch of the same organization.
+  const branchTable = subscription.tenant_type === 'SUPPLIER' ? 'supplier' : 'restaurant'
   const { rows: methods } = await query(
-    `SELECT * FROM billing_payment_method
-     WHERE tenant_id = $1 AND tenant_type = $2 AND status = 'ACTIVE'
-     ORDER BY is_default DESC, created_at DESC LIMIT 1`,
-    [subscription.tenant_id, subscription.tenant_type]
+    `SELECT pm.* FROM billing_payment_method pm
+     WHERE pm.tenant_type = $2 AND pm.status = 'ACTIVE'
+       AND (
+         pm.tenant_id::text = $1
+         OR pm.tenant_id::text IN (
+           SELECT b.id::text FROM ${branchTable} b
+           JOIN ${branchTable} m ON m.organization_id = b.organization_id
+           WHERE m.id = $1::uuid
+         )
+       )
+     ORDER BY (pm.tenant_id::text = $1) DESC, pm.is_default DESC, pm.created_at DESC
+     LIMIT 1`,
+    [String(subscription.tenant_id), subscription.tenant_type]
   )
 
   if (methods.length === 0) {
@@ -296,6 +308,14 @@ async function attemptAutoRenewal(subscription) {
           updated_at = now()
          WHERE id = $3`,
         [invoiceRows[0]?.id || null, chargeResult.providerPaymentId, renewalPaymentId]
+      )
+
+      // A "Pay now" attempt may have left an open renewal invoice; this charge covers it.
+      await client.query(
+        `UPDATE billing_invoice SET status = 'VOID', updated_at = now()
+         WHERE subscription_id = $1 AND status = 'OPEN'
+           AND metadata->>'type' = 'subscription_renewal'`,
+        [subscription.id]
       )
 
       return client.query(

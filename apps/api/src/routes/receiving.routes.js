@@ -301,16 +301,13 @@ router.post(
         const ordered = parseFloat(line.ordered_quantity || 0)
         const receivedRaw = parseFloat(line.received_quantity ?? line.ordered_quantity ?? 0)
         try {
-          line.received_quantity = assertValidQuantityForUnit(receivedRaw, unit, {
-            fieldName: 'Received quantity',
-          })
-          if (line.ordered_quantity != null) {
-            line.ordered_quantity = assertValidQuantityForUnit(
-              parseFloat(line.ordered_quantity),
-              unit,
-              { fieldName: 'Ordered quantity' }
-            )
-          }
+          // The ordered quantity is already on the order: never refuse it. Receiving it in full is
+          // always allowed; any other count must fit the unit.
+          line.received_quantity =
+            Math.abs(receivedRaw - ordered) < 1e-9
+              ? ordered
+              : assertValidQuantityForUnit(receivedRaw, unit, { fieldName: 'Received quantity' })
+          if (line.ordered_quantity != null) line.ordered_quantity = ordered
         } catch (qtyErr) {
           return res.status(400).json({
             ok: false,
@@ -794,7 +791,9 @@ router.post(
         }))
       hookRecipeCostingAfterReceiving(result.restaurantId, costingItems)
       if (result.createdInvoice) {
-        hookRecipeCostingAfterInvoice(result.restaurantId, costingItems)
+        hookRecipeCostingAfterInvoice(result.restaurantId, costingItems, {
+          currency: result.createdInvoice.currency || result.currency || 'USD',
+        })
       }
 
       res.status(201).json({

@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Button } from '../components/ui/button'
 import { Card, CardContent } from '../components/ui/card'
 import { Alert, AlertDescription } from '../components/ui/alert'
 import { PageHeader } from '../components/ui/page-header'
-import { Loader2 } from 'lucide-react'
+import { FileText, Loader2 } from 'lucide-react'
 import {
   LegalAcceptancePanel,
   isLegalAcceptanceComplete,
@@ -82,30 +82,42 @@ export function LegalReacceptPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[var(--bg)]">
-        <Loader2 className="h-8 w-8 animate-spin text-[var(--brand-mid)]" />
+      <div
+        role="status"
+        aria-busy="true"
+        className="flex min-h-dvh items-center justify-center bg-[#f7f4ed]"
+      >
+        <Loader2 className="h-8 w-8 text-[var(--brand-mid)] motion-safe:animate-spin" aria-hidden />
       </div>
     )
   }
 
   if (meError || !user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[var(--bg)] px-4">
-        <Card className="max-w-md w-full">
-          <CardContent className="py-8 text-center text-sm text-[var(--text-muted)]">
-            {t('reaccept.signInRequired')}
+      <main className="flex min-h-dvh items-center justify-center bg-[#f7f4ed] px-4">
+        <Card className="w-full max-w-md rounded-2xl">
+          <CardContent className="space-y-4 py-6">
+            <PageHeader title={t('reaccept.title')} description={t('reaccept.signInRequired')} />
+            <Button className="w-full" asChild>
+              <Link to="/login?returnTo=%2Flegal%2Freaccept">{t('document.signIn')}</Link>
+            </Button>
           </CardContent>
         </Card>
-      </div>
+      </main>
     )
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] flex flex-col">
-      <div className="flex-1 flex items-center justify-center px-4 py-10">
-        <Card className="w-full max-w-2xl">
+    <div className="flex min-h-dvh flex-col bg-[#f7f4ed]">
+      <main className="flex flex-1 items-center justify-center px-4 py-6 sm:py-10">
+        <Card className="w-full max-w-2xl rounded-2xl">
           <CardContent className="space-y-6 pt-6">
             <PageHeader
+              breadcrumb={
+                <span className="grid size-10 place-items-center rounded-xl bg-[var(--brand-pale)] text-[var(--brand-mid)]">
+                  <FileText size={20} aria-hidden />
+                </span>
+              }
               title={t('reaccept.title')}
               description={t('reaccept.description', {
                 version: LEGAL_PACK_VERSION,
@@ -132,13 +144,13 @@ export function LegalReacceptPage() {
 
             <Button
               type="button"
-              className="w-full"
+              className="min-h-11 w-full"
               disabled={submitting || !legalComplete}
               onClick={handleSubmit}
             >
               {submitting ? (
                 <>
-                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  <Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden />
                   {t('reaccept.saving')}
                 </>
               ) : (
@@ -147,8 +159,8 @@ export function LegalReacceptPage() {
             </Button>
           </CardContent>
         </Card>
-      </div>
-      <footer className="pb-8 text-center text-xs text-[var(--text-muted)]">
+      </main>
+      <footer className="px-4 pb-6 text-center text-xs text-[var(--text-muted)] sm:pb-8">
         <LegalFooterLinks />
       </footer>
     </div>

@@ -10,10 +10,13 @@ export function EntryLayout({
   children,
   footer,
   welcome = false,
+  setup = false,
 }: {
   children: ReactNode
   footer?: ReactNode
   welcome?: boolean
+  /** Organization setup: sticky story panel on desktop, hidden on small screens, wider form. */
+  setup?: boolean
 }) {
   const { t, i18n } = useTranslation('auth')
   const arabic = (i18n.resolvedLanguage ?? i18n.language).startsWith('ar')
@@ -22,7 +25,13 @@ export function EntryLayout({
   }, [])
 
   return (
-    <main className={cn('entry-layout', welcome && 'entry-layout--welcome')}>
+    <main
+      className={cn(
+        'entry-layout',
+        welcome && 'entry-layout--welcome',
+        setup && 'entry-layout--setup'
+      )}
+    >
       <section className="entry-story" aria-labelledby="entry-story-title">
         <SupplifyLogo size={40} theme="dark" tagline={false} />
         <div className="entry-story-copy">

@@ -842,8 +842,19 @@ export async function applyPromotionByIdToOrder({
   lineItems,
 }) {
   const { isFeatureEnabled, checkLimit, incrementUsage } = await import('../lib/subscription.js')
-  const dealsEnabled = await isFeatureEnabled(restaurantId, 'RESTAURANT', 'supplier_deals')
-  const redeemEnabled = await isFeatureEnabled(restaurantId, 'RESTAURANT', 'supplier_deals_redeem')
+  const onClient = { dbQuery: (sql, params) => client.query(sql, params) }
+  const dealsEnabled = await isFeatureEnabled(
+    restaurantId,
+    'RESTAURANT',
+    'supplier_deals',
+    onClient
+  )
+  const redeemEnabled = await isFeatureEnabled(
+    restaurantId,
+    'RESTAURANT',
+    'supplier_deals_redeem',
+    onClient
+  )
   if (!dealsEnabled || !redeemEnabled) return null
 
   const redemptionLimit = await checkLimit(restaurantId, 'RESTAURANT', 'deal_redemptions_per_day')

@@ -139,6 +139,13 @@ export function calculatePromotionDiscount(promotion, subtotal, lineItems = []) 
   const basis = promotion.applies_to === 'all' ? total : eligibleSubtotal
   if (basis <= 0) return 0
 
+  const minQty = Number(promotion.min_order_quantity) || 0
+  if (minQty > 0) {
+    const qtyLines = promotion.applies_to === 'all' ? lineItems : eligibleLines
+    const units = qtyLines.reduce((sum, line) => sum + Number(line.quantity || 0), 0)
+    if (units < minQty) return 0
+  }
+
   let discount = 0
   const value = Number(promotion.discount_value) || 0
 
@@ -371,11 +378,18 @@ export async function applyBestPromotionToOrder({
   skipDealPreflight = false,
 }) {
   if (!skipDealPreflight) {
-    const dealsEnabled = await isFeatureEnabled(restaurantId, 'RESTAURANT', 'supplier_deals')
+    const onClient = client ? { dbQuery: (sql, params) => client.query(sql, params) } : {}
+    const dealsEnabled = await isFeatureEnabled(
+      restaurantId,
+      'RESTAURANT',
+      'supplier_deals',
+      onClient
+    )
     const redeemEnabled = await isFeatureEnabled(
       restaurantId,
       'RESTAURANT',
-      'supplier_deals_redeem'
+      'supplier_deals_redeem',
+      onClient
     )
     if (!dealsEnabled || !redeemEnabled) return null
 

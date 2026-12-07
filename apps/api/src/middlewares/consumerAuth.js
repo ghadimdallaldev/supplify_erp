@@ -16,7 +16,9 @@ export async function optionalAuthConsumer(req, res, next) {
       return next()
     }
 
-    const restaurant = await resolveRestaurantBySlug(req.params.restaurantSlug)
+    const restaurant = await resolveRestaurantBySlug(
+      req.params.restaurantSlug ?? req.params.restaurantId
+    )
     if (!restaurant) {
       req.consumerMember = null
       return next()

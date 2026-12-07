@@ -17,6 +17,7 @@ import {
   sendStaffPortalMagicLink,
 } from './staff-portal-mail.service.js'
 import { config } from '../config/env.js'
+import { createStaffSession } from './staff-portal-self.service.js'
 import { isEmailConfigured } from './email/email.service.js'
 import { normalizeIdentityEmail } from '../lib/identity-normalize.js'
 
@@ -28,18 +29,7 @@ const MAGIC_LINK_TTL_MS = 12 * 60 * 60 * 1000
 
 export async function createStaffPortalMagicLinkSession(staffId) {
   const expiresAt = new Date(Date.now() + MAGIC_LINK_TTL_MS)
-  const session = await query(
-    `
-      INSERT INTO staff_portal_session (staff_id, expires_at)
-      VALUES ($1, $2)
-      RETURNING session_token, expires_at
-    `,
-    [staffId, expiresAt.toISOString()]
-  )
-  return {
-    sessionToken: session.rows[0].session_token,
-    expiresAt: session.rows[0].expires_at,
-  }
+  return createStaffSession(staffId, expiresAt)
 }
 
 /** Link managers can copy/share — login page for password accounts, magic URL otherwise. */

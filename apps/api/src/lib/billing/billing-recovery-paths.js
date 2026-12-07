@@ -6,6 +6,7 @@
 export const BILLING_RECOVERY_PREFIXES = [
   '/api/billing',
   '/api/register',
+  '/api/account',
   '/auth',
   '/health',
   '/api/public',
@@ -26,9 +27,15 @@ export function normalizeRequestPath(reqOrPath) {
 }
 
 export function isBillingRecoveryPath(method, reqOrPath) {
-  const pathname = normalizeRequestPath(reqOrPath)
+  const pathname = normalizeRequestPath(reqOrPath).replace(/\/+$/, '')
   const m = String(method || 'GET').toUpperCase()
-  if (BILLING_RECOVERY_PREFIXES.some((prefix) => pathname.startsWith(prefix))) return true
+  if (
+    BILLING_RECOVERY_PREFIXES.some(
+      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+    )
+  )
+    return true
+  if (m === 'POST' && pathname === '/api/admin-dashboard/impersonate/stop') return true
   if ((m === 'GET' || m === 'HEAD') && BILLING_RECOVERY_GET_PATHS.has(pathname)) return true
   return false
 }

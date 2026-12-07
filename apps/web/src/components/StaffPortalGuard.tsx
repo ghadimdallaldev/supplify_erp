@@ -1,11 +1,21 @@
-import { useEffect, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Skeleton } from './ui/skeleton'
 import { useGetMeQuery } from '../services/api'
 import { needsLegalReacceptance } from '../lib/legalReacceptanceGate'
 
 interface StaffPortalGuardProps {
-  children: ReactNode
+  children: (session: { token: string; clearToken: () => void }) => ReactNode
+}
+
+const STAFF_TOKEN_KEY = 'staff.portal.token'
+
+function readStoredToken() {
+  try {
+    return localStorage.getItem(STAFF_TOKEN_KEY) ?? ''
+  } catch {
+    return ''
+  }
 }
 
 /**
@@ -13,8 +23,33 @@ interface StaffPortalGuardProps {
  */
 export function StaffPortalGuard({ children }: StaffPortalGuardProps) {
   const navigate = useNavigate()
-  const [searchParams] = useSearchParams()
-  const token = searchParams.get('token')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const urlToken = searchParams.get('token')
+  const [staffToken, setStaffToken] = useState(readStoredToken)
+  const token = urlToken || staffToken
+
+  useEffect(() => {
+    if (!urlToken) return
+    try {
+      localStorage.setItem(STAFF_TOKEN_KEY, urlToken)
+    } catch {
+      // State keeps the session usable while storage is unavailable.
+    }
+    setStaffToken(urlToken)
+    const next = new URLSearchParams(searchParams)
+    next.delete('token')
+    setSearchParams(next, { replace: true })
+  }, [urlToken, searchParams, setSearchParams])
+
+  const clearToken = useCallback(() => {
+    setStaffToken('')
+    try {
+      localStorage.removeItem(STAFF_TOKEN_KEY)
+    } catch {
+      // State still clears the local session.
+    }
+  }, [])
+
   const {
     data: me,
     isLoading,
@@ -41,7 +76,7 @@ export function StaffPortalGuard({ children }: StaffPortalGuardProps) {
   }, [token, isLoading, error, me, navigate])
 
   if (token) {
-    return <>{children}</>
+    return <>{children({ token, clearToken })}</>
   }
 
   if (isLoading) {
@@ -63,5 +98,5 @@ export function StaffPortalGuard({ children }: StaffPortalGuardProps) {
     return null
   }
 
-  return <>{children}</>
+  return <>{children({ token, clearToken })}</>
 }

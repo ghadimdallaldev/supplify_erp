@@ -4,7 +4,7 @@
   },
   "registerComplete": {
     "title": "إعداد مؤسستك",
-    "description": "حساب Keycloak جاهز. أخبرنا كيف ستستخدم Supplify.",
+    "description": "حسابك جاهز. أخبرنا كيف ستستخدم Supplify.",
     "accountTypeLabel": "أنا",
     "restaurant": "مطعم",
     "supplier": "مورد",
@@ -25,6 +25,19 @@
       "generic": "تعذّر إكمال التسجيل. يرجى المحاولة مرة أخرى.",
       "statusVerify": "تعذّر التحقق من حالة التسجيل. حدّث الصفحة أو حاول مرة أخرى بعد لحظات.",
       "emailNotVerified": "سجّل الدخول مرة أخرى لإدخال رمز التحقق في الشاشة التالية، ثم تابع."
+    },
+    "steps": {
+      "role": "كيف ستستخدم Supplify؟",
+      "details": "تفاصيل مساحة العمل",
+      "detailsShopper": "بياناتك",
+      "agreements": "الاتفاقيات",
+      "locked": "اختر نوع الحساب أولًا.",
+      "progress": "تم تأكيد {{done}} من {{total}}"
+    },
+    "roles": {
+      "restaurant": "اطلب من الموردين، واستلم التوصيلات، وأدر مطبخك.",
+      "supplier": "اعرض كتالوجك على المطاعم ونفّذ طلباتها.",
+      "shopper": "تسوّق لنفسك عبر متجر Supplify."
     }
   },
   "activation": {

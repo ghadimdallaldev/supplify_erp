@@ -1,0 +1,547 @@
+/* Organization setup (/register/complete) — the first screen after sign-up.
+   Lives inside the entry world (paper + plum). Shared components inside it pick up
+   the plum palette through the token overrides below, so nothing violet leaks in. */
+
+.entry-layout--setup {
+  --brand: #4f3575;
+  --brand-mid: #3f2a5f;
+  --brand-action: #4f3575;
+  --brand-light: #8f78ad;
+  --brand-pale: #efe6f2;
+  --brand-ultra: #f8f3f4;
+  --surface: #fffdf8;
+  --app-border: #e2d9dc;
+  --app-border-mid: #cfc3cb;
+  --text: #282039;
+  --text-mid: #4a4057;
+  --text-muted: #63596b;
+  --setup-kitchen: #e4d3f3;
+  --setup-delivery: #f6d2bf;
+  --setup-warehouse: #e6edbd;
+  align-items: start;
+}
+
+/* Desktop: the story stays put while the form scrolls. */
+@media (min-width: 861px) {
+  .entry-layout--setup .entry-story {
+    position: sticky;
+    top: 14px;
+    height: calc(100dvh - 28px);
+    gap: clamp(12px, 2.8svh, 38px);
+    padding: clamp(20px, min(5vw, 5.8svh), 86px);
+    overflow: hidden;
+  }
+
+  .entry-layout--setup .entry-story-copy h2 {
+    font-size: clamp(2.25rem, min(5.5vw, 8.7svh), 6.25rem);
+  }
+
+  .entry-layout--setup .entry-art {
+    width: auto;
+    max-width: 100%;
+    max-height: clamp(85px, 34svh, 372px);
+  }
+}
+
+/* Small screens: the form is the whole job; the story would push it off screen. */
+@media (max-width: 860px) {
+  .entry-layout--setup .entry-story {
+    display: none;
+  }
+}
+
+.entry-layout--setup .entry-content {
+  align-self: start;
+  width: min(100%, 500px);
+  padding-block: clamp(20px, 5svh, 56px) 28px;
+}
+
+.entry-layout--setup .setup-title {
+  font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.entry-layout--setup .entry-description {
+  max-width: 44ch;
+}
+
+/* ── Steps ───────────────────────────────────────────────────────────── */
+
+.setup-form {
+  margin-top: 32px;
+}
+
+.setup-load-error {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.setup-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.setup-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 16px;
+  padding-bottom: 30px;
+}
+
+/* Connector between markers: dashed like the supply line, solid once the step is done. */
+.setup-step:not(:last-child)::before,
+.setup-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 14.5px;
+  top: 36px;
+  bottom: 6px;
+  width: 1px;
+}
+
+.setup-step:not(:last-child)::before {
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--app-border-mid) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+.setup-step:not(:last-child)::after {
+  background: var(--brand);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 320ms var(--ease-out);
+}
+
+.setup-step[data-state='done']:not(:last-child)::after {
+  transform: scaleY(1);
+}
+
+.setup-step-marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--app-border-mid);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.setup-step[data-state='current'] .setup-step-marker {
+  border-color: var(--brand);
+  color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-pale);
+}
+
+.setup-step[data-state='done'] .setup-step-marker {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+.setup-step-number,
+.setup-step-tick {
+  grid-area: 1 / 1;
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.setup-step-tick {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.setup-step[data-state='done'] .setup-step-number {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.setup-step[data-state='done'] .setup-step-tick {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.setup-step-body {
+  min-width: 0;
+  margin: 0;
+  padding: 3px 0 0;
+  border: 0;
+}
+
+.setup-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.setup-step-title {
+  margin: 0;
+  padding: 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.setup-step[data-state='upcoming'] .setup-step-title {
+  color: var(--text-muted);
+}
+
+.setup-step-count {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.setup-step-locked {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* ── Account type ────────────────────────────────────────────────────── */
+
+.setup-roles {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.setup-role {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 14px;
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .setup-role:hover {
+    border-color: var(--app-border-mid);
+  }
+}
+
+.setup-role:active {
+  transform: scale(0.99);
+}
+
+.setup-role[data-selected] {
+  border-color: var(--brand);
+  background: #fbf7f9;
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+.setup-role:has(.setup-role-input:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.setup-role-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.setup-role-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--text);
+}
+
+.setup-role[data-role='restaurant'] .setup-role-icon {
+  background: var(--setup-kitchen);
+}
+
+.setup-role[data-role='supplier'] .setup-role-icon {
+  background: var(--setup-delivery);
+}
+
+.setup-role[data-role='consumer'] .setup-role-icon {
+  background: var(--setup-warehouse);
+}
+
+.setup-role-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.setup-role-label {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.setup-role-description {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.setup-role-check {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--app-border-mid);
+  border-radius: 999px;
+  color: transparent;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.setup-role[data-selected] .setup-role-check {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+/* ── Details + agreements ────────────────────────────────────────────── */
+
+.setup-fields {
+  display: grid;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.setup-reveal .legal-entry,
+.setup-reveal.setup-fields {
+  margin-top: 14px;
+}
+
+.legal-entry-notice {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.legal-entry-docs {
+  margin: 10px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.legal-entry-docs-label {
+  font-weight: 600;
+  color: var(--text-mid);
+}
+
+.legal-entry-doc {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: var(--app-border-mid);
+  text-underline-offset: 3px;
+}
+
+.legal-entry-doc:hover {
+  text-decoration-color: currentColor;
+}
+
+.legal-entry-sep {
+  color: var(--app-border-mid);
+}
+
+.legal-entry-version {
+  white-space: nowrap;
+}
+
+.legal-entry-list {
+  margin-top: 14px;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.legal-entry-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.legal-entry-row + .legal-entry-row {
+  border-top: 1px solid var(--app-border);
+}
+
+.legal-entry-row[data-signature] {
+  background: var(--brand-ultra);
+  font-weight: 550;
+}
+
+.legal-entry-row[data-missing] {
+  background: #fdf4e3;
+}
+
+.legal-entry-row[data-missing] .legal-entry-check {
+  outline: 2px solid #d48a1f;
+  outline-offset: 1px;
+}
+
+.legal-entry-check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+.legal-entry-text a {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--app-border-mid);
+  text-underline-offset: 3px;
+}
+
+/* ── Submit ──────────────────────────────────────────────────────────── */
+
+.setup-submit-area {
+  display: grid;
+  gap: 12px;
+  margin-inline-start: 46px;
+}
+
+.setup-error {
+  outline: none;
+}
+
+.setup-error:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.entry-layout--setup .setup-submit {
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border-color: var(--brand);
+  background: var(--brand);
+  font-size: 1rem;
+  transition:
+    background-color 140ms ease-out,
+    transform 160ms var(--ease-out);
+}
+
+.entry-layout--setup .setup-submit:hover {
+  background: var(--brand-mid);
+}
+
+.entry-layout--setup .setup-submit:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.entry-layout--setup .setup-submit.is-busy {
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .setup-step {
+    grid-template-columns: 26px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .setup-step-marker {
+    width: 26px;
+    height: 26px;
+  }
+
+  .setup-step:not(:last-child)::before,
+  .setup-step:not(:last-child)::after {
+    inset-inline-start: 12.5px;
+    top: 32px;
+  }
+
+  .setup-submit-area {
+    margin-inline-start: 0;
+  }
+}
+
+/* First-time surface: steps 2 and 3 settle in once an account type is chosen. */
+@media (prefers-reduced-motion: no-preference) {
+  .setup-reveal {
+    animation: setup-reveal 260ms var(--ease-out) both;
+  }
+
+  .setup-reveal--late {
+    animation-delay: 60ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .setup-reveal {
+    animation: setup-fade 160ms ease both;
+  }
+
+  .setup-step:not(:last-child)::after,
+  .setup-step-number,
+  .setup-step-tick {
+    transition-property: opacity;
+  }
+
+  .setup-role:active,
+  .entry-layout--setup .setup-submit:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@keyframes setup-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes setup-fade {
+  from {
+    opacity: 0;
+  }
+}

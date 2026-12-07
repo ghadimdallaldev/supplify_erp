@@ -391,6 +391,10 @@ export function CartPage() {
         error?.data?.error?.message || error?.message || t('toast.placeOrderFailed')
       const errorName = error?.data?.error?.name
 
+      // The earlier attempt did go through, so this key is spent: without a reset every retry
+      // of the edited cart would be refused until the page is reloaded.
+      if (errorName === 'IDEMPOTENCY_PAYLOAD_MISMATCH') placementKeyRef.current = null
+
       if (errorName === 'FOLLOW_REQUIRED') {
         setShowOrderDetails(false)
         setServerFollowRequired(followRequiredSuppliers(error))
