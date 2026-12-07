@@ -69,6 +69,13 @@ server {
         expires -1;
         try_files $uri $uri/ /demo/index.html;
     }
+    # The Legal Center shares its URL prefix with published Markdown files.
+    location ~ ^/legal/?$ {
+        rewrite ^ /index.html last;
+    }
+    location ~ ^/legal/.+\.md$ {
+        try_files $uri =404;
+    }
     # Handle client-side routing
     location / {
         try_files $uri $uri/ /index.html;

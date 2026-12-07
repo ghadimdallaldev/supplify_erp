@@ -1,6 +1,7 @@
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import type { ReactNode } from 'react'
-import { Gift, Home, MapPin, Menu, Search, User } from 'lucide-react'
+import { Gift, Home, Menu, Search, User } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { cn } from '../../lib/utils'
 import { useConsumerAuth } from '../../contexts/ConsumerAuthContext'
 import { useGetPublicConsumerStorefrontQuery } from '../../services/consumerApi'
@@ -8,7 +9,7 @@ import { getRestaurantOpenStatus } from '../../lib/consumerHours'
 import { orderingStatusFromBranch } from '../../lib/consumerOrderingHours'
 import { Badge } from '../ui/badge'
 import { Button } from '../ui/button'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger } from '../ui/select'
 
 type ConsumerShellProps = {
   slug: string
@@ -20,25 +21,21 @@ type ConsumerShellProps = {
 const NAV_ITEMS = [
   {
     key: 'home',
-    label: 'Home',
     icon: Home,
     match: (path: string) => /\/order\/[^/]+\/?$/.test(path),
   },
   {
     key: 'menu',
-    label: 'Menu',
     icon: Menu,
     match: (path: string) => path.includes('/menu'),
   },
   {
     key: 'track',
-    label: 'Track',
     icon: Search,
     match: (path: string) => path.includes('/track'),
   },
   {
     key: 'account',
-    label: 'Account',
     icon: User,
     match: (path: string) => path.includes('/account') || path.includes('/rewards'),
   },
@@ -51,7 +48,7 @@ export function ConsumerShell({
   hideBottomNav = false,
 }: ConsumerShellProps) {
   const location = useLocation()
-  const navigate = useNavigate()
+  const { t } = useTranslation('consumer')
   const [searchParams, setSearchParams] = useSearchParams()
   const { isAuthenticated } = useConsumerAuth()
   const { data: storefront } = useGetPublicConsumerStorefrontQuery(slug, { skip: !slug })
@@ -67,20 +64,22 @@ export function ConsumerShell({
     ? {
         label:
           orderingStatus.mode === 'LIVE'
-            ? 'Taking orders'
+            ? t('shell.takingOrders')
             : orderingStatus.mode === 'PREORDER_ONLY'
-              ? 'Preorders open'
-              : 'Closed',
+              ? t('shell.preordersOpen')
+              : t('shell.closed'),
         isPositive: orderingStatus.mode !== 'CLOSED',
         isPreorder: orderingStatus.mode === 'PREORDER_ONLY',
       }
     : {
-        label: openStatus.label,
+        label: t(openStatus.isOpen ? 'shell.takingOrders' : 'shell.closed'),
         isPositive: openStatus.isOpen,
         isPreorder: false,
       }
 
-  const menuPath = branchId ? `/order/${slug}/menu?branchId=${branchId}` : `/order/${slug}/menu`
+  const branchSearch = branchId ? '?' + new URLSearchParams({ branchId }).toString() : ''
+  const storePath = `/order/${slug}`
+  const menuPath = `${storePath}/menu${branchSearch}`
 
   const handleBranchChange = (nextBranchId: string) => {
     const params = new URLSearchParams(searchParams)
@@ -93,22 +92,25 @@ export function ConsumerShell({
     location.pathname.includes('/checkout') || location.pathname.includes('/receipt/')
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[var(--brand-ultra)]">
+    <div className="flex min-h-dvh flex-col bg-[#f7f4ed]">
       <header className="sticky top-0 z-40 border-b border-[var(--app-border)] bg-[var(--surface)] pwa-safe-top">
-        <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-2 px-4 py-3 sm:gap-3">
           <div className="min-w-0 flex-1">
-            <Link to={`/order/${slug}`} className="block truncate font-semibold text-[var(--text)]">
-              {restaurant?.name ?? 'Order online'}
+            <Link
+              to={storePath + branchSearch}
+              className="block truncate font-semibold text-[var(--text)]"
+            >
+              {restaurant?.name ?? t('shell.orderOnline')}
             </Link>
             <div className="mt-0.5 flex flex-wrap items-center gap-2">
               <Badge
-                variant={headerStatus.isPositive ? 'default' : 'secondary'}
+                variant="secondary"
                 className={cn(
-                  'text-[10px] font-medium',
+                  'text-xs font-medium',
                   headerStatus.isPositive &&
                     !headerStatus.isPreorder &&
-                    'bg-green-600 hover:bg-green-600',
-                  headerStatus.isPreorder && 'bg-amber-600 hover:bg-amber-600'
+                    'bg-[var(--mint-pale)] text-[var(--mint)]',
+                  headerStatus.isPreorder && 'bg-[var(--amber-pale)] text-[var(--amber)]'
                 )}
               >
                 {headerStatus.label}
@@ -120,10 +122,10 @@ export function ConsumerShell({
           </div>
           {showBranchPicker && branches.length > 1 && (
             <Select value={branchId || branches[0]?.branchId} onValueChange={handleBranchChange}>
-              <SelectTrigger className="h-9 w-[140px] shrink-0 text-xs">
-                <MapPin className="mr-1 h-3.5 w-3.5 shrink-0" />
-                <SelectValue placeholder="Branch" />
-              </SelectTrigger>
+              <SelectTrigger
+                aria-label={t('menu.branch')}
+                className="h-10 w-[clamp(100px,34vw,180px)] shrink-0 text-xs sm:text-sm"
+              />
               <SelectContent>
                 {branches.map((branch) => (
                   <SelectItem key={branch.branchId} value={branch.branchId}>
@@ -135,67 +137,65 @@ export function ConsumerShell({
           )}
           {isAuthenticated ? (
             <Button asChild variant="ghost" size="icon" className="shrink-0">
-              <Link to={`/order/${slug}/rewards`} aria-label="Rewards">
-                <Gift className="h-4 w-4" />
+              <Link to={`${storePath}/rewards`} aria-label={t('shell.rewards')}>
+                <Gift className="h-4 w-4" aria-hidden />
               </Link>
             </Button>
           ) : (
             <Button asChild variant="outline" size="sm" className="shrink-0 text-xs">
-              <Link to={`/order/${slug}/account`}>Join</Link>
+              <Link to={`${storePath}/account`}>{t('shell.join')}</Link>
             </Button>
           )}
         </div>
+        {!hideBottomNav && !isMinimal && (
+          <nav
+            className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--app-border)] bg-[var(--surface)] pwa-bottom-nav sm:static sm:mx-auto sm:max-w-4xl sm:border-0 sm:px-4 sm:pb-2"
+            aria-label={t('shell.navigation')}
+          >
+            <div className="grid grid-cols-4 gap-1 px-1 pt-1 sm:inline-flex sm:rounded-full sm:border sm:border-[var(--app-border)] sm:p-1">
+              {NAV_ITEMS.map(({ key, icon: Icon, match }) => {
+                const active = match(location.pathname)
+                const href =
+                  key === 'home'
+                    ? storePath + branchSearch
+                    : key === 'menu'
+                      ? menuPath
+                      : key === 'track'
+                        ? `${storePath}/track`
+                        : isAuthenticated
+                          ? `${storePath}/rewards`
+                          : `${storePath}/account`
+
+                return (
+                  <Link
+                    key={key}
+                    to={href}
+                    className={cn(
+                      'consumer-pressable flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-full px-2 py-2 text-center text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)] sm:min-h-9 sm:flex-row sm:gap-2 sm:px-3 sm:py-1.5 sm:text-sm',
+                      active
+                        ? 'bg-[var(--brand-pale)] text-[var(--brand-mid)]'
+                        : 'text-muted-foreground hover:text-[var(--text)]'
+                    )}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    <Icon className="size-5 shrink-0 sm:size-4" aria-hidden />
+                    <span className="min-w-0 break-words">{t(`shell.${key}`)}</span>
+                  </Link>
+                )
+              })}
+            </div>
+          </nav>
+        )}
       </header>
 
       <main
         className={cn(
-          'mx-auto w-full max-w-3xl flex-1',
+          'mx-auto w-full max-w-4xl flex-1',
           isMinimal ? 'pwa-safe-bottom' : 'pwa-main-with-bottom-nav'
         )}
       >
         {children}
       </main>
-
-      {!hideBottomNav && !isMinimal && (
-        <nav
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--app-border)] bg-[var(--surface)] pwa-bottom-nav"
-          aria-label="Consumer navigation"
-        >
-          <div className="mx-auto flex max-w-3xl items-stretch justify-around px-2">
-            {NAV_ITEMS.map(({ key, label, icon: Icon, match }) => {
-              const active = match(location.pathname)
-              const href =
-                key === 'home'
-                  ? `/order/${slug}`
-                  : key === 'menu'
-                    ? menuPath
-                    : key === 'track'
-                      ? `/order/${slug}/track`
-                      : isAuthenticated
-                        ? `/order/${slug}/rewards`
-                        : `/order/${slug}/account`
-
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => navigate(href)}
-                  className={cn(
-                    'flex min-h-[56px] min-w-[64px] flex-1 flex-col items-center justify-center gap-0.5 px-1 py-2 text-[10px] font-medium transition-colors sm:text-xs',
-                    active
-                      ? 'text-[var(--brand-mid)]'
-                      : 'text-muted-foreground hover:text-[var(--text)]'
-                  )}
-                  aria-current={active ? 'page' : undefined}
-                >
-                  <Icon className={cn('h-5 w-5', active && 'text-[var(--brand-mid)]')} />
-                  {label}
-                </button>
-              )
-            })}
-          </div>
-        </nav>
-      )}
     </div>
   )
 }

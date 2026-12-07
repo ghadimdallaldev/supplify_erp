@@ -14,6 +14,7 @@ import { config } from '../config/env.js'
 import { sendStaffPortalMagicLink } from '../services/staff-portal-mail.service.js'
 import { isEmailConfigured } from '../services/mailer.service.js'
 import {
+  createStaffSession,
   ensureStaffSession,
   fetchStaffPortalDashboard,
   fetchStaffPortalTimeEntries,
@@ -122,12 +123,10 @@ const staffSelfSwapSchema = z.object({
   reason: z.string().optional(),
 })
 
-let staffQueryTokenDeprecationLogged = false
-
 /**
  * Resolve staff portal session token for public self-service routes.
  * Prefer `Authorization: Bearer <token>`, then JSON/body `token`.
- * Query string `?token=` is a deprecated fallback (logged once per process).
+ * Never read from the query string: URLs end up in logs and Referer headers.
  */
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -202,15 +201,6 @@ function resolveStaffPortalToken(req) {
     if (bearerToken) return bearerToken
   }
   if (req.body?.token) return req.body.token
-  if (req.query?.token) {
-    if (!staffQueryTokenDeprecationLogged) {
-      staffQueryTokenDeprecationLogged = true
-      logger.warn(
-        'Staff portal token in query string is deprecated; use Authorization: Bearer header or request body token'
-      )
-    }
-    return req.query.token
-  }
   return null
 }
 
@@ -881,17 +871,10 @@ router.post('/staff/request-link', async (req, res) => {
 
     const staff = rows[0]
     const expiresAt = new Date(Date.now() + 12 * 60 * 60 * 1000)
-    const session = await query(
-      `
-        INSERT INTO staff_portal_session (staff_id, expires_at)
-        VALUES ($1, $2)
-        RETURNING session_token, expires_at
-      `,
-      [staff.id, expiresAt.toISOString()]
+    const { sessionToken, expiresAt: sessionExpiresAt } = await createStaffSession(
+      staff.id,
+      expiresAt
     )
-
-    const sessionToken = session.rows[0].session_token
-    const sessionExpiresAt = session.rows[0].expires_at
 
     try {
       await sendStaffPortalMagicLink({

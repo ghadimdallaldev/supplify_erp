@@ -474,8 +474,9 @@ export async function invalidateFeatureFlagCache(tenantId, tenantType, featureKe
   const tasks = []
   if (tenantId && tenantType) {
     tasks.push(deleteCache(`ff:all:${tenantId}:${tenantType}`))
-    if (featureKey) {
-      tasks.push(deleteCache(`ff:${tenantId}:${tenantType}:${featureKey}`))
+    const keys = featureKey ? [featureKey] : getAllowedFeatureKeys(tenantType)
+    for (const key of keys) {
+      tasks.push(deleteCache(`ff:${tenantId}:${tenantType}:${key}`))
     }
     const { invalidateEntitlementsCache } = await import('./subscription.js')
     tasks.push(invalidateEntitlementsCache(tenantId, tenantType))

@@ -33,10 +33,11 @@ export function appendObjectAccessSignature(url, fileKey) {
   return `${url}${sep}exp=${encodeURIComponent(exp)}&sig=${encodeURIComponent(sig)}`
 }
 
-function verifySignedObjectAccess(fileKey, expRaw, sigRaw) {
+/** True when this server issued the signature, whether or not it has expired since. */
+function isAuthenticObjectSignature(fileKey, expRaw, sigRaw) {
   if (!expRaw || !sigRaw || !config.SESSION_SECRET) return false
   const exp = Number.parseInt(String(expRaw), 10)
-  if (!Number.isFinite(exp) || exp <= Math.floor(Date.now() / 1000)) return false
+  if (!Number.isFinite(exp)) return false
   const expected = computeObjectAccessSig(config.SESSION_SECRET, fileKey, String(exp))
   try {
     const a = Buffer.from(String(sigRaw))
@@ -46,6 +47,40 @@ function verifySignedObjectAccess(fileKey, expRaw, sigRaw) {
   } catch {
     return false
   }
+}
+
+function verifySignedObjectAccess(fileKey, expRaw, sigRaw) {
+  if (!isAuthenticObjectSignature(fileKey, expRaw, sigRaw)) return false
+  return Number.parseInt(String(expRaw), 10) > Math.floor(Date.now() / 1000)
+}
+
+const STORED_IMAGE_FIELD = /(image|thumb|logo|photo)_?\w*url$/i
+
+/**
+ * Express `json replacer`. Image columns store the signed URL returned at upload time, which expires
+ * after an hour, so renew it whenever it is sent to a client that is allowed to read the row.
+ * Only URLs carrying a signature this server issued are renewed: a client cannot have an arbitrary
+ * object signed by saving a hand-written URL in an image field.
+ */
+export function renewStoredImageUrl(field, value) {
+  if (typeof value !== 'string' || !STORED_IMAGE_FIELD.test(field)) return value
+  if (!value.includes('/api/files/object?')) return value
+  let url
+  try {
+    url = new URL(value)
+  } catch {
+    return value
+  }
+  const key = url.searchParams.get('key')
+  if (
+    !key ||
+    !isAuthenticObjectSignature(key, url.searchParams.get('exp'), url.searchParams.get('sig'))
+  )
+    return value
+  const { exp, sig } = signObjectAccessParams(key)
+  url.searchParams.set('exp', exp)
+  url.searchParams.set('sig', sig)
+  return url.toString()
 }
 
 async function supplierHasPublicCatalog(supplierId) {

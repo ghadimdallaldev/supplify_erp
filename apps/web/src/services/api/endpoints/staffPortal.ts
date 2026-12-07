@@ -32,7 +32,7 @@ export const staffPortalApi = api.injectEndpoints({
     getStaffPortalDashboard: builder.query<StaffPortalDashboard, { token: string }>({
       query: ({ token }) => ({
         url: '/api/public/staff/dashboard',
-        params: { token },
+        headers: { Authorization: `Bearer ${token}` },
         credentials: 'omit',
       }),
     }),
@@ -75,7 +75,7 @@ export const staffPortalApi = api.injectEndpoints({
     getStaffPortalTimeEntries: builder.query<StaffTimeEntry[], { token: string }>({
       query: ({ token }) => ({
         url: '/api/public/staff/time-entries',
-        params: { token },
+        headers: { Authorization: `Bearer ${token}` },
         credentials: 'omit',
       }),
       transformResponse: (response: unknown) => normalizeListResponse<StaffTimeEntry>(response),
@@ -192,7 +192,7 @@ export const staffPortalApi = api.injectEndpoints({
     getStaffPortalAvailability: builder.query<StaffAvailability[], { token: string }>({
       query: ({ token }) => ({
         url: '/api/public/staff/availability',
-        params: { token },
+        headers: { Authorization: `Bearer ${token}` },
         credentials: 'omit',
       }),
       transformResponse: (response: unknown) => normalizeListResponse<StaffAvailability>(response),

@@ -247,22 +247,26 @@ export async function upsertIngredientCostCache(entry, dbQuery = query) {
   } = entry
   await dbQuery(
     `
-    DELETE FROM restaurant_ingredient_costs
-    WHERE restaurant_id = $1
-      AND product_id = $2
-      AND COALESCE(supplier_id, $4::uuid) = COALESCE($3::uuid, $4::uuid)
-      AND COALESCE(branch_id, $4::uuid) = COALESCE($5::uuid, $4::uuid)
-    `,
-    [restaurantId, productId, supplierId, NULL_UUID, branchId]
-  )
-  await dbQuery(
-    `
     INSERT INTO restaurant_ingredient_costs (
       restaurant_id, product_id, supplier_id, branch_id,
       unit_price, unit, currency, cost_source,
       source_ref_type, source_ref_id, effective_at
     )
     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, COALESCE($11, now()))
+    ON CONFLICT (
+      restaurant_id,
+      product_id,
+      COALESCE(supplier_id, '${NULL_UUID}'::uuid),
+      COALESCE(branch_id, '${NULL_UUID}'::uuid)
+    ) DO UPDATE SET
+      unit_price = EXCLUDED.unit_price,
+      unit = EXCLUDED.unit,
+      currency = EXCLUDED.currency,
+      cost_source = EXCLUDED.cost_source,
+      source_ref_type = EXCLUDED.source_ref_type,
+      source_ref_id = EXCLUDED.source_ref_id,
+      effective_at = EXCLUDED.effective_at
+    WHERE restaurant_ingredient_costs.effective_at <= EXCLUDED.effective_at
     `,
     [
       restaurantId,

@@ -1,4 +1,5 @@
 import { ValidationError } from '../middlewares/errorHandler.js'
+import { assertValidQuantityForUnit } from './quantity-unit.js'
 
 /**
  * Assert line quantity satisfies supplier MOQ and pack multiple.
@@ -11,10 +12,20 @@ import { ValidationError } from '../middlewares/errorHandler.js'
  * @param {string} [params.sku]
  * @param {string} [params.productId]
  */
-export function assertLineQuantityRules({ quantity, moq, orderMultiple, sku, productId }) {
+export function assertLineQuantityRules({ quantity, moq, orderMultiple, sku, productId, unit }) {
   const qty = Number(quantity)
   if (!Number.isFinite(qty) || qty <= 0) {
     throw new ValidationError(`Invalid quantity for ${sku || productId || 'product'}`)
+  }
+  // Receiving only accepts quantities that fit the unit (whole pieces, 0.1 kg), so refuse the rest here.
+  if (unit !== undefined) {
+    try {
+      assertValidQuantityForUnit(qty, unit, {
+        fieldName: `Quantity for ${sku || productId || 'product'}`,
+      })
+    } catch (error) {
+      throw new ValidationError(error.message)
+    }
   }
 
   const minQty = Math.max(1, Number(moq) || 1)

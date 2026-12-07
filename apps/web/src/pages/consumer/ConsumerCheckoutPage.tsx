@@ -414,7 +414,7 @@ export function ConsumerCheckoutPage() {
     <PageShell className="space-y-4 p-4 pb-8">
       <Button variant="ghost" size="sm" asChild>
         <Link to={branchId ? `/order/${slug}/menu?branchId=${branchId}` : `/order/${slug}/menu`}>
-          <ArrowLeft className="mr-1 h-4 w-4" />
+          <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden />
           {t('common.backToMenu')}
         </Link>
       </Button>
@@ -469,7 +469,11 @@ export function ConsumerCheckoutPage() {
       )}
 
       {!!cart.length && (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          aria-busy={placing}
+          className="space-y-4 [&_input]:scroll-mb-28 [&_select]:scroll-mb-28 [&_textarea]:scroll-mb-28"
+        >
           {unconfirmed && (
             <Alert>
               <AlertDescription>
@@ -480,7 +484,10 @@ export function ConsumerCheckoutPage() {
               </AlertDescription>
             </Alert>
           )}
-          <fieldset disabled={placing || unconfirmed} className="min-w-0 space-y-4">
+          <fieldset
+            disabled={placing || unconfirmed}
+            className="grid min-w-0 items-start gap-4 md:grid-cols-2 [&>*]:min-w-0 [&>[role=alert]]:md:col-span-2"
+          >
             {orderingStatus.mode !== 'LIVE' && (
               <Alert
                 variant={orderingStatus.mode === 'CLOSED' ? 'destructive' : 'default'}
@@ -521,7 +528,7 @@ export function ConsumerCheckoutPage() {
               </Alert>
             )}
 
-            <Card>
+            <Card className="rounded-2xl md:col-span-2">
               <CardHeader>
                 <CardTitle>{t('checkout.yourOrder')}</CardTitle>
               </CardHeader>
@@ -820,31 +827,36 @@ export function ConsumerCheckoutPage() {
               </CardContent>
             </Card>
 
-            <ConsumerGuestPrivacyNotice restaurantName={restaurant?.name} className="px-1" />
+            <ConsumerGuestPrivacyNotice
+              restaurantName={restaurant?.name}
+              className="px-1 md:col-span-2"
+            />
           </fieldset>
 
-          <Button
-            type="submit"
-            className="w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
-            disabled={
-              placing ||
-              (!unconfirmed &&
-                (!branchId ||
-                  belowMinOrder ||
-                  unavailableLines.length > 0 ||
-                  orderingStatus.mode === 'CLOSED' ||
-                  (fulfillmentType === 'DELIVERY' &&
-                    !!form.postcode.trim() &&
-                    !matchedZone &&
-                    (selectedBranch?.deliveryZones?.length ?? 0) > 0)))
-            }
-          >
-            {placing
-              ? t('checkout.placingOrder')
-              : unconfirmed
-                ? t('checkout.retryOrder', { defaultValue: 'Check and retry order' })
-                : t('checkout.placeOrder', { total: formatPrice(effectiveTotal) })}
-          </Button>
+          <div className="sticky bottom-0 z-20 -mx-4 border-t border-[var(--app-border)] bg-[var(--surface)] px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:rounded-2xl sm:border sm:p-3">
+            <Button
+              type="submit"
+              className="consumer-pressable min-h-12 w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+              disabled={
+                placing ||
+                (!unconfirmed &&
+                  (!branchId ||
+                    belowMinOrder ||
+                    unavailableLines.length > 0 ||
+                    orderingStatus.mode === 'CLOSED' ||
+                    (fulfillmentType === 'DELIVERY' &&
+                      !!form.postcode.trim() &&
+                      !matchedZone &&
+                      (selectedBranch?.deliveryZones?.length ?? 0) > 0)))
+              }
+            >
+              {placing
+                ? t('checkout.placingOrder')
+                : unconfirmed
+                  ? t('checkout.retryOrder', { defaultValue: 'Check and retry order' })
+                  : t('checkout.placeOrder', { total: formatPrice(effectiveTotal) })}
+            </Button>
+          </div>
         </form>
       )}
     </PageShell>

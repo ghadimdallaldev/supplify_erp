@@ -180,11 +180,11 @@ export async function releaseStockForOrder(client, orderId) {
 
 /**
  * Keep default (or target) warehouse_inventory aligned when legacy inventory is adjusted.
- * No-op when supplier is still on legacy-only mode.
+ * No-op when supplier is still on legacy-only mode. Omit reservedQty to leave reservations alone.
  */
 export async function syncWarehouseMirrorFromLegacy(
   dbOrClient,
-  { supplierId, productId, availableQty, reservedQty = 0, warehouseId = null }
+  { supplierId, productId, availableQty, reservedQty = null, warehouseId = null }
 ) {
   if (!supplierId || !productId) return null
 
@@ -220,6 +220,16 @@ export async function syncWarehouseMirrorFromLegacy(
   }
   if (!targetWarehouseId) return null
 
+  // Lock before summing (order reservations lock the same rows), or two edits apply the same delta twice.
+  await run(
+    `SELECT wi.product_id
+     FROM warehouse_inventory wi
+     JOIN warehouse w ON w.id = wi.warehouse_id
+     WHERE wi.product_id = $1 AND w.${supplierCol} = $2 AND w.is_active = TRUE
+     ORDER BY wi.warehouse_id
+     FOR UPDATE OF wi`,
+    [productId, supplierId]
+  )
   const { rows: currentRows } = await run(
     `
     SELECT
@@ -235,9 +245,10 @@ export async function syncWarehouseMirrorFromLegacy(
   )
 
   const available = Number(availableQty) || 0
-  const reserved = Number(reservedQty) || 0
+  const currentReserved = Number(currentRows[0]?.reserved_qty) || 0
+  const reserved = reservedQty == null ? currentReserved : Number(reservedQty) || 0
   const deltaAvailable = available - (Number(currentRows[0]?.available_qty) || 0)
-  const deltaReserved = reserved - (Number(currentRows[0]?.reserved_qty) || 0)
+  const deltaReserved = reserved - currentReserved
 
   if (deltaAvailable === 0 && deltaReserved === 0) {
     return { warehouseId: targetWarehouseId, available, reserved }

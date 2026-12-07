@@ -19,13 +19,13 @@ import { toast } from 'sonner'
 import { useConsumerCart } from '../../hooks/useConsumerCart'
 import { priceCartAgainstMenu } from '../../lib/consumerCart'
 import { PageShell } from '../../components/ui/page-shell'
+import { PageHeader } from '../../components/ui/page-header'
+import { ErrorState } from '../../components/ui/error-state'
 import { Search, CalendarClock, X } from 'lucide-react'
 import { Alert, AlertDescription } from '../../components/ui/alert'
 import { orderingStatusFromBranch, formatMinutesToTime } from '../../lib/consumerOrderingHours'
 import type { ConsumerOrderingStatus } from '../../services/consumerApi'
 import { ensureNamespace } from '../../i18n'
-import { Label } from '../../components/ui/label'
-import { Select, SelectTrigger } from '../../components/ui/select'
 
 function parseTimeToMinutes(timeStr?: string | null): number | null {
   if (!timeStr) return null
@@ -98,6 +98,7 @@ export function ConsumerMenuPage() {
   const orderingClosed = orderingStatus.mode === 'CLOSED'
 
   const menuBranchId = branchId ?? activeBranch?.branchId
+  useEffect(() => setOrderItem(null), [menuBranchId])
   const {
     currentData: data,
     isFetching: isLoading,
@@ -248,31 +249,8 @@ export function ConsumerMenuPage() {
   }
 
   return (
-    <PageShell className="space-y-5 p-4 pb-28" data-testid="consumer-menu-page">
-      {(storefront?.branches?.length ?? 0) > 1 && (
-        <div className="max-w-sm min-w-0 space-y-1.5">
-          <Label htmlFor="menu-branch">{t('menu.branch', { defaultValue: 'Branch' })}</Label>
-          <Select
-            value={menuBranchId ?? ''}
-            onValueChange={(next) => {
-              setOrderItem(null)
-              setSearchParams((previous) => {
-                const params = new URLSearchParams(previous)
-                params.set('branchId', next)
-                return params
-              })
-            }}
-          >
-            <SelectTrigger id="menu-branch">
-              {storefront?.branches.map((branch) => (
-                <option key={branch.branchId} value={branch.branchId}>
-                  {branch.branchName}
-                </option>
-              ))}
-            </SelectTrigger>
-          </Select>
-        </div>
-      )}
+    <PageShell className="space-y-5 p-4 pb-28 sm:px-6" data-testid="consumer-menu-page">
+      <PageHeader title={t('menu.title')} />
       {orderingStatus.mode !== 'LIVE' && (
         <Alert
           className={
@@ -287,9 +265,9 @@ export function ConsumerMenuPage() {
         </Alert>
       )}
 
-      <div className="space-y-1">
+      <div className="space-y-2 rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] p-3 sm:p-4">
         {!isLoading && totalItems > 0 && (
-          <p className="text-sm text-[var(--text-muted)]">
+          <p role="status" className="text-sm text-[var(--text-muted)]">
             {t('menu.itemCount', { count: totalItems })}
             {!searchQuery && filteredCategories.length > 1
               ? ` · ${t('menu.categoryCount', { count: filteredCategories.length })}`
@@ -298,20 +276,20 @@ export function ConsumerMenuPage() {
         )}
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+            className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
             aria-hidden
           />
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('menu.searchPlaceholder')}
-            className="h-11 rounded-xl border-[var(--app-border)] bg-[var(--surface)] pl-9 pr-9 shadow-none focus-visible:ring-[var(--brand-mid)]/25"
+            className="h-11 rounded-xl border-[var(--app-border)] bg-[var(--surface)] ps-9 pe-11 shadow-none focus-visible:ring-[var(--brand-mid)]/25"
             aria-label={t('menu.searchAria')}
           />
           {searchQuery && (
             <button
               type="button"
-              className="consumer-pressable absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--brand-ultra)] hover:text-[var(--text)]"
+              className="consumer-pressable absolute end-1 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--brand-ultra)] hover:text-[var(--text)]"
               onClick={() => setSearchQuery('')}
               aria-label={t('menu.clearSearch')}
             >
@@ -330,9 +308,14 @@ export function ConsumerMenuPage() {
       </div>
 
       {isError && (
-        <Button variant="outline" onClick={() => refetch()}>
-          {t('menu.retry', { defaultValue: 'Try again' })}
-        </Button>
+        <ErrorState
+          title={t('menu.loadError')}
+          action={
+            <Button variant="outline" onClick={() => void refetch()}>
+              {t('menu.retry')}
+            </Button>
+          }
+        />
       )}
 
       {!searchQuery && filteredCategories.length > 0 && (
@@ -382,8 +365,6 @@ export function ConsumerMenuPage() {
           ))}
         </div>
       )}
-
-      {isError && <p className="text-center text-muted-foreground">{t('menu.loadError')}</p>}
 
       {filteredCategories.map((category) => (
         <section

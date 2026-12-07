@@ -52,6 +52,13 @@ export async function invalidateBillingSubscriptionCache(tenantId, tenantType) {
   await deleteCache(billingSubCacheKey(tenantId, tenantType)).catch(() => {})
 }
 
+async function invalidateCheckoutPlanCaches(tenantId, tenantType) {
+  const { invalidateTenantSubscriptionCache } = await import('../subscription.js')
+  await invalidateTenantSubscriptionCache(tenantId, tenantType)
+  const { invalidateFeatureFlagCache } = await import('../feature-flags.js')
+  await invalidateFeatureFlagCache(tenantId, tenantType)
+}
+
 /**
  * Latest subscription row for billing access (org main branch when applicable).
  * Org child Branch Accounts share the main subscription for lock / pending-activation.
@@ -227,7 +234,11 @@ export async function getBillingStatus(tenantId, tenantType) {
       )
     : { baseAmount: 0, addonAmount: 0, totalAmount: 0 }
 
-  const amountDue = openInvoices.reduce((sum, inv) => sum + Number(inv.amount || 0), 0)
+  // A failed auto-renewal leaves no invoice until "Pay now" creates one; show what will be charged.
+  const amountDue =
+    openInvoices.length === 0 && access.isPastDue && isOverdueForRenewal(subscription)
+      ? recurringTotal.totalAmount
+      : openInvoices.reduce((sum, inv) => sum + Number(inv.amount || 0), 0)
 
   return {
     subscription: subscription
@@ -435,7 +446,12 @@ export async function checkoutSubscription({
   }
   const plan = planRows[0]
   if ((plan.code || '').toLowerCase() === 'free') {
-    return applyFreePlan(tenantId, tenantType, plan, { trialTargetPlanId })
+    return applyFreePlan(tenantId, tenantType, plan, {
+      trialTargetPlanId,
+      idempotencyKey,
+      billingCycle,
+      paymentMethodId,
+    })
   }
 
   const subscription = await getSubscriptionForBilling(tenantId, tenantType)
@@ -452,19 +468,65 @@ export async function checkoutSubscription({
 
   const periodStart = new Date()
   const periodEnd = billingCycle === 'YEARLY' ? addDays(periodStart, 365) : addDays(periodStart, 30)
-
-  let chargeAmount = amount
-  let referralAttributionId = null
+  let referralDiscount = null
   if (tenantType === 'RESTAURANT') {
     const { applyReferralDiscountToAmount } = await import(
       '../../services/referral-conversion.service.js'
     )
-    const discount = await applyReferralDiscountToAmount(tenantId, amount)
-    chargeAmount = discount.amount
-    referralAttributionId = discount.attributionId
+    referralDiscount = await applyReferralDiscountToAmount(tenantId, amount)
   }
 
-  return withTransaction(async (client) => {
+  const { replay, ...result } = await withTransaction(async (client) => {
+    if (idempotencyKey) {
+      const {
+        rows: [existing],
+      } = await lockAndReadPayment(client, idempotencyKey)
+      if (await readFreeCheckout(client, tenantId, tenantType, idempotencyKey)) {
+        throw checkoutKeyMismatch()
+      }
+      if (existing) {
+        const {
+          rows: [invoice],
+        } = await client.query(
+          'SELECT * FROM billing_invoice WHERE id = $1 AND tenant_id = $2 AND tenant_type = $3',
+          [existing.invoice_id, tenantId, tenantType]
+        )
+        const requestedMethod = paymentMethodId ?? null
+        const checkout = invoice?.metadata?.checkout
+        const matchesMethod = checkout
+          ? checkout.paymentMethodId === requestedMethod
+          : requestedMethod == null || requestedMethod === existing.payment_method_id
+        if (
+          existing.tenant_id !== tenantId ||
+          existing.tenant_type !== tenantType ||
+          existing.status !== 'SUCCEEDED' ||
+          invoice?.status !== 'PAID' ||
+          invoice.plan_id !== plan.id ||
+          invoice.billing_cycle !== billingCycle ||
+          (!checkout && invoice.metadata?.baseAmount == null) ||
+          !matchesMethod
+        ) {
+          throw checkoutKeyMismatch()
+        }
+        const {
+          rows: [currentSubscription],
+        } = await client.query(
+          `SELECT s.*, sp.code AS plan_code, sp.price_per_month, sp.price_per_year
+           FROM subscription s LEFT JOIN subscription_plan sp ON sp.id = s.plan_id
+           WHERE s.id = $1`,
+          [subscription.id]
+        )
+        return {
+          success: true,
+          invoice,
+          payment: existing,
+          subscription: currentSubscription,
+          replay: true,
+        }
+      }
+    }
+
+    let chargeAmount = referralDiscount?.amount ?? amount
     if (tenantType === 'SUPPLIER') {
       const { applyPlatformBillingCredits } = await import(
         '../../services/referral-conversion.service.js'
@@ -483,6 +545,7 @@ export async function checkoutSubscription({
       periodStart,
       periodEnd,
       metadata: {
+        checkout: { paymentMethodId: paymentMethodId ?? null },
         baseAmount: recurringTotal.baseAmount,
         addonAmount: recurringTotal.addonAmount,
         addons: activeAddons.map((addon) => ({
@@ -512,7 +575,7 @@ export async function checkoutSubscription({
       })
     }
 
-    await applyPaidSubscription(client, {
+    const updatedSubscription = await applyPaidSubscription(client, {
       subscriptionId: subscription.id,
       tenantId,
       tenantType,
@@ -526,40 +589,52 @@ export async function checkoutSubscription({
       const { markReferralDiscountUsed, processReferralConversion } = await import(
         '../../services/referral-conversion.service.js'
       )
-      if (referralAttributionId) {
-        await markReferralDiscountUsed(referralAttributionId, client)
+      if (referralDiscount?.attributionId) {
+        await markReferralDiscountUsed(referralDiscount.attributionId, client)
       }
       await processReferralConversion({ restaurantId: tenantId, planCode: plan.code, client })
     }
 
-    const { notifyBillingActivated, notifyBillingPlanChanged } = await import(
-      '../../services/notification.service.js'
+    return {
+      success: true,
+      invoice: paymentResult.invoice,
+      payment: paymentResult.payment,
+      subscription: {
+        ...updatedSubscription,
+        plan_code: plan.code,
+        price_per_month: plan.price_per_month,
+        price_per_year: plan.price_per_year,
+      },
+    }
+  })
+
+  if (!replay) {
+    await invalidateCheckoutPlanCaches(subscription.tenant_id, tenantType)
+    void notifyPaidCheckout({ tenantId, tenantType, plan, previousPlanId }).catch((error) =>
+      logger.warn({ err: error, tenantId, tenantType }, 'Billing checkout notification failed')
     )
-    notifyBillingActivated({
+  }
+  return result
+}
+
+async function notifyPaidCheckout({ tenantId, tenantType, plan, previousPlanId }) {
+  const { notifyBillingActivated, notifyBillingPlanChanged } = await import(
+    '../../services/notification.service.js'
+  )
+  const activation = notifyBillingActivated({ tenantId, tenantType, planName: plan.name })
+  if (!previousPlanId || previousPlanId === plan.id) return activation
+
+  const planChange = query('SELECT name FROM subscription_plan WHERE id = $1', [
+    previousPlanId,
+  ]).then(({ rows }) =>
+    notifyBillingPlanChanged({
       tenantId,
       tenantType,
       planName: plan.name,
-    }).catch(() => {})
-    if (previousPlanId && previousPlanId !== plan.id) {
-      const { rows: prevPlanRows } = await query(
-        'SELECT name FROM subscription_plan WHERE id = $1',
-        [previousPlanId]
-      )
-      notifyBillingPlanChanged({
-        tenantId,
-        tenantType,
-        planName: plan.name,
-        previousPlanName: prevPlanRows[0]?.name || null,
-      }).catch(() => {})
-    }
-
-    return {
-      success: true,
-      invoice,
-      payment: paymentResult.payment,
-      subscription: await getSubscriptionForBilling(tenantId, tenantType),
-    }
-  })
+      previousPlanName: rows[0]?.name ?? null,
+    })
+  )
+  await Promise.all([activation, planChange])
 }
 
 async function resolveTrialTargetPlan(tenantType, trialTargetPlanId) {
@@ -589,14 +664,77 @@ async function resolveTrialTargetPlan(tenantType, trialTargetPlanId) {
   return rows[0] || null
 }
 
-async function applyFreePlan(tenantId, tenantType, plan, { trialTargetPlanId = null } = {}) {
+function checkoutKeyMismatch() {
+  return Object.assign(new Error('Checkout key is already associated with a different request'), {
+    name: 'BAD_REQUEST',
+  })
+}
+
+function checkoutKeyDigest(key) {
+  return crypto.createHash('sha256').update(key).digest('hex')
+}
+
+async function readFreeCheckout(client, tenantId, tenantType, key) {
+  const {
+    rows: [event],
+  } = await client.query(
+    `SELECT payload FROM billing_event
+     WHERE tenant_id = $1 AND tenant_type = $2 AND event_type = 'account.free_checkout'
+       AND payload->>'checkoutKeyDigest' = $3 LIMIT 1`,
+    [tenantId, tenantType, checkoutKeyDigest(key)]
+  )
+  return event?.payload
+}
+
+async function applyFreePlan(
+  tenantId,
+  tenantType,
+  plan,
+  { trialTargetPlanId = null, idempotencyKey, billingCycle, paymentMethodId } = {}
+) {
   const subscription = await getSubscriptionForBilling(tenantId, tenantType)
   if (!subscription) return null
-  const wasPendingActivation = subscription.lock_reason === LOCK_REASON_PENDING_ACTIVATION
   const sandboxDays = await getFreeSandboxDays()
   const targetPlan = await resolveTrialTargetPlan(tenantType, trialTargetPlanId)
-  await query(
-    `UPDATE subscription SET
+  const targetSummary = targetPlan
+    ? {
+        id: targetPlan.id,
+        code: targetPlan.code,
+        name: targetPlan.name,
+        pricePerMonth: Number(targetPlan.price_per_month || 0),
+        pricePerYear: Number(targetPlan.price_per_year || 0),
+      }
+    : null
+  const requestedCheckout = JSON.stringify([
+    plan.id,
+    trialTargetPlanId,
+    billingCycle,
+    paymentMethodId ?? null,
+  ])
+  const { replay, trialEndsAt, result } = await withTransaction(async (client) => {
+    if (idempotencyKey) {
+      const {
+        rows: [payment],
+      } = await lockAndReadPayment(client, idempotencyKey)
+      if (payment) throw checkoutKeyMismatch()
+      const previous = await readFreeCheckout(client, tenantId, tenantType, idempotencyKey)
+      if (previous) {
+        if (previous.requestedCheckout !== requestedCheckout) throw checkoutKeyMismatch()
+        return { replay: true, result: previous.result }
+      }
+    }
+
+    const {
+      rows: [current],
+    } = await client.query('SELECT lock_reason FROM subscription WHERE id = $1 FOR UPDATE', [
+      subscription.id,
+    ])
+    if (!current) return { result: null }
+    const activated = current.lock_reason === LOCK_REASON_PENDING_ACTIVATION
+    const {
+      rows: [updated],
+    } = await client.query(
+      `UPDATE subscription SET
       plan_id = $1, plan_name = $2, status = 'ACTIVE', billing_cycle = 'MONTHLY',
       trial_target_plan_id = COALESCE($5, trial_target_plan_id),
       past_due_since = NULL, grace_period_ends_at = NULL,
@@ -605,66 +743,79 @@ async function applyFreePlan(tenantId, tenantType, plan, { trialTargetPlanId = n
       free_sandbox_expires_at = now() + ($4::int * INTERVAL '1 day'),
       current_period_start = now(), current_period_end = now() + INTERVAL '1 month',
       next_billing_date = NULL, updated_at = now()
-     WHERE id = $3`,
-    [plan.id, plan.name, subscription.id, sandboxDays, targetPlan?.id || null]
-  )
-  if (wasPendingActivation) {
-    await query(
-      `INSERT INTO billing_event (subscription_id, tenant_id, tenant_type, event_type, payload)
-       VALUES ($1, $2, $3, 'account.activated', $4)`,
-      [
-        subscription.id,
+       WHERE id = $3 RETURNING free_sandbox_expires_at`,
+      [plan.id, plan.name, subscription.id, sandboxDays, targetPlan?.id ?? null]
+    )
+    if (activated) {
+      await recordBillingEvent(client, {
+        subscriptionId: subscription.id,
         tenantId,
         tenantType,
-        JSON.stringify({
+        eventType: 'account.activated',
+        payload: {
           planCode: plan.code,
           unlockedBy: 'free_plan',
-          trialTargetPlanId: targetPlan?.id || null,
-          trialTargetPlanCode: targetPlan?.code || null,
-        }),
-      ]
-    )
+          trialTargetPlanId: targetPlan?.id ?? null,
+          trialTargetPlanCode: targetPlan?.code ?? null,
+        },
+      })
+    }
+    const result = {
+      success: true,
+      plan: plan.code,
+      trialTargetPlan: targetSummary,
+      pendingActivation: false,
+      activated,
+      freeSandboxDays: sandboxDays,
+    }
+    if (idempotencyKey) {
+      await recordBillingEvent(client, {
+        subscriptionId: subscription.id,
+        tenantId,
+        tenantType,
+        eventType: 'account.free_checkout',
+        payload: {
+          checkoutKeyDigest: checkoutKeyDigest(idempotencyKey),
+          requestedCheckout,
+          result,
+        },
+      })
+    }
+    return { trialEndsAt: updated.free_sandbox_expires_at, result }
+  })
+
+  if (!replay && result) {
+    await invalidateCheckoutPlanCaches(subscription.tenant_id, tenantType)
+    if (result.activated) {
+      const { notifyBillingTrialStarted } = await import('../../services/notification.service.js')
+      notifyBillingTrialStarted({
+        tenantId,
+        tenantType,
+        planName: plan.name,
+        trialEndsAt: trialEndsAt ? new Date(trialEndsAt).toLocaleDateString() : null,
+      }).catch(() => {})
+    }
   }
-  await invalidateBillingSubscriptionCache(tenantId, tenantType)
-  // M15: Invalidate feature-flag cache so plan-tier features reflect the new plan immediately.
-  const { invalidateFeatureFlagCache } = await import('../feature-flags.js')
-  await invalidateFeatureFlagCache(tenantId, tenantType).catch(() => {})
-  const updatedSub = await getSubscriptionForBilling(tenantId, tenantType)
-  if (wasPendingActivation) {
-    const { notifyBillingTrialStarted } = await import('../../services/notification.service.js')
-    notifyBillingTrialStarted({
-      tenantId,
-      tenantType,
-      planName: plan.name,
-      trialEndsAt: updatedSub?.free_sandbox_expires_at
-        ? new Date(updatedSub.free_sandbox_expires_at).toLocaleDateString()
-        : null,
-    }).catch(() => {})
-  }
-  return {
-    success: true,
-    plan: plan.code,
-    trialTargetPlan: targetPlan
-      ? {
-          id: targetPlan.id,
-          code: targetPlan.code,
-          name: targetPlan.name,
-          pricePerMonth: Number(targetPlan.price_per_month || 0),
-          pricePerYear: Number(targetPlan.price_per_year || 0),
-        }
-      : null,
-    pendingActivation: false,
-    activated: wasPendingActivation,
-    freeSandboxDays: sandboxDays,
-  }
+  return result
 }
 
-async function getPaymentMethodForCharge(client, tenantId, tenantType, paymentMethodId) {
+/**
+ * Cards are saved on the branch that added them. An org branch paying the main branch's
+ * invoice may also use cards saved on the main branch (`billingTenantId`).
+ */
+async function getPaymentMethodForCharge(
+  client,
+  tenantId,
+  tenantType,
+  paymentMethodId,
+  billingTenantId = null
+) {
+  const tenantIds = [...new Set([tenantId, billingTenantId].filter(Boolean).map(String))]
   if (paymentMethodId) {
     const { rows } = await client.query(
       `SELECT * FROM billing_payment_method
-       WHERE id = $1 AND tenant_id = $2 AND tenant_type = $3 AND status = 'ACTIVE'`,
-      [paymentMethodId, tenantId, tenantType]
+       WHERE id = $1 AND tenant_id::text = ANY($2::text[]) AND tenant_type = $3 AND status = 'ACTIVE'`,
+      [paymentMethodId, tenantIds, tenantType]
     )
     if (rows.length === 0)
       throw Object.assign(new Error('Payment method not found'), { name: 'NOT_FOUND' })
@@ -672,9 +823,9 @@ async function getPaymentMethodForCharge(client, tenantId, tenantType, paymentMe
   }
   const { rows } = await client.query(
     `SELECT * FROM billing_payment_method
-     WHERE tenant_id = $1 AND tenant_type = $2 AND status = 'ACTIVE'
-     ORDER BY is_default DESC, created_at DESC LIMIT 1`,
-    [tenantId, tenantType]
+     WHERE tenant_id::text = ANY($1::text[]) AND tenant_type = $2 AND status = 'ACTIVE'
+     ORDER BY (tenant_id::text = $3) DESC, is_default DESC, created_at DESC LIMIT 1`,
+    [tenantIds, tenantType, String(tenantId)]
   )
   if (rows.length === 0) {
     throw Object.assign(new Error('No payment method on file'), { name: 'NO_PAYMENT_METHOD' })
@@ -682,19 +833,40 @@ async function getPaymentMethodForCharge(client, tenantId, tenantType, paymentMe
   return rows[0]
 }
 
+async function lockAndReadPayment(client, idempotencyKey) {
+  await client.query(`SELECT pg_advisory_xact_lock(hashtextextended($1, 0))`, [
+    `billing-payment:${idempotencyKey}`,
+  ])
+  return client.query('SELECT * FROM billing_payment WHERE idempotency_key = $1', [idempotencyKey])
+}
+
 async function processInvoicePayment(
   client,
-  { invoice, subscription, tenantId, tenantType, paymentMethodId, idempotencyKey }
+  { invoice, subscription, tenantId, tenantType, paymentMethodId, idempotencyKey, billingTenantId }
 ) {
-  const method = await getPaymentMethodForCharge(client, tenantId, tenantType, paymentMethodId)
+  const method = await getPaymentMethodForCharge(
+    client,
+    tenantId,
+    tenantType,
+    paymentMethodId,
+    billingTenantId
+  )
   // Only the gateway that tokenized the stored method may charge it (never a client override).
   const gateway = getBillingGateway(method.provider)
   const amount = Number(invoice.amount)
 
-  const { rows: existing } = await client.query(
-    `SELECT id, status FROM billing_payment WHERE idempotency_key = $1`,
-    [idempotencyKey]
-  )
+  const { rows: existing } = await lockAndReadPayment(client, idempotencyKey)
+  if (
+    existing.length &&
+    (existing[0].tenant_id !== tenantId ||
+      existing[0].tenant_type !== tenantType ||
+      existing[0].invoice_id !== invoice.id ||
+      existing[0].payment_method_id !== method.id)
+  ) {
+    throw Object.assign(new Error('Payment key is already associated with a different payment'), {
+      name: 'BAD_REQUEST',
+    })
+  }
   if (existing.length > 0 && existing[0].status === 'SUCCEEDED') {
     return { success: true, payment: existing[0], duplicate: true }
   }
@@ -728,12 +900,18 @@ async function processInvoicePayment(
   })
 
   if (chargeResult.status === 'succeeded') {
-    await client.query(
-      `UPDATE billing_payment SET status = 'SUCCEEDED', provider_payment_id = $1, updated_at = now() WHERE id = $2`,
+    const {
+      rows: [settledPayment],
+    } = await client.query(
+      `UPDATE billing_payment SET status = 'SUCCEEDED', provider_payment_id = $1, updated_at = now()
+       WHERE id = $2 RETURNING *`,
       [chargeResult.providerPaymentId, payment.id]
     )
-    await client.query(
-      `UPDATE billing_invoice SET status = 'PAID', paid_at = now(), updated_at = now() WHERE id = $1`,
+    const {
+      rows: [paidInvoice],
+    } = await client.query(
+      `UPDATE billing_invoice SET status = 'PAID', paid_at = now(), updated_at = now()
+       WHERE id = $1 RETURNING *`,
       [invoice.id]
     )
     await client.query(
@@ -753,7 +931,7 @@ async function processInvoicePayment(
       eventType: 'payment.succeeded',
       payload: { paymentId: payment.id, invoiceId: invoice.id, amount },
     })
-    return { success: true, payment }
+    return { success: true, payment: settledPayment, invoice: paidInvoice }
   }
 
   await client.query(
@@ -790,7 +968,9 @@ async function applyPaidSubscription(
   client,
   { subscriptionId, tenantId, tenantType, plan, billingCycle, periodStart, periodEnd }
 ) {
-  await client.query(
+  const {
+    rows: [updatedSubscription],
+  } = await client.query(
     `UPDATE subscription SET
       plan_id = $1, plan_name = $2, status = 'ACTIVE', billing_cycle = $3,
       current_period_start = $4, current_period_end = $5,
@@ -798,7 +978,7 @@ async function applyPaidSubscription(
       past_due_since = NULL, grace_period_ends_at = NULL,
       account_locked_at = NULL, lock_reason = NULL,
       updated_at = now()
-     WHERE id = $6`,
+     WHERE id = $6 RETURNING *`,
     [plan.id, plan.name, billingCycle, periodStart, periodEnd, subscriptionId]
   )
   await recordBillingEvent(client, {
@@ -808,36 +988,138 @@ async function applyPaidSubscription(
     eventType: 'subscription.paid',
     payload: { planCode: plan.code, billingCycle },
   })
-  // M15: Invalidate feature-flag cache so plan-tier features reflect immediately after payment.
-  const { invalidateFeatureFlagCache } = await import('../feature-flags.js')
-  await invalidateFeatureFlagCache(tenantId, tenantType).catch(() => {})
+  return updatedSubscription
 }
 
-export async function payOpenInvoices({ tenantId, tenantType, paymentMethodId, idempotencyKey }) {
-  const { rows: invoices } = await query(
+/** Overdue for a paid plan (not a Free sandbox or pending-activation lock). */
+function isOverdueForRenewal(subscription) {
+  if (!subscription) return false
+  if ((subscription.plan_code || '').toLowerCase() === 'free') return false
+  if (
+    subscription.lock_reason === 'pending_activation' ||
+    subscription.lock_reason === LOCK_REASON_FREE_SANDBOX_EXPIRED
+  ) {
+    return false
+  }
+  return (
+    subscription.status === 'PAST_DUE' ||
+    subscription.status === 'SUSPENDED' ||
+    Boolean(subscription.past_due_since) ||
+    Boolean(subscription.account_locked_at)
+  )
+}
+
+/** Plan price plus active add-ons for one renewal of this subscription. */
+async function renewalTotalFor(subscription, billingTenantId, tenantType) {
+  const addons = await getActiveTenantAddons(billingTenantId, tenantType)
+  return calculateRecurringSubscriptionTotal(
+    {
+      code: subscription.plan_code,
+      price_per_month: subscription.price_per_month,
+      price_per_year: subscription.price_per_year,
+    },
+    subscription.billing_cycle || 'MONTHLY',
+    addons
+  )
+}
+
+/**
+ * A failed auto-renewal marks the subscription overdue but leaves no invoice behind, so
+ * "Pay now" had nothing to pay. Create the renewal invoice on demand. The subscription row
+ * lock stops two clicks from creating two invoices.
+ */
+export async function ensureOverdueRenewalInvoice(
+  client,
+  subscriptionId,
+  billingTenantId,
+  tenantType
+) {
+  const {
+    rows: [subscription],
+  } = await client.query(
+    `SELECT s.*, sp.code AS plan_code, sp.price_per_month, sp.price_per_year
+     FROM subscription s
+     LEFT JOIN subscription_plan sp ON sp.id = s.plan_id
+     WHERE s.id = $1
+     FOR UPDATE OF s`,
+    [subscriptionId]
+  )
+  if (!isOverdueForRenewal(subscription)) return null
+
+  const {
+    rows: [open],
+  } = await client.query(
     `SELECT * FROM billing_invoice
      WHERE tenant_id = $1 AND tenant_type = $2 AND status = 'OPEN'
        AND COALESCE(metadata->>'type', '') <> 'supplier_sponsorship'
-     ORDER BY due_date ASC`,
-    [tenantId, tenantType]
+     ORDER BY due_date ASC
+     LIMIT 1`,
+    [billingTenantId, tenantType]
   )
-  if (invoices.length === 0) {
-    throw Object.assign(new Error('No open invoices'), { name: 'NOT_FOUND' })
-  }
+  if (open) return open
 
+  const total = await renewalTotalFor(subscription, billingTenantId, tenantType)
+  if (!(total.totalAmount > 0)) return null
+  const billingCycle = subscription.billing_cycle || 'MONTHLY'
+  const periodStart = new Date()
+  const periodEnd = billingCycle === 'YEARLY' ? addDays(periodStart, 365) : addDays(periodStart, 30)
+  return createOpenInvoice(client, {
+    subscription,
+    tenantId: billingTenantId,
+    tenantType,
+    amount: total.totalAmount,
+    billingCycle,
+    plan: null,
+    periodStart,
+    periodEnd,
+    metadata: {
+      type: 'subscription_renewal',
+      renewal: true,
+      baseAmount: total.baseAmount,
+      addonAmount: total.addonAmount,
+    },
+  })
+}
+
+export async function payOpenInvoices({ tenantId, tenantType, paymentMethodId, idempotencyKey }) {
   const subscription = await getSubscriptionForBilling(tenantId, tenantType)
   if (!subscription) {
     throw Object.assign(new Error('No subscription'), { name: 'NOT_FOUND' })
   }
+  // Org branches share the main branch's subscription and invoices; cards stay on the branch.
+  const { resolveOrgBillingTenantId } = await import('../org-billing-tenant.js')
+  const billingTenantId = await resolveOrgBillingTenantId(tenantId, tenantType)
+
+  const listOpen = async () =>
+    (
+      await query(
+        `SELECT * FROM billing_invoice
+         WHERE tenant_id = $1 AND tenant_type = $2 AND status = 'OPEN'
+           AND COALESCE(metadata->>'type', '') <> 'supplier_sponsorship'
+         ORDER BY due_date ASC`,
+        [billingTenantId, tenantType]
+      )
+    ).rows
+  let invoices = await listOpen()
+  if (invoices.length === 0) {
+    const created = await withTransaction((client) =>
+      ensureOverdueRenewalInvoice(client, subscription.id, billingTenantId, tenantType)
+    )
+    if (created) invoices = await listOpen()
+  }
+  if (invoices.length === 0) {
+    throw Object.assign(new Error('No open invoices'), { name: 'NOT_FOUND' })
+  }
 
   const results = []
   for (const invoice of invoices) {
-    const result = await withTransaction((client) =>
+    const { invoice: _paidInvoice, ...result } = await withTransaction((client) =>
       processInvoicePayment(client, {
         invoice,
         subscription,
         tenantId,
         tenantType,
+        billingTenantId,
         paymentMethodId,
         idempotencyKey: idempotencyKey
           ? `${idempotencyKey}_${invoice.id}`

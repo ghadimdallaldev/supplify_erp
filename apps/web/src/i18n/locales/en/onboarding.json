@@ -4,7 +4,7 @@
   },
   "registerComplete": {
     "title": "Set up your organization",
-    "description": "Your Keycloak account is ready. Tell us how you will use Supplify.",
+    "description": "Your account is ready. Tell us how you will use Supplify.",
     "accountTypeLabel": "I am a",
     "restaurant": "Restaurant",
     "supplier": "Supplier",
@@ -25,6 +25,19 @@
       "generic": "Could not complete registration. Please try again.",
       "statusVerify": "Could not verify registration status. Refresh the page or try again in a moment.",
       "emailNotVerified": "Sign in again to enter the verification code on the next screen, then continue."
+    },
+    "steps": {
+      "role": "How will you use Supplify?",
+      "details": "Workspace details",
+      "detailsShopper": "Your details",
+      "agreements": "Agreements",
+      "locked": "Choose an account type first.",
+      "progress": "{{done}} of {{total}} confirmed"
+    },
+    "roles": {
+      "restaurant": "Order from suppliers, receive deliveries and manage your kitchen.",
+      "supplier": "Sell your catalog to restaurants and fulfil their orders.",
+      "shopper": "Shop for yourself on Supplify Shop."
     }
   },
   "activation": {

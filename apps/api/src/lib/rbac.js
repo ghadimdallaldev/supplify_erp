@@ -54,6 +54,7 @@ import {
   isBearerAuthRequest,
 } from './mobile-auth.js'
 import { isBillingRecoveryPath } from './billing/billing-recovery-paths.js'
+import { enforceBillingAccess } from '../middlewares/billingAccess.js'
 import { normalizeIdentityEmail, isUniqueViolation } from './identity-normalize.js'
 
 export { extractBearerToken, extractAccessToken, isBearerAuthRequest } from './mobile-auth.js'
@@ -413,6 +414,7 @@ export async function requireAuth(req, res, next) {
       }
       mark(req, 'auth')
       if (await assertImpersonationAllowsMutation(req, res)) return
+      if (await enforceBillingAccess(req, res)) return
       next()
     } catch (error) {
       logger.debug('Token verification failed, attempting refresh')
@@ -532,6 +534,7 @@ export async function requireAuth(req, res, next) {
       }
       mark(req, 'auth')
       if (await assertImpersonationAllowsMutation(req, res)) return
+      if (await enforceBillingAccess(req, res)) return
       next()
     }
   } catch (error) {

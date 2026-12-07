@@ -99,10 +99,9 @@ async function loadSponsorship(id, { forUpdate = false, client = null } = {}) {
 async function audit(req, action, entityId, metadata = {}) {
   if (!req) return
   await writeAuditLog(req, {
-    action,
-    entityType: 'supplier_sponsorship',
-    entityId,
-    metadata,
+    action_type: action,
+    target_id: entityId,
+    payload_json: { resource_type: 'supplier_sponsorship', ...metadata },
   }).catch(() => {})
 }
 

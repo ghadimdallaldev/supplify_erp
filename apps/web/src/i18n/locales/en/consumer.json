@@ -1,4 +1,17 @@
 {
+  "shell": {
+    "home": "Home",
+    "menu": "Menu",
+    "track": "Track",
+    "account": "Account",
+    "navigation": "Restaurant order navigation",
+    "orderOnline": "Order online",
+    "takingOrders": "Taking orders",
+    "preordersOpen": "Preorders open",
+    "closed": "Closed",
+    "rewards": "Rewards",
+    "join": "Join"
+  },
   "ordering": {
     "live": "Open for orders until {{end}}.",
     "preorderOnly": "Preorders only until {{start}}. Schedule for {{start}} or later.",
@@ -6,6 +19,7 @@
     "midnight": "midnight"
   },
   "menu": {
+    "title": "Menu",
     "slugRequired": "Restaurant slug is required.",
     "searchPlaceholder": "Search menu…",
     "searchAria": "Search menu",
@@ -271,6 +285,7 @@
     "notFound": "Receipt not found.",
     "delivered": "Order delivered",
     "confirmed": "Order confirmed",
+    "cancelled": "Order cancelled",
     "pointsEarned": "+{{points}} rewards points earned!",
     "viewRewards": "View my rewards →",
     "liveTracking": "Live tracking",

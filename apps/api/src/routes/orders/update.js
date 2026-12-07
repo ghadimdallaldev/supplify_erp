@@ -503,6 +503,23 @@ router.patch('/:id', async (req, res) => {
           to: updateData.status,
         })
       }
+      if (updateData.status === 'CANCELLED' && lockedOrder.status === 'SHIPPED') {
+        const { rows: deliveredLegs } = await client.query(
+          `SELECT 1 FROM driver_assignments WHERE order_id = $1 AND status = 'delivered'
+           UNION ALL
+           SELECT 1 FROM order_warehouse_assignment WHERE order_id = $1 AND status = 'delivered'
+           LIMIT 1`,
+          [id]
+        )
+        if (deliveredLegs.length) {
+          const deliveredErr = new ValidationError(
+            'Part of this order has already been delivered, so it can no longer be cancelled.'
+          )
+          deliveredErr.code = 'ORDER_PARTLY_DELIVERED'
+          deliveredErr.status = 409
+          throw deliveredErr
+        }
+      }
 
       const markingDelivered =
         updateData.status &&
