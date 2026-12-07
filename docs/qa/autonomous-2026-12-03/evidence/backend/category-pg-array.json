@@ -1,0 +1,157 @@
+{
+  "numTotalTestSuites": 7,
+  "numPassedTestSuites": 6,
+  "numFailedTestSuites": 1,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 16,
+  "numPassedTests": 16,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796388689760,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) two restaurants never share a category-count cache entry",
+          "status": "pending",
+          "title": "two restaurants never share a category-count cache entry",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) block invalidates the blocker dashboard summary and reorder recommendations immediately",
+          "status": "pending",
+          "title": "block invalidates the blocker dashboard summary and reorder recommendations immediately",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) bulk import bumps catalog version",
+          "status": "pending",
+          "title": "bulk import bumps catalog version",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) supplier command center drops a restaurant right after unfollow",
+          "status": "pending",
+          "title": "supplier command center drops a restaurant right after unfollow",
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796388689760,
+      "endTime": 1796388689760,
+      "status": "failed",
+      "message": "timeout exceeded when trying to connect",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/cache-isolation.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "GET /api/products/categories (real PG)"],
+          "fullName": " GET /api/products/categories (real PG) tree nests leaves under departments",
+          "status": "passed",
+          "title": "tree nests leaves under departments",
+          "duration": 15507,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "GET /api/products/categories (real PG)"],
+          "fullName": " GET /api/products/categories (real PG) restaurant counts are per-viewer and exclude private and blocked suppliers",
+          "status": "passed",
+          "title": "restaurant counts are per-viewer and exclude private and blocked suppliers",
+          "duration": 11833,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "GET /api/products/categories (real PG)"],
+          "fullName": " GET /api/products/categories (real PG) counts distinct products",
+          "status": "passed",
+          "title": "counts distinct products",
+          "duration": 20311,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "GET /api/products/categories (real PG)"],
+          "fullName": " GET /api/products/categories (real PG) combines explicit Other and uncategorized products within each visible catalog",
+          "status": "passed",
+          "title": "combines explicit Other and uncategorized products within each visible catalog",
+          "duration": 10495,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "GET /api/products?categoryId= (real PG)"],
+          "fullName": " GET /api/products?categoryId= (real PG) department filter includes leaves",
+          "status": "passed",
+          "title": "department filter includes leaves",
+          "duration": 9344,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "GET /api/products?categoryId= (real PG)"],
+          "fullName": " GET /api/products?categoryId= (real PG) a product on a supplier-owned or non-leaf id reads as Other",
+          "status": "passed",
+          "title": "a product on a supplier-owned or non-leaf id reads as Other",
+          "duration": 9300,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "category search (real PG)"],
+          "fullName": " category search (real PG) search finds category for خبز and pain",
+          "status": "passed",
+          "title": "search finds category for خبز and pain",
+          "duration": 19012,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "category search (real PG)"],
+          "fullName": " category search (real PG) restaurants do not see categories with no visible products",
+          "status": "passed",
+          "title": "restaurants do not see categories with no visible products",
+          "duration": 28524,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "category search (real PG)"],
+          "fullName": " category search (real PG) category-suggestions names leaves and auto-selects a confident match",
+          "status": "passed",
+          "title": "category-suggestions names leaves and auto-selects a confident match",
+          "duration": 14605,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "readers on platform categories (real PG)"],
+          "fullName": " readers on platform categories (real PG) spend report groups by platform category with department",
+          "status": "passed",
+          "title": "spend report groups by platform category with department",
+          "duration": 20863,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "readers on platform categories (real PG)"],
+          "fullName": " readers on platform categories (real PG) orders calendar filters by platform category and lists categories as objects",
+          "status": "passed",
+          "title": "orders calendar filters by platform category and lists categories as objects",
+          "duration": 18454,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "readers on platform categories (real PG)"],
+          "fullName": " readers on platform categories (real PG) inventory category filter uses platform category",
+          "status": "passed",
+          "title": "inventory category filter uses platform category",
+          "duration": 32131,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796388703250,
+      "endTime": 1796388913632,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/category-api.pg.test.js"
+    }
+  ]
+}

@@ -1,0 +1,747 @@
+{
+  "test_cases": [
+    {
+      "test_case_id": "QA-E2E-001",
+      "application_platform": "Web",
+      "module": "Procurement",
+      "submodule": "Executed critical scenarios",
+      "feature": "Purchase to receiving and invoice",
+      "test_scenario": "Place, acknowledge, dispatch, deliver and receive one exact synthetic order",
+      "source_reference": "tests/qa/real-business.spec.ts",
+      "user_role": "Restaurant owner and supplier owner",
+      "required_subscription": "Scale for both accounts",
+      "steps": [
+        {
+          "action": "Open catalog, add 1 kg of tomatoes and place the order from the checkout dialog",
+          "expected_result": "Order created for USD 2.50"
+        },
+        {
+          "action": "Acknowledge and start processing; create and assign a driver; mark shipped and delivered",
+          "expected_result": "Driver creation and assignment return 201 and order becomes deliverable and receivable"
+        },
+        {
+          "action": "Receive the exact order and reconcile persisted records",
+          "expected_result": "One accepted report, one USD 2.50 invoice and one 1 kg inventory movement"
+        }
+      ],
+      "preconditions": [
+        "Loopback browser API and JWKS started, PostgreSQL fixture active",
+        "Outbound notifications and payment collection off"
+      ],
+      "test_data": {
+        "unit_price_USD": "2.50",
+        "quantity_kg": 1
+      },
+      "test_category": "End-to-end",
+      "priority": "P0",
+      "automation_eligibility": "Yes, with isolated fixture"
+    },
+    {
+      "test_case_id": "QA-E2E-002",
+      "application_platform": "Web",
+      "module": "Catalog",
+      "submodule": "Executed critical scenarios",
+      "feature": "Arabic department label",
+      "test_scenario": "Switch the authenticated language to Arabic, reload and inspect the narrow catalog",
+      "source_reference": "tests/qa/real-business.spec.ts",
+      "user_role": "Restaurant owner",
+      "required_subscription": "Scale fixture",
+      "steps": [
+        {
+          "action": "Open catalog at 393px and switch language through the account menu",
+          "expected_result": "Preference request succeeds"
+        },
+        {
+          "action": "Reload and inspect the department-wide option",
+          "expected_result": "RTL persists and the Arabic option appears without a translation key"
+        }
+      ],
+      "preconditions": ["Loopback business servers running"],
+      "test_data": {
+        "product": "QA Fresh Tomatoes",
+        "width": 393
+      },
+      "test_category": "Localization",
+      "priority": "P1",
+      "automation_eligibility": "Yes, with isolated fixture"
+    },
+    {
+      "test_case_id": "QA-SEC-001",
+      "application_platform": "API",
+      "module": "Authorization",
+      "submodule": "Executed critical scenarios",
+      "feature": "Signed-fixture resource access",
+      "test_scenario": "Compare anonymous, restaurant owner and supplier owner resource access",
+      "source_reference": "scripts/qa/check-local-access.mjs",
+      "user_role": "Anonymous and owner roles",
+      "required_subscription": "Scale fixture",
+      "steps": [
+        {
+          "action": "Read the synthetic invoice with no session and each owner",
+          "expected_result": "Anonymous denied; both transaction parties can read it"
+        },
+        {
+          "action": "Request platform audit and supplier driver lists with each role",
+          "expected_result": "Both owners denied the platform audit; only supplier can see its assigned driver"
+        }
+      ],
+      "preconditions": ["Revised fixture active; QA-E2E-001 generated order, driver and invoice"],
+      "test_data": {
+        "identity": "Loopback JWKS"
+      },
+      "test_category": "Security",
+      "priority": "P0",
+      "automation_eligibility": "Yes, with isolated fixture"
+    },
+    {
+      "test_case_id": "QA-AND-001",
+      "application_platform": "Android",
+      "module": "Auth & navigation",
+      "submodule": "Executed critical scenarios",
+      "feature": "Public welcome and invitations",
+      "test_scenario": "Render English and Arabic welcome; exercise invalid invite and Back",
+      "source_reference": "evidence/native/android-invitation-invalid-window.xml",
+      "user_role": "Signed-out guest",
+      "required_subscription": "None",
+      "steps": [
+        {
+          "action": "Launch current source in Android emulator and change language",
+          "expected_result": "Arabic RTL renders"
+        },
+        {
+          "action": "Open invite entry and submit invalid input then go back",
+          "expected_result": "Validation displayed and Back restores entry page"
+        }
+      ],
+      "preconditions": ["Android Expo Go current-source runtime"],
+      "test_data": {
+        "api_level": 35
+      },
+      "test_category": "Native interaction",
+      "priority": "P1",
+      "automation_eligibility": "Yes, with isolated fixture"
+    },
+    {
+      "test_case_id": "QA-AND-002",
+      "application_platform": "Android",
+      "module": "Procurement",
+      "submodule": "Executed critical scenarios",
+      "feature": "Authenticated catalog and cart",
+      "test_scenario": "Browse real supplier catalog and add item to cart from native app",
+      "source_reference": "evidence/native/android-cart-live.png",
+      "user_role": "Restaurant owner",
+      "required_subscription": "Scale",
+      "steps": [
+        {
+          "action": "Open restaurant dashboard and browse followed supplier",
+          "expected_result": "Real supplier and stocked product render"
+        },
+        {
+          "action": "Add 1 kg of the product and open cart",
+          "expected_result": "Cart shows one item and USD 2.50 estimate"
+        }
+      ],
+      "preconditions": ["Signed local restaurant session stored in emulator"],
+      "test_data": {
+        "product": "QA Fresh Tomatoes",
+        "quantity_kg": 1
+      },
+      "test_category": "Native interaction",
+      "priority": "P0",
+      "automation_eligibility": "Yes, with isolated fixture"
+    },
+    {
+      "test_case_id": "QA-IOS-001",
+      "application_platform": "iOS",
+      "module": "Authentication",
+      "submodule": "Executed critical scenarios",
+      "feature": "Native recoverable refresh",
+      "test_scenario": "Exercise current signed-in iOS and recover from a controlled temporary auth failure",
+      "source_reference": "C:/myProjects/supplify-mobile-ios/src/features/auth/AuthContext.tsx",
+      "user_role": "Signed-in restaurant user",
+      "required_subscription": "Any supported plan",
+      "steps": [
+        {
+          "action": "Run current source on iOS simulator or device and establish test session",
+          "expected_result": "Full app renders under a real native iOS runtime"
+        },
+        {
+          "action": "Interrupt then restore refresh service and retry",
+          "expected_result": "Retry is available and session resumes without credential loss"
+        }
+      ],
+      "preconditions": [
+        "Current macOS simulator or connected iOS device and isolated issuer with refresh exchange"
+      ],
+      "test_data": {
+        "failure": "temporary local service outage"
+      },
+      "test_category": "Native interaction",
+      "priority": "P0",
+      "automation_eligibility": "Yes, with isolated fixture"
+    },
+    {
+      "test_case_id": "QA-E2E-003",
+      "application_platform": "Cross-platform",
+      "module": "Procurement",
+      "submodule": "Executed critical scenarios",
+      "feature": "Android order to ERP delivery and native receiving",
+      "test_scenario": "Place an Android purchase, dispatch that exact order in ERP and receive it on Android",
+      "source_reference": "tests/qa/real-business.spec.ts",
+      "user_role": "Restaurant and supplier owners",
+      "required_subscription": "Scale",
+      "steps": [
+        {
+          "action": "Place 1 kg synthetic order on Android",
+          "expected_result": "Order confirmation shows USD 2.50 and unique order reference"
+        },
+        {
+          "action": "Acknowledge, process and deliver the Android-created order through supplier ERP",
+          "expected_result": "Exact order reaches Delivered and the Android Orders tab shows it"
+        },
+        {
+          "action": "Open the delivered order in Android, review that all lines match and confirm receiving",
+          "expected_result": "Android displays saved receipt. Database stores a single invoice for USD 2.50 and a movement increasing quantity by 1"
+        }
+      ],
+      "preconditions": [
+        "Current Android emulator with fixture session, real local API and supplier browser session"
+      ],
+      "test_data": {
+        "product": "QA Fresh Tomatoes",
+        "amount_usd": "2.50"
+      },
+      "test_category": "End-to-end",
+      "priority": "P0",
+      "automation_eligibility": "Yes with isolated fixtures and a supported browser/device"
+    },
+    {
+      "test_case_id": "QA-AUTH-001",
+      "application_platform": "Web",
+      "module": "Authentication",
+      "submodule": "Executed critical scenarios",
+      "feature": "Real localhost Keycloak OAuth and refresh",
+      "test_scenario": "Reject invalid login, follow valid internal redirect, renew session and then log out",
+      "source_reference": "tests/qa/real-keycloak.spec.ts",
+      "user_role": "Restaurant owner",
+      "required_subscription": "Scale",
+      "steps": [
+        {
+          "action": "Open protected Orders without session and start sign-in",
+          "expected_result": "Keycloak login form is shown"
+        },
+        {
+          "action": "Submit invalid then valid fixture credential",
+          "expected_result": "Invalid credential rejected; valid credential returns to Orders"
+        },
+        {
+          "action": "Renew through the refresh endpoint and sign out in the account menu",
+          "expected_result": "Refresh creates a new access cookie; signed-out account request returns 401"
+        }
+      ],
+      "preconditions": [
+        "Disposable Keycloak container with registered loopback callback and authorized local API"
+      ],
+      "test_data": {
+        "issuer": "local Keycloak 24.0.5",
+        "protected_route": "/app/orders"
+      },
+      "test_category": "End-to-end",
+      "priority": "P0",
+      "automation_eligibility": "Yes with isolated fixtures and a supported browser/device"
+    },
+    {
+      "test_case_id": "QA-RES-001",
+      "application_platform": "Web",
+      "module": "Reservations",
+      "submodule": "Executed critical scenarios",
+      "feature": "Guest capacity and cancellation",
+      "test_scenario": "Book the only two-seat table and undo the booking through the guest portal",
+      "source_reference": "tests/qa/real-public.spec.ts",
+      "user_role": "Guest",
+      "required_subscription": "Restaurant with enabled Reservations",
+      "steps": [
+        {
+          "action": "Check capacity for two guests and choose a live slot",
+          "expected_result": "Two seats available; submit disabled before contact fields"
+        },
+        {
+          "action": "Submit valid reservation contact fields",
+          "expected_result": "Reservation created and the two-seat slot becomes unavailable"
+        },
+        {
+          "action": "Cancel from the manage page",
+          "expected_result": "Availability returns to two seats; exactly the booked record is CANCELLED"
+        }
+      ],
+      "preconditions": ["Named QA restaurant, one active table seating two"],
+      "test_data": {
+        "partySize": 2
+      },
+      "test_category": "Integration",
+      "priority": "P1",
+      "automation_eligibility": "Yes with isolated fixtures"
+    },
+    {
+      "test_case_id": "QA-CONSUMER-001",
+      "application_platform": "Web",
+      "module": "Consumer storefront",
+      "submodule": "Executed critical scenarios",
+      "feature": "Idempotent takeaway checkout",
+      "test_scenario": "Buy one synthetic menu item and replay the checkout request",
+      "source_reference": "tests/qa/real-public.spec.ts",
+      "user_role": "Guest",
+      "required_subscription": "Restaurant with enabled Consumer Storefront",
+      "steps": [
+        {
+          "action": "Open menu and add QA Tomato Salad",
+          "expected_result": "Item appears in cart at 4.75"
+        },
+        {
+          "action": "Place takeaway order without a consumer account",
+          "expected_result": "Receipt opens with one line and total 4.75"
+        },
+        {
+          "action": "Replay identical checkout",
+          "expected_result": "Existing order ID returned; single line and idempotency record persisted"
+        }
+      ],
+      "preconditions": [
+        "Named QA restaurant, takeaway counter and menu seeded, cash collection disabled"
+      ],
+      "test_data": {
+        "item": "QA Tomato Salad",
+        "amount": 4.75
+      },
+      "test_category": "Integration",
+      "priority": "P1",
+      "automation_eligibility": "Yes with isolated fixtures"
+    },
+    {
+      "test_case_id": "QA-WH-001",
+      "application_platform": "Cross-platform",
+      "module": "Warehouse fulfillment",
+      "submodule": "Executed critical scenarios",
+      "feature": "Physical, available and reserved quantities",
+      "test_scenario": "Place a warehouse-backed purchase, reject reserved stock overwrite, and dispatch it",
+      "source_reference": "tests/qa/real-business.spec.ts",
+      "user_role": "Restaurant owner and supplier owner",
+      "required_subscription": "Supplier warehouse-enabled Scale",
+      "steps": [
+        {
+          "action": "Set 10 units in the fixture warehouse",
+          "expected_result": "10 available, 0 reserved, 10 physical"
+        },
+        {
+          "action": "Place a 1 kg purchase and attempt to modify the reservation through inventory adjustment",
+          "expected_result": "9 available, 1 reserved, 10 physical. Overwrite rejected with no state change"
+        },
+        {
+          "action": "Assign driver, ship and mark the exact order delivered",
+          "expected_result": "Dispatch clears reservation and leaves 9 available and 9 physical"
+        }
+      ],
+      "preconditions": ["Isolated paid supplier warehouse and dedicated product"],
+      "test_data": {
+        "initial": 10,
+        "purchase": 1
+      },
+      "test_category": "Integration",
+      "priority": "P0",
+      "automation_eligibility": "Yes with isolated fixtures"
+    },
+    {
+      "test_case_id": "QA-RECIPE-001",
+      "application_platform": "API",
+      "module": "Recipe costing",
+      "submodule": "Executed critical scenarios",
+      "feature": "Concurrent ingredient cost writes",
+      "test_scenario": "Overlap receiving and invoice writes on the same ingredient scope",
+      "source_reference": "tests/integrity/restaurant.pg.test.js",
+      "user_role": "Recipe receiving and invoicing hooks",
+      "required_subscription": "Recipe costing enabled",
+      "steps": [
+        {
+          "action": "Overlap two scoped PostgreSQL writes with different effective times",
+          "expected_result": "Both operations succeed without unique violations"
+        },
+        {
+          "action": "Replay older receipt cost",
+          "expected_result": "Newer invoice amount, currency and source remain"
+        }
+      ],
+      "preconditions": ["Isolated PostgreSQL 16 operations fixtures"],
+      "test_data": {
+        "receipt_price": 2.5,
+        "invoice_price": 3.75
+      },
+      "test_category": "Integration",
+      "priority": "P1",
+      "automation_eligibility": "Yes with isolated fixtures"
+    },
+    {
+      "test_case_id": "QA-PERF-001",
+      "application_platform": "API",
+      "module": "Marketplace performance",
+      "submodule": "Executed critical scenarios",
+      "feature": "Uncached category tree",
+      "test_scenario": "Run three 50-request rounds against 60,000 products",
+      "source_reference": "tests/integrity/marketplace/bench.pg.test.js",
+      "user_role": "Restaurant owner",
+      "required_subscription": "Benchmark fixture",
+      "steps": [
+        {
+          "action": "Seed large marketplace with both public and private suppliers",
+          "expected_result": "Visible list contains fixture scope and preserves blocked exclusions"
+        },
+        {
+          "action": "Measure uncached route over three rounds",
+          "expected_result": "Best round p95 at most 50 ms"
+        }
+      ],
+      "preconditions": ["Disposable PostgreSQL 16, no concurrent reset on marketplace database"],
+      "test_data": {
+        "products": 60000,
+        "orders": 50000
+      },
+      "test_category": "Integration",
+      "priority": "P1",
+      "automation_eligibility": "Yes with isolated fixtures"
+    },
+    {
+      "test_case_id": "QA-STAFF-001",
+      "application_platform": "Web",
+      "module": "Staff portal",
+      "submodule": "Executed critical scenarios",
+      "feature": "Staff magic-link session disappears on token URL cleanup",
+      "test_scenario": "Open a real fixture magic link and refresh the staff page",
+      "source_reference": "tests/qa/real-business.spec.ts",
+      "user_role": "Staff member",
+      "required_subscription": "Staff portal enabled",
+      "steps": [
+        {
+          "action": "Open a real fixture magic link and refresh the staff page",
+          "expected_result": "The same staff member remains signed in"
+        },
+        {
+          "action": "Clock in and out",
+          "expected_result": "Exactly one completed PostgreSQL time entry"
+        },
+        {
+          "action": "Expire the session and reload",
+          "expected_result": "Profile returns 401 and the UI presents sign-in"
+        }
+      ],
+      "preconditions": ["Isolated, synthetic fixture"],
+      "test_data": {
+        "accounts": 1
+      },
+      "test_category": "Integration",
+      "priority": "P1",
+      "automation_eligibility": "Yes with isolated fixtures"
+    },
+    {
+      "test_case_id": "QA-RECIPE-002",
+      "application_platform": "Cross-platform",
+      "module": "Recipe costing",
+      "submodule": "Executed critical scenarios",
+      "feature": "Receipt-origin ingredient costing mislabels non-USD currency",
+      "test_scenario": "Dispatch and receive a EUR order with a linked recipe ingredient",
+      "source_reference": "tests/qa/real-business.spec.ts",
+      "user_role": "Restaurant and supplier owners",
+      "required_subscription": "Recipe costing enabled",
+      "steps": [
+        {
+          "action": "Dispatch and receive a EUR order with a linked recipe ingredient",
+          "expected_result": "The exact 1 kg receipt has one EUR invoice and stock movement"
+        },
+        {
+          "action": "Read the ingredient cost cache",
+          "expected_result": "The cost is 2.50 EUR"
+        }
+      ],
+      "preconditions": ["Isolated, synthetic fixture"],
+      "test_data": {
+        "currency": "EUR",
+        "amount": 2.5
+      },
+      "test_category": "Integration",
+      "priority": "P1",
+      "automation_eligibility": "Yes with isolated fixtures"
+    },
+    {
+      "test_case_id": "QA-BILLING-001",
+      "application_platform": "API",
+      "module": "Billing",
+      "submodule": "Executed critical scenarios",
+      "feature": "Paid checkout returns stale state and duplicates invoices on retry",
+      "test_scenario": "Submit concurrent paid requests with a single checkout key",
+      "source_reference": "docs/qa/autonomous-2026-12-03/evidence/billing-assistant/exercise.mjs",
+      "user_role": "Restaurant owner",
+      "required_subscription": "Growth, switching to Scale",
+      "steps": [
+        {
+          "action": "Submit concurrent paid requests with a single checkout key",
+          "expected_result": "Every response returns the committed Scale plan and one USD 349 paid invoice and successful payment"
+        },
+        {
+          "action": "Retry with the same payload",
+          "expected_result": "Exactly one paid invoice, payment and charge event persist"
+        },
+        {
+          "action": "Change the cycle with the same key",
+          "expected_result": "HTTP 400 and no duplicate records"
+        }
+      ],
+      "preconditions": ["Isolated, synthetic fixture"],
+      "test_data": {
+        "requests": 12,
+        "pool_size": 4,
+        "amount": 349,
+        "currency": "USD"
+      },
+      "test_category": "Integration",
+      "priority": "P0",
+      "automation_eligibility": "Yes with isolated fixtures"
+    },
+    {
+      "test_case_id": "QA-BILLING-003",
+      "application_platform": "API",
+      "module": "Billing",
+      "submodule": "Executed critical scenarios",
+      "feature": "Free Trial checkout bypasses idempotency",
+      "test_scenario": "Reuse a settled paid key for a trial",
+      "source_reference": "docs/qa/autonomous-2026-12-03/evidence/billing-assistant/exercise.mjs",
+      "user_role": "Restaurant owner",
+      "required_subscription": "Scale, switching to Free Trial",
+      "steps": [
+        {
+          "action": "Reuse a settled paid key for a trial",
+          "expected_result": "HTTP 400 and the current paid plan persists"
+        },
+        {
+          "action": "Replay a trial with a new key",
+          "expected_result": "The response and original expiry remain identical"
+        },
+        {
+          "action": "Reuse the trial key for paid checkout",
+          "expected_result": "HTTP 400 and no charge"
+        },
+        {
+          "action": "Replay the original paid checkout",
+          "expected_result": "The existing payment returns and the active trial stays in place"
+        }
+      ],
+      "preconditions": ["Isolated, synthetic fixture"],
+      "test_data": {
+        "trial_target": "silver"
+      },
+      "test_category": "Integration",
+      "priority": "P0",
+      "automation_eligibility": "Yes with isolated fixtures"
+    },
+    {
+      "test_case_id": "QA-BILLING-002",
+      "application_platform": "Web",
+      "module": "Billing",
+      "submodule": "Executed critical scenarios",
+      "feature": "Billing retry and saved payment selection",
+      "test_scenario": "Open Settings billing with a saved card and retry after a lost response",
+      "source_reference": "tests/qa/app-contract.spec.ts",
+      "user_role": "Restaurant owner",
+      "required_subscription": "Restaurant Growth",
+      "steps": [
+        {
+          "action": "Let available card data arrive after the dialog opens",
+          "expected_result": "The existing card is selected"
+        },
+        {
+          "action": "Submit and delay auto-renew setup",
+          "expected_result": "Payment and cancel controls stay disabled"
+        },
+        {
+          "action": "Drop the first checkout HTTP response and retry",
+          "expected_result": "The second request carries the original idempotency key and the success view closes the dialog"
+        }
+      ],
+      "preconditions": ["Isolated browser contract fixture"],
+      "test_data": {
+        "amount": 49,
+        "last_four": "4242"
+      },
+      "test_category": "Integration",
+      "priority": "P0",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-ASSISTANT-001",
+      "application_platform": "API",
+      "module": "Assistant",
+      "submodule": "Executed critical scenarios",
+      "feature": "Plan changes preserve stale Assistant feature decisions",
+      "test_scenario": "Downgrade to Free Trial",
+      "source_reference": "docs/qa/autonomous-2026-12-03/evidence/billing-assistant/exercise.mjs",
+      "user_role": "Restaurant workspace owner",
+      "required_subscription": "Growth, switching to Scale and Free Trial",
+      "steps": [
+        {
+          "action": "Open Assistant as a Growth owner to establish a denied feature decision",
+          "expected_result": "HTTP 403 on Growth"
+        },
+        {
+          "action": "Activate Scale and read Assistant immediately",
+          "expected_result": "Capabilities 200. No-provider message request 403 and zero usage debits"
+        },
+        {
+          "action": "Create a conversation and check it as an unrelated Scale owner",
+          "expected_result": "Only the creating owner can read it"
+        },
+        {
+          "action": "Downgrade to Free Trial",
+          "expected_result": "Assistant returns 403"
+        }
+      ],
+      "preconditions": ["Signed local fixtures and disposable PostgreSQL 16"],
+      "test_data": {
+        "payments": "stub",
+        "assistant_provider": "none"
+      },
+      "test_category": "Integration",
+      "priority": "P0",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-BILLING-004",
+      "application_platform": "API",
+      "module": "Billing",
+      "submodule": "Executed critical scenarios",
+      "feature": "Authenticated traffic missed Free Trial expiry enforcement",
+      "test_scenario": "Open personal deletion status",
+      "source_reference": "docs/qa/autonomous-2026-12-03/evidence/billing-assistant/exercise.mjs",
+      "user_role": "Restaurant workspace owner",
+      "required_subscription": "Expired Free Trial",
+      "steps": [
+        {
+          "action": "Advance the disposable subscription expiry and run the real expiry job twice",
+          "expected_result": "The fixture is locked and the duplicate job updates zero accounts"
+        },
+        {
+          "action": "Read ordinary products and billing status",
+          "expected_result": "Both return 200"
+        },
+        {
+          "action": "Submit a workspace write and request a protected report over bearer and cookie sessions",
+          "expected_result": "The write and both report requests receive 402"
+        },
+        {
+          "action": "Open personal deletion status",
+          "expected_result": "HTTP 200"
+        }
+      ],
+      "preconditions": ["Signed local fixtures and disposable PostgreSQL 16"],
+      "test_data": {
+        "payments": "stub",
+        "assistant_provider": "none"
+      },
+      "test_category": "Integration",
+      "priority": "P0",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-REORDER-001",
+      "application_platform": "API",
+      "module": "Assistant",
+      "submodule": "Executed critical scenarios",
+      "feature": "Atomic forecast dirty-marker invalidation under concurrency",
+      "test_scenario": "Coalesce concurrent markReorderForecastDirty calls and concurrent order placement hooks",
+      "source_reference": "tests/integrity/restaurant.pg.test.js",
+      "user_role": "System / Restaurant ordering",
+      "required_subscription": "Any active restaurant plan",
+      "steps": [
+        {
+          "action": "Invoke 12 concurrent markReorderForecastDirty calls for the same restaurant scope",
+          "expected_result": "All 12 promises fulfill without 23505 duplicate-key errors and leave one coalesced marker"
+        },
+        {
+          "action": "Write a product-scoped marker and another restaurant marker, then overwrite the restaurant-wide reason",
+          "expected_result": "Three distinct rows remain with updated reason and dirty_at timestamp"
+        },
+        {
+          "action": "Run 20 concurrent marketplace carts and 20 concurrent unfollows",
+          "expected_result": "All assertions pass with zero uq_reorder_forecast_dirty_scope duplicate-key errors in server logs"
+        }
+      ],
+      "preconditions": ["Isolated, disposable PostgreSQL 16 (rbac_audit and marketplace_audit)"],
+      "test_data": {
+        "concurrent_dirty_writes": 12,
+        "concurrent_carts": 20
+      },
+      "test_category": "Concurrency",
+      "priority": "P1",
+      "automation_eligibility": "Yes with isolated fixtures"
+    },
+    {
+      "test_case_id": "QA-WH-INV-001",
+      "application_platform": "API",
+      "module": "Warehouses",
+      "submodule": "Executed critical scenarios",
+      "feature": "Default warehouse initialization preserves legacy stock and transfers inactive stock",
+      "test_scenario": "Auto-create MAIN warehouse for a paid supplier with legacy inventory and transfer inactive warehouse stock without PG 42725",
+      "source_reference": "apps/api/src/lib/warehouse-helpers.js",
+      "user_role": "Supplier owner / Catalog reader",
+      "required_subscription": "Paid supplier plan with warehouses",
+      "steps": [
+        {
+          "action": "Seed legacy inventory (25 available, 2 reserved) for a supplier product with no warehouses and call ensureDefaultWarehouseForPaidSupplier",
+          "expected_result": "MAIN warehouse is created and warehouse_inventory is seeded with 25 available, 2 reserved, 27 on-hand"
+        },
+        {
+          "action": "Call overlayProductRowsWithAuthoritativeStock for that supplier product",
+          "expected_result": "Authoritative stock reports 25 available instead of failing closed to 0"
+        },
+        {
+          "action": "Deactivate a secondary warehouse holding 7 available and 2 reserved and invoke seedMissingWarehouseInventoryForSupplier",
+          "expected_result": "Inactive stock transfers cleanly (7 available, 2 reserved, 9 on-hand) without PostgreSQL 42725 operator errors"
+        }
+      ],
+      "preconditions": ["Isolated disposable PostgreSQL 16 (rbac_audit)"],
+      "test_data": {
+        "legacy_available": 25,
+        "legacy_reserved": 2,
+        "inactive_available": 7,
+        "inactive_reserved": 2
+      },
+      "test_category": "Integration",
+      "priority": "P0",
+      "automation_eligibility": "Yes with isolated fixtures"
+    },
+    {
+      "test_case_id": "QA-OPS-001",
+      "application_platform": "API",
+      "module": "Auth",
+      "submodule": "Executed critical scenarios",
+      "feature": "Local Windows Docker stack launcher",
+      "test_scenario": "Parse scripts/run-local.ps1 in Windows PowerShell 5.1 and start full Docker stack",
+      "source_reference": "scripts/run-local.ps1",
+      "user_role": "Developer / QA operator",
+      "required_subscription": "N/A",
+      "steps": [
+        {
+          "action": "Run powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-local.ps1 help",
+          "expected_result": "Exits 0 without Windows-1252 UTF-8 parser errors"
+        },
+        {
+          "action": "Boot full Docker Compose profile (postgres, redis, clamav, mailpit, minio, keycloak, migrate, api, web, nginx)",
+          "expected_result": "All services reach healthy state on isolated local ports"
+        }
+      ],
+      "preconditions": ["Docker Desktop running on Windows"],
+      "test_data": {
+        "os": "Windows 11 / PowerShell 5.1"
+      },
+      "test_category": "Smoke",
+      "priority": "P1",
+      "automation_eligibility": "Yes"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+﻿node : [2m[WebServer] [22m[baseline-browser-mapping] The data in this module is over two months old.  To ensure 
+accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+At line:2 char:196
++ ... kout.json'; node node_modules/@playwright/test/cli.js test --config t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([2m[WebServer]...ping@latest -D`:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[2m[WebServer] [22m(node:43288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+[2m[WebServer] [22mBrowserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+[2m[WebServer] [22m  npx update-browserslist-db@latest
+[2m[WebServer] [22m  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[2m[WebServer] [22m
+[2m[WebServer] [22mwarn - The class `duration-[160ms]` is ambiguous and matches multiple utilities.
+[2m[WebServer] [22mwarn - If this is content and not a class, replace it with `duration-&lsqb;160ms&rsqb;` to 
+silence this warning.
+[2m[WebServer] [22m
+[2m[WebServer] [22mwarn - The class `duration-[180ms]` is ambiguous and matches multiple utilities.
+[2m[WebServer] [22mwarn - If this is content and not a class, replace it with `duration-&lsqb;180ms&rsqb;` to 
+silence this warning.
+[2m[WebServer] [22m12:02:04 PM [vite] ws proxy error:
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m12:02:04 PM [vite] ws proxy error:
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m12:02:06 PM [vite] ws proxy error:
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m12:02:10 PM [vite] ws proxy error:
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m12:02:15 PM [vite] ws proxy error:
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m12:02:20 PM [vite] ws proxy error:
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+  x  1 [desktop-chromium] › tests\qa\app-contract.spec.ts:96:1 › QA-BILLING-002 @critical browser checkout retries with the original key (20.0s)

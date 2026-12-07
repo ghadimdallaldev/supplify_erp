@@ -1,0 +1,85 @@
+[
+  {
+    "name": "login-desktop",
+    "url": "http://127.0.0.1:5179/login",
+    "durationMs": 8389,
+    "text": "Supplify\nGood things move together.\n\nFrom the supplier’s warehouse to the restaurant’s kitchen, every order has a place in Supplify.\n\nWarehouse\nDelivery\nKitchen\nالعربية\nWelcome to Supplify.\n\nSign in to manage purchasing, supply, and deliveries from your workspace.\n\nSign in\nCreate account\n\nYou’ll sign in on Supplify’s secure account page.\n\nExplore the interactive demo\nEnd an existing session\n\nBy using Supplify, you agree to our Terms, Privacy Policy, and other legal agreements.",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "lang": "en",
+    "dir": "ltr",
+    "errors": [],
+    "requests": [],
+    "blocked": ["https://fonts.googleapis.com/css2"]
+  },
+  {
+    "name": "login-mobile",
+    "url": "http://127.0.0.1:5179/login",
+    "durationMs": 1920,
+    "text": "Good things move together.\n\nFrom the supplier’s warehouse to the restaurant’s kitchen, every order has a place in Supplify.\n\nWarehouse\nDelivery\nKitchen\nSupplify\nالعربية\nWelcome to Supplify.\n\nSign in to manage purchasing, supply, and deliveries from your workspace.\n\nSign in\nCreate account\n\nYou’ll sign in on Supplify’s secure account page.\n\nExplore the interactive demo\nEnd an existing session\n\nBy using Supplify, you agree to our Terms, Privacy Policy, and other legal agreements.",
+    "width": 390,
+    "scrollWidth": 390,
+    "lang": "en",
+    "dir": "ltr",
+    "errors": [],
+    "requests": [],
+    "blocked": ["https://fonts.googleapis.com/css2"]
+  },
+  {
+    "name": "legal",
+    "url": "http://127.0.0.1:5179/legal",
+    "durationMs": 1647,
+    "text": "Supplify\nEnterprise ERP\nSign in\nLegal center\n\nReview Supplify's terms, privacy practices, and product policies. Document pack 2026-09-12, effective September 12, 2026.\n\nPlatform agreements\nOrganization-specific\nProduct terms\nBilling & deals\nPlatform agreements\nTerms and Conditions\nMaster platform agreement for all Supplify users and services.\nPrivacy Policy\nHow we collect, use, and protect personal and business data.\nAcceptable Use Policy\nRules for lawful and responsible use of the platform.\nData Processing Addendum\nB2B data processing terms for tenant business data.\nCookie Policy\nCookies, sessions, and similar technologies we use.\nOrganization-specific\nRestaurant Agreement\nAdditional terms for restaurant and food-service operators.\nSupplier Agreement\nAdditional terms for suppliers, distributors, and vendors.\nProduct terms\nMobile App Terms\nTerms for mobile and installable app use, including PWA.\nBilling & deals\nSubscription & Add-on Terms\nPlans, billing, trials, and add-on purchases.\nDeals & Boost Terms\nTerms for supplier deals, optional coupon codes, and paid visibility boosts.\nFor legal inquiries contact legal@supplify.com · Privacy: privacy@supplify.com",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "lang": "en",
+    "dir": "ltr",
+    "errors": [],
+    "requests": [],
+    "blocked": ["https://fonts.googleapis.com/css2"]
+  },
+  {
+    "name": "staff-login",
+    "url": "http://127.0.0.1:5179/staff/login",
+    "durationMs": 2238,
+    "text": "Good things move together.\n\nFrom the supplier’s warehouse to the restaurant’s kitchen, every order has a place in Supplify.\n\nWarehouse\nDelivery\nKitchen\nSupplify\nالعربية\nStaff portal\n\nYour manager sets this up from Staff → Team. Use the password they gave you, or request a one-time link to your work email.\n\nSign in with email & password\n\nBest if your manager created a password for you\n\nor get a one-time link\nWork email\nEmail me a sign-in link\n\nBy using Supplify, you agree to our Terms, Privacy Policy, and other legal agreements.",
+    "width": 390,
+    "scrollWidth": 390,
+    "lang": "en",
+    "dir": "ltr",
+    "errors": [],
+    "requests": [],
+    "blocked": ["https://fonts.googleapis.com/css2"]
+  },
+  {
+    "name": "consumer-shop",
+    "url": "http://127.0.0.1:5179/shop",
+    "durationMs": 1716,
+    "text": "Supplify Shop\nSign in\nDiscover suppliers\n\nBrowse supplier catalogs for delivery or pickup.\n\nNo catalogs available\n\nDiscover\nOrders\nNotifications\nAccount",
+    "width": 390,
+    "scrollWidth": 390,
+    "lang": "en",
+    "dir": "ltr",
+    "errors": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/api/public/suppliers"
+      }
+    ],
+    "blocked": ["https://fonts.googleapis.com/css2"]
+  },
+  {
+    "name": "unknown-route",
+    "url": "http://127.0.0.1:5179/qa-nonexistent",
+    "durationMs": 1662,
+    "text": "Supplify\n\n404\n\nPage not found\n\nThe page you're looking for doesn't exist or may have been moved.\n\nGo to home\nGo back",
+    "width": 390,
+    "scrollWidth": 390,
+    "lang": "en",
+    "dir": "ltr",
+    "errors": [],
+    "requests": [],
+    "blocked": ["https://fonts.googleapis.com/css2"]
+  }
+]

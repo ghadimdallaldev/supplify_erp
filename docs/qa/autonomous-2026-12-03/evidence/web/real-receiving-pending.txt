@@ -1,0 +1,93 @@
+Supplify
+Overview
+Restaurant dashboard
+Operations
+Orders
+4
+Products
+My Prices
+Ordering Lists
+Cart
+Quote requests
+Receiving
+Intelligence
+Suppliers
+Reports
+Disputes
+Deals
+Price Intelligence
+Invoices
+Chat
+Account
+Recipe Costing
+Recipes
+Inventory
+Settings
+Hospitality add-ons
+Reservations
+Staff
+Guest menu
+Guest orders
+Guest rewards
+QR
+QA Restaurant Owner
+Restaurant
+Restaurant Scale
+QA RESTAURANT
+Receiving
+QA RESTAURANT
+Plans
+Find a page…
+Ctrl K
+QR
+Receiving desk
+
+Confirm deliveries and record quality issues
+
+Delivered does not mean received. Confirm quantities on site even when the supplier marks an order as delivered.
+
+Awaiting receipt
+
+1
+
+Ready to receive
+
+1
+
+Completed reports
+
+2
+
+Supplier reliability
+
+Observed delivery, receiving, completion, and dispute facts from the last 90 days.
+
+QA SUPPLIER
+3 of 7 orders completed
+Fill rate: 100.0%
+Quality: 5
+On time: 100.0%
+Open disputes: 0
+Pending Orders
+1
+Receiving History
+Pending deliveries
+
+1 order
+
+#7794A399
+QA SUPPLIER
+DELIVERED
+
+Placed 12/4/2026, 2:47:59 PM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Fresh Tomatoes
+
+QA-LOCAL-TOMATO·1 kg
+
+2.50

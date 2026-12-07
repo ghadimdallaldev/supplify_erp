@@ -1,0 +1,23 @@
+﻿pnpm.cmd : PASS src/hooks/useDriverGpsTracking.test.ts (7.08 s)
+At line:5 char:1
++ pnpm.cmd exec jest --runInBand --cacheDirectory 'C:/myProjects/suppli ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS src/hooks/...est.ts (7.08 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PASS src/services/api/client.test.ts (7.699 s)
+PASS src/services/api/queries/driverRoutes.test.ts
+PASS src/services/api/queries/driver.test.ts
+PASS src/features/auth/sessionIsolation.test.ts
+PASS src/features/auth/session.test.ts
+PASS src/services/chatSocket.test.ts
+
+Test Suites: 7 passed, 7 total
+Tests:       42 passed, 42 total
+Snapshots:   0 total
+Time:        26.388 s
+Ran all test suites within paths "src/features/auth/session.test.ts", "src/services/api/client.test.ts", 
+"src/hooks/useDriverGpsTracking.test.ts", "src/services/chatSocket.test.ts", 
+"src/features/auth/sessionIsolation.test.ts", "src/services/api/queries/driver.test.ts", 
+"src/services/api/queries/driverRoutes.test.ts".
+Test results written to: ..\supplify_erp\docs\qa\autonomous-2026-12-03\evidence\backend\independent-ios-auth-gps.json

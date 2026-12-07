@@ -1,0 +1,162 @@
+{
+  "numTotalTestSuites": 10,
+  "numPassedTestSuites": 10,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 15,
+  "numPassedTests": 15,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796466541662,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "relationship cache"],
+          "fullName": " relationship cache bumpCatalogVersion increments the version",
+          "status": "passed",
+          "title": "bumpCatalogVersion increments the version",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship cache"],
+          "fullName": " relationship cache two restaurants never share a category-count cache key",
+          "status": "passed",
+          "title": "two restaurants never share a category-count cache key",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship cache"],
+          "fullName": " relationship cache invalidates restaurant summary, reorder recs, forecasts and every branch command center",
+          "status": "passed",
+          "title": "invalidates restaurant summary, reorder recs, forecasts and every branch command center",
+          "duration": 7,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship cache"],
+          "fullName": " relationship cache is registered as a relationship hook",
+          "status": "passed",
+          "title": "is registered as a relationship hook",
+          "duration": 2,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796466545734,
+      "endTime": 1796466545749,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/relationship-cache.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "receiving.routes pending-orders"],
+          "fullName": " receiving.routes pending-orders includes DELIVERED orders in pending query",
+          "status": "passed",
+          "title": "includes DELIVERED orders in pending query",
+          "duration": 66,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "receiving.routes pending-orders/supplier"],
+          "fullName": " receiving.routes pending-orders/supplier includes DELIVERED and legacy COMPLETED in supplier pending query",
+          "status": "passed",
+          "title": "includes DELIVERED and legacy COMPLETED in supplier pending query",
+          "duration": 17,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "receiving.routes POST /receive line completeness"],
+          "fullName": " receiving.routes POST /receive line completeness rejects partial line payloads before creating a report",
+          "status": "passed",
+          "title": "rejects partial line payloads before creating a report",
+          "duration": 50,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "receiving.routes POST /receive line completeness"],
+          "fullName": " receiving.routes POST /receive line completeness rejects unknown order item ids",
+          "status": "passed",
+          "title": "rejects unknown order item ids",
+          "duration": 15,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "receiving.routes POST /receive ownership before line validation"],
+          "fullName": " receiving.routes POST /receive ownership before line validation does not leak another tenant's ordered quantities through line validation errors",
+          "status": "passed",
+          "title": "does not leak another tenant's ordered quantities through line validation errors",
+          "duration": 19,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "receiving.routes POST /receive best-effort steps use savepoints"],
+          "fullName": " receiving.routes POST /receive best-effort steps use savepoints rolls back to a savepoint when auto-invoice fails and the receive still succeeds",
+          "status": "passed",
+          "title": "rolls back to a savepoint when auto-invoice fails and the receive still succeeds",
+          "duration": 20,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "receiving.routes POST /receive best-effort steps use savepoints"],
+          "fullName": " receiving.routes POST /receive best-effort steps use savepoints passes the issued invoice currency to recipe costing after receiving",
+          "status": "passed",
+          "title": "passes the issued invoice currency to recipe costing after receiving",
+          "duration": 25,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796466547095,
+      "endTime": 1796466547309,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/routes/receiving.routes.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "reorder-forecast-cache.service"],
+          "fullName": " reorder-forecast-cache.service skips forecast writes when the restaurant subscription is locked",
+          "status": "passed",
+          "title": "skips forecast writes when the restaurant subscription is locked",
+          "duration": 8,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "reorder-forecast-cache.service"],
+          "fullName": " reorder-forecast-cache.service refreshes a forecast-tier tenant from the cron path",
+          "status": "passed",
+          "title": "refreshes a forecast-tier tenant from the cron path",
+          "duration": 36,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "reorder-forecast-cache.service"],
+          "fullName": " reorder-forecast-cache.service does not compute forecasts for a Growth tenant without the capability",
+          "status": "passed",
+          "title": "does not compute forecasts for a Growth tenant without the capability",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "reorder-forecast-cache.service"],
+          "fullName": " reorder-forecast-cache.service filters nightly dirty and stale forecast candidates to unlocked restaurants",
+          "status": "passed",
+          "title": "filters nightly dirty and stale forecast candidates to unlocked restaurants",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796466544713,
+      "endTime": 1796466544759,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/services/reorder-forecast-cache.service.test.js"
+    }
+  ]
+}

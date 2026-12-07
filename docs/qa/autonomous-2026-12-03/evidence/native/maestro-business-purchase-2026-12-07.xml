@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Supplify_API_35" tests="1" failures="0" time="60.914" timestamp="2026-12-07T17:46:16">
+    <testcase id="Synthetic restaurant purchase" name="Synthetic restaurant purchase" classname="Synthetic restaurant purchase" file="tests\qa\maestro\restaurant-purchase.yaml" time="60.891" timestamp="2026-12-07T17:46:16" status="SUCCESS">
+      <properties>
+        <property name="tags" value="critical, nightly"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

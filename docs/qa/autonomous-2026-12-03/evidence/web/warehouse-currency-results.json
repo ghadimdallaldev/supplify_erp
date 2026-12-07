@@ -1,0 +1,173 @@
+{
+  "config": {
+    "configFile": "C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.config.ts",
+    "rootDir": "C:/myProjects/supplify_erp/tests/qa",
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/myProjects/supplify_erp/tmp/qa-business/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/myProjects/supplify_erp/tests/qa",
+        "testIgnore": [],
+        "testMatch": ["real-business.spec.ts"],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      ["list", null],
+      [
+        "json",
+        {
+          "outputFile": "C:\\myProjects\\supplify_erp\\docs\\qa\\autonomous-2026-12-03\\evidence\\web\\warehouse-currency-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.58.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "real-business.spec.ts",
+      "file": "real-business.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "QA-WH-001 @critical warehouse purchase preserves USD through stock, dispatch, and receiving",
+          "ok": false,
+          "tags": ["critical"],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5270,
+                  "error": {
+                    "message": "Error: locator.click: Error: strict mode violation: getByRole('row').filter({ has: getByText('QA Warehouse Tomatoes', { exact: true }) }).getByRole('button', { name: /add to cart/i }) resolved to 2 elements:\n    1) <button title=\"Add to Cart\" aria-label=\"Add to Cart\" data-testid=\"product-add-to-cart-2595594b-b967-4348-853d-744336355c2d\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-[background-color,border-color,color,opacity] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:pointer-events-none disabled:opacity-50 motion-re…>…</button> aka getByTestId('product-row-2595594b-b967-4348-853d-744336355c2d').getByTestId('product-add-to-cart-2595594b-b967-4348-853d-744336355c2d')\n    2) <button title=\"Add to Cart\" aria-label=\"Add to Cart\" data-testid=\"product-add-to-cart-99081116-fab2-470d-b5ab-b39a461af0f6\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-[background-color,border-color,color,opacity] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:pointer-events-none disabled:opacity-50 motion-re…>…</button> aka getByTestId('product-row-99081116-fab2-470d-b5ab-b39a461af0f6').getByTestId('product-add-to-cart-99081116-fab2-470d-b5ab-b39a461af0f6')\n\nCall log:\n\u001b[2m  - waiting for getByRole('row').filter({ has: getByText('QA Warehouse Tomatoes', { exact: true }) }).getByRole('button', { name: /add to cart/i })\u001b[22m\n",
+                    "stack": "Error: locator.click: Error: strict mode violation: getByRole('row').filter({ has: getByText('QA Warehouse Tomatoes', { exact: true }) }).getByRole('button', { name: /add to cart/i }) resolved to 2 elements:\n    1) <button title=\"Add to Cart\" aria-label=\"Add to Cart\" data-testid=\"product-add-to-cart-2595594b-b967-4348-853d-744336355c2d\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-[background-color,border-color,color,opacity] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:pointer-events-none disabled:opacity-50 motion-re…>…</button> aka getByTestId('product-row-2595594b-b967-4348-853d-744336355c2d').getByTestId('product-add-to-cart-2595594b-b967-4348-853d-744336355c2d')\n    2) <button title=\"Add to Cart\" aria-label=\"Add to Cart\" data-testid=\"product-add-to-cart-99081116-fab2-470d-b5ab-b39a461af0f6\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-[background-color,border-color,color,opacity] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:pointer-events-none disabled:opacity-50 motion-re…>…</button> aka getByTestId('product-row-99081116-fab2-470d-b5ab-b39a461af0f6').getByTestId('product-add-to-cart-99081116-fab2-470d-b5ab-b39a461af0f6')\n\nCall log:\n\u001b[2m  - waiting for getByRole('row').filter({ has: getByText('QA Warehouse Tomatoes', { exact: true }) }).getByRole('button', { name: /add to cart/i })\u001b[22m\n\n    at C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts:247:63",
+                    "location": {
+                      "file": "C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts",
+                      "column": 63,
+                      "line": 247
+                    },
+                    "snippet": "  245 |       await page.goto('/app/products')\n  246 |       const row = page.getByRole('row').filter({ has: page.getByText(name, { exact: true }) })\n> 247 |       await row.getByRole('button', { name: /add to cart/i }).click()\n      |                                                               ^\n  248 |       const { id } = await submitPurchase(page)\n  249 |       const reserved = await readStock()\n  250 |       expect(reserved).toEqual({ available: 9, reserved: 1, physical: 10 })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts",
+                        "column": 63,
+                        "line": 247
+                      },
+                      "message": "Error: locator.click: Error: strict mode violation: getByRole('row').filter({ has: getByText('QA Warehouse Tomatoes', { exact: true }) }).getByRole('button', { name: /add to cart/i }) resolved to 2 elements:\n    1) <button title=\"Add to Cart\" aria-label=\"Add to Cart\" data-testid=\"product-add-to-cart-2595594b-b967-4348-853d-744336355c2d\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-[background-color,border-color,color,opacity] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:pointer-events-none disabled:opacity-50 motion-re…>…</button> aka getByTestId('product-row-2595594b-b967-4348-853d-744336355c2d').getByTestId('product-add-to-cart-2595594b-b967-4348-853d-744336355c2d')\n    2) <button title=\"Add to Cart\" aria-label=\"Add to Cart\" data-testid=\"product-add-to-cart-99081116-fab2-470d-b5ab-b39a461af0f6\" class=\"inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-[background-color,border-color,color,opacity] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:pointer-events-none disabled:opacity-50 motion-re…>…</button> aka getByTestId('product-row-99081116-fab2-470d-b5ab-b39a461af0f6').getByTestId('product-add-to-cart-99081116-fab2-470d-b5ab-b39a461af0f6')\n\nCall log:\n\u001b[2m  - waiting for getByRole('row').filter({ has: getByText('QA Warehouse Tomatoes', { exact: true }) }).getByRole('button', { name: /add to cart/i })\u001b[22m\n\n\n  245 |       await page.goto('/app/products')\n  246 |       const row = page.getByRole('row').filter({ has: page.getByText(name, { exact: true }) })\n> 247 |       await row.getByRole('button', { name: /add to cart/i }).click()\n      |                                                               ^\n  248 |       const { id } = await submitPurchase(page)\n  249 |       const reserved = await readStock()\n  250 |       expect(reserved).toEqual({ available: 9, reserved: 1, physical: 10 })\n    at C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts:247:63"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:59:43.793Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\myProjects\\supplify_erp\\tmp\\qa-business\\test-results\\real-business-QA-WH-001-cr-ced9c-tock-dispatch-and-receiving\\test-failed-1.png"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts",
+                    "column": 63,
+                    "line": 247
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "72db1070539000d02f2a-17e11ecd4619cac867a9",
+          "file": "real-business.spec.ts",
+          "line": 194,
+          "column": 3
+        },
+        {
+          "title": "QA-RECIPE-002 @critical warehouse purchase preserves EUR through stock, dispatch, and receiving",
+          "ok": true,
+          "tags": ["critical"],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20052,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:59:56.085Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72db1070539000d02f2a-675a6370f4ce054bc0ea",
+          "file": "real-business.spec.ts",
+          "line": 194,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T12:59:40.493Z",
+    "duration": 37211.082,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

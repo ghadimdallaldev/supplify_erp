@@ -1,0 +1,403 @@
+﻿node : (node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland 
+alternative instead.
+At line:15 char:1
++ node apps/api/node_modules/vitest/vitest.mjs run --config tests/integ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:18412) [D...native instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-03 16:03:06.912 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "8d31f1ca"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/promotions"
+    userId: "064f52dc-9c11-4a7a-970e-18d9d279689b"
+    userSub: "test-supplier-df01d477-5a56-4213-b876-7f82fcabe009"
+    role: "SUPPLIER"
+    tenantId: "a44cf607-7904-49cc-82a9-9edbb694a15a"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    stack: "VALIDATION_ERROR: One or more shelves are not available for this supplier\n    at Module.catalogValidation (C:\myProjects\supplify_erp\apps\api\src\lib\catalog-errors.js:29:3)\n    at Module.assertOwnShelves (C:\myProjects\supplify_erp\apps\api\src\services\shelves.service.js:60:41)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at Module.validateDealTargets (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:48:15)\n    at Module.syncPromotionTargets (C:\myProjects\supplify_erp\apps\api\src\routes\promotions\promotions.helpers.js:187:49)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:229:9\n    at Module.withTransaction (C:\myProjects\supplify_erp\apps\api\src\lib\db.js:176:20)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:182:23"
+    url: "/api/promotions"
+    error: "One or more shelves are not available for this supplier"
+[2026-12-03 16:03:06.998 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "53563676"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/promotions"
+    userId: "064f52dc-9c11-4a7a-970e-18d9d279689b"
+    userSub: "test-supplier-df01d477-5a56-4213-b876-7f82fcabe009"
+    role: "SUPPLIER"
+    tenantId: "a44cf607-7904-49cc-82a9-9edbb694a15a"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    stack: "VALIDATION_ERROR: One or more products do not belong to this supplier\n    at Module.catalogValidation (C:\myProjects\supplify_erp\apps\api\src\lib\catalog-errors.js:29:3)\n    at assertOwnProducts (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:21:41)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at Module.validateDealTargets (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:46:17)\n    at Module.syncPromotionTargets (C:\myProjects\supplify_erp\apps\api\src\routes\promotions\promotions.helpers.js:187:49)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:229:9\n    at Module.withTransaction (C:\myProjects\supplify_erp\apps\api\src\lib\db.js:176:20)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:182:23"
+    url: "/api/promotions"
+    error: "One or more products do not belong to this supplier"
+[2026-12-03 16:03:07.070 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "c9639be2"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/promotions"
+    userId: "064f52dc-9c11-4a7a-970e-18d9d279689b"
+    userSub: "test-supplier-df01d477-5a56-4213-b876-7f82fcabe009"
+    role: "SUPPLIER"
+    tenantId: "a44cf607-7904-49cc-82a9-9edbb694a15a"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    stack: "VALIDATION_ERROR: Choose a category, not a department\n    at Module.catalogValidation (C:\myProjects\supplify_erp\apps\api\src\lib\catalog-errors.js:29:3)\n    at assertLeafCategories (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:36:43)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at Module.validateDealTargets (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:47:18)\n    at Module.syncPromotionTargets (C:\myProjects\supplify_erp\apps\api\src\routes\promotions\promotions.helpers.js:187:49)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:229:9\n    at Module.withTransaction (C:\myProjects\supplify_erp\apps\api\src\lib\db.js:176:20)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:182:23"
+    url: "/api/promotions"
+    error: "Choose a category, not a department"
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-12-03 16:06:52.249 +0200] [31mERROR[39m: [36mCategory backfill failed[39m
+    event: "category_backfill.failed"
+    error: "injected crash"
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-03 16:09:20.607 +0200] [31mERROR[39m:
+    requestId: "64100d81"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/products/shelves"
+    userId: "d5e02823-d0c1-4567-a125-09335fef8e52"
+    userSub: "test-supplier-9fa856f8-d8b4-4522-a703-029635f780ec"
+    role: "SUPPLIER"
+    tenantId: "74b3fa6c-6d4c-46ec-9371-e66827c7e918"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 11
+    paramCount: 3
+    query: {
+      "op": "INSERT",
+      "table": "supplier_shelf",
+      "joins": 0,
+      "length": 259
+    }
+    error: "duplicate key value violates unique constraint \"idx_supplier_shelf_active_name\""
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-03 16:12:46.213 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "c6035a52"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/promotions/14249980-07c7-4e6a-81c1-139b2606b359/message"
+    userId: "110528c6-a81f-4154-913d-62802e683723"
+    userSub: "test-restaurant-520959ae-128c-4566-a31c-68544892da7c"
+    role: "RESTAURANT"
+    tenantId: "b228bfe8-a61b-4efc-815d-bfd85db50705"
+    tenantType: "RESTAURANT"
+    branchId: "-"
+    impersonating: false
+    stack: "RelationshipError: Follow this supplier to continue\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\restaurant.js:802:35\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"
+    url: "/api/promotions/14249980-07c7-4e6a-81c1-139b2606b359/message"
+    error: "Follow this supplier to continue"
+[2026-12-03 16:13:15.725 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "0ed16f50"
+    ip: "127.0.0.1"
+    method: "GET"
+    route: "/api/chat/conversations/86134320-1855-406b-81e7-0a7a0cd147cb/messages"
+    userId: "e3ed9b79-4db4-47a2-9c4e-ff32a43a7608"
+    userSub: "test-supplier-9da2a0c6-a351-40ca-a424-3f3063405201"
+    role: "SUPPLIER"
+    tenantId: "7bf40390-c017-4c28-9c7e-6fd3c4d507da"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    stack: "NotFoundError: Conversation not found\n    at C:\myProjects\supplify_erp\apps\api\src\routes\chat\conversations.js:468:13\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"
+    url: "/api/chat/conversations/86134320-1855-406b-81e7-0a7a0cd147cb/messages"
+    error: "Conversation not found"
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-03 16:15:01.211 +0200] [31mERROR[39m:
+    requestId: "7e380d81"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/supplier/growth/customers/prospects/7f116535-513d-47c2-8451-634ca294e022/invite"
+    userId: "6c3ba0b3-8d4b-4e1e-960d-e493265969e6"
+    userSub: "test-supplier-941cbd67-3aa4-4984-a35e-fcccec7409e3"
+    role: "SUPPLIER"
+    tenantId: "f5114123-171c-4f3d-934d-1eb2f4534be8"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 2
+    paramCount: 8
+    query: {
+      "op": "INSERT",
+      "table": "audit_logs",
+      "joins": 0,
+      "length": 172
+    }
+    error: "null value in column \"action_type\" of relation \"audit_logs\" violates not-null constraint"
+[2026-12-03 16:15:01.213 +0200] [31mERROR[39m: [36mwriteAuditLog failed[39m
+    requestId: "7e380d81"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/supplier/growth/customers/prospects/7f116535-513d-47c2-8451-634ca294e022/invite"
+    userId: "6c3ba0b3-8d4b-4e1e-960d-e493265969e6"
+    userSub: "test-supplier-941cbd67-3aa4-4984-a35e-fcccec7409e3"
+    role: "SUPPLIER"
+    tenantId: "f5114123-171c-4f3d-934d-1eb2f4534be8"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    error: "null value in column \"action_type\" of relation \"audit_logs\" violates not-null constraint"
+[2026-12-03 16:15:01.305 +0200] [31mERROR[39m:
+    requestId: "8d916214"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/supplier/growth/customers/prospects/829c5474-c747-43a3-aca2-799b1d1377d0/invite"
+    userId: "6c3ba0b3-8d4b-4e1e-960d-e493265969e6"
+    userSub: "test-supplier-941cbd67-3aa4-4984-a35e-fcccec7409e3"
+    role: "SUPPLIER"
+    tenantId: "f5114123-171c-4f3d-934d-1eb2f4534be8"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 2
+    paramCount: 8
+    query: {
+      "op": "INSERT",
+      "table": "audit_logs",
+      "joins": 0,
+      "length": 172
+    }
+    error: "null value in column \"action_type\" of relation \"audit_logs\" violates not-null constraint"
+[2026-12-03 16:15:01.305 +0200] [31mERROR[39m: [36mwriteAuditLog failed[39m
+    requestId: "8d916214"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/supplier/growth/customers/prospects/829c5474-c747-43a3-aca2-799b1d1377d0/invite"
+    userId: "6c3ba0b3-8d4b-4e1e-960d-e493265969e6"
+    userSub: "test-supplier-941cbd67-3aa4-4984-a35e-fcccec7409e3"
+    role: "SUPPLIER"
+    tenantId: "f5114123-171c-4f3d-934d-1eb2f4534be8"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    error: "null value in column \"action_type\" of relation \"audit_logs\" violates not-null constraint"
+[2026-12-03 16:15:01.571 +0200] [31mERROR[39m:
+    requestId: "5457ab18"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/supplier/growth/customers/prospects/783f5d65-3ed8-4a97-9646-6c84642acb94/invite"
+    userId: "6c3ba0b3-8d4b-4e1e-960d-e493265969e6"
+    userSub: "test-supplier-941cbd67-3aa4-4984-a35e-fcccec7409e3"
+    role: "SUPPLIER"
+    tenantId: "f5114123-171c-4f3d-934d-1eb2f4534be8"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 2
+    paramCount: 8
+    query: {
+      "op": "INSERT",
+      "table": "audit_logs",
+      "joins": 0,
+      "length": 172
+    }
+    error: "null value in column \"action_type\" of relation \"audit_logs\" violates not-null constraint"
+[2026-12-03 16:15:01.571 +0200] [31mERROR[39m: [36mwriteAuditLog failed[39m
+    requestId: "5457ab18"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/supplier/growth/customers/prospects/783f5d65-3ed8-4a97-9646-6c84642acb94/invite"
+    userId: "6c3ba0b3-8d4b-4e1e-960d-e493265969e6"
+    userSub: "test-supplier-941cbd67-3aa4-4984-a35e-fcccec7409e3"
+    role: "SUPPLIER"
+    tenantId: "f5114123-171c-4f3d-934d-1eb2f4534be8"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    error: "null value in column \"action_type\" of relation \"audit_logs\" violates not-null constraint"
+[2026-12-03 16:15:01.834 +0200] [31mERROR[39m:
+    requestId: "60c78ba9"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/restaurant/growth/connection-requests/fc7b8712-8c83-478e-8d49-c78eca1cd356/accept"
+    userId: "65c35374-883d-40b5-a926-55082d3dc31f"
+    userSub: "test-restaurant-f7bc9256-9941-48f0-99d5-c11adc6eeb82"
+    role: "RESTAURANT"
+    tenantId: "e88a63f3-acc4-487a-b139-97f984fddcf3"
+    tenantType: "RESTAURANT"
+    branchId: "-"
+    impersonating: false
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 1
+    paramCount: 8
+    query: {
+      "op": "INSERT",
+      "table": "audit_logs",
+      "joins": 0,
+      "length": 172
+    }
+    error: "null value in column \"action_type\" of relation \"audit_logs\" violates not-null constraint"
+[2026-12-03 16:15:01.834 +0200] [31mERROR[39m: [36mwriteAuditLog failed[39m
+    requestId: "60c78ba9"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/restaurant/growth/connection-requests/fc7b8712-8c83-478e-8d49-c78eca1cd356/accept"
+    userId: "65c35374-883d-40b5-a926-55082d3dc31f"
+    userSub: "test-restaurant-f7bc9256-9941-48f0-99d5-c11adc6eeb82"
+    role: "RESTAURANT"
+    tenantId: "e88a63f3-acc4-487a-b139-97f984fddcf3"
+    tenantType: "RESTAURANT"
+    branchId: "-"
+    impersonating: false
+    error: "null value in column \"action_type\" of relation \"audit_logs\" violates not-null constraint"
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-12-03 16:27:44.891 +0200] [31mERROR[39m:
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 2
+    paramCount: 8
+    query: {
+      "op": "INSERT",
+      "table": "audit_logs",
+      "joins": 0,
+      "length": 172
+    }
+    error: "null value in column \"action_type\" of relation \"audit_logs\" violates not-null constraint"
+[2026-12-03 16:27:44.892 +0200] [31mERROR[39m: [36mwriteAuditLog failed[39m
+    error: "null value in column \"action_type\" of relation \"audit_logs\" violates not-null constraint"
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-03 16:29:27.022 +0200] [31mERROR[39m:
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 29
+    paramCount: 4
+    query: {
+      "op": "INSERT",
+      "table": "reorder_forecast_dirty",
+      "joins": 0,
+      "length": 105
+    }
+    error: "duplicate key value violates unique constraint \"uq_reorder_forecast_dirty_scope\""
+[2026-12-03 16:29:27.481 +0200] [31mERROR[39m:
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 35
+    paramCount: 4
+    query: {
+      "op": "INSERT",
+      "table": "reorder_forecast_dirty",
+      "joins": 0,
+      "length": 105
+    }
+    error: "duplicate key value violates unique constraint \"uq_reorder_forecast_dirty_scope\""
+[2026-12-03 16:29:27.571 +0200] [31mERROR[39m:
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 52
+    paramCount: 4
+    query: {
+      "op": "INSERT",
+      "table": "reorder_forecast_dirty",
+      "joins": 0,
+      "length": 105
+    }
+    error: "duplicate key value violates unique constraint \"uq_reorder_forecast_dirty_scope\""
+[2026-12-03 16:29:27.692 +0200] [31mERROR[39m:
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 79
+    paramCount: 4
+    query: {
+      "op": "INSERT",
+      "table": "reorder_forecast_dirty",
+      "joins": 0,
+      "length": 105
+    }
+    error: "duplicate key value violates unique constraint \"uq_reorder_forecast_dirty_scope\""
+[2026-12-03 16:29:27.695 +0200] [31mERROR[39m:
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 78
+    paramCount: 4
+    query: {
+      "op": "INSERT",
+      "table": "reorder_forecast_dirty",
+      "joins": 0,
+      "length": 105
+    }
+    error: "duplicate key value violates unique constraint \"uq_reorder_forecast_dirty_scope\""
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-03 16:29:54.711 +0200] [31mERROR[39m:
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 2
+    paramCount: 4
+    query: {
+      "op": "INSERT",
+      "table": "reorder_forecast_dirty",
+      "joins": 0,
+      "length": 105
+    }
+    error: "duplicate key value violates unique constraint \"uq_reorder_forecast_dirty_scope\""
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:18412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18412) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/marketplace-baseline.json

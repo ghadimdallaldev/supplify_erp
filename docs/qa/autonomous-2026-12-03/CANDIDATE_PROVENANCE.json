@@ -1,0 +1,412 @@
+﻿{
+  "recordedAt": "2026-12-05T10:13:42.924Z",
+  "scope": "Local working-tree sources and build artifacts",
+  "erp": {
+    "baseCommit": "9db9e6ebece573cf87d2202c069556fc6bcf391b",
+    "workingFiles": [
+      {
+        "path": ".github/workflows/qa.yml",
+        "bytes": 1132,
+        "sha256": "42eb5b0d13350557cca6bbd92c50ce81ee67b964ea8cb2737d2a34ac4181affa"
+      },
+      {
+        "path": "apps/api/src/config/load-railway-env.test.js",
+        "bytes": 1930,
+        "sha256": "50bc10f83a531e2007ecf1e23a730130350e569176c9beacb4c6b647677323eb"
+      },
+      {
+        "path": "apps/api/src/config/resolve-env.test.js",
+        "bytes": 3859,
+        "sha256": "4303c97dd2302222966facd2570b35cb86bb5838ad564d667b62f279d165ac90"
+      },
+      {
+        "path": "apps/api/src/lib/billing/billing-paid-checkout.test.js",
+        "bytes": 4645,
+        "sha256": "9a5c60058626b59f53f506f7c27024c360a335e84ecbbc4e4fff2803d2239dc8"
+      },
+      {
+        "path": "apps/api/src/lib/billing/billing-service.js",
+        "bytes": 43167,
+        "sha256": "2927c4127c4ce13eeb4db3a7f88637ee34a0a9ec3f70022f69cc4045859b5117"
+      },
+      {
+        "path": "apps/api/src/lib/billing/billing-service.test.js",
+        "bytes": 17469,
+        "sha256": "7b88c1456d52315697d875180041d31996e53627e9eda6fb4e08917e56aa0b90"
+      },
+      {
+        "path": "apps/api/src/lib/subscription.test.js",
+        "bytes": 37410,
+        "sha256": "f6efe1ae4820101cd0b84285eafea1e82021613200446016daba46c8f5d67320"
+      },
+      {
+        "path": "apps/api/src/lib/subscription/entitlements.js",
+        "bytes": 69272,
+        "sha256": "b00f987dff2e96c43e0c22e269471503c57650d3a84ded3ee321492f074c792a"
+      },
+      {
+        "path": "apps/api/src/routes/account.routes.test.js",
+        "bytes": 3623,
+        "sha256": "52d24cf030f721a8795eb178420b6a7de32f51c0022f03127380702560c1a5dc"
+      },
+      {
+        "path": "apps/api/src/routes/products.routes.js",
+        "bytes": 51820,
+        "sha256": "1c4f0d8d9a0dcb4a4ca45a882a5a0bd4ddbee0d4c353c00d1f3e1535be5ffce1"
+      },
+      {
+        "path": "apps/api/src/routes/products.routes.test.js",
+        "bytes": 23083,
+        "sha256": "60da9106c9a097b27d97d00ddf32423200a669ce442caa6fdc0fecbe8b686a79"
+      },
+      {
+        "path": "apps/api/src/routes/push.routes.test.js",
+        "bytes": 3355,
+        "sha256": "d830a6a3df17710a80e35610156617e55bebbf193f6c24f66cf9591e02fcaa81"
+      },
+      {
+        "path": "apps/api/src/routes/receiving.routes.js",
+        "bytes": 30565,
+        "sha256": "999aa46b34d43ca8e66b3f2d8f0e01f12c8189d59528eaffab0ec844236a8656"
+      },
+      {
+        "path": "apps/api/src/routes/receiving.routes.test.js",
+        "bytes": 13004,
+        "sha256": "8258a7be686b48695fe73881e9d311770db4d888b51485aa4f9ce971b6c1dfc4"
+      },
+      {
+        "path": "apps/api/src/services/ingredient-cost-resolver.service.js",
+        "bytes": 10099,
+        "sha256": "4101a9cfb8b5d69e6cb22eb800af0f81b0f4a53a634bf0901cd6098ef6402953"
+      },
+      {
+        "path": "apps/api/src/services/supplier-accounting-export.service.test.js",
+        "bytes": 6860,
+        "sha256": "eefe10d7935330951af454ee4d4445c80380e3d61252f1f124c3df304531d301"
+      },
+      {
+        "path": "apps/api/src/services/supplier-connection-request.service.js",
+        "bytes": 5016,
+        "sha256": "eeb6dfbfe475c14afd0c82c0d8bef66b811fc901c2b80dbc6191c822f3fa2cb6"
+      },
+      {
+        "path": "apps/api/src/services/supplier-growth-audit.service.test.js",
+        "bytes": 4155,
+        "sha256": "c7eea253eec39fef0f15a3026d96b82b12b35b1bfc91f33384112ab9a1468b31"
+      },
+      {
+        "path": "apps/api/src/services/supplier-growth-invitation.service.js",
+        "bytes": 9475,
+        "sha256": "bd7aea72df8ca1ef2f0b9b91f4275a85243e8e5d3bf40c8011ce6ee63a4086ed"
+      },
+      {
+        "path": "apps/api/src/services/supplier-sponsorship.service.js",
+        "bytes": 50661,
+        "sha256": "008bce79eb45952e7a7dab2caa75c46f5f403faf99f0ee2f7e0fb507164887b3"
+      },
+      {
+        "path": "apps/web/src/App.tsx",
+        "bytes": 37491,
+        "sha256": "c714157fac7f21410f5fdd28831212b6405b2c53e5a8796f89b31445083a3d00"
+      },
+      {
+        "path": "apps/web/src/components/Layout.tsx",
+        "bytes": 16099,
+        "sha256": "1ebddc1b3b378595838404f03f65669b51a9cda1aa8e5e5458bbdebff1555b4c"
+      },
+      {
+        "path": "apps/web/src/components/StaffPortalGuard.tsx",
+        "bytes": 2868,
+        "sha256": "f01e2c2a9c64f9f13a889e9cf31097641fcf474a177185c3aa85f75794b923e9"
+      },
+      {
+        "path": "apps/web/src/components/billing/PaymentModal.tsx",
+        "bytes": 17271,
+        "sha256": "0f44785f328f84f1d91450e8c65d589e3962a4bac6ff7d3778949164df3f021d"
+      },
+      {
+        "path": "apps/web/src/i18n/locales/ar/products.json",
+        "bytes": 22521,
+        "sha256": "cbd68d28f84d02249806cfe9f41305da1b2777fa2ed5c50a23d5565eaaf571d4"
+      },
+      {
+        "path": "apps/web/src/i18n/locales/en/products.json",
+        "bytes": 18235,
+        "sha256": "b42a6819159e44b991e715b2bbc5fef05572380a3663157e29602823e6386e6a"
+      },
+      {
+        "path": "apps/web/src/pages/StaffSelfServiceDashboard.tsx",
+        "bytes": 33666,
+        "sha256": "0148f8cebfd71c80ca1af12beb8d744685f5491516f19000d57644fa03af61cd"
+      },
+      {
+        "path": "apps/web/src/test/setup.ts",
+        "bytes": 466,
+        "sha256": "2018051cd707148ef802f4e105d367450e1ec538f7ab28aab06baacaafd35e23"
+      },
+      {
+        "path": "apps/web/src/utils/clipboard.test.ts",
+        "bytes": 1592,
+        "sha256": "de079c18daf0c14c2d383e561f6bac41e1b5860ef05d407f1fc19beb36464445"
+      },
+      {
+        "path": "package.json",
+        "bytes": 9445,
+        "sha256": "5f963adf7e4f34007821dfaf8f2acd850d56ccdab91aa55791224fc5a8ca782a"
+      },
+      {
+        "path": "scripts/mobile/parity-config.mjs",
+        "bytes": 302,
+        "sha256": "bfccb4a7c44528d22c6021b266ba85b06109e21eaa0b0d1b67be6036e2bc7d42"
+      },
+      {
+        "path": "scripts/mobile/parity-config.test.mjs",
+        "bytes": 1341,
+        "sha256": "75b318249f54d90958d86c9fb594210e0e50bcd500c2d421905ba5b9504b1c34"
+      },
+      {
+        "path": "scripts/mobile/verify-ui-parity.mjs",
+        "bytes": 4509,
+        "sha256": "ba8fa606419711015f2b30c5a0d2745a35ccf52fb46c2ac2f0afb4c07ac33649"
+      },
+      {
+        "path": "scripts/qa/backend-http-benchmark.mjs",
+        "bytes": 3453,
+        "sha256": "0b84bf3b375fa72a95e981bd6c2bc6a2517c134456c8ba7724357a459479a958"
+      },
+      {
+        "path": "scripts/qa/check-local-access.mjs",
+        "bytes": 3597,
+        "sha256": "fd5730cef8fd4bf88501bc82c3532870262a1ec07a10f16adce2e06884b05163"
+      },
+      {
+        "path": "scripts/qa/check-public-result.mjs",
+        "bytes": 2090,
+        "sha256": "0083d1ddc469d261858225ce42d05361483dae201f776039b9357d7880d7ab6e"
+      },
+      {
+        "path": "scripts/qa/check-received-order.mjs",
+        "bytes": 5041,
+        "sha256": "ffb4a7f70ddf43305913f6626a5036974cc73b54ff0fbba4ac0654f81609fac2"
+      },
+      {
+        "path": "scripts/qa/discover-master-surfaces.mjs",
+        "bytes": 16299,
+        "sha256": "aff5149d4b9cc16420b5bfb13b9f53aa02847b55ab0dd35c8c941d7817067dc0"
+      },
+      {
+        "path": "scripts/qa/generate-master-suite.py",
+        "bytes": 70537,
+        "sha256": "9eb65010172fae7212e623eae9477e4f1101ecb9d74204e3ef3941365bf226a7"
+      },
+      {
+        "path": "scripts/qa/local-business-fixture.mjs",
+        "bytes": 10331,
+        "sha256": "83cec448d0012e1135a9d18f75f9b574affab5d17c297d42dd85ac02dd2b521b"
+      },
+      {
+        "path": "scripts/qa/prepare-keycloak-fixture.mjs",
+        "bytes": 1800,
+        "sha256": "842278bf1dfafbf337f9cf4fa328eec74b4a80e58e4e0ce592058b22fde7064d"
+      },
+      {
+        "path": "scripts/qa/prepare-public-fixture.mjs",
+        "bytes": 2555,
+        "sha256": "a1fa43f745216392eebe1b087057918105af31925476ac53f8e64eac78f6c915"
+      },
+      {
+        "path": "scripts/qa/record-candidate.mjs",
+        "bytes": 3268,
+        "sha256": "22816dd508c4dee81177f269a585aa266452d5263264b809f65103dba45e09e3"
+      },
+      {
+        "path": "scripts/qa/start-web.mjs",
+        "bytes": 1875,
+        "sha256": "e026cf69eb61bc7bdff94a260ff2f5fb447d40e406f0899049fc1288f838d397"
+      },
+      {
+        "path": "tests/integrity/marketplace/category-api.pg.test.js",
+        "bytes": 14836,
+        "sha256": "d242dffb18a269e42b8ded544a9ee8a32a62e8f87cfe9793e9eb5c78a6352991"
+      },
+      {
+        "path": "tests/integrity/marketplace/import-enumeration.pg.test.js",
+        "bytes": 14411,
+        "sha256": "71fd706280f30ebc21958994c6612d676aa258555d7d2ecfea67a128392f64c7"
+      },
+      {
+        "path": "tests/integrity/marketplace/orders.pg.test.js",
+        "bytes": 7645,
+        "sha256": "6c4ca8091bc3a53f4abf4ed0de19039f2f03bd487388b7a282dce474e1bfe7b3"
+      },
+      {
+        "path": "tests/integrity/marketplace/sponsorship-deals.pg.test.js",
+        "bytes": 9552,
+        "sha256": "8e167ec5db9d33177d01f6b434ceda295a035d78c47164885aad39c8930ad26a"
+      },
+      {
+        "path": "tests/integrity/restaurant.pg.test.js",
+        "bytes": 20386,
+        "sha256": "b71e6f683ce5ebc9128967f73ef57c466551b483a65900059ad134d0c23762a1"
+      },
+      {
+        "path": "tests/qa/app-contract.spec.ts",
+        "bytes": 8130,
+        "sha256": "ae022586a20292458181c2a973fb614af9918fa16c17b0790f1a37b9159de9b9"
+      },
+      {
+        "path": "tests/qa/maestro/README.md",
+        "bytes": 1430,
+        "sha256": "48a714e8d1c4b20323b9525f37a131d181d0ed27337f00d2bdd4f7477130ce2e"
+      },
+      {
+        "path": "tests/qa/maestro/restaurant-purchase.yaml",
+        "bytes": 707,
+        "sha256": "268ec68348a9adc70af55d3dc338ebe8658ed9f71ce3fb3bfd4c57aea551a0ec"
+      },
+      {
+        "path": "tests/qa/maestro/restaurant-receiving.yaml",
+        "bytes": 771,
+        "sha256": "763e6b0a72b088eeb464d079b45287d54d13fc63f3b58ccb7adfab338c97d6bc"
+      },
+      {
+        "path": "tests/qa/maestro/welcome-invitation.yaml",
+        "bytes": 688,
+        "sha256": "c4393050a68046aebac8130f5b14a063e09af529c508e224da4cc9afe5c8bdbf"
+      },
+      {
+        "path": "tests/qa/playwright.config.ts",
+        "bytes": 1073,
+        "sha256": "19896dc3b14c1a7aee6c6aa6b6ee9b35a1f0a00e57260c933c9ccb95026f6e65"
+      },
+      {
+        "path": "tests/qa/public-flows.spec.ts",
+        "bytes": 7268,
+        "sha256": "e5c8f537bf26d6a8154877b5819869da11bbc701276737f94c79d8e469327fdd"
+      },
+      {
+        "path": "tests/qa/real-business.config.ts",
+        "bytes": 1065,
+        "sha256": "38d4ada14a6f3b2b9b42f4ed0d7451fc1bbf7fa30f456e27d34ec38a6a47f46d"
+      },
+      {
+        "path": "tests/qa/real-business.spec.ts",
+        "bytes": 15941,
+        "sha256": "600749ada79619a1bddd5a14167495800f990c6926582f38dc62124a2eb8f0fd"
+      },
+      {
+        "path": "tests/qa/real-keycloak.config.ts",
+        "bytes": 424,
+        "sha256": "16bc387a4a168535fbcd29432a1da05a9097433c911aa04c2981916167e7f92c"
+      },
+      {
+        "path": "tests/qa/real-keycloak.spec.ts",
+        "bytes": 3036,
+        "sha256": "106faa016d12f559c1627fdefa7a61323c9c361ff4bbaac344e5d618f0964874"
+      },
+      {
+        "path": "tests/qa/real-public.config.ts",
+        "bytes": 426,
+        "sha256": "54c6bf40580dfc28deb9fa91cc5f1b260907601f1391587c36da59ed3905f726"
+      },
+      {
+        "path": "tests/qa/real-public.spec.ts",
+        "bytes": 9825,
+        "sha256": "3c8ae0492ed1aef50b0510413b0f032aa2a561a4c786a602c8da6d7c3dcb3d53"
+      }
+    ],
+    "workingSourceSha256": "740d6b7281fb4ab24ca4d864a7525282ae14ba7b229782dc7778eeb86adb8e08"
+  },
+  "android": {
+    "baseCommit": "a42b61f132f34a6b48190c8c9288a4f7d303366a",
+    "workingFiles": [],
+    "workingSourceSha256": "56f74691e5c676e11a0e697c6e3a937e4af669a8ebc142faa507fe3234b2eeb3"
+  },
+  "ios": {
+    "baseCommit": "29f7bdbd3366b6fadde53d35d6ba36ed648747bc",
+    "workingFiles": [
+      {
+        "path": "src/features/auth/AuthContext.tsx",
+        "bytes": 8063,
+        "sha256": "e76ff57b387a54f5285b3821996fd1d9a97a7222378e0ac451fe0201bfc9fd23"
+      },
+      {
+        "path": "src/features/auth/keycloakAuth.ts",
+        "bytes": 7842,
+        "sha256": "901190a9296779f0acc55ae5e6e4936408679388c7788830c47097a3f6a44a8d"
+      },
+      {
+        "path": "src/features/auth/session.test.ts",
+        "bytes": 1993,
+        "sha256": "9c809da5e1b1b02e6af5c39ec50dc4159c10b08a285f625cd53c87408121ccff"
+      },
+      {
+        "path": "src/features/auth/session.ts",
+        "bytes": 1506,
+        "sha256": "8d6f473411f1f03e34c230189983494d7a2d723c818701a8e6d617b0df1ee42a"
+      },
+      {
+        "path": "src/hooks/useDriverGpsTracking.test.ts",
+        "bytes": 7632,
+        "sha256": "33c65f8bd6d2a627482b2f82303038a885c24cd98617e18ddd72096aa5102590"
+      },
+      {
+        "path": "src/hooks/useDriverGpsTracking.ts",
+        "bytes": 7546,
+        "sha256": "f1ddf4ef35c0b7ca5358c5f94aa4b65844d125fbc866aab46e1dc5b313e0560c"
+      },
+      {
+        "path": "src/i18n/ar.json",
+        "bytes": 164056,
+        "sha256": "cb6c9b3cda42425de90cf0bdba66af53aef4428935aba83f6f8d16460df69f3f"
+      },
+      {
+        "path": "src/i18n/en.json",
+        "bytes": 118255,
+        "sha256": "e5f0ce6206e95b8020e04b509274a5c4b992f847901c78cc895bcefb6079e0da"
+      },
+      {
+        "path": "src/navigation/RootNavigator.tsx",
+        "bytes": 4258,
+        "sha256": "78c25e70be51032fca80f766c053761798d624c54578210b43d1cd28bf25c930"
+      },
+      {
+        "path": "src/services/api/client.test.ts",
+        "bytes": 7481,
+        "sha256": "ae810b276764f5af85ad158da18fd7f8782491d5cc3ef17750ea399171894bbb"
+      },
+      {
+        "path": "src/services/api/client.ts",
+        "bytes": 9254,
+        "sha256": "2a818e9bf073d95312bcc401244766ab7c827e58ca89e9381919b974dff42ba3"
+      },
+      {
+        "path": "src/services/api/queries/driver.ts",
+        "bytes": 6979,
+        "sha256": "b95a5898cec63d51b4b14a0b6028bd42573357f0f6ae53047eafd213a9344f23"
+      },
+      {
+        "path": "src/services/chatSocket.ts",
+        "bytes": 4705,
+        "sha256": "adca67082b7ea824a16f49651e625ebc093bea3792d5167e53357c8b4591f41d"
+      }
+    ],
+    "workingSourceSha256": "f71ba1b2a42dad8a0a74703a17e69216a022317b7577f13ea4abfc094969a467"
+  },
+  "builds": {
+    "web": {
+      "directory": "apps/web/dist",
+      "fileCount": 406,
+      "treeSha256": "16c2959f46493e463e67e5b6d533f5ddb4f21c225d46556e1a373c0ab7987bcc"
+    },
+    "iosHermesExport": {
+      "path": "tmp/native-qa-ios-export/_expo/static/js/ios/index-e06f4352bf490034fe042b7994bd7c36.hbc",
+      "bytes": 5815720,
+      "sha256": "9e5d31aafeea41de8ec5a7350399333a2f5ea19ce95077102334e04b7b020f26"
+    },
+    "android": {
+      "runtime": "Android 15/API 35 Expo Go",
+      "artifact": "Local Metro bundle"
+    }
+  }
+}

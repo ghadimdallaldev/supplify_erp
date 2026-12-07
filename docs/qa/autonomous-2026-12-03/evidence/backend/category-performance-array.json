@@ -1,0 +1,88 @@
+{
+  "numTotalTestSuites": 2,
+  "numPassedTestSuites": 2,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 9,
+  "numPassedTests": 9,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796388602189,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) getRelationship",
+          "status": "skipped",
+          "title": "getRelationship",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) restaurant product list, 24 rows",
+          "status": "skipped",
+          "title": "restaurant product list, 24 rows",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) restaurant category tree, uncached",
+          "status": "passed",
+          "title": "restaurant category tree, uncached",
+          "duration": 4483,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) restaurant category page product list, 24 rows",
+          "status": "skipped",
+          "title": "restaurant category page product list, 24 rows",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) grouped /api/search",
+          "status": "skipped",
+          "title": "grouped /api/search",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) supplier customer list, 50 rows",
+          "status": "skipped",
+          "title": "supplier customer list, 50 rows",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) deal list",
+          "status": "skipped",
+          "title": "deal list",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) conversation list",
+          "status": "skipped",
+          "title": "conversation list",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) no endpoint issues per-row relationship queries",
+          "status": "skipped",
+          "title": "no endpoint issues per-row relationship queries",
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796388654465,
+      "endTime": 1796388658948,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/bench.pg.test.js"
+    }
+  ]
+}

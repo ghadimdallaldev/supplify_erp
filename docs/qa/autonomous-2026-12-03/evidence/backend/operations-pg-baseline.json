@@ -1,0 +1,1516 @@
+{
+  "numTotalTestSuites": 21,
+  "numPassedTestSuites": 21,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 173,
+  "numPassedTests": 173,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796307065415,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL splits suppliers, retains each currency, persists totals, and reserves each product once",
+          "status": "passed",
+          "title": "splits suppliers, retains each currency, persists totals, and reserves each product once",
+          "duration": 698,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL rolls back every supplier order and stock change when one supplier cannot fulfill",
+          "status": "passed",
+          "title": "rolls back every supplier order and stock change when one supplier cannot fulfill",
+          "duration": 180,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL serializes competing purchases so available stock cannot be oversold",
+          "status": "passed",
+          "title": "serializes competing purchases so available stock cannot be oversold",
+          "duration": 501,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL replays concurrent retries without duplicating orders or stock reservations",
+          "status": "passed",
+          "title": "replays concurrent retries without duplicating orders or stock reservations",
+          "duration": 140,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL rejects reuse of a successful placement key for a different basket",
+          "status": "passed",
+          "title": "rejects reuse of a successful placement key for a different basket",
+          "duration": 111,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL rolls back a failed placement claim so the same request can retry after replenishment",
+          "status": "passed",
+          "title": "rolls back a failed placement claim so the same request can retry after replenishment",
+          "duration": 157,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL isolates placement replay keys between restaurants",
+          "status": "passed",
+          "title": "isolates placement replay keys between restaurants",
+          "duration": 151,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL saves draft orders without deducting or reserving stock",
+          "status": "passed",
+          "title": "saves draft orders without deducting or reserving stock",
+          "duration": 37,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL rejects mixed currencies inside a supplier order atomically",
+          "status": "passed",
+          "title": "rejects mixed currencies inside a supplier order atomically",
+          "duration": 31,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL restores placed legacy stock and clears reservations on cancellation",
+          "status": "passed",
+          "title": "restores placed legacy stock and clears reservations on cancellation",
+          "duration": 106,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL limits a private catalog to restaurants following the supplier",
+          "status": "passed",
+          "title": "limits a private catalog to restaurants following the supplier",
+          "duration": 49,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL executes the real waste intelligence query for a restaurant with no recorded waste",
+          "status": "passed",
+          "title": "executes the real waste intelligence query for a restaurant with no recorded waste",
+          "duration": 31,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL keeps waste costs and evidence windows scoped to the requested restaurant",
+          "status": "passed",
+          "title": "keeps waste costs and evidence windows scoped to the requested restaurant",
+          "duration": 37,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL accepts supplier and restaurant adjustment types and still rejects unknown values",
+          "status": "passed",
+          "title": "accepts supplier and restaurant adjustment types and still rejects unknown values",
+          "duration": 38,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL executes every weekly intelligence source against PostgreSQL without fabricating review signals",
+          "status": "passed",
+          "title": "executes every weekly intelligence source against PostgreSQL without fabricating review signals",
+          "duration": 503,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL carries the actual expiry lot item name into reorder suggestions",
+          "status": "passed",
+          "title": "carries the actual expiry lot item name into reorder suggestions",
+          "duration": 191,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL lists the purchased supplier and currency while retaining restaurant isolation",
+          "status": "passed",
+          "title": "lists the purchased supplier and currency while retaining restaurant isolation",
+          "duration": 190,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL keeps page boundaries deterministic when orders share a creation timestamp",
+          "status": "passed",
+          "title": "keeps page boundaries deterministic when orders share a creation timestamp",
+          "duration": 162,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL creates and recalculates recipe costs without exposing another restaurant recipe",
+          "status": "passed",
+          "title": "creates and recalculates recipe costs without exposing another restaurant recipe",
+          "duration": 154,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL creates a quote request with actual product rows and denies another restaurant its detail",
+          "status": "passed",
+          "title": "creates a quote request with actual product rows and denies another restaurant its detail",
+          "duration": 55,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307119975,
+      "endTime": 1796307123498,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/restaurant.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "supplier delivery board real SQL and degraded enrichment"],
+          "fullName": " supplier delivery board real SQL and degraded enrichment returns the literal scheduled calendar day from PostgreSQL DATE values",
+          "status": "passed",
+          "title": "returns the literal scheduled calendar day from PostgreSQL DATE values",
+          "duration": 467,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier delivery board real SQL and degraded enrichment"],
+          "fullName": " supplier delivery board real SQL and degraded enrichment keeps real assignments and statuses when optional enrichment fails",
+          "status": "passed",
+          "title": "keeps real assignments and statuses when optional enrichment fails",
+          "duration": 98,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier delivery board real SQL and degraded enrichment"],
+          "fullName": " supplier delivery board real SQL and degraded enrichment preserves driver, date, status and area filters on the fallback path",
+          "status": "passed",
+          "title": "preserves driver, date, status and area filters on the fallback path",
+          "duration": 62,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier delivery board real SQL and degraded enrichment"],
+          "fullName": " supplier delivery board real SQL and degraded enrichment groups the legal area name constructor without Object prototype collisions",
+          "status": "passed",
+          "title": "groups the legal area name constructor without Object prototype collisions",
+          "duration": 64,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier delivery board real SQL and degraded enrichment"],
+          "fullName": " supplier delivery board real SQL and degraded enrichment groups the legal area name __proto__ without Object prototype collisions",
+          "status": "passed",
+          "title": "groups the legal area name __proto__ without Object prototype collisions",
+          "duration": 68,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier delivery board real SQL and degraded enrichment"],
+          "fullName": " supplier delivery board real SQL and degraded enrichment groups the legal area name toString without Object prototype collisions",
+          "status": "passed",
+          "title": "groups the legal area name toString without Object prototype collisions",
+          "duration": 57,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier delivery board real SQL and degraded enrichment"],
+          "fullName": " supplier delivery board real SQL and degraded enrichment retains assignments and driver scoping when driver display metadata is absent",
+          "status": "passed",
+          "title": "retains assignments and driver scoping when driver display metadata is absent",
+          "duration": 64,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier delivery board real SQL and degraded enrichment"],
+          "fullName": " supplier delivery board real SQL and degraded enrichment uses requested dates when optional assignment date columns are absent",
+          "status": "passed",
+          "title": "uses requested dates when optional assignment date columns are absent",
+          "duration": 70,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier delivery board real SQL and degraded enrichment"],
+          "fullName": " supplier delivery board real SQL and degraded enrichment does not broaden a driver filter when assignment tables are unavailable in the schema probe",
+          "status": "passed",
+          "title": "does not broaden a driver filter when assignment tables are unavailable in the schema probe",
+          "duration": 64,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier delivery board real SQL and degraded enrichment"],
+          "fullName": " supplier delivery board real SQL and degraded enrichment retains route dates even on legacy schemas with no driver assignment tables",
+          "status": "passed",
+          "title": "retains route dates even on legacy schemas with no driver assignment tables",
+          "duration": 75,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307142158,
+      "endTime": 1796307143248,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/supplier-delivery.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions serializes direct proof completion against route cancellation with order locks before the route",
+          "status": "passed",
+          "title": "serializes direct proof completion against route cancellation with order locks before the route",
+          "duration": 593,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions serializes route-stop dispatch against driver reassignment without reversing order/leg locks",
+          "status": "passed",
+          "title": "serializes route-stop dispatch against driver reassignment without reversing order/leg locks",
+          "duration": 122,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions authorizes the actual linked driver leg and rejects a different driver leg on the same order",
+          "status": "passed",
+          "title": "authorizes the actual linked driver leg and rejects a different driver leg on the same order",
+          "duration": 71,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions returns the stored calendar day in driver detail without shifting it through UTC",
+          "status": "passed",
+          "title": "returns the stored calendar day in driver detail without shifting it through UTC",
+          "duration": 33,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions refuses driver detail for a driver without a current leg on the order",
+          "status": "passed",
+          "title": "refuses driver detail for a driver without a current leg on the order",
+          "duration": 22,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions does not count an unbound legacy proof as proof for every driver leg",
+          "status": "passed",
+          "title": "does not count an unbound legacy proof as proof for every driver leg",
+          "duration": 29,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions keeps a requested future delivery day when assigning a driver",
+          "status": "passed",
+          "title": "keeps a requested future delivery day when assigning a driver",
+          "duration": 53,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions uses the supplier local day for a missing or overdue requested date: null",
+          "status": "passed",
+          "title": "uses the supplier local day for a missing or overdue requested date: null",
+          "duration": 34,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions uses the supplier local day for a missing or overdue requested date: 2000-01-01",
+          "status": "passed",
+          "title": "uses the supplier local day for a missing or overdue requested date: 2000-01-01",
+          "duration": 31,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions completes required POD without an assignment selector, ties the proof to the exact leg and safely replays",
+          "status": "passed",
+          "title": "completes required POD without an assignment selector, ties the proof to the exact leg and safely replays",
+          "duration": 85,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions rejects an explicitly nonexistent POD assignment instead of storing an unbound proof",
+          "status": "passed",
+          "title": "rejects an explicitly nonexistent POD assignment instead of storing an unbound proof",
+          "duration": 18,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions resolves and replays a warehouse selector onto the same proof and driver assignment",
+          "status": "passed",
+          "title": "resolves and replays a warehouse selector onto the same proof and driver assignment",
+          "duration": 79,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions requires a selector for multiple active warehouse legs and keeps each proof isolated",
+          "status": "passed",
+          "title": "requires a selector for multiple active warehouse legs and keeps each proof isolated",
+          "duration": 113,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions rolls proof capture back when the delivery transition is invalid",
+          "status": "passed",
+          "title": "rolls proof capture back when the delivery transition is invalid",
+          "duration": 37,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions rejects a real assignment belonging to another supplier order without writing proof",
+          "status": "passed",
+          "title": "rejects a real assignment belonging to another supplier order without writing proof",
+          "duration": 45,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions completes proof capture with a single-connection pool without acquiring a second connection inside the transaction",
+          "status": "passed",
+          "title": "completes proof capture with a single-connection pool without acquiring a second connection inside the transaction",
+          "duration": 313,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier driver fulfillment with real transactions"],
+          "fullName": " supplier driver fulfillment with real transactions serializes reassignment against dispatch instead of deadlocking on order/assignment lock inversion",
+          "status": "passed",
+          "title": "serializes reassignment against dispatch instead of deadlocking on order/assignment lock inversion",
+          "duration": 44,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307102623,
+      "endTime": 1796307104345,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/supplier-fulfillment.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL places an existing draft as an impersonating admin with one connection and preserves its day",
+          "status": "passed",
+          "title": "places an existing draft as an impersonating admin with one connection and preserves its day",
+          "duration": 1001,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL returns literal saved delivery days from order reads (supplier=false)",
+          "status": "passed",
+          "title": "returns literal saved delivery days from order reads (supplier=false)",
+          "duration": 667,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL returns literal saved delivery days from order reads (supplier=true)",
+          "status": "passed",
+          "title": "returns literal saved delivery days from order reads (supplier=true)",
+          "duration": 373,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL repairs invalid historical timezones idempotently while preserving valid settings",
+          "status": "passed",
+          "title": "repairs invalid historical timezones idempotently while preserving valid settings",
+          "duration": 1415,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL prices and stores the supplier-local resolved delivery day (manual=false)",
+          "status": "passed",
+          "title": "prices and stores the supplier-local resolved delivery day (manual=false)",
+          "duration": 158,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL prices and stores the supplier-local resolved delivery day (manual=true)",
+          "status": "passed",
+          "title": "prices and stores the supplier-local resolved delivery day (manual=true)",
+          "duration": 105,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL keeps the priced delivery day when checkout crosses the cutoff before its transaction",
+          "status": "passed",
+          "title": "keeps the priced delivery day when checkout crosses the cutoff before its transaction",
+          "duration": 117,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL rejects an impossible checkout day (manual=false)",
+          "status": "passed",
+          "title": "rejects an impossible checkout day (manual=false)",
+          "duration": 64,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL rejects an impossible checkout day (manual=true)",
+          "status": "passed",
+          "title": "rejects an impossible checkout day (manual=true)",
+          "duration": 60,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL commits a restaurant quote order, stock reservation, daily meter and idempotent replay",
+          "status": "passed",
+          "title": "commits a restaurant quote order, stock reservation, daily meter and idempotent replay",
+          "duration": 160,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL rejects stale quote closed committed between preflight and transaction",
+          "status": "passed",
+          "title": "rejects stale quote closed committed between preflight and transaction",
+          "duration": 107,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL rejects stale quote price committed between preflight and transaction",
+          "status": "passed",
+          "title": "rejects stale quote price committed between preflight and transaction",
+          "duration": 111,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL rejects stale quote quantity committed between preflight and transaction",
+          "status": "passed",
+          "title": "rejects stale quote quantity committed between preflight and transaction",
+          "duration": 107,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL persists the quote response item on a supplier manual order",
+          "status": "passed",
+          "title": "persists the quote response item on a supplier manual order",
+          "duration": 101,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL requires quote locks when a response arrives after the catalog-price preflight",
+          "status": "passed",
+          "title": "requires quote locks when a response arrives after the catalog-price preflight",
+          "duration": 110,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL serializes concurrent supplier retries into one manual order",
+          "status": "passed",
+          "title": "serializes concurrent supplier retries into one manual order",
+          "duration": 129,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL places legacy manual orders with a single database connection",
+          "status": "passed",
+          "title": "places legacy manual orders with a single database connection",
+          "duration": 148,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL places warehouse manual orders with a single database connection",
+          "status": "passed",
+          "title": "places warehouse manual orders with a single database connection",
+          "duration": 198,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL never replays another supplier manual-order response before checking ownership",
+          "status": "passed",
+          "title": "never replays another supplier manual-order response before checking ownership",
+          "duration": 137,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL allows independent suppliers to use the same key for the same restaurant",
+          "status": "passed",
+          "title": "allows independent suppliers to use the same key for the same restaurant",
+          "duration": 168,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL stores the resolved manual delivery day when the caller omits it",
+          "status": "passed",
+          "title": "stores the resolved manual delivery day when the caller omits it",
+          "duration": 117,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL replays an owned historical manual key without creating another order",
+          "status": "passed",
+          "title": "replays an owned historical manual key without creating another order",
+          "duration": 139,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL keeps successful manual retries valid after quote closure and rejects key reuse with different quantities",
+          "status": "passed",
+          "title": "keeps successful manual retries valid after quote closure and rejects key reuse with different quantities",
+          "duration": 176,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL rolls back order, stock, usage and placement key together, then permits the same-key retry",
+          "status": "passed",
+          "title": "rolls back order, stock, usage and placement key together, then permits the same-key retry",
+          "duration": 231,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL holds quote close until the in-flight order commits",
+          "status": "passed",
+          "title": "holds quote close until the in-flight order commits",
+          "duration": 154,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier order checkout over HTTP with real PostgreSQL"],
+          "fullName": " supplier order checkout over HTTP with real PostgreSQL holds quote edit until the in-flight order commits",
+          "status": "passed",
+          "title": "holds quote edit until the in-flight order commits",
+          "duration": 184,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307072939,
+      "endTime": 1796307079378,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/supplier-order-checkout.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL creates, scopes, responds, compares and resolves the quoted cart price",
+          "status": "passed",
+          "title": "creates, scopes, responds, compares and resolves the quoted cart price",
+          "duration": 626,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL keeps request and delivery calendar fields as literal date strings",
+          "status": "passed",
+          "title": "keeps request and delivery calendar fields as literal date strings",
+          "duration": 112,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL rejects another invited supplier product line without writing a response",
+          "status": "passed",
+          "title": "rejects another invited supplier product line without writing a response",
+          "duration": 49,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL rejects a substitute product owned by another supplier",
+          "status": "passed",
+          "title": "rejects a substitute product owned by another supplier",
+          "duration": 54,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL requires a numeric nonnegative price for every available line",
+          "status": "passed",
+          "title": "requires a numeric nonnegative price for every available line",
+          "duration": 40,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL rejects duplicate request lines as validation rather than a database constraint failure",
+          "status": "passed",
+          "title": "rejects duplicate request lines as validation rather than a database constraint failure",
+          "duration": 42,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL rechecks a decline committed after response preflight",
+          "status": "passed",
+          "title": "rechecks a decline committed after response preflight",
+          "duration": 51,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL rechecks closure before declining instead of committing from an old read",
+          "status": "passed",
+          "title": "rechecks closure before declining instead of committing from an old read",
+          "duration": 45,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL ignores historical foreign-line response corruption in cart and all quote pricing reads",
+          "status": "passed",
+          "title": "ignores historical foreign-line response corruption in cart and all quote pricing reads",
+          "duration": 130,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL ignores historical foreign-substitute response corruption in cart and all quote pricing reads",
+          "status": "passed",
+          "title": "ignores historical foreign-substitute response corruption in cart and all quote pricing reads",
+          "duration": 118,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL ignores historical foreign-request response corruption in cart and all quote pricing reads",
+          "status": "passed",
+          "title": "ignores historical foreign-request response corruption in cart and all quote pricing reads",
+          "duration": 128,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL applies a substitute quote only to the offered substitute SKU",
+          "status": "passed",
+          "title": "applies a substitute quote only to the offered substitute SKU",
+          "duration": 132,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL isolates another restaurant from quote cart and pricing reads",
+          "status": "passed",
+          "title": "isolates another restaurant from quote cart and pricing reads",
+          "duration": 67,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL serializes overlapping response and decline decisions after both preflights",
+          "status": "passed",
+          "title": "serializes overlapping response and decline decisions after both preflights",
+          "duration": 402,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL rolls an edited response back atomically when an application error occurs before commit",
+          "status": "passed",
+          "title": "rolls an edited response back atomically when an application error occurs before commit",
+          "duration": 148,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier quotes with real PostgreSQL"],
+          "fullName": " supplier quotes with real PostgreSQL allows a price-free unavailable response but refuses to load it into a cart",
+          "status": "passed",
+          "title": "allows a price-free unavailable response but refuses to load it into a cart",
+          "duration": 113,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307106513,
+      "endTime": 1796307108770,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/supplier-quotes.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "supplier rollover with real SQL"],
+          "fullName": " supplier rollover with real SQL executes the actual job selection and roll once per supplier day",
+          "status": "passed",
+          "title": "executes the actual job selection and roll once per supplier day",
+          "duration": 388,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier rollover with real SQL"],
+          "fullName": " supplier rollover with real SQL serializes pickup against rollover using the parent order before the leg",
+          "status": "passed",
+          "title": "serializes pickup against rollover using the parent order before the leg",
+          "duration": 271,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier rollover with real SQL"],
+          "fullName": " supplier rollover with real SQL allocates a route number beyond a gap left by removed routes",
+          "status": "passed",
+          "title": "allocates a route number beyond a gap left by removed routes",
+          "duration": 101,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier rollover with real SQL"],
+          "fullName": " supplier rollover with real SQL selects overdue PostgreSQL calendar dates without treating them as timestamps",
+          "status": "passed",
+          "title": "selects overdue PostgreSQL calendar dates without treating them as timestamps",
+          "duration": 22,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier rollover with real SQL"],
+          "fullName": " supplier rollover with real SQL moves a real DATE assignment and adds its next-day route exactly once",
+          "status": "passed",
+          "title": "moves a real DATE assignment and adds its next-day route exactly once",
+          "duration": 48,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier rollover with real SQL"],
+          "fullName": " supplier rollover with real SQL rechecks terminal order status after the preflight read",
+          "status": "passed",
+          "title": "rechecks terminal order status after the preflight read",
+          "duration": 33,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier rollover with real SQL"],
+          "fullName": " supplier rollover with real SQL does not overwrite a future reschedule committed after the preflight read",
+          "status": "passed",
+          "title": "does not overwrite a future reschedule committed after the preflight read",
+          "duration": 38,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier rollover with real SQL"],
+          "fullName": " supplier rollover with real SQL rechecks the same-day rollover marker under the write lock",
+          "status": "passed",
+          "title": "rechecks the same-day rollover marker under the write lock",
+          "duration": 35,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307137591,
+      "endTime": 1796307138527,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/supplier-rollover.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL hands over and activates only the previous route driver warehouse legs while another driver stays assigned",
+          "status": "passed",
+          "title": "hands over and activates only the previous route driver warehouse legs while another driver stays assigned",
+          "duration": 842,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL waits for every warehouse leg of the route driver before closing one aggregated stop",
+          "status": "passed",
+          "title": "waits for every warehouse leg of the route driver before closing one aggregated stop",
+          "duration": 218,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL closes this driver route without completing an undelivered warehouse leg belonging to another driver",
+          "status": "passed",
+          "title": "closes this driver route without completing an undelivered warehouse leg belonging to another driver",
+          "duration": 108,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL rolls back proof, order, assignment, stop and route changes together when the transaction fails",
+          "status": "passed",
+          "title": "rolls back proof, order, assignment, stop and route changes together when the transaction fails",
+          "duration": 334,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL preserves progress, completed stops, assignment history and stock during route driver handover",
+          "status": "passed",
+          "title": "preserves progress, completed stops, assignment history and stock during route driver handover",
+          "duration": 327,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL keeps direct driver dispatch synchronized with its live route stop",
+          "status": "passed",
+          "title": "keeps direct driver dispatch synchronized with its live route stop",
+          "duration": 143,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL completes the live route stop and route when proof is captured through the direct driver endpoint",
+          "status": "passed",
+          "title": "completes the live route stop and route when proof is captured through the direct driver endpoint",
+          "duration": 207,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL rejects a stop transition when no matching assignment can perform it",
+          "status": "passed",
+          "title": "rejects a stop transition when no matching assignment can perform it",
+          "duration": 156,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL changes the driver on a PLANNED route together with its live assignments",
+          "status": "passed",
+          "title": "changes the driver on a PLANNED route together with its live assignments",
+          "duration": 66,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL changes the driver on a IN_PROGRESS route together with its live assignments",
+          "status": "passed",
+          "title": "changes the driver on a IN_PROGRESS route together with its live assignments",
+          "duration": 101,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL adds, reorders, selects next, removes and cancels a planned route without losing assignment scope",
+          "status": "passed",
+          "title": "adds, reorders, selects next, removes and cancels a planned route without losing assignment scope",
+          "duration": 210,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL starts, dispatches and delivers a route stop together with its assignment and order",
+          "status": "passed",
+          "title": "starts, dispatches and delivers a route stop together with its assignment and order",
+          "duration": 169,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL builds, commits and replays a driver route from two standalone assignments",
+          "status": "passed",
+          "title": "builds, commits and replays a driver route from two standalone assignments",
+          "duration": 103,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL returns a route calendar day as a literal YYYY-MM-DD",
+          "status": "passed",
+          "title": "returns a route calendar day as a literal YYYY-MM-DD",
+          "duration": 36,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL keeps the route driver assignment status and the actual order currency on its stops",
+          "status": "passed",
+          "title": "keeps the route driver assignment status and the actual order currency on its stops",
+          "duration": 52,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL finds a planned route on the supplier local day rather than the database day",
+          "status": "passed",
+          "title": "finds a planned route on the supplier local day rather than the database day",
+          "duration": 56,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL builds the supplier local day when the driver omits a date at a UTC day boundary",
+          "status": "passed",
+          "title": "builds the supplier local day when the driver omits a date at a UTC day boundary",
+          "duration": 63,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL refuses to append orders when the planned route was cancelled after the precheck",
+          "status": "passed",
+          "title": "refuses to append orders when the planned route was cancelled after the precheck",
+          "duration": 65,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL does not plan an order cancelled while the create request was in flight",
+          "status": "passed",
+          "title": "does not plan an order cancelled while the create request was in flight",
+          "duration": 29,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL refuses to remove a stop when its route started after the precheck",
+          "status": "passed",
+          "title": "refuses to remove a stop when its route started after the precheck",
+          "duration": 54,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL refuses a stale reorder after the route has finished",
+          "status": "passed",
+          "title": "refuses a stale reorder after the route has finished",
+          "duration": 69,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL does not activate a route cancelled after the initial read",
+          "status": "passed",
+          "title": "does not activate a route cancelled after the initial read",
+          "duration": 60,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier route lifecycle with real SQL"],
+          "fullName": " supplier route lifecycle with real SQL rechecks the driver scope inside a route-stop write after the route driver changes",
+          "status": "passed",
+          "title": "rechecks the driver scope inside a route-stop write after the route driver changes",
+          "duration": 54,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307095530,
+      "endTime": 1796307099054,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/supplier-routes.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "",
+            "transactional supplier stock entitlements with one PostgreSQL connection"
+          ],
+          "fullName": " transactional supplier stock entitlements with one PostgreSQL connection reads real subscriptions and tenant overrides without acquiring another connection",
+          "status": "passed",
+          "title": "reads real subscriptions and tenant overrides without acquiring another connection",
+          "duration": 342,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "transactional supplier stock entitlements with one PostgreSQL connection"
+          ],
+          "fullName": " transactional supplier stock entitlements with one PostgreSQL connection observes an override inside a transaction and restores it after rollback",
+          "status": "passed",
+          "title": "observes an override inside a transaction and restores it after rollback",
+          "duration": 67,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "transactional supplier stock entitlements with one PostgreSQL connection"
+          ],
+          "fullName": " transactional supplier stock entitlements with one PostgreSQL connection resolves a free trial target through the transaction connection",
+          "status": "passed",
+          "title": "resolves a free trial target through the transaction connection",
+          "duration": 26,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "transactional supplier stock entitlements with one PostgreSQL connection"
+          ],
+          "fullName": " transactional supplier stock entitlements with one PostgreSQL connection creates a missing compatibility subscription on the same connection and rolls it back",
+          "status": "passed",
+          "title": "creates a missing compatibility subscription on the same connection and rolls it back",
+          "duration": 25,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "transactional supplier stock entitlements with one PostgreSQL connection"
+          ],
+          "fullName": " transactional supplier stock entitlements with one PostgreSQL connection creates one compatibility subscription when two scoped readers overlap",
+          "status": "passed",
+          "title": "creates one compatibility subscription when two scoped readers overlap",
+          "duration": 25,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "transactional supplier stock entitlements with one PostgreSQL connection"
+          ],
+          "fullName": " transactional supplier stock entitlements with one PostgreSQL connection uses the main branch subscription and overrides for warehouse stock",
+          "status": "passed",
+          "title": "uses the main branch subscription and overrides for warehouse stock",
+          "duration": 38,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307144710,
+      "endTime": 1796307145235,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/supplier-stock-entitlements.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema targets the oldest invoice in each debtor currency, including beyond the invoice preview",
+          "status": "passed",
+          "title": "targets the oldest invoice in each debtor currency, including beyond the invoice preview",
+          "duration": 491,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema ages accounting exports on the supplier calendar day",
+          "status": "passed",
+          "title": "ages accounting exports on the supplier calendar day",
+          "duration": 71,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema executes command center with real SQL and an empty tenant",
+          "status": "passed",
+          "title": "executes command center with real SQL and an empty tenant",
+          "duration": 341,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema executes daily run sheet with real SQL and an empty tenant",
+          "status": "passed",
+          "title": "executes daily run sheet with real SQL and an empty tenant",
+          "duration": 157,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema executes receivables with real SQL and an empty tenant",
+          "status": "passed",
+          "title": "executes receivables with real SQL and an empty tenant",
+          "duration": 41,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema executes weekly intelligence and all five underlying sources with real SQL and an empty tenant",
+          "status": "passed",
+          "title": "executes weekly intelligence and all five underlying sources with real SQL and an empty tenant",
+          "duration": 92,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema executes reorder intelligence with real SQL and an empty tenant",
+          "status": "passed",
+          "title": "executes reorder intelligence with real SQL and an empty tenant",
+          "duration": 43,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema executes reorder assistance with real SQL and an empty tenant",
+          "status": "passed",
+          "title": "executes reorder assistance with real SQL and an empty tenant",
+          "duration": 38,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema executes delivery board with real SQL and an empty tenant",
+          "status": "passed",
+          "title": "executes delivery board with real SQL and an empty tenant",
+          "duration": 64,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema executes customer growth metrics with real SQL and an empty tenant",
+          "status": "passed",
+          "title": "executes customer growth metrics with real SQL and an empty tenant",
+          "duration": 21,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema executes loyalty balances with real SQL and an empty tenant",
+          "status": "passed",
+          "title": "executes loyalty balances with real SQL and an empty tenant",
+          "duration": 58,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema executes invoice CSV with real SQL and an empty tenant",
+          "status": "passed",
+          "title": "executes invoice CSV with real SQL and an empty tenant",
+          "duration": 29,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema executes QuickBooks CSV with real SQL and an empty tenant",
+          "status": "passed",
+          "title": "executes QuickBooks CSV with real SQL and an empty tenant",
+          "duration": 18,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema executes payment CSV with real SQL and an empty tenant",
+          "status": "passed",
+          "title": "executes payment CSV with real SQL and an empty tenant",
+          "duration": 17,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema executes AR CSV with real SQL and an empty tenant",
+          "status": "passed",
+          "title": "executes AR CSV with real SQL and an empty tenant",
+          "duration": 13,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema keeps supplier receivables currencies separate and excludes another supplier and void invoices",
+          "status": "passed",
+          "title": "keeps supplier receivables currencies separate and excludes another supplier and void invoices",
+          "duration": 22,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema returns the real pick queue instead of silently hiding a SQL failure",
+          "status": "passed",
+          "title": "returns the real pick queue instead of silently hiding a SQL failure",
+          "duration": 113,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema does not label mixed-currency run-sheet collections as one total",
+          "status": "passed",
+          "title": "does not label mixed-currency run-sheet collections as one total",
+          "duration": 104,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema exports only the selected supplier invoices and valid CSV column headers",
+          "status": "passed",
+          "title": "exports only the selected supplier invoices and valid CSV column headers",
+          "duration": 18,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema exports DATE values and a legacy header-only invoice amount correctly",
+          "status": "passed",
+          "title": "exports DATE values and a legacy header-only invoice amount correctly",
+          "duration": 27,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema calculates overdue days on the selected run-sheet date rather than today",
+          "status": "passed",
+          "title": "calculates overdue days on the selected run-sheet date rather than today",
+          "duration": 75,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema imports customer prospects idempotently per supplier without issuing invitations",
+          "status": "passed",
+          "title": "imports customer prospects idempotently per supplier without issuing invitations",
+          "duration": 163,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema stores supplier loyalty settings without leaking them across tenants",
+          "status": "passed",
+          "title": "stores supplier loyalty settings without leaking them across tenants",
+          "duration": 30,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier services against current PostgreSQL schema"],
+          "fullName": " supplier services against current PostgreSQL schema limits supplier order-list rows and included lines to their supplier",
+          "status": "passed",
+          "title": "limits supplier order-list rows and included lines to their supplier",
+          "duration": 111,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307133877,
+      "endTime": 1796307136034,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/supplier.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity rejects cross-supplier stock and contradictory warehouse ownership",
+          "status": "passed",
+          "title": "rejects cross-supplier stock and contradictory warehouse ownership",
+          "duration": 277,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity requires a confirmed owned destination and preserves stock on rejected exits",
+          "status": "passed",
+          "title": "requires a confirmed owned destination and preserves stock on rejected exits",
+          "duration": 269,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity transfers once, deactivates atomically and makes retries harmless",
+          "status": "passed",
+          "title": "transfers once, deactivates atomically and makes retries harmless",
+          "duration": 156,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity allows only one of two concurrent reservations for the final units",
+          "status": "passed",
+          "title": "allows only one of two concurrent reservations for the final units",
+          "duration": 333,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity serializes a stock writer against deactivation and rolls back the losing reservation",
+          "status": "passed",
+          "title": "serializes a stock writer against deactivation and rolls back the losing reservation",
+          "duration": 111,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity denies revoked membership even when a valid tenant role survives",
+          "status": "passed",
+          "title": "denies revoked membership even when a valid tenant role survives",
+          "duration": 47,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity observes role removal without consulting poisoned authorization caches",
+          "status": "passed",
+          "title": "observes role removal without consulting poisoned authorization caches",
+          "duration": 213,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity enforces assigned scope, rejects foreign locations and prevents delegated expansion",
+          "status": "passed",
+          "title": "enforces assigned scope, rejects foreign locations and prevents delegated expansion",
+          "duration": 59,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity does not treat a legacy custom Owner role as organization ownership or label it as an owner",
+          "status": "passed",
+          "title": "does not treat a legacy custom Owner role as organization ownership or label it as an owner",
+          "duration": 41,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity does not bootstrap staff into ownership after a contact-email edit",
+          "status": "passed",
+          "title": "does not bootstrap staff into ownership after a contact-email edit",
+          "duration": 47,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity validates merged partial counts, protects reservations and handles exact decimal sums",
+          "status": "passed",
+          "title": "validates merged partial counts, protects reservations and handles exact decimal sums",
+          "duration": 87,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity rejects direct stock writes that violate on-hand counts",
+          "status": "passed",
+          "title": "rejects direct stock writes that violate on-hand counts",
+          "duration": 21,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity makes simultaneous deactivation attempts transfer and audit only once",
+          "status": "passed",
+          "title": "makes simultaneous deactivation attempts transfer and audit only once",
+          "duration": 150,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity serializes branch deactivation with new order creation",
+          "status": "passed",
+          "title": "serializes branch deactivation with new order creation",
+          "duration": 165,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity filters notification reads and queued recipients by current tenant and permissions",
+          "status": "passed",
+          "title": "filters notification reads and queued recipients by current tenant and permissions",
+          "duration": 66,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity evaluates organization branch scope per permission and rejects foreign branch identifiers",
+          "status": "passed",
+          "title": "evaluates organization branch scope per permission and rejects foreign branch identifiers",
+          "duration": 67,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity does not grant restaurant assigned-scope permissions when the branch context or assignment is missing",
+          "status": "passed",
+          "title": "does not grant restaurant assigned-scope permissions when the branch context or assignment is missing",
+          "duration": 80,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity denies a pre-existing foreign-tenant role reference rather than trusting its Owner label",
+          "status": "passed",
+          "title": "denies a pre-existing foreign-tenant role reference rather than trusting its Owner label",
+          "duration": 284,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity does not turn an organization role name into access to every branch",
+          "status": "passed",
+          "title": "does not turn an organization role name into access to every branch",
+          "duration": 236,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "real PostgreSQL warehouse and access integrity"],
+          "fullName": " real PostgreSQL warehouse and access integrity rejects foreign order events even with tenant-wide access",
+          "status": "passed",
+          "title": "rejects foreign order events even with tenant-wide access",
+          "duration": 196,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "real HTTP permission and warehouse isolation with PostgreSQL grants"
+          ],
+          "fullName": " real HTTP permission and warehouse isolation with PostgreSQL grants requires authentication, filters authorized reads and rejects crafted warehouse IDs",
+          "status": "passed",
+          "title": "requires authentication, filters authorized reads and rejects crafted warehouse IDs",
+          "duration": 414,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "real HTTP permission and warehouse isolation with PostgreSQL grants"
+          ],
+          "fullName": " real HTTP permission and warehouse isolation with PostgreSQL grants requires order-view permission independently on warehouse order reads",
+          "status": "passed",
+          "title": "requires order-view permission independently on warehouse order reads",
+          "duration": 191,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "real HTTP permission and warehouse isolation with PostgreSQL grants"
+          ],
+          "fullName": " real HTTP permission and warehouse isolation with PostgreSQL grants rejects the same existing token after membership revocation",
+          "status": "passed",
+          "title": "rejects the same existing token after membership revocation",
+          "duration": 172,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307085884,
+      "endTime": 1796307089569,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/warehouse.pg.test.js"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Anonymous invoice denied",
+    "status": 401,
+    "expected": 401,
+    "error": "UNAUTHORIZED",
+    "requestId": "13e7242d"
+  },
+  {
+    "name": "Restaurant reads its own invoice",
+    "status": 200,
+    "expected": 200,
+    "error": null,
+    "requestId": "2457448c"
+  },
+  {
+    "name": "Supplier reads its own invoice",
+    "status": 200,
+    "expected": 200,
+    "error": null,
+    "requestId": "633297a0"
+  },
+  {
+    "name": "Restaurant cannot read admin audit",
+    "status": 403,
+    "expected": 403,
+    "error": "FORBIDDEN",
+    "requestId": "792e926f"
+  },
+  {
+    "name": "Supplier cannot read admin audit",
+    "status": 403,
+    "expected": 403,
+    "error": "FORBIDDEN",
+    "requestId": "d30484a9"
+  },
+  {
+    "name": "Restaurant cannot list supplier drivers",
+    "status": 403,
+    "expected": 403,
+    "error": "FORBIDDEN",
+    "requestId": "1e3dfd36"
+  },
+  {
+    "name": "Supplier lists its assigned driver",
+    "status": 200,
+    "expected": 200,
+    "error": null,
+    "requestId": "7ab77c35"
+  },
+  {
+    "name": "Restaurant reads its own order",
+    "status": 200,
+    "expected": 200,
+    "error": null,
+    "requestId": "0eed7107"
+  },
+  {
+    "name": "Unrelated restaurant owner cannot read the order",
+    "status": 403,
+    "expected": 403,
+    "error": "FORBIDDEN",
+    "requestId": "bc18b6d1"
+  },
+  {
+    "name": "Unrelated restaurant owner cannot read the invoice",
+    "status": 404,
+    "expected": [403, 404],
+    "error": "NotFoundError",
+    "requestId": "16c69eda"
+  },
+  {
+    "name": "Unrelated restaurant owner can switch to its own account",
+    "status": 200,
+    "expected": 200,
+    "error": null,
+    "requestId": "66e29e1f"
+  },
+  {
+    "name": "Unrelated restaurant owner cannot switch to the ordering account",
+    "status": 403,
+    "expected": 403,
+    "error": "FORBIDDEN",
+    "requestId": "cfdb0d7a"
+  }
+]

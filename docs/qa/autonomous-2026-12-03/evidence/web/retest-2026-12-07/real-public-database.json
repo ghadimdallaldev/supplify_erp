@@ -1,0 +1,15 @@
+{
+  "reservationId": "ffb1faea-695e-42db-87e3-a649d7829987",
+  "consumerOrderId": "1e70ce2b-f30a-4c39-bcda-936f2fa53922",
+  "reservation": {
+    "status": "CANCELLED",
+    "partySize": 2,
+    "tableCount": 1
+  },
+  "consumerOrder": {
+    "lines": 1,
+    "total": 4.75,
+    "attempts": 1,
+    "fulfillmentType": "TAKEAWAY"
+  }
+}

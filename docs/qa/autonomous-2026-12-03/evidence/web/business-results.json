@@ -1,0 +1,178 @@
+{
+  "config": {
+    "configFile": "C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.config.ts",
+    "rootDir": "C:/myProjects/supplify_erp/tests/qa",
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/myProjects/supplify_erp/tmp/qa-business/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/myProjects/supplify_erp/tests/qa",
+        "testIgnore": [],
+        "testMatch": ["real-business.spec.ts"],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      ["list", null],
+      [
+        "json",
+        {
+          "outputFile": "C:\\myProjects\\supplify_erp\\docs\\qa\\autonomous-2026-12-03\\evidence\\web\\business-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.58.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "real-business.spec.ts",
+      "file": "real-business.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "QA-E2E-002 @critical Arabic catalog on a narrow browser",
+          "ok": true,
+          "tags": ["critical"],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16393,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:45:42.194Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72db1070539000d02f2a-ebb2bf2e61b06ee9d33e",
+          "file": "real-business.spec.ts",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "QA-E2E-001 @critical restaurant order, supplier dispatch and delivery, restaurant receiving",
+          "ok": false,
+          "tags": ["critical"],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 27752,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /mark.*shipped/i })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /mark.*shipped/i })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /mark.*shipped/i })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /mark.*shipped/i })\u001b[22m\n\n    at dispatchOrder (C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts:37:78)\n    at C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts:131:5",
+                    "location": {
+                      "file": "C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts",
+                      "column": 78,
+                      "line": 37
+                    },
+                    "snippet": "  35 |   await expect(supplierPage.getByRole('button', { name: /start processing/i })).toBeVisible()\n  36 |   await supplierPage.getByRole('button', { name: /start processing/i }).click()\n> 37 |   await expect(supplierPage.getByRole('button', { name: /mark.*shipped/i })).toBeVisible()\n     |                                                                              ^\n  38 |   await capture(supplierPage, `${prefix}-supplier-processing`)\n  39 |   const driverResponse = await supplier.request.post(`${apiOrigin}/api/drivers`, {\n  40 |     data: { full_name: 'QA Isolated Delivery Driver', vehicle_type: 'van' },"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts",
+                        "column": 78,
+                        "line": 37
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: /mark.*shipped/i })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /mark.*shipped/i })\u001b[22m\n\n\n  35 |   await expect(supplierPage.getByRole('button', { name: /start processing/i })).toBeVisible()\n  36 |   await supplierPage.getByRole('button', { name: /start processing/i }).click()\n> 37 |   await expect(supplierPage.getByRole('button', { name: /mark.*shipped/i })).toBeVisible()\n     |                                                                              ^\n  38 |   await capture(supplierPage, `${prefix}-supplier-processing`)\n  39 |   const driverResponse = await supplier.request.post(`${apiOrigin}/api/drivers`, {\n  40 |     data: { full_name: 'QA Isolated Delivery Driver', vehicle_type: 'van' },\n    at dispatchOrder (C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts:37:78)\n    at C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts:131:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:46:00.054Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\myProjects\\supplify_erp\\tmp\\qa-business\\test-results\\real-business-QA-E2E-001-c-e60ba-livery-restaurant-receiving\\test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\myProjects\\supplify_erp\\tmp\\qa-business\\test-results\\real-business-QA-E2E-001-c-e60ba-livery-restaurant-receiving\\test-failed-2.png"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts",
+                    "column": 78,
+                    "line": 37
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "72db1070539000d02f2a-1f244887e3fafa24fe45",
+          "file": "real-business.spec.ts",
+          "line": 100,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T00:45:38.786Z",
+    "duration": 49219.594,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

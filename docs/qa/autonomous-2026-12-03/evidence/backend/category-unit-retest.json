@@ -1,0 +1,429 @@
+{
+  "numTotalTestSuites": 19,
+  "numPassedTestSuites": 19,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 48,
+  "numPassedTests": 47,
+  "numFailedTests": 1,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796344649116,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "buildCategoryTree"],
+          "fullName": " buildCategoryTree tree nests leaves under departments",
+          "status": "passed",
+          "title": "tree nests leaves under departments",
+          "duration": 7,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "buildCategoryTree"],
+          "fullName": " buildCategoryTree department counts sum their leaves; empty nodes are omitted for restaurants",
+          "status": "passed",
+          "title": "department counts sum their leaves; empty nodes are omitted for restaurants",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "buildCategoryTree"],
+          "fullName": " buildCategoryTree supplier view keeps the full tree with zero counts",
+          "status": "passed",
+          "title": "supplier view keeps the full tree with zero counts",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "category search"],
+          "fullName": " category search search finds category for خبز and pain",
+          "status": "passed",
+          "title": "search finds category for خبز and pain",
+          "duration": 28,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "category search"],
+          "fullName": " category search strong matches hide prefix noise; prefixes only when nothing stronger matches",
+          "status": "passed",
+          "title": "strong matches hide prefix noise; prefixes only when nothing stronger matches",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "category search"],
+          "fullName": " category search returns leaves only, never departments",
+          "status": "passed",
+          "title": "returns leaves only, never departments",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "category search"],
+          "fullName": " category search product search widens only on an exact or whole-phrase category match",
+          "status": "passed",
+          "title": "product search widens only on an exact or whole-phrase category match",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "categorySuggestions"],
+          "fullName": " categorySuggestions names the suggested leaves and their department",
+          "status": "passed",
+          "title": "names the suggested leaves and their department",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "categorySuggestions"],
+          "fullName": " categorySuggestions no name, no suggestion",
+          "status": "passed",
+          "title": "no name, no suggestion",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796344667957,
+      "endTime": 1796344668006,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/routes/products.categories.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "Products Routes", "GET /api/products/tags"],
+          "fullName": " Products Routes GET /api/products/tags should return empty tags when product.tags column does not exist",
+          "status": "passed",
+          "title": "should return empty tags when product.tags column does not exist",
+          "duration": 97,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "GET /api/products/categories"],
+          "fullName": " Products Routes GET /api/products/categories returns the platform tree: departments with their categories",
+          "status": "failed",
+          "title": "returns the platform tree: departments with their categories",
+          "duration": 42,
+          "failureMessages": [
+            "expected '\\n        WITH vis AS MATERIALIZED (\\…' to contain 'JOIN vis ON vis.id = p.supplier_id'"
+          ],
+          "location": { "line": 203, "column": 19 }
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "removed supplier /categories CRUD"],
+          "fullName": " Products Routes removed supplier /categories CRUD old supplier /categories CRUD is 404",
+          "status": "passed",
+          "title": "old supplier /categories CRUD is 404",
+          "duration": 173,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "GET /api/products"],
+          "fullName": " Products Routes GET /api/products should return list of products",
+          "status": "passed",
+          "title": "should return list of products",
+          "duration": 31,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "GET /api/products"],
+          "fullName": " Products Routes GET /api/products filters by a department or category id",
+          "status": "passed",
+          "title": "filters by a department or category id",
+          "duration": 25,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "GET /api/products"],
+          "fullName": " Products Routes GET /api/products filters to products that need a category, and by shelf",
+          "status": "passed",
+          "title": "filters to products that need a category, and by shelf",
+          "duration": 16,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "GET /api/products"],
+          "fullName": " Products Routes GET /api/products the old category= text filter is gone",
+          "status": "passed",
+          "title": "the old category= text filter is gone",
+          "duration": 24,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "GET /api/products"],
+          "fullName": " Products Routes GET /api/products should filter products by search query",
+          "status": "passed",
+          "title": "should filter products by search query",
+          "duration": 78,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "GET /api/products"],
+          "fullName": " Products Routes GET /api/products should omit inventory join by default (available_qty placeholder)",
+          "status": "passed",
+          "title": "should omit inventory join by default (available_qty placeholder)",
+          "duration": 18,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "GET /api/products"],
+          "fullName": " Products Routes GET /api/products should join inventory when includeStock=true",
+          "status": "passed",
+          "title": "should join inventory when includeStock=true",
+          "duration": 17,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "GET /api/products"],
+          "fullName": " Products Routes GET /api/products uses explicit product list columns instead of p.*",
+          "status": "passed",
+          "title": "uses explicit product list columns instead of p.*",
+          "duration": 14,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "GET /api/products"],
+          "fullName": " Products Routes GET /api/products should filter to in-stock rows when inStock=true",
+          "status": "passed",
+          "title": "should filter to in-stock rows when inStock=true",
+          "duration": 21,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "GET /api/products/:id"],
+          "fullName": " Products Routes GET /api/products/:id should return product by id",
+          "status": "passed",
+          "title": "should return product by id",
+          "duration": 12,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "GET /api/products/:id"],
+          "fullName": " Products Routes GET /api/products/:id should return 404 when supplier cannot access another suppliers product",
+          "status": "passed",
+          "title": "should return 404 when supplier cannot access another suppliers product",
+          "duration": 15,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "GET /api/products/:id"],
+          "fullName": " Products Routes GET /api/products/:id should return 404 for non-existent product",
+          "status": "passed",
+          "title": "should return 404 for non-existent product",
+          "duration": 13,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "POST /api/products"],
+          "fullName": " Products Routes POST /api/products should create a new product",
+          "status": "passed",
+          "title": "should create a new product",
+          "duration": 17,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "POST /api/products"],
+          "fullName": " Products Routes POST /api/products create without category is 400",
+          "status": "passed",
+          "title": "create without category is 400",
+          "duration": 15,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "POST /api/products"],
+          "fullName": " Products Routes POST /api/products department id rejected",
+          "status": "passed",
+          "title": "department id rejected",
+          "duration": 12,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "POST /api/products"],
+          "fullName": " Products Routes POST /api/products foreign shelf rejected",
+          "status": "passed",
+          "title": "foreign shelf rejected",
+          "duration": 15,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "POST /api/products"],
+          "fullName": " Products Routes POST /api/products should validate required fields",
+          "status": "passed",
+          "title": "should validate required fields",
+          "duration": 15,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "POST /api/products"],
+          "fullName": " Products Routes POST /api/products rejects initial stock on another supplier warehouse",
+          "status": "passed",
+          "title": "rejects initial stock on another supplier warehouse",
+          "duration": 14,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "PATCH /api/products/:id"],
+          "fullName": " Products Routes PATCH /api/products/:id should update existing product",
+          "status": "passed",
+          "title": "should update existing product",
+          "duration": 13,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "PATCH /api/products/:id"],
+          "fullName": " Products Routes PATCH /api/products/:id update with category null is 400 chooseCategory",
+          "status": "passed",
+          "title": "update with category null is 400 chooseCategory",
+          "duration": 12,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Products Routes", "PATCH /api/products/:id"],
+          "fullName": " Products Routes PATCH /api/products/:id should return 404 for non-existent product",
+          "status": "passed",
+          "title": "should return 404 for non-existent product",
+          "duration": 26,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796344664739,
+      "endTime": 1796344665477,
+      "status": "failed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/routes/products.routes.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "relationship SQL fragments"],
+          "fullName": " relationship SQL fragments fragments match at organisation level",
+          "status": "passed",
+          "title": "fragments match at organisation level",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship SQL fragments"],
+          "fullName": " relationship SQL fragments catalogVisibleSql is not blocked and (follow or public catalog)",
+          "status": "passed",
+          "title": "catalogVisibleSql is not blocked and (follow or public catalog)",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship SQL fragments"],
+          "fullName": " relationship SQL fragments aliases inside fragments do not collide when two suppliers are checked in one query",
+          "status": "passed",
+          "title": "aliases inside fragments do not collide when two suppliers are checked in one query",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship SQL fragments"],
+          "fullName": " relationship SQL fragments exports the open order statuses",
+          "status": "passed",
+          "title": "exports the open order statuses",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship predicates (one query each)"],
+          "fullName": " relationship predicates (one query each) canTransact false when blocked",
+          "status": "passed",
+          "title": "canTransact false when blocked",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship predicates (one query each)"],
+          "fullName": " relationship predicates (one query each) canTransact true when following and not blocked",
+          "status": "passed",
+          "title": "canTransact true when following and not blocked",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship predicates (one query each)"],
+          "fullName": " relationship predicates (one query each) canViewCatalog true for public catalog without follow, false for private",
+          "status": "passed",
+          "title": "canViewCatalog true for public catalog without follow, false for private",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship predicates (one query each)"],
+          "fullName": " relationship predicates (one query each) getRelationship for an unknown supplier is all false",
+          "status": "passed",
+          "title": "getRelationship for an unknown supplier is all false",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship predicates (one query each)"],
+          "fullName": " relationship predicates (one query each) accepts a transaction client as db",
+          "status": "passed",
+          "title": "accepts a transaction client as db",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship predicates (one query each)"],
+          "fullName": " relationship predicates (one query each) transactableSupplierIds reports missing with names",
+          "status": "passed",
+          "title": "transactableSupplierIds reports missing with names",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship predicates (one query each)"],
+          "fullName": " relationship predicates (one query each) transactableSupplierIds skips the query for an empty list",
+          "status": "passed",
+          "title": "transactableSupplierIds skips the query for an empty list",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "advisory locks"],
+          "fullName": " advisory locks shared and exclusive locks use the rel:<restaurant>:<org> key",
+          "status": "passed",
+          "title": "shared and exclusive locks use the rel:<restaurant>:<org> key",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "error responses"],
+          "fullName": " error responses restaurantNotAvailable is a 404 with a fixed body",
+          "status": "passed",
+          "title": "restaurantNotAvailable is a 404 with a fixed body",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "error responses"],
+          "fullName": " error responses followRequired is a 403 listing the suppliers",
+          "status": "passed",
+          "title": "followRequired is a 403 listing the suppliers",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship change hooks"],
+          "fullName": " relationship change hooks awaits every hook and keeps going when one fails",
+          "status": "passed",
+          "title": "awaits every hook and keeps going when one fails",
+          "duration": 10,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796344666978,
+      "endTime": 1796344666995,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/relationship.test.js"
+    }
+  ]
+}

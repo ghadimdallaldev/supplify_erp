@@ -1,0 +1,1013 @@
+﻿node : (node:27324) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+At line:16 char:1
++ node apps/api/node_modules/vitest/vitest.mjs run --root apps/api --po ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:27324) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27324) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+[2026-12-03 16:11:13.856 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:11:15.662 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "user-1"
+    notificationType: "ORDER"
+    notificationCategory: "PLACED"
+    channels: {
+      "email": true,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.667 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "supplier-user"
+    notificationType: "MESSAGE"
+    notificationCategory: "message_received"
+    channels: {
+      "email": false,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.670 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "supplier-user"
+    notificationType: "MESSAGE"
+    notificationCategory: "message_received"
+    channels: {
+      "email": false,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.672 +0200] [32mINFO[39m: [36mNotification skipped due to user preference[39m
+    userId: "user-1"
+    notificationCategory: "PLACED"
+[2026-12-03 16:11:15.674 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "user-1"
+    notificationType: "INVENTORY"
+    notificationCategory: "low_stock"
+    channels: {
+      "email": true,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.676 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "user-1"
+    notificationType: "ORDER"
+    notificationCategory: "PLACED"
+    channels: {
+      "email": false,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.678 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "user-1"
+    notificationType: "ORDER"
+    notificationCategory: "PLACED"
+    channels: {
+      "email": true,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.680 +0200] [33mWARN[39m: [36mFailed to resolve notification tier, defaulting to in_app[39m
+    err: "DB error"
+[2026-12-03 16:11:15.681 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "user-1"
+    notificationType: "ORDER"
+    notificationCategory: "PLACED"
+    channels: {
+      "email": false,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.684 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "user-1"
+    notificationType: "ORDER"
+    notificationCategory: "shipped"
+    channels: {
+      "email": true,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.690 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "user-1"
+    notificationType: "BILLING"
+    notificationCategory: "billing_plan_changed"
+    channels: {
+      "email": false,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.690 +0200] [32mINFO[39m:
+    event: "notification.tenant_users.complete"
+    tenantId: "rest-1"
+    tenantType: "RESTAURANT"
+    notificationCategory: "billing_plan_changed"
+    recipientCount: 1
+    sentCount: 1
+    failedCount: 0
+    durationMs: 2
+[2026-12-03 16:11:15.692 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "user-1"
+    notificationType: "BILLING"
+    notificationCategory: "billing_trial_extended"
+    channels: {
+      "email": false,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.692 +0200] [32mINFO[39m:
+    event: "notification.tenant_users.complete"
+    tenantId: "rest-1"
+    tenantType: "RESTAURANT"
+    notificationCategory: "billing_trial_extended"
+    recipientCount: 1
+    sentCount: 1
+    failedCount: 0
+    durationMs: 1
+[2026-12-03 16:11:15.696 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "user-a"
+    notificationType: "ORDER"
+    notificationCategory: "PLACED"
+    channels: {
+      "email": false,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.697 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "user-b"
+    notificationType: "ORDER"
+    notificationCategory: "PLACED"
+    channels: {
+      "email": false,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.697 +0200] [32mINFO[39m:
+    event: "notification.tenant_users.complete"
+    tenantId: "rest-1"
+    tenantType: "RESTAURANT"
+    notificationCategory: "PLACED"
+    recipientCount: 2
+    sentCount: 2
+    failedCount: 0
+    durationMs: 1
+[2026-12-03 16:11:15.698 +0200] [31mERROR[39m: [36mFailed to send notification[39m
+    userId: "user-b"
+    notificationCategory: "PLACED"
+    error: "prefs unavailable"
+[2026-12-03 16:11:15.698 +0200] [31mERROR[39m: [36mnotifyTenantUsers: recipient failed[39m
+    userId: "user-b"
+    tenantId: "rest-1"
+    notificationCategory: "PLACED"
+    error: "prefs unavailable"
+[2026-12-03 16:11:15.699 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "user-a"
+    notificationType: "ORDER"
+    notificationCategory: "PLACED"
+    channels: {
+      "email": false,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.699 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "user-c"
+    notificationType: "ORDER"
+    notificationCategory: "PLACED"
+    channels: {
+      "email": false,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.699 +0200] [32mINFO[39m:
+    event: "notification.tenant_users.complete"
+    tenantId: "rest-1"
+    tenantType: "RESTAURANT"
+    notificationCategory: "PLACED"
+    recipientCount: 3
+    sentCount: 2
+    failedCount: 1
+    durationMs: 1
+[2026-12-03 16:11:15.701 +0200] [32mINFO[39m: [36mNotification sent[39m
+    userId: "user-a"
+    notificationType: "ORDER"
+    notificationCategory: "PLACED"
+    channels: {
+      "email": false,
+      "sms": false,
+      "whatsapp": false,
+      "push": false,
+      "inApp": true
+    }
+[2026-12-03 16:11:15.701 +0200] [32mINFO[39m:
+    event: "notification.tenant_users.complete"
+    tenantId: "rest-1"
+    tenantType: "RESTAURANT"
+    notificationCategory: "PLACED"
+    recipientCount: 1
+    sentCount: 1
+    failedCount: 0
+    durationMs: 1
+[2026-12-03 16:11:15.702 +0200] [32mINFO[39m:
+    event: "notification.tenant_users.complete"
+    tenantId: "rest-1"
+    tenantType: "RESTAURANT"
+    notificationCategory: "PLACED"
+    recipientCount: 2
+    sentCount: 2
+    failedCount: 0
+    durationMs: 0
+[2026-12-03 16:11:25.629 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:11:27.876 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:11:36.692 +0200] [33mWARN[39m: [36mcatalog version bump failed[39m
+    error: "[vitest] No \"getRedisClient\" export is defined on the \"../lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-03 16:11:36.693 +0200] [33mWARN[39m:
+    event: "recipe_costing.catalog_hook_failed"
+    productId: "prod-1"
+    error: "Cannot destructure property 'rows' of '(intermediate value)' as it is undefined."
+[2026-12-03 16:11:36.694 +0200] [33mWARN[39m:
+    event: "recipe_costing.catalog_hook_failed"
+    productId: "prod-2"
+    error: "Cannot destructure property 'rows' of '(intermediate value)' as it is undefined."
+[2026-12-03 16:11:36.898 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:11:39.499 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:11:47.676 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:11:48.361 +0200] [32mINFO[39m:
+    event: "invitation.accept.timing"
+    invitationType: "supplier_branch"
+    supplierId: "22222222-2222-4222-8222-222222222201"
+    roleName: "Viewer"
+    keycloakUserMs: 0
+    dbTransactionMs: 1
+    totalAcceptMs: 2
+    createdKeycloakUser: true
+[2026-12-03 16:11:48.363 +0200] [32mINFO[39m:
+    event: "invitation.accept.timing"
+    invitationType: "supplier_branch"
+    supplierId: "22222222-2222-4222-8222-222222222201"
+    roleName: "Accountant"
+    keycloakUserMs: 0
+    dbTransactionMs: 0
+    totalAcceptMs: 1
+    createdKeycloakUser: true
+[2026-12-03 16:11:48.365 +0200] [32mINFO[39m:
+    event: "invitation.accept.timing"
+    invitationType: "supplier_branch"
+    supplierId: "22222222-2222-4222-8222-222222222201"
+    roleName: "Supplier Manager"
+    keycloakUserMs: 0
+    dbTransactionMs: 0
+    totalAcceptMs: 1
+    createdKeycloakUser: true
+[2026-12-03 16:11:49.783 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:11:54.492 +0200] [33mWARN[39m: [36mstorage.upload.scan_unavailable_accepted[39m
+    fileKey: "[REDACTED]"
+[2026-12-03 16:11:54.498 +0200] [33mWARN[39m: [36mstorage.upload.scan_unavailable_accepted[39m
+    fileKey: "[REDACTED]"
+[2026-12-03 16:11:58.417 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:11:58.687 +0200] [31mERROR[39m: [36mReservation creation failed[39m
+    stack: "Error: This date is closed: Private event\n    at C:\myProjects\supplify_erp\apps\api\src\routes\reservations.routes.js:580:15\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\reservations.routes.js:559:25"
+    error: "This date is closed: Private event"
+[2026-12-03 16:11:58.773 +0200] [31mERROR[39m: [36mGuest intelligence error[39m
+    error: "[\n  {\n    \"validation\": \"uuid\",\n    \"code\": \"invalid_string\",\n    \"message\": \"Invalid uuid\",\n    \"path\": [\n      \"branchId\"\n    ]\n  }\n]"
+[2026-12-03 16:11:58.795 +0200] [31mERROR[39m: [36mReservation board fetch failed[39m
+    error: "Branch not found for this restaurant"
+[2026-12-03 16:12:05.635 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:12:05.943 +0200] [32mINFO[39m: [36mTenant registration timing[39m
+    tenantType: "RESTAURANT"
+    tenantId: "rest-1"
+    phases: {
+      "preflight": 0,
+      "createTenantAndOrg": 0,
+      "ensureOrgRoles": 0,
+      "ensureTenantRoles": 0,
+      "assignOwnerRole": 0,
+      "subscription": 0,
+      "workspaceAndLegal": 0,
+      "postTransaction": 0,
+      "invalidateCaches": 0
+    }
+    totalMs: 1
+[2026-12-03 16:12:05.945 +0200] [31mERROR[39m: [36mnotifyAdminNewTenant failed[39m
+    err: "Cannot destructure property 'rows' of '(intermediate value)' as it is undefined."
+[2026-12-03 16:12:05.945 +0200] [31mERROR[39m: [36mBilling notification failed[39m
+    category: "billing_trial_started"
+    tenantId: "rest-1"
+    err: "Cannot destructure property 'rows' of '(intermediate value)' as it is undefined."
+[2026-12-03 16:12:05.946 +0200] [31mERROR[39m: [36mFailed to send notification[39m
+    userId: "u1"
+    notificationCategory: "welcome"
+    error: "Cannot destructure property 'rows' of '(intermediate value)' as it is undefined."
+[2026-12-03 16:12:05.948 +0200] [33mWARN[39m: [36mSMTP_HOST is smtp.resend.com but EMAIL_PROVIDER is not "resend". Outbound SMTP is blocked on some hosts (e.g. Railway Trial/Hobby); set EMAIL_PROVIDER=resend to send via the Resend HTTPS API.[39m
+[2026-12-03 16:12:05.948 +0200] [32mINFO[39m: [36mEmail service initialized, provider: disabled[39m
+    enabled: false
+    logOnly: false
+    provider: "disabled"
+    configured: false
+[2026-12-03 16:12:05.949 +0200] [32mINFO[39m: [36mEmail skipped (EMAIL_ENABLED=false)[39m
+    eventType: "auth.welcome"
+    recipients: [
+      "ow***@test.com"
+    ]
+    tenantId: "rest-1"
+    entityId: "rest-1"
+[2026-12-03 16:12:05.952 +0200] [32mINFO[39m: [36mTenant registration timing[39m
+    tenantType: "SUPPLIER"
+    tenantId: "sup-1"
+    phases: {
+      "preflight": 0,
+      "createTenantAndOrg": 1,
+      "ensureOrgRoles": 0,
+      "ensureTenantRoles": 0,
+      "assignOwnerRole": 0,
+      "subscription": 0,
+      "workspaceAndLegal": 0,
+      "postTransaction": 0,
+      "invalidateCaches": 1
+    }
+    totalMs: 1
+[2026-12-03 16:12:05.954 +0200] [31mERROR[39m: [36mnotifyAdminNewTenant failed[39m
+    err: "Cannot destructure property 'rows' of '(intermediate value)' as it is undefined."
+[2026-12-03 16:12:05.954 +0200] [31mERROR[39m: [36mBilling notification failed[39m
+    category: "billing_trial_started"
+    tenantId: "sup-1"
+    err: "Cannot destructure property 'rows' of '(intermediate value)' as it is undefined."
+[2026-12-03 16:12:05.954 +0200] [31mERROR[39m: [36mFailed to send notification[39m
+    userId: "u2"
+    notificationCategory: "welcome"
+    error: "Cannot destructure property 'rows' of '(intermediate value)' as it is undefined."
+[2026-12-03 16:12:05.955 +0200] [32mINFO[39m: [36mEmail skipped for a non-deliverable demo/test recipient[39m
+    eventType: "auth.welcome"
+    tenantId: "sup-1"
+    entityId: "sup-1"
+[2026-12-03 16:12:12.639 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:12:16.467 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:12:23.052 +0200] [34mDEBUG[39m:
+    event: "delivery_rollover.disabled"
+[2026-12-03 16:12:23.956 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:12:24.563 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:12:25.273 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:12:25.899 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:12:26.977 +0200] [31mERROR[39m: [36mRelationship change hook failed[39m
+    kind: "block"
+    error: "boom"
+[2026-12-03 16:12:35.147 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:12:48.426 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:12:50.699 +0200] [32mINFO[39m: [36mInvoice reminder sent[39m
+    invoiceId: "inv-1"
+    supplierId: "sup-1"
+    reminderKind: "manual"
+    notificationCount: 1
+[2026-12-03 16:12:52.123 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:12:52.961 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:08.254 +0200] [32mINFO[39m: [36mSupplier blocked[39m
+    restaurantId: "r1"
+    supplierOrgId: "org-1"
+[2026-12-03 16:13:08.257 +0200] [32mINFO[39m: [36mSupplier followed[39m
+    restaurantId: "r1"
+    supplierOrgId: "org-1"
+    source: "manual"
+[2026-12-03 16:13:08.258 +0200] [32mINFO[39m: [36mSupplier followed[39m
+    restaurantId: "r1"
+    supplierOrgId: "org-1"
+    source: "manual"
+[2026-12-03 16:13:08.259 +0200] [32mINFO[39m: [36mSupplier blocked[39m
+    restaurantId: "r1"
+    supplierOrgId: "org-1"
+[2026-12-03 16:13:08.260 +0200] [32mINFO[39m: [36mSupplier followed[39m
+    restaurantId: "r1"
+    supplierOrgId: "org-1"
+    source: "referral"
+[2026-12-03 16:13:09.056 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:22.320 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:22.762 +0200] [31mERROR[39m: [36mCatalog request failed[39m
+    stack: "Error: boom\n    at C:\myProjects\supplify_erp\apps\api\src\routes\products.shelves.test.js:96:62\n    at file:///C:/myProjects/supplify_erp/node_modules/.pnpm/@vitest+runner@1.6.1/node_modules/@vitest/runner/dist/index.js:135:14\n    at file:///C:/myProjects/supplify_erp/node_modules/.pnpm/@vitest+runner@1.6.1/node_modules/@vitest/runner/dist/index.js:60:26\n    at runTest (file:///C:/myProjects/supplify_erp/node_modules/.pnpm/@vitest+runner@1.6.1/node_modules/@vitest/runner/dist/index.js:781:17)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at runSuite (file:///C:/myProjects/supplify_erp/node_modules/.pnpm/@vitest+runner@1.6.1/node_modules/@vitest/runner/dist/index.js:909:15)\n    at runSuite (file:///C:/myProjects/supplify_erp/node_modules/.pnpm/@vitest+runner@1.6.1/node_modules/@vitest/runner/dist/index.js:909:15)\n    at runFiles (file:///C:/myProjects/supplify_erp/node_modules/.pnpm/@vitest+runner@1.6.1/node_modules/@vitest/runner/dist/index.js:958:5)\n    at startTests (file:///C:/myProjects/supplify_erp/node_modules/.pnpm/@vitest+runner@1.6.1/node_modules/@vitest/runner/dist/index.js:967:3)\n    at file:///C:/myProjects/supplify_erp/node_modules/.pnpm/vitest@1.6.1_@types+node@20.19.23_jsdom@23.2.0/node_modules/vitest/dist/chunks/runtime-runBaseTests.oAvMKtQC.js:116:7"
+    error: "boom"
+[2026-12-03 16:13:23.607 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:24.771 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:27.651 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:32.117 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:32.773 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:34.337 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:35.380 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:36.352 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:37.510 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:41.696 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:42.937 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:46.063 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:47.845 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:52.360 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:56.195 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:13:58.668 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:00.261 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:03.385 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:13.583 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:16.441 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:20.112 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:21.263 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:27.226 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:29.422 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:30.794 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:32.321 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:32.788 +0200] [31mERROR[39m: [36mReports route error[39m
+    path: "/restaurant/spend-by-supplier"
+    error: "Branch not found for this restaurant"
+[2026-12-03 16:14:35.041 +0200] [34mDEBUG[39m: [36mImpersonation token verify failed[39m
+    reason: "\"exp\" claim timestamp check failed"
+[2026-12-03 16:14:36.194 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:37.169 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:38.474 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:41.405 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:46.961 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:47.422 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:51.308 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:53.304 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:55.154 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:56.296 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:14:57.337 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:00.466 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:01.473 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:03.224 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:03.580 +0200] [34mDEBUG[39m: [36mSocket auth: access token expired, attempting refresh[39m
+[2026-12-03 16:15:04.217 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:05.208 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:07.506 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:09.511 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:13.366 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:14.430 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:15.633 +0200] [32mINFO[39m: [36mStub gateway charge[39m
+    amount: 99.5
+    currency: "USD"
+    providerPaymentMethodId: "pm_stub_ok"
+    idempotencyKey: "idem-1"
+[2026-12-03 16:15:15.634 +0200] [32mINFO[39m: [36mStub gateway charge[39m
+    amount: 10
+    currency: "USD"
+    providerPaymentMethodId: "pm_stub_fail_test"
+    idempotencyKey: "idem-2"
+[2026-12-03 16:15:17.870 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:20.687 +0200] [32mINFO[39m: [36mUsing in-memory session store (test)[39m
+[2026-12-03 16:15:20.699 +0200] [31mERROR[39m: [36mGET /ready → 503 in 3ms [req:c1a25d3f] [GET] /ready [user:anon][39m
+    requestId: "c1a25d3f"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/ready"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/ready"
+    status: 503
+    duration: 3
+[2026-12-03 16:15:20.709 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 2ms [req:3e36625d] [GET] /auth/me [user:anon][39m
+    requestId: "3e36625d"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 2
+[2026-12-03 16:15:20.724 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:904c4270] [GET] /auth/me [user:anon][39m
+    requestId: "904c4270"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.733 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:cb96b922] [GET] /auth/me [user:anon][39m
+    requestId: "cb96b922"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.741 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:956c893b] [GET] /auth/me [user:anon][39m
+    requestId: "956c893b"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.750 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:898824ef] [GET] /auth/me [user:anon][39m
+    requestId: "898824ef"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.759 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:9e1a75a2] [GET] /auth/me [user:anon][39m
+    requestId: "9e1a75a2"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.767 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:668001a8] [GET] /auth/me [user:anon][39m
+    requestId: "668001a8"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.774 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:65456f54] [GET] /auth/me [user:anon][39m
+    requestId: "65456f54"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.783 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:71f402db] [GET] /auth/me [user:anon][39m
+    requestId: "71f402db"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.790 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:c3fa0598] [GET] /auth/me [user:anon][39m
+    requestId: "c3fa0598"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.797 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:1738287e] [GET] /auth/me [user:anon][39m
+    requestId: "1738287e"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.803 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:06cd3355] [GET] /auth/me [user:anon][39m
+    requestId: "06cd3355"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.810 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:51139d5b] [GET] /auth/me [user:anon][39m
+    requestId: "51139d5b"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.817 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:b64ec341] [GET] /auth/me [user:anon][39m
+    requestId: "b64ec341"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.822 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 0ms [req:11acb81e] [GET] /auth/me [user:anon][39m
+    requestId: "11acb81e"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 0
+[2026-12-03 16:15:20.832 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:01d9cd17] [GET] /auth/me [user:anon][39m
+    requestId: "01d9cd17"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.840 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 2ms [req:f859822f] [GET] /auth/me [user:anon][39m
+    requestId: "f859822f"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 2
+[2026-12-03 16:15:20.851 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:337d1ea4] [GET] /auth/me [user:anon][39m
+    requestId: "337d1ea4"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.860 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 2ms [req:7bb8c766] [GET] /auth/me [user:anon][39m
+    requestId: "7bb8c766"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 2
+[2026-12-03 16:15:20.869 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:e48fa59c] [GET] /auth/me [user:anon][39m
+    requestId: "e48fa59c"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.877 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 2ms [req:63c4b20f] [GET] /auth/me [user:anon][39m
+    requestId: "63c4b20f"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 2
+[2026-12-03 16:15:20.885 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 0ms [req:5c675266] [GET] /auth/me [user:anon][39m
+    requestId: "5c675266"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 0
+[2026-12-03 16:15:20.891 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:43b3a6c2] [GET] /auth/me [user:anon][39m
+    requestId: "43b3a6c2"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.899 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 2ms [req:3c3acb17] [GET] /auth/me [user:anon][39m
+    requestId: "3c3acb17"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 2
+[2026-12-03 16:15:20.914 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 2ms [req:adc4f119] [GET] /auth/me [user:anon][39m
+    requestId: "adc4f119"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 2
+[2026-12-03 16:15:20.920 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:bf6104ab] [GET] /auth/me [user:anon][39m
+    requestId: "bf6104ab"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.929 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:dd46fc70] [GET] /auth/me [user:anon][39m
+    requestId: "dd46fc70"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.940 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:d74b64dc] [GET] /auth/me [user:anon][39m
+    requestId: "d74b64dc"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.946 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:5ba2a900] [GET] /auth/me [user:anon][39m
+    requestId: "5ba2a900"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.953 +0200] [32mINFO[39m: [36mGET /auth/me → 200 in 1ms [req:914e0811] [GET] /auth/me [user:anon][39m
+    requestId: "914e0811"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/auth/me"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/auth/me"
+    status: 200
+    duration: 1
+[2026-12-03 16:15:20.969 +0200] [33mWARN[39m: [36mGET /missing-test-route → 404 in 2ms [req:9bad270b] [GET] /missing-test-route [user:anon][39m
+    requestId: "9bad270b"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/missing-test-route"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/missing-test-route"
+    status: 404
+    duration: 2
+[2026-12-03 16:15:20.982 +0200] [32mINFO[39m: [36mGET /ready → 200 in 0ms [req:aafa37c0] [GET] /ready [user:anon][39m
+    requestId: "aafa37c0"
+    ip: "::ffff:127.0.0.1"
+    method: "GET"
+    route: "/ready"
+    userId: "anon"
+    userSub: "-"
+    role: "-"
+    tenantId: "-"
+    tenantType: "-"
+    branchId: "-"
+    impersonating: false
+    event: "http.request"
+    path: "/ready"
+    status: 200
+    duration: 0
+[2026-12-03 16:15:22.197 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:29.038 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:29.765 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:30.215 +0200] [34mDEBUG[39m: [36memitNotificationNew skipped: socket not initialized[39m
+[2026-12-03 16:15:33.377 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:35.213 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:39.483 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:42.235 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:46.852 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+[2026-12-03 16:15:47.672 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/api-regression.json

@@ -1,0 +1,12 @@
+{
+  "database": {
+    "name": "web_e2e",
+    "port": 55463
+  },
+  "orderId": "71e32030-4077-4173-a11c-20795300ea0a",
+  "driverId": "47a6a559-5138-488f-8be9-62df4e26db00",
+  "status": "DELIVERED",
+  "driverRequest": 201,
+  "assignmentRequest": 201,
+  "browserErrors": []
+}

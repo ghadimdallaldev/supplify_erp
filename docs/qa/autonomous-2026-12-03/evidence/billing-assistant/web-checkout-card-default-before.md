@@ -1,0 +1,288 @@
+# Page snapshot
+
+```yaml
+- generic:
+    - generic:
+        - generic:
+            - generic:
+                - complementary:
+                    - generic:
+                        - generic:
+                            - img
+                        - generic: Supplify
+                        - button:
+                            - img
+                    - navigation:
+                        - generic:
+                            - button [expanded]:
+                                - text: Overview
+                                - img
+                            - generic:
+                                - link:
+                                    - /url: /app/dashboard
+                                    - img
+                                    - generic: Restaurant dashboard
+                        - generic:
+                            - button [expanded]:
+                                - text: Operations
+                                - img
+                            - generic:
+                                - link:
+                                    - /url: /app/orders
+                                    - img
+                                    - generic: Orders
+                                - link:
+                                    - /url: /app/products
+                                    - img
+                                    - generic: Products
+                                - link:
+                                    - /url: /app/my-prices
+                                    - img
+                                    - generic: My Prices
+                                - link:
+                                    - /url: /app/cart
+                                    - img
+                                    - generic: Cart
+                                - link:
+                                    - /url: /app/quote-requests
+                                    - img
+                                    - generic: Quote requests
+                                - link:
+                                    - /url: /app/receiving
+                                    - img
+                                    - generic: Receiving
+                        - generic:
+                            - button [expanded]:
+                                - text: Intelligence
+                                - img
+                            - generic:
+                                - link:
+                                    - /url: /app/suppliers
+                                    - img
+                                    - generic: Suppliers
+                                - link:
+                                    - /url: /app/chat
+                                    - img
+                                    - generic: Chat
+                        - generic:
+                            - button [expanded]:
+                                - text: Account
+                                - img
+                            - generic:
+                                - link:
+                                    - /url: /app/restaurant-inventory
+                                    - img
+                                    - generic: Inventory
+                                - link:
+                                    - /url: /app/settings
+                                    - img
+                                    - generic: Settings
+                        - generic:
+                            - button [expanded]:
+                                - text: Hospitality add-ons
+                                - img
+                            - generic:
+                                - link:
+                                    - /url: /app/reservations
+                                    - img
+                                    - generic: Reservations
+                                - link:
+                                    - /url: /app/staff
+                                    - img
+                                    - generic: Staff
+                                - link:
+                                    - /url: /app/consumer-menu
+                                    - img
+                                    - generic: Guest menu
+                                - link:
+                                    - /url: /app/consumer-orders
+                                    - img
+                                    - generic: Guest orders
+                                - link:
+                                    - /url: /app/consumer-loyalty
+                                    - img
+                                    - generic: Guest rewards
+                    - generic:
+                        - generic: QR
+                        - generic:
+                            - generic: QA Restaurant Owner
+                            - generic: Restaurant
+                        - generic: Restaurant Growth
+                - generic:
+                    - banner:
+                        - generic:
+                            - generic:
+                                - generic: Isolated QA Bistro
+                                - img
+                                - generic: Settings
+                        - generic:
+                            - generic:
+                                - generic:
+                                    - img
+                                    - generic: Isolated QA Bistro
+                            - button:
+                                - img
+                                - text: Plans
+                            - button:
+                                - img
+                                - generic: Find a page…
+                                - generic: Ctrl K
+                            - button:
+                                - img
+                            - button: QR
+                    - main:
+                        - generic:
+                            - generic:
+                                - generic:
+                                    - heading [level=1]: Settings
+                                    - paragraph: Manage your restaurant profile, team, branches, plan, and notifications.
+                            - generic:
+                                - generic:
+                                    - generic:
+                                        - paragraph: Total orders
+                                        - paragraph: '0'
+                                    - generic:
+                                        - paragraph: Completed
+                                        - paragraph: '0'
+                                    - generic:
+                                        - paragraph: In progress
+                                        - paragraph: '0'
+                                    - generic:
+                                        - paragraph: Total spent
+                                        - paragraph: $0.00
+                            - generic:
+                                - tablist:
+                                    - tab:
+                                        - img
+                                        - text: Profile
+                                    - tab:
+                                        - img
+                                        - text: Team
+                                    - tab:
+                                        - img
+                                        - text: Branches
+                                    - tab [selected]:
+                                        - img
+                                        - generic: Subscription
+                                    - tab:
+                                        - img
+                                        - generic: Notifications
+                                    - tab:
+                                        - img
+                                        - text: Reviews
+                                - tabpanel:
+                                    - generic:
+                                        - generic:
+                                            - generic:
+                                                - heading [level=3]: Subscription & Usage
+                                                - paragraph: Restaurant plan limits and usage
+                                            - generic:
+                                                - generic:
+                                                    - generic:
+                                                        - generic:
+                                                            - generic:
+                                                                - heading [level=3]: Restaurant Growth
+                                                            - paragraph: For growing ops
+                                                            - paragraph: Current Plan
+                                                        - generic: Restaurant
+                                                    - paragraph: $49/mo - $490/yr
+                                                    - button:
+                                                        - img
+                                                        - text: Manage billing & payment
+                                                - generic:
+                                                    - heading [level=4]:
+                                                        - img
+                                                        - text: Usage
+                                                    - generic:
+                                                        - img
+                                                        - text: Unlimited access on this plan
+                                                - generic:
+                                                    - heading [level=4]: Key Features
+                                                    - generic:
+                                                        - generic:
+                                                            - generic:
+                                                                - text: 'Chat:'
+                                                                - generic: Disabled
+                                                        - generic:
+                                                            - generic:
+                                                                - text: 'Smart Reorder:'
+                                                                - generic: Disabled
+                                                        - generic:
+                                                            - generic:
+                                                                - text: 'AI Platform:'
+                                                                - generic: Disabled
+                                                        - generic:
+                                                            - generic:
+                                                                - text: 'Analytics:'
+                                                                - generic: Disabled
+                                                        - generic:
+                                                            - generic:
+                                                                - text: 'Multi-Branch:'
+                                                                - generic: Disabled
+                                                        - generic:
+                                                            - generic:
+                                                                - text: 'Custom branding:'
+                                                                - generic: Disabled
+        - region "Notifications alt+T"
+    - dialog "Subscribe to Restaurant Growth" [active] [ref=e2]:
+        - generic [ref=e3]:
+            - heading "Subscribe to Restaurant Growth" [level=2] [ref=e4]:
+                - img [ref=e5]
+                - text: Subscribe to Restaurant Growth
+            - paragraph [ref=e7]: Secure checkout. Card details are tokenized by our payment provider - we never store full card numbers or CVV.
+        - generic [ref=e8]:
+            - generic [ref=e9]:
+                - img [ref=e10]
+                - generic [ref=e13]: 'Encrypted in transit (TLS). PCI-aligned: only the last 4 digits are kept on file.'
+            - generic [ref=e15]:
+                - button "Monthly $49.00 Billed every month" [ref=e16] [cursor=pointer]:
+                    - paragraph [ref=e17]: Monthly
+                    - paragraph [ref=e18]: $49.00
+                    - paragraph [ref=e19]: Billed every month
+                - button "Yearly Save $98.00 $490.00 Auto-renews annually" [ref=e20] [cursor=pointer]:
+                    - generic [ref=e21]:
+                        - paragraph [ref=e22]: Yearly
+                        - generic [ref=e23]: Save $98.00
+                    - paragraph [ref=e24]: $490.00
+                    - paragraph [ref=e25]: Auto-renews annually
+            - generic [ref=e26]:
+                - paragraph [ref=e27]: Payment method
+                - generic [ref=e29] [cursor=pointer]:
+                    - radio "QA Stub **** 4242(default)" [ref=e30]
+                    - img [ref=e31]
+                    - generic [ref=e33]: QA Stub **** 4242(default)
+                - button "Use saved card" [ref=e34] [cursor=pointer]
+                - generic [ref=e35]:
+                    - generic [ref=e36]:
+                        - text: Name on card
+                        - textbox "Name on card" [ref=e37]:
+                            - /placeholder: Jane Doe
+                    - generic [ref=e38]:
+                        - text: Card number
+                        - textbox "Card number" [ref=e39]:
+                            - /placeholder: 4242 4242 4242 4242
+                    - generic [ref=e40]:
+                        - generic [ref=e41]:
+                            - text: Expiry month
+                            - textbox "Expiry month" [ref=e42]:
+                                - /placeholder: MM
+                        - generic [ref=e43]:
+                            - text: Expiry year
+                            - textbox "Expiry year" [ref=e44]:
+                                - /placeholder: YYYY
+                    - paragraph [ref=e45]:
+                        - img [ref=e46]
+                        - text: CVV is not stored. It is sent only to the payment gateway during authorization.
+            - generic [ref=e49]:
+                - checkbox "Enable automatic renewal. Your saved payment method will be charged each month until you cancel." [checked] [ref=e50]
+                - generic [ref=e51]: Enable automatic renewal. Your saved payment method will be charged each month until you cancel.
+            - paragraph [ref=e52]:
+                - img [ref=e53]
+                - text: Enter a valid card number
+            - generic [ref=e55]:
+                - button "Pay $49.00 & activate" [ref=e56] [cursor=pointer]
+                - button "Cancel" [ref=e57] [cursor=pointer]
+        - button "Close" [ref=e58] [cursor=pointer]:
+            - img [ref=e59]
+            - generic [ref=e62]: Close
+```

@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Supplify_API_35" tests="1" failures="1" time="99.25" timestamp="2026-12-05T12:14:47">
+    <testcase id="Synthetic restaurant purchase" name="Synthetic restaurant purchase" classname="Synthetic restaurant purchase" file="tests\qa\maestro\restaurant-purchase.yaml" time="99.216" timestamp="2026-12-05T12:14:47" status="ERROR">
+      <properties>
+        <property name="tags" value="critical, nightly"/>
+      </properties>
+      <failure>Assertion is false: "QA Fresh Tomatoes" is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

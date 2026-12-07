@@ -1,0 +1,6 @@
+﻿{
+  "error": {
+    "code": "EACCES",
+    "message": "request to https://registry.npmjs.org/-/npm/v1/security/audits failed, reason: "
+  }
+}

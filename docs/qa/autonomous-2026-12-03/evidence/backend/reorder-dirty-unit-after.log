@@ -1,0 +1,13 @@
+﻿
+ RUN  v1.6.1 C:/myProjects/supplify_erp/apps/api
+
+ ✓ src/services/reorder-forecast-cache.service.test.js  (4 tests) 47ms
+ ✓ src/lib/relationship-cache.test.js  (4 tests) 18ms
+ ✓ src/routes/receiving.routes.test.js  (7 tests) 215ms
+
+ Test Files  3 passed (3)
+      Tests  15 passed (15)
+   Start at  12:29:01
+   Duration  5.68s (transform 1.02s, setup 127ms, collect 5.02s, tests 280ms, environment 2ms, prepare 5.52s)
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/reorder-dirty-unit-after.json

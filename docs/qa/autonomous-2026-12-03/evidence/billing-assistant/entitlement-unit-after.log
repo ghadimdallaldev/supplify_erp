@@ -1,0 +1,42 @@
+﻿
+ RUN  v1.6.1 C:/myProjects/supplify_erp/apps/api
+
+ ✓ src/lib/feature-flags.default-on.test.js  (6 tests) 406ms
+ ✓ src/lib/feature-flags.test.js  (16 tests) 456ms
+ ✓ src/lib/billing/billing-recovery-paths.test.js  (5 tests) 15ms
+ ✓ src/lib/billing/subscription-activation.test.js  (4 tests) 93ms
+ ✓ src/lib/billing/providers/stripe.test.js  (4 tests) 116ms
+ ✓ src/lib/billing/providers/stub.test.js  (4 tests) 25ms
+ ✓ src/lib/billing/sponsorship-billing.test.js  (2 tests) 994ms
+ ✓ src/lib/billing/promotion-ad-billing.test.js  (8 tests) 1404ms
+ ✓ src/lib/billing/stripe-webhook.test.js  (2 tests) 9ms
+ ✓ src/lib/billing/providers/manual.test.js  (3 tests) 17ms
+ ✓ src/lib/billing/gateway-registry.test.js  (6 tests) 1878ms
+ ✓ src/lib/billing/billing-service.test.js  (19 tests) 449ms
+ ✓ src/routes/billing.routes.test.js  (9 tests) 467ms
+[2026-12-05 12:16:05.579 +0200] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+node : (node:39008) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland 
+alternative instead.
+At line:2 char:199
++ ... V_FILE='1'; node node_modules/vitest/vitest.mjs run src/lib/billing s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:39008) [D...native instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:39008) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/billing/billing-paid-checkout.test.js  (1 test) 5600ms
+ ✓ src/lib/billing/billing-manual-checkout.test.js  (3 tests) 4198ms
+(node:39008) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/assistant.routes.test.js  (5 tests) 145ms
+
+ Test Files  16 passed (16)
+      Tests  97 passed (97)
+   Start at  12:15:59
+   Duration  8.43s (transform 5.97s, setup 832ms, collect 21.09s, tests 16.27s, environment 8ms, prepare 15.07s)
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/billing-assistant/entitlement-unit-after.json

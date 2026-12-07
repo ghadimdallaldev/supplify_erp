@@ -1,0 +1,221 @@
+{
+  "startedAt": "2026-12-04T13:00:40.034Z",
+  "database": "rbac_audit",
+  "cases": [
+    {
+      "name": "Public plan matrix and current tier",
+      "status": "FAIL",
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected ... Lines skipped\n\n  [\n+   [\n+     '02cf33b0-77ec-4bf6-9ad9-cb9fcfc590d0',\n+     0,\n+     0,\n+     false,\n+     false\n+   ],\n+   [\n+     '31244d13-ee75-4677-b1d2-d69eb31e3c1c',\n+     0,\n+     0,\n+     false,\n+     false\n+   ],\n+   [\n+     'a844e272-960a-48eb-ad50-1b5b3cdb09b9',\n+     0,\n+     0,\n+     false,\n+     false\n+   ],\n+   [\n+     'b8b8e165-d3d3-4ed4-a330-ac6b5577c4d6',\n+     0,\n+     0,\n+     false,\n+     false\n+   ],\n+   [\n+     'e0657fcd-9b25-4166-bf7e-a43e4cffed59',\n+     0,\n+     0,\n+     false,\n+     false\n+   ],\n+   [\n+     'f61a386c-4241-4231-9413-c06816d8af83',\n+     0,\n+     0,\n+     false,\n+     false\n+   ],\n    [\n...\n      false\n    ]\n  ]",
+      "actual": [
+        ["02cf33b0-77ec-4bf6-9ad9-cb9fcfc590d0", 0, 0, false, false],
+        ["31244d13-ee75-4677-b1d2-d69eb31e3c1c", 0, 0, false, false],
+        ["a844e272-960a-48eb-ad50-1b5b3cdb09b9", 0, 0, false, false],
+        ["b8b8e165-d3d3-4ed4-a330-ac6b5577c4d6", 0, 0, false, false],
+        ["e0657fcd-9b25-4166-bf7e-a43e4cffed59", 0, 0, false, false],
+        ["f61a386c-4241-4231-9413-c06816d8af83", 0, 0, false, false],
+        ["gold", 149, 1490, false, true],
+        ["platinum", 349, 3490, true, false]
+      ],
+      "expected": [
+        ["gold", 149, 1490, false, true],
+        ["platinum", 349, 3490, true, false]
+      ]
+    },
+    {
+      "name": "Assistant authentication and plan gates",
+      "status": "PASS",
+      "observed": {
+        "anonymous": 401,
+        "restaurantGrowth": 403,
+        "supplierGrowth": 403
+      }
+    },
+    {
+      "name": "Stub paid upgrade creates one paid invoice and successful charge",
+      "status": "PASS",
+      "observed": {
+        "status": 200,
+        "error": null,
+        "returnedTier": "silver",
+        "returnedPaymentStatus": "PROCESSING",
+        "saved": {
+          "code": "platinum",
+          "status": "ACTIVE",
+          "trial_active": null,
+          "paid": 1,
+          "open": 0,
+          "succeeded": 1,
+          "charge_events": 1
+        }
+      }
+    },
+    {
+      "name": "Same checkout request replays without another invoice or charge",
+      "status": "FAIL",
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    1,\n+   1,\n-   0,\n    1,\n    1\n  ]",
+      "actual": [1, 1, 1, 1],
+      "expected": [1, 0, 1, 1]
+    },
+    {
+      "name": "Scale route with provider disabled refuses model work without debit",
+      "status": "FAIL",
+      "error": "FEATURE_NOT_AVAILABLE\n\n403 !== 200\n",
+      "actual": 403,
+      "expected": 200
+    },
+    {
+      "name": "Assistant conversation is scoped to its entitled tenant",
+      "status": "FAIL",
+      "error": "FEATURE_NOT_AVAILABLE\n\n403 !== 201\n",
+      "actual": 403,
+      "expected": 201
+    },
+    {
+      "name": "Downgrade to Free Trial is nonbillable and retains the selected Growth target",
+      "status": "PASS",
+      "observed": {
+        "status": 200,
+        "plan": "free",
+        "trialActive": true,
+        "selectedTarget": "silver",
+        "assistant": 403
+      }
+    },
+    {
+      "name": "Expired trial allows normal reads and recovery, blocks write and protected report",
+      "status": "FAIL",
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    200,\n+   400,\n+   404,\n-   402,\n-   402,\n    200\n  ]",
+      "actual": [200, 400, 404, 200],
+      "expected": [200, 402, 402, 200]
+    }
+  ],
+  "postgres": "16.16",
+  "planMatrix": {
+    "RESTAURANT": [
+      {
+        "code": "silver",
+        "name": "Restaurant Growth",
+        "monthly": 49,
+        "yearly": 490,
+        "assistant": false,
+        "current": true
+      },
+      {
+        "code": "gold",
+        "name": "Restaurant Intelligence",
+        "monthly": 149,
+        "yearly": 1490,
+        "assistant": false,
+        "current": false
+      },
+      {
+        "code": "platinum",
+        "name": "Restaurant Scale",
+        "monthly": 349,
+        "yearly": 3490,
+        "assistant": true,
+        "current": false
+      }
+    ],
+    "SUPPLIER": [
+      {
+        "code": "02cf33b0-77ec-4bf6-9ad9-cb9fcfc590d0",
+        "name": "02cf33b0-77ec-4bf6-9ad9-cb9fcfc590d0",
+        "monthly": 0,
+        "yearly": 0,
+        "assistant": false,
+        "current": false
+      },
+      {
+        "code": "31244d13-ee75-4677-b1d2-d69eb31e3c1c",
+        "name": "31244d13-ee75-4677-b1d2-d69eb31e3c1c",
+        "monthly": 0,
+        "yearly": 0,
+        "assistant": false,
+        "current": false
+      },
+      {
+        "code": "a844e272-960a-48eb-ad50-1b5b3cdb09b9",
+        "name": "a844e272-960a-48eb-ad50-1b5b3cdb09b9",
+        "monthly": 0,
+        "yearly": 0,
+        "assistant": false,
+        "current": false
+      },
+      {
+        "code": "b8b8e165-d3d3-4ed4-a330-ac6b5577c4d6",
+        "name": "b8b8e165-d3d3-4ed4-a330-ac6b5577c4d6",
+        "monthly": 0,
+        "yearly": 0,
+        "assistant": false,
+        "current": false
+      },
+      {
+        "code": "e0657fcd-9b25-4166-bf7e-a43e4cffed59",
+        "name": "e0657fcd-9b25-4166-bf7e-a43e4cffed59",
+        "monthly": 0,
+        "yearly": 0,
+        "assistant": false,
+        "current": false
+      },
+      {
+        "code": "f61a386c-4241-4231-9413-c06816d8af83",
+        "name": "f61a386c-4241-4231-9413-c06816d8af83",
+        "monthly": 0,
+        "yearly": 0,
+        "assistant": false,
+        "current": false
+      },
+      {
+        "code": "gold",
+        "name": "Supplier Growth",
+        "monthly": 149,
+        "yearly": 1490,
+        "assistant": false,
+        "current": true
+      },
+      {
+        "code": "platinum",
+        "name": "Supplier Scale",
+        "monthly": 349,
+        "yearly": 3490,
+        "assistant": true,
+        "current": false
+      }
+    ]
+  },
+  "paymentMethod": {
+    "status": 201,
+    "provider": "stub",
+    "error": null
+  },
+  "firstCheckout": {
+    "status": 200,
+    "error": null,
+    "returnedTier": "silver",
+    "returnedPaymentStatus": "PROCESSING",
+    "saved": {
+      "code": "platinum",
+      "status": "ACTIVE",
+      "trial_active": null,
+      "paid": 1,
+      "open": 0,
+      "succeeded": 1,
+      "charge_events": 1
+    }
+  },
+  "checkoutReplay": {
+    "status": 200,
+    "error": null,
+    "saved": {
+      "code": "platinum",
+      "status": "ACTIVE",
+      "trial_active": null,
+      "paid": 1,
+      "open": 1,
+      "succeeded": 1,
+      "charge_events": 1
+    }
+  },
+  "finishedAt": "2026-12-04T13:00:53.320Z"
+}

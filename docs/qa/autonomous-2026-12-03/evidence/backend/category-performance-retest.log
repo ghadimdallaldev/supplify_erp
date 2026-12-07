@@ -1,0 +1,48 @@
+﻿
+ RUN  v1.6.1 C:/myProjects/supplify_erp
+
+node : (node:15728) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland 
+alternative instead.
+At line:13 char:1
++ node apps/api/node_modules/vitest/vitest.mjs run --config tests/integ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:15728) [D...native instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/bench.pg.test.js > marketplace performance budgets (large dataset)
+[bench] seeded {"orgs":300,"branches":600,"restaurants":2000,"products":60000,"follows":19980,"blocks":500,"orders":50000,"conversations":2000,"deals":600,"seconds":44}
+
+(node:15728) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+stdout | tests/integrity/marketplace/bench.pg.test.js > marketplace performance budgets (large dataset)
+
+| Query | p95 ms (best of 3) | rounds | Budget ms |
+| --- | --- | --- | --- |
+| categoryTree | 51.12 | 51.1 / 55.0 / 62.7 | 50 |
+
+ ❯ tests/integrity/marketplace/bench.pg.test.js  (9 tests | 1 failed | 8 skipped) 96747ms
+   ❯ tests/integrity/marketplace/bench.pg.test.js > marketplace performance budgets (large dataset) > restaurant category tree, uncached
+     → categoryTree p95 51.12ms: expected 51.1206 to be less than or equal to 50
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integrity/marketplace/bench.pg.test.js > marketplace performance budgets (large dataset) > restaurant 
+category tree, uncached
+AssertionError: categoryTree p95 51.12ms: expected 51.1206 to be less than or equal to 50
+ ❯ budget tests/integrity/marketplace/bench.pg.test.js:174:56
+    172|     const { best: value, rounds } = await timeIt(fn)
+    173|     results.push({ name, p95: value, rounds, budget: BUDGETS_MS[name] …
+    174|     expect(value, `${name} p95 ${value.toFixed(2)}ms`).toBeLessThanOrE…
+       |                                                        ^
+    175|   }
+    176| 
+ ❯ tests/integrity/marketplace/bench.pg.test.js:217:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  02:40:50
+   Duration  98.16s (transform 4.79s, setup 0ms, collect 868ms, tests 96.75s, environment 0ms, prepare 269ms)
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/category-performance-retest.json

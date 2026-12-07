@@ -1,0 +1,189 @@
+{
+  "numTotalTestSuites": 6,
+  "numPassedTestSuites": 6,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 18,
+  "numPassedTests": 17,
+  "numFailedTests": 1,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796344058327,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) getRelationship",
+          "status": "passed",
+          "title": "getRelationship",
+          "duration": 214,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) restaurant product list, 24 rows",
+          "status": "passed",
+          "title": "restaurant product list, 24 rows",
+          "duration": 7566,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) restaurant category tree, uncached",
+          "status": "failed",
+          "title": "restaurant category tree, uncached",
+          "duration": 18149,
+          "failureMessages": [
+            "categoryTree p95 138.26ms: expected 138.2585 to be less than or equal to 50"
+          ],
+          "location": { "line": 174, "column": 56 }
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) restaurant category page product list, 24 rows",
+          "status": "passed",
+          "title": "restaurant category page product list, 24 rows",
+          "duration": 7479,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) grouped /api/search",
+          "status": "passed",
+          "title": "grouped /api/search",
+          "duration": 13977,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) supplier customer list, 50 rows",
+          "status": "passed",
+          "title": "supplier customer list, 50 rows",
+          "duration": 5152,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) deal list",
+          "status": "passed",
+          "title": "deal list",
+          "duration": 5957,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) conversation list",
+          "status": "passed",
+          "title": "conversation list",
+          "duration": 3281,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) no endpoint issues per-row relationship queries",
+          "status": "passed",
+          "title": "no endpoint issues per-row relationship queries",
+          "duration": 1593,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796344126934,
+      "endTime": 1796344190303,
+      "status": "failed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/bench.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) two restaurants never share a category-count cache entry",
+          "status": "passed",
+          "title": "two restaurants never share a category-count cache entry",
+          "duration": 11659,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) block invalidates the blocker dashboard summary and reorder recommendations immediately",
+          "status": "passed",
+          "title": "block invalidates the blocker dashboard summary and reorder recommendations immediately",
+          "duration": 12795,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) bulk import bumps catalog version",
+          "status": "passed",
+          "title": "bulk import bumps catalog version",
+          "duration": 10910,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) supplier command center drops a restaurant right after unfollow",
+          "status": "passed",
+          "title": "supplier command center drops a restaurant right after unfollow",
+          "duration": 9817,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796344208929,
+      "endTime": 1796344254110,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/cache-isolation.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "marketplace real-postgres harness"],
+          "fullName": " marketplace real-postgres harness applies all migrations and fixtures create an org with two branches",
+          "status": "passed",
+          "title": "applies all migrations and fixtures create an org with two branches",
+          "duration": 9437,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace real-postgres harness"],
+          "fullName": " marketplace real-postgres harness serves authenticated requests for a fixture restaurant user over HTTP",
+          "status": "passed",
+          "title": "serves authenticated requests for a fixture restaurant user over HTTP",
+          "duration": 9678,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace real-postgres harness"],
+          "fullName": " marketplace real-postgres harness fixtures create products with price and stock, orders, conversations and blocks",
+          "status": "passed",
+          "title": "fixtures create products with price and stock, orders, conversations and blocks",
+          "duration": 9753,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace real-postgres harness"],
+          "fullName": " marketplace real-postgres harness reset removes business rows but keeps the seeded platform categories",
+          "status": "passed",
+          "title": "reset removes business rows but keeps the seeded platform categories",
+          "duration": 21428,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace real-postgres harness"],
+          "fullName": " marketplace real-postgres harness rejects requests without a test identity",
+          "status": "passed",
+          "title": "rejects requests without a test identity",
+          "duration": 10263,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796344262065,
+      "endTime": 1796344322625,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/harness.pg.test.js"
+    }
+  ]
+}

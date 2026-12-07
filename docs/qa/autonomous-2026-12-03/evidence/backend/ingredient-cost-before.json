@@ -1,0 +1,175 @@
+{
+  "numTotalTestSuites": 2,
+  "numPassedTestSuites": 2,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 21,
+  "numPassedTests": 20,
+  "numFailedTests": 1,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796344695442,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL keeps the latest ingredient cost when invoice and receiving writes share a scope",
+          "status": "failed",
+          "title": "keeps the latest ingredient cost when invoice and receiving writes share a scope",
+          "duration": 996,
+          "failureMessages": [
+            "expected [ 'rejected', 'fulfilled' ] to deeply equal [ 'fulfilled', 'fulfilled' ]"
+          ],
+          "location": { "line": 192, "column": 48 }
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL splits suppliers, retains each currency, persists totals, and reserves each product once",
+          "status": "skipped",
+          "title": "splits suppliers, retains each currency, persists totals, and reserves each product once",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL rolls back every supplier order and stock change when one supplier cannot fulfill",
+          "status": "skipped",
+          "title": "rolls back every supplier order and stock change when one supplier cannot fulfill",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL serializes competing purchases so available stock cannot be oversold",
+          "status": "skipped",
+          "title": "serializes competing purchases so available stock cannot be oversold",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL replays concurrent retries without duplicating orders or stock reservations",
+          "status": "skipped",
+          "title": "replays concurrent retries without duplicating orders or stock reservations",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL rejects reuse of a successful placement key for a different basket",
+          "status": "skipped",
+          "title": "rejects reuse of a successful placement key for a different basket",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL rolls back a failed placement claim so the same request can retry after replenishment",
+          "status": "skipped",
+          "title": "rolls back a failed placement claim so the same request can retry after replenishment",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL isolates placement replay keys between restaurants",
+          "status": "skipped",
+          "title": "isolates placement replay keys between restaurants",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL saves draft orders without deducting or reserving stock",
+          "status": "skipped",
+          "title": "saves draft orders without deducting or reserving stock",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL rejects mixed currencies inside a supplier order atomically",
+          "status": "skipped",
+          "title": "rejects mixed currencies inside a supplier order atomically",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL restores placed legacy stock and clears reservations on cancellation",
+          "status": "skipped",
+          "title": "restores placed legacy stock and clears reservations on cancellation",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL limits a private catalog to restaurants following the supplier",
+          "status": "skipped",
+          "title": "limits a private catalog to restaurants following the supplier",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL executes the real waste intelligence query for a restaurant with no recorded waste",
+          "status": "skipped",
+          "title": "executes the real waste intelligence query for a restaurant with no recorded waste",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL keeps waste costs and evidence windows scoped to the requested restaurant",
+          "status": "skipped",
+          "title": "keeps waste costs and evidence windows scoped to the requested restaurant",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL accepts supplier and restaurant adjustment types and still rejects unknown values",
+          "status": "skipped",
+          "title": "accepts supplier and restaurant adjustment types and still rejects unknown values",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL executes every weekly intelligence source against PostgreSQL without fabricating review signals",
+          "status": "skipped",
+          "title": "executes every weekly intelligence source against PostgreSQL without fabricating review signals",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL carries the actual expiry lot item name into reorder suggestions",
+          "status": "skipped",
+          "title": "carries the actual expiry lot item name into reorder suggestions",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL lists the purchased supplier and currency while retaining restaurant isolation",
+          "status": "skipped",
+          "title": "lists the purchased supplier and currency while retaining restaurant isolation",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL keeps page boundaries deterministic when orders share a creation timestamp",
+          "status": "skipped",
+          "title": "keeps page boundaries deterministic when orders share a creation timestamp",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL creates and recalculates recipe costs without exposing another restaurant recipe",
+          "status": "skipped",
+          "title": "creates and recalculates recipe costs without exposing another restaurant recipe",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant purchasing transactions in disposable PostgreSQL"],
+          "fullName": " restaurant purchasing transactions in disposable PostgreSQL creates a quote request with actual product rows and denies another restaurant its detail",
+          "status": "skipped",
+          "title": "creates a quote request with actual product rows and denies another restaurant its detail",
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796344720953,
+      "endTime": 1796344721949,
+      "status": "failed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/restaurant.pg.test.js"
+    }
+  ]
+}

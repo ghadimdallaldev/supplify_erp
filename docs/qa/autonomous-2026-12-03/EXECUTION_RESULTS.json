@@ -1,0 +1,427 @@
+{
+  "results": [
+    {
+      "test_case_id": "QA-WEB-001",
+      "execution_status": "PASS",
+      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "evidence": ["evidence/web/playwright-results.json"],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WEB-002",
+      "execution_status": "PASS",
+      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "evidence": ["evidence/web/playwright-results.json"],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WEB-003",
+      "execution_status": "PASS",
+      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "evidence": ["evidence/web/playwright-results.json"],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WEB-004",
+      "execution_status": "PASS",
+      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "evidence": ["evidence/web/playwright-results.json"],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WEB-005",
+      "execution_status": "PASS",
+      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "evidence": ["evidence/web/playwright-results.json"],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WEB-006",
+      "execution_status": "PASS",
+      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "evidence": ["evidence/web/playwright-results.json"],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WEB-007",
+      "execution_status": "PASS",
+      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "evidence": ["evidence/web/playwright-results.json"],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WEB-008",
+      "execution_status": "PASS",
+      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "evidence": ["evidence/web/playwright-results.json"],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WEB-009",
+      "execution_status": "PASS",
+      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "evidence": ["evidence/web/playwright-results.json"],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WEB-010",
+      "execution_status": "PASS",
+      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "evidence": ["evidence/web/playwright-results.json"],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WEB-011",
+      "execution_status": "PASS",
+      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "evidence": ["evidence/web/playwright-results.json"],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WEB-012",
+      "execution_status": "PASS",
+      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "evidence": ["evidence/web/playwright-results.json"],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WEB-013",
+      "execution_status": "PASS",
+      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "evidence": ["evidence/web/playwright-results.json"],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WEB-014",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "evidence": [
+        "evidence/web/playwright-results.json",
+        "evidence/web/bugs/QA-WEB-BUG-001/before/"
+      ],
+      "related_bug_id": "QA-WEB-BUG-001",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-E2E-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Browser purchase, supplier progress and delivery, receiving and invoicing passed; retest on 2026-12-07 fixed auto-created MAIN warehouse legacy stock seeding (QA-API-BUG-010) and reconciled the order, movement, warehouse assignment, and USD 2.50 invoice.",
+      "evidence": [
+        "evidence/web/business-resumed-results.json",
+        "evidence/web/real-order-database.json",
+        "evidence/web/real-driver-assignment.json",
+        "evidence/web/retest-2026-12-07/business-results.json",
+        "evidence/web/retest-2026-12-07/real-order-database.json"
+      ],
+      "related_bug_id": "QA-API-BUG-010",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-E2E-002",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Arabic option and Arabic CLDR plural category counts ('4 منتجات') rendered cleanly at 393px without raw categories.productCount or filters.allInDepartment keys.",
+      "evidence": [
+        "evidence/web/business-ar-retest.log",
+        "evidence/web/real-catalog-ar-mobile.png",
+        "evidence/web/retest-2026-12-07/real-catalog-ar-mobile.png",
+        "evidence/web/retest-2026-12-07/business-results.json"
+      ],
+      "related_bug_id": "QA-WEB-BUG-005",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-SEC-001",
+      "execution_status": "PASS",
+      "actual_result": "All 12 signed checks matched expected access (verified again on 2026-12-07). The unrelated restaurant could select its own account and was denied access to the exact outside order, invoice and ordering account. Denied branch selection set no account cookie.",
+      "evidence": [
+        "evidence/backend/signed-access-checks.json",
+        "evidence/backend/signed-access-checks-2026-12-07.json"
+      ],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-AND-001",
+      "execution_status": "PASS",
+      "actual_result": "Android rendered English and Arabic RTL entry. The Maestro run opened the Expo app, validated an invalid invitation and returned to sign-in.",
+      "evidence": [
+        "evidence/native/android-login-en.png",
+        "evidence/native/android-login-ar-actual.png",
+        "evidence/native/android-invitation-invalid-window.xml",
+        "evidence/native/maestro-welcome-retest.xml"
+      ],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "a42b61f132f34a6b48190c8c9288a4f7d303366a, current-source Expo Go Android API 35"
+    },
+    {
+      "test_case_id": "QA-AND-002",
+      "execution_status": "PASS",
+      "actual_result": "Current app rendered the real product and showed 1 kg at USD 2.50 in the cart.",
+      "evidence": [
+        "evidence/native/android-catalog-live.xml",
+        "evidence/native/android-cart-live.png"
+      ],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "a42b61f132f34a6b48190c8c9288a4f7d303366a, current-source Expo Go Android API 35"
+    },
+    {
+      "test_case_id": "QA-IOS-001",
+      "execution_status": "BLOCKED",
+      "actual_result": "Windows session has no iOS device/simulator and isolated issuer provides no refresh exchange. Native focused unit acceptance is separately recorded.",
+      "evidence": ["NATIVE_EXECUTION.md"],
+      "related_bug_id": "QA-IOS-BUG-001",
+      "regression_status": "BLOCKED",
+      "tested_build": "29f7bdbd3366b6fadde53d35d6ba36ed648747bc + working-tree native parity port"
+    },
+    {
+      "test_case_id": "QA-E2E-003",
+      "execution_status": "PASS",
+      "actual_result": "Android order was delivered in ERP and received on Android. PostgreSQL reconciled one accepted receipt, one issued invoice, and a single movement raising stock from 1 kg to 2 kg.",
+      "evidence": [
+        "evidence/native/android-order-live.png",
+        "evidence/web/android-handoff.log",
+        "evidence/native/android-receipt-live.png",
+        "evidence/native/android-order-database.json"
+      ],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree and Android a42b61f132f34a6b48190c8c9288a4f7d303366a where applicable"
+    },
+    {
+      "test_case_id": "QA-AUTH-001",
+      "execution_status": "PASS",
+      "actual_result": "Real Keycloak rejected the invalid password, returned the valid session to Orders, renewed the access cookie and cleared access on logout.",
+      "evidence": [
+        "evidence/web/keycloak-auth-outcomes.json",
+        "evidence/web/keycloak-auth-retest.log",
+        "evidence/web/keycloak-authenticated.png"
+      ],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree and Android a42b61f132f34a6b48190c8c9288a4f7d303366a where applicable"
+    },
+    {
+      "test_case_id": "QA-RES-001",
+      "execution_status": "PASS",
+      "actual_result": "Guest submitted and canceled the exact reservation. The slot was unavailable while booked and capacity returned to two. PostgreSQL confirmed CANCELLED (reverified 2026-12-07).",
+      "evidence": [
+        "evidence/web/public-business-final.log",
+        "evidence/web/real-reservation-results.json",
+        "evidence/web/real-public-database.json",
+        "evidence/web/retest-2026-12-07/real-reservation-results.json",
+        "evidence/web/retest-2026-12-07/real-public-database.json"
+      ],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-CONSUMER-001",
+      "execution_status": "PASS",
+      "actual_result": "Takeaway receipt appeared. The replay returned the same order ID, and PostgreSQL confirmed one order line and one checkout record (reverified 2026-12-07).",
+      "evidence": [
+        "evidence/web/public-business-final.log",
+        "evidence/web/real-consumer-results.json",
+        "evidence/web/real-public-database.json",
+        "evidence/web/retest-2026-12-07/real-consumer-results.json",
+        "evidence/web/retest-2026-12-07/real-public-database.json"
+      ],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WH-001",
+      "execution_status": "PASS",
+      "actual_result": "Both USD and EUR warehouse browser journeys passed (reverified 2026-12-07). Available/reserved/physical stock moved 10/0/10 to 9/1/10 to 9/0/9. Reserved stock overwrite returned 400.",
+      "evidence": [
+        "evidence/web/warehouse-currency-retest.json",
+        "evidence/web/real-warehouse-database.json",
+        "evidence/web/real-warehouse-eur-database.json",
+        "evidence/web/retest-2026-12-07/real-warehouse-database.json",
+        "evidence/web/retest-2026-12-07/real-warehouse-eur-database.json"
+      ],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-RECIPE-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "One write failed before the fix. After the atomic upsert, both writes succeeded and the older replay did not overwrite the newer invoice. All 21 restaurant PG tests passed.",
+      "evidence": [
+        "evidence/backend/ingredient-cost-before.json",
+        "evidence/backend/ingredient-cost-after.json",
+        "evidence/web/business-resumed-results.json"
+      ],
+      "related_bug_id": "QA-API-BUG-003",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-PERF-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Uncached p95 fell from 138.26 to 28.02 ms against the 50 ms budget. Counts matched across four authorization scopes and 12 PostgreSQL category assertions passed.",
+      "evidence": [
+        "evidence/backend/marketplace-targeted-and-bench.log",
+        "evidence/backend/category-performance-array.log",
+        "evidence/backend/category-count-alternative-plans.json",
+        "evidence/backend/category-pg-array.log"
+      ],
+      "related_bug_id": "QA-PERF-BUG-001",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-STAFF-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "The link survived URL token removal and browser reload. Clock-in/out persisted one entry. Expired access returned 401 and the UI showed sign-in (reverified 2026-12-07).",
+      "evidence": [
+        "evidence/web/staff-clock.log",
+        "evidence/web/staff-clock-after.log",
+        "evidence/web/real-staff-results.json",
+        "evidence/web/retest-2026-12-07/real-staff-results.json"
+      ],
+      "related_bug_id": "QA-WEB-BUG-003",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-RECIPE-002",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "The baseline hook passed USD for a EUR receipt. The focused retest passed, and the EUR warehouse journey persisted a 2.50 EUR invoice and ingredient cost (reverified 2026-12-07).",
+      "evidence": [
+        "evidence/backend/receive-currency-before.json",
+        "evidence/backend/receive-currency-after.json",
+        "evidence/web/real-warehouse-eur-database.json",
+        "evidence/web/retest-2026-12-07/real-warehouse-eur-database.json"
+      ],
+      "related_bug_id": "QA-API-BUG-004",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-BILLING-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "The original response showed the old tier and PROCESSING. Replay created an extra OPEN invoice. The fixed path returned Scale, PAID and SUCCEEDED for all 12 requests and wrote one USD 349 invoice, payment and charge event.",
+      "evidence": [
+        "evidence/billing-assistant/live-results.json",
+        "evidence/billing-assistant/live-after.json",
+        "evidence/billing-assistant/unit-after.json"
+      ],
+      "related_bug_id": "QA-API-BUG-005",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-BILLING-003",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "The baseline accepted a paid key for a trial and reset the trial date when replayed. Both cross-flow attempts now return 400, the trial replay preserves expiry, and the older paid replay leaves the active trial unchanged.",
+      "evidence": [
+        "evidence/billing-assistant/live-free-before.json",
+        "evidence/billing-assistant/live-after.json"
+      ],
+      "related_bug_id": "QA-API-BUG-006",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-BILLING-002",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "The earlier browser defaulted to a blank card. The retest selected the saved card, blocked input during auto-renew and reused the same key after a connection reset on all three browser profiles.",
+      "evidence": [
+        "evidence/billing-assistant/web-checkout-card-default-before.md",
+        "evidence/web/playwright-final.json"
+      ],
+      "related_bug_id": "QA-WEB-BUG-004",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-ASSISTANT-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Before the fix, the previous 403 survived the upgrade. The signed retest reached the Scale route immediately, refused model requests without a provider, verified isolation across two entitled tenants and re-applied the 403 after downgrade.",
+      "evidence": [
+        "evidence/billing-assistant/live-assistant-stale-entitlement-before.json",
+        "evidence/billing-assistant/live-assistant-no-provider.json"
+      ],
+      "related_bug_id": "QA-API-BUG-007",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-BILLING-004",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "The original job recorded an expiry lock while signed routes still evaluated writes and reports. The retest returned 402 for the write and both report variants, 200 for products, billing and account deletion status, and zero locks on job replay.",
+      "evidence": [
+        "evidence/billing-assistant/live-trial-expiry-before.json",
+        "evidence/billing-assistant/live-trial-expiry.json",
+        "evidence/billing-assistant/lock-unit-after.json"
+      ],
+      "related_bug_id": "QA-API-BUG-008",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-REORDER-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Before the fix, concurrent dirty-marker calls raised PostgreSQL 23505 on uq_reorder_forecast_dirty_scope both in the standalone concurrency test and during 20-cart marketplace runs. After switching to atomic ON CONFLICT upsert, all 22/22 restaurant PostgreSQL tests, 15/15 focused unit tests, and 5/5 marketplace order concurrency tests passed with zero 23505 log errors.",
+      "evidence": [
+        "evidence/backend/reorder-dirty-before.json",
+        "evidence/backend/reorder-dirty-after.json",
+        "evidence/backend/reorder-dirty-unit-after.json",
+        "evidence/backend/marketplace-orders-lock.log",
+        "evidence/backend/marketplace-orders-2026-12-07.log",
+        "evidence/backend/restaurant-pg-2026-12-07.json"
+      ],
+      "related_bug_id": "QA-API-BUG-009",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WH-INV-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Before the fix, calling ensureDefaultWarehouseForPaidSupplier dropped legacy catalog stock from 25 to 0 with empty warehouse_inventory. After seeding inside createDefaultWarehouseForSupplier and casting $3::numeric + $4::numeric in seedMissingWarehouseInventoryForSupplier, stock remained 25 (25 available, 2 reserved, 27 on-hand) and inactive warehouse stock (7 available, 2 reserved, 9 on-hand) transferred cleanly without PG 42725.",
+      "evidence": [
+        "evidence/backend/default-warehouse-stock-before.json",
+        "evidence/backend/default-warehouse-stock-after.json",
+        "evidence/web/retest-2026-12-07/business-results.json"
+      ],
+      "related_bug_id": "QA-API-BUG-010",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    }
+  ]
+}

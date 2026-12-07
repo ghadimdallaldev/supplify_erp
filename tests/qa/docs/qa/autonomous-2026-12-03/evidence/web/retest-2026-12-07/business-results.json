@@ -1,0 +1,241 @@
+{
+  "config": {
+    "configFile": "C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.config.ts",
+    "rootDir": "C:/myProjects/supplify_erp/tests/qa",
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/myProjects/supplify_erp/tmp/qa-business/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/myProjects/supplify_erp/tests/qa",
+        "testIgnore": [],
+        "testMatch": ["real-business.spec.ts"],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      ["list", null],
+      [
+        "json",
+        {
+          "outputFile": "docs/qa/autonomous-2026-12-03/evidence/web/retest-2026-12-07/business-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.58.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "real-business.spec.ts",
+      "file": "real-business.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "QA-E2E-002 @critical Arabic catalog on a narrow browser",
+          "ok": true,
+          "tags": ["critical"],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4065,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T14:41:09.769Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72db1070539000d02f2a-ebb2bf2e61b06ee9d33e",
+          "file": "real-business.spec.ts",
+          "line": 80,
+          "column": 1
+        },
+        {
+          "title": "QA-E2E-001 @critical restaurant order, supplier dispatch and delivery, restaurant receiving",
+          "ok": false,
+          "tags": ["critical"],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 22668,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('QA Fresh Tomatoes', { exact: true }).filter({ visible: true }).first()\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('QA Fresh Tomatoes', { exact: true }).filter({ visible: true }).first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('QA Fresh Tomatoes', { exact: true }).filter({ visible: true }).first()\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('QA Fresh Tomatoes', { exact: true }).filter({ visible: true }).first()\u001b[22m\n\n    at C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts:135:106",
+                    "location": {
+                      "file": "C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts",
+                      "column": 106,
+                      "line": 135
+                    },
+                    "snippet": "  133 |     await page.goto('/app/cart')\n  134 |     await expect(page.getByTestId('cart-page')).toBeVisible()\n> 135 |     await expect(page.getByText('QA Fresh Tomatoes', { exact: true }).filter({ visible: true }).first()).toBeVisible()\n      |                                                                                                          ^\n  136 |     await capture(page, 'real-cart')\n  137 |     const { id, body } = await submitPurchase(page, 'real-checkout-confirm')\n  138 |     fs.writeFileSync(path.join(output, 'real-created-order.json'), JSON.stringify({ id, response: body, errors }, null, 2))"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts",
+                        "column": 106,
+                        "line": 135
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('QA Fresh Tomatoes', { exact: true }).filter({ visible: true }).first()\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('QA Fresh Tomatoes', { exact: true }).filter({ visible: true }).first()\u001b[22m\n\n\n  133 |     await page.goto('/app/cart')\n  134 |     await expect(page.getByTestId('cart-page')).toBeVisible()\n> 135 |     await expect(page.getByText('QA Fresh Tomatoes', { exact: true }).filter({ visible: true }).first()).toBeVisible()\n      |                                                                                                          ^\n  136 |     await capture(page, 'real-cart')\n  137 |     const { id, body } = await submitPurchase(page, 'real-checkout-confirm')\n  138 |     fs.writeFileSync(path.join(output, 'real-created-order.json'), JSON.stringify({ id, response: body, errors }, null, 2))\n    at C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts:135:106"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T14:41:16.304Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\myProjects\\supplify_erp\\tmp\\qa-business\\test-results\\real-business-QA-E2E-001-c-e60ba-livery-restaurant-receiving\\test-failed-1.png"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.spec.ts",
+                    "column": 106,
+                    "line": 135
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "72db1070539000d02f2a-1f244887e3fafa24fe45",
+          "file": "real-business.spec.ts",
+          "line": 118,
+          "column": 1
+        },
+        {
+          "title": "QA-WH-001 @critical warehouse purchase preserves USD through stock, dispatch, and receiving",
+          "ok": true,
+          "tags": ["critical"],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8033,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T14:41:40.768Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72db1070539000d02f2a-17e11ecd4619cac867a9",
+          "file": "real-business.spec.ts",
+          "line": 186,
+          "column": 3
+        },
+        {
+          "title": "QA-RECIPE-002 @critical warehouse purchase preserves EUR through stock, dispatch, and receiving",
+          "ok": true,
+          "tags": ["critical"],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7581,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T14:41:49.211Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72db1070539000d02f2a-675a6370f4ce054bc0ea",
+          "file": "real-business.spec.ts",
+          "line": 186,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T14:41:07.849Z",
+    "duration": 49051.325,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

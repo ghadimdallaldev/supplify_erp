@@ -1,0 +1,56 @@
+{
+  "numTotalTestSuites": 2,
+  "numPassedTestSuites": 2,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 4,
+  "numPassedTests": 4,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796388974723,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) two restaurants never share a category-count cache entry",
+          "status": "passed",
+          "title": "two restaurants never share a category-count cache entry",
+          "duration": 26981,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) block invalidates the blocker dashboard summary and reorder recommendations immediately",
+          "status": "passed",
+          "title": "block invalidates the blocker dashboard summary and reorder recommendations immediately",
+          "duration": 15581,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) bulk import bumps catalog version",
+          "status": "passed",
+          "title": "bulk import bumps catalog version",
+          "duration": 11690,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) supplier command center drops a restaurant right after unfollow",
+          "status": "passed",
+          "title": "supplier command center drops a restaurant right after unfollow",
+          "duration": 19591,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389005900,
+      "endTime": 1796389079744,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/cache-isolation.pg.test.js"
+    }
+  ]
+}

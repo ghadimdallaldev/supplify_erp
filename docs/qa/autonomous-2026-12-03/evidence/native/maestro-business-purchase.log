@@ -1,0 +1,13 @@
+﻿java.exe : Picked up JAVA_TOOL_OPTIONS: -Duser.home=C:/myProjects/supplify_erp/tmp/qa-tools/maestro-state
+At line:2 char:738
++ ... ring('o')); & 'C:/Program Files/Microsoft/jdk-17.0.19.10-hotspot/bin/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Picked up JAVA_...s/maestro-state:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Waiting for flows to complete...
+[Failed] Synthetic restaurant purchase (2m 46s) (Assertion is false: "QA RESTAURANT" is visible)
+
+1/1 Flow Failed
+

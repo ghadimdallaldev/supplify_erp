@@ -1,0 +1,80 @@
+﻿node : (node:7756) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+At line:2 char:1
++ node docs/qa/autonomous-2026-12-03/evidence/billing-assistant/exercis ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:7756) Exp...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7756) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+[2026-12-05 12:16:10.424 +0200] [31mERROR[39m (BAD_REQUEST): [36mCheckout error[39m
+    requestId: "2250925e"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/billing/checkout"
+    userId: "8939cc3a-0497-41d0-89e3-ae11d3eba31f"
+    userSub: "qa-billing-restaurant-growth-2fee690f-1478-432b-bd3d-969a79b547db"
+    role: "RESTAURANT"
+    tenantId: "325352ac-a2fe-4860-a7a0-e232fa4408c4"
+    tenantType: "RESTAURANT"
+    branchId: "-"
+    impersonating: false
+    error: "Checkout key is already associated with a different request"
+[2026-12-05 12:16:10.489 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "69368f6f"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/assistant/messages"
+    userId: "8939cc3a-0497-41d0-89e3-ae11d3eba31f"
+    userSub: "qa-billing-restaurant-growth-2fee690f-1478-432b-bd3d-969a79b547db"
+    role: "RESTAURANT"
+    tenantId: "325352ac-a2fe-4860-a7a0-e232fa4408c4"
+    tenantType: "RESTAURANT"
+    branchId: "-"
+    impersonating: false
+    stack: "ForbiddenError: AI Assistant is unavailable\n    at sendAssistantMessage (file:///C:/myProjects/supplify_erp/apps/api/src/services/assistant-chat.service.js:293:11)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async file:///C:/myProjects/supplify_erp/apps/api/src/routes/assistant.routes.js:181:18"
+    url: "/api/assistant/messages"
+    error: "AI Assistant is unavailable"
+[2026-12-05 12:16:10.634 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "2693798f"
+    ip: "127.0.0.1"
+    method: "GET"
+    route: "/api/assistant/conversations/7d739d9c-11ea-4d0c-9974-f5e0ddb98c26/messages"
+    userId: "4df01d6c-515b-4839-bb9c-2632a7cd0e01"
+    userSub: "qa-billing-restaurant-other-scale-2fee690f-1478-432b-bd3d-969a79b547db"
+    role: "RESTAURANT"
+    tenantId: "55239dad-0a00-4fbc-a9b1-4f6989bcfbca"
+    tenantType: "RESTAURANT"
+    branchId: "-"
+    impersonating: false
+    stack: "NotFoundError: Conversation not found\n    at assertConversationAccess (file:///C:/myProjects/supplify_erp/apps/api/src/services/assistant-chat.service.js:164:23)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async listMessages (file:///C:/myProjects/supplify_erp/apps/api/src/services/assistant-chat.service.js:169:3)\n    at async file:///C:/myProjects/supplify_erp/apps/api/src/routes/assistant.routes.js:153:20"
+    url: "/api/assistant/conversations/7d739d9c-11ea-4d0c-9974-f5e0ddb98c26/messages"
+    error: "Conversation not found"
+[2026-12-05 12:16:10.676 +0200] [31mERROR[39m (BAD_REQUEST): [36mCheckout error[39m
+    requestId: "c7b3cfcc"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/billing/checkout"
+    userId: "8939cc3a-0497-41d0-89e3-ae11d3eba31f"
+    userSub: "qa-billing-restaurant-growth-2fee690f-1478-432b-bd3d-969a79b547db"
+    role: "RESTAURANT"
+    tenantId: "325352ac-a2fe-4860-a7a0-e232fa4408c4"
+    tenantType: "RESTAURANT"
+    branchId: "-"
+    impersonating: false
+    error: "Checkout key is already associated with a different request"
+[2026-12-05 12:16:10.771 +0200] [31mERROR[39m (BAD_REQUEST): [36mCheckout error[39m
+    requestId: "cf8e1805"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/billing/checkout"
+    userId: "8939cc3a-0497-41d0-89e3-ae11d3eba31f"
+    userSub: "qa-billing-restaurant-growth-2fee690f-1478-432b-bd3d-969a79b547db"
+    role: "RESTAURANT"
+    tenantId: "325352ac-a2fe-4860-a7a0-e232fa4408c4"
+    tenantType: "RESTAURANT"
+    branchId: "-"
+    impersonating: false
+    error: "Checkout key is already associated with a different request"
+{"cases":9,"failing":[]}

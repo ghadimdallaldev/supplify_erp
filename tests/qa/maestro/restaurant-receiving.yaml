@@ -1,0 +1,46 @@
+appId: ${QA_APP_ID}
+name: Receive the dispatched synthetic restaurant order
+tags:
+  - critical
+  - nightly
+---
+- runFlow:
+    when:
+      true: ${typeof QA_APP_ALREADY_OPEN === 'undefined' && typeof QA_EXPO_URL === 'undefined'}
+    commands:
+      - launchApp:
+          stopApp: false
+- runFlow:
+    when:
+      true: ${typeof QA_APP_ALREADY_OPEN === 'undefined' && typeof QA_EXPO_URL !== 'undefined'}
+    commands:
+      - openLink: ${QA_EXPO_URL}
+- tapOn:
+    text: "Back to orders"
+    optional: true
+- extendedWaitUntil:
+    visible: "Orders"
+    timeout: 120000
+- runFlow:
+    when:
+      visible: "(?s).*Device registration failed.*This session is Expo Go.*"
+    commands:
+      - tapOn:
+          text: "Dismiss"
+          optional: true
+      - runFlow:
+          when:
+            visible: "(?s).*Device registration failed.*This session is Expo Go.*"
+          commands:
+            - tapOn: "(?s).*Device registration failed.*This session is Expo Go.*"
+            - tapOn: "Dismiss"
+- tapOn: "Orders"
+- tapOn: "Delivered,.*"
+- tapOn: "QA SUPPLIER, #${QA_ORDER_REF}, .*Delivered.*"
+- tapOn: "Receive order"
+- assertVisible: "#${QA_ORDER_REF}"
+- assertVisible: "QA Fresh Tomatoes"
+- tapOn: "Review receiving"
+- assertVisible: "All lines match the order"
+- tapOn: "Complete receiving"
+- assertVisible: "Your receiving report was saved."

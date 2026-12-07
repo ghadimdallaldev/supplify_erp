@@ -1,0 +1,28 @@
+{
+  "test_cases": 4503,
+  "requirements": 2832,
+  "status_counts": {
+    "PASS": 21,
+    "PASS AFTER FIX": 12,
+    "NOT RUN": 4469,
+    "BLOCKED": 1
+  },
+  "application_counts": {
+    "Web": 466,
+    "API": 1951,
+    "Android": 462,
+    "iOS": 461,
+    "Cross-platform": 1163
+  },
+  "role_permission_rows": 912,
+  "workbook_rows_verified": {
+    "MASTER_MANUAL_TEST_CASES.xlsx": 4503,
+    "REQUIREMENTS_TRACEABILITY_MATRIX.xlsx": 2832,
+    "ROLE_PERMISSION_MATRIX.xlsx": 912,
+    "BUG_REGISTER.xlsx": 16
+  },
+  "unique_case_ids": 4503,
+  "all_requirement_case_references_resolve": true,
+  "source_commit": "9db9e6ebece573cf87d2202c069556fc6bcf391b",
+  "scope": "Source-seeded baseline plus explicit critical workflows; not a claim of exhaustive requirements decomposition or execution."
+}

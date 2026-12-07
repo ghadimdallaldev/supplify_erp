@@ -1,0 +1,45 @@
+﻿
+ RUN  v1.6.1 C:/myProjects/supplify_erp
+
+node : (node:31312) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland 
+alternative instead.
+At line:2 char:302
++ ... WAY='stub'; node apps/api/node_modules/vitest/vitest.mjs run --config ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:31312) [D...native instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:31312) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-05 12:25:10.793 +0200] [31mERROR[39m:
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 15
+    paramCount: 4
+    query: {
+      "op": "INSERT",
+      "table": "reorder_forecast_dirty",
+      "joins": 0,
+      "length": 105
+    }
+    error: "duplicate key value violates unique constraint \"uq_reorder_forecast_dirty_scope\""
+[2026-12-05 12:25:11.441 +0200] [31mERROR[39m:
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 57
+    paramCount: 4
+    query: {
+      "op": "INSERT",
+      "table": "reorder_forecast_dirty",
+      "joins": 0,
+      "length": 105
+    }
+    error: "duplicate key value violates unique constraint \"uq_reorder_forecast_dirty_scope\""
+ ✓ tests/integrity/marketplace/orders.pg.test.js  (5 tests) 61558ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  12:24:15
+   Duration  65.92s (transform 5.38s, setup 1ms, collect 2.45s, tests 61.56s, environment 1ms, prepare 918ms)
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/marketplace-orders-lock.json

@@ -1,0 +1,24 @@
+﻿node : (node:42552) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+At line:2 char:1
++ node docs/qa/autonomous-2026-12-03/evidence/billing-assistant/exercis ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:42552) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:42552) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+{"cases":8,"failing":["Downgrade to Free Trial is nonbillable and retains the selected Growth target","Replaying the paid checkout after downgrade preserves the current trial"]}
+[2026-12-05 11:58:06.354 +0200] [31mERROR[39m (BAD_REQUEST): [36mCheckout error[39m
+    requestId: "fd26efa2"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/billing/checkout"
+    userId: "774e36f2-cb5b-406b-bf76-577afb2b57f2"
+    userSub: "qa-billing-restaurant-growth-092b5c67-d9a2-4405-9ac7-544d1451edba"
+    role: "RESTAURANT"
+    tenantId: "ead9fb46-b58a-4200-b5ed-7b0f27aaca2a"
+    tenantType: "RESTAURANT"
+    branchId: "-"
+    impersonating: false
+    error: "Checkout key is already associated with a different payment"

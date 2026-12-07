@@ -1,0 +1,308 @@
+﻿
+ RUN  v1.6.1 C:/myProjects/supplify_erp
+
+node : (node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland 
+alternative instead.
+At line:8 char:302
++ ... WAY='stub'; node apps/api/node_modules/vitest/vitest.mjs run --config ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:18124) [D...native instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18124) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-05 12:13:42.528 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "0b8c9666"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/promotions"
+    userId: "8e275074-ae22-48a0-9a70-710008e73851"
+    userSub: "test-supplier-6cfa0bc2-3fff-440d-a085-3f0ea1a889b1"
+    role: "SUPPLIER"
+    tenantId: "1a5e1108-a6b4-456f-ab66-8d312fb7baad"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    stack: "VALIDATION_ERROR: One or more shelves are not available for this supplier\n    at Module.catalogValidation (C:\myProjects\supplify_erp\apps\api\src\lib\catalog-errors.js:29:3)\n    at Module.assertOwnShelves (C:\myProjects\supplify_erp\apps\api\src\services\shelves.service.js:60:41)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at Module.validateDealTargets (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:48:15)\n    at Module.syncPromotionTargets (C:\myProjects\supplify_erp\apps\api\src\routes\promotions\promotions.helpers.js:187:49)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:229:9\n    at Module.withTransaction (C:\myProjects\supplify_erp\apps\api\src\lib\db.js:176:20)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:182:23"
+    url: "/api/promotions"
+    error: "One or more shelves are not available for this supplier"
+[2026-12-05 12:13:42.621 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "9ef745eb"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/promotions"
+    userId: "8e275074-ae22-48a0-9a70-710008e73851"
+    userSub: "test-supplier-6cfa0bc2-3fff-440d-a085-3f0ea1a889b1"
+    role: "SUPPLIER"
+    tenantId: "1a5e1108-a6b4-456f-ab66-8d312fb7baad"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    stack: "VALIDATION_ERROR: One or more products do not belong to this supplier\n    at Module.catalogValidation (C:\myProjects\supplify_erp\apps\api\src\lib\catalog-errors.js:29:3)\n    at assertOwnProducts (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:21:41)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at Module.validateDealTargets (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:46:17)\n    at Module.syncPromotionTargets (C:\myProjects\supplify_erp\apps\api\src\routes\promotions\promotions.helpers.js:187:49)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:229:9\n    at Module.withTransaction (C:\myProjects\supplify_erp\apps\api\src\lib\db.js:176:20)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:182:23"
+    url: "/api/promotions"
+    error: "One or more products do not belong to this supplier"
+[2026-12-05 12:13:42.679 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "0a538b16"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/promotions"
+    userId: "8e275074-ae22-48a0-9a70-710008e73851"
+    userSub: "test-supplier-6cfa0bc2-3fff-440d-a085-3f0ea1a889b1"
+    role: "SUPPLIER"
+    tenantId: "1a5e1108-a6b4-456f-ab66-8d312fb7baad"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    stack: "VALIDATION_ERROR: Choose a category, not a department\n    at Module.catalogValidation (C:\myProjects\supplify_erp\apps\api\src\lib\catalog-errors.js:29:3)\n    at assertLeafCategories (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:36:43)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at Module.validateDealTargets (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:47:18)\n    at Module.syncPromotionTargets (C:\myProjects\supplify_erp\apps\api\src\routes\promotions\promotions.helpers.js:187:49)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:229:9\n    at Module.withTransaction (C:\myProjects\supplify_erp\apps\api\src\lib\db.js:176:20)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:182:23"
+    url: "/api/promotions"
+    error: "Choose a category, not a department"
+ ✓ tests/integrity/marketplace/category-consumers.pg.test.js  (13 tests) 220446ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-12-05 12:16:12.825 +0200] [31mERROR[39m: [36mCategory backfill failed[39m
+    event: "category_backfill.failed"
+    error: "injected crash"
+ ✓ tests/integrity/marketplace/category-backfill.pg.test.js  (13 tests) 116810ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18124) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ tests/integrity/marketplace/category-api.pg.test.js  (12 tests) 241057ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/import-enumeration.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/import-enumeration.pg.test.js
+Supplier org migration finished successfully.
+
+(node:18124) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ tests/integrity/marketplace/import-enumeration.pg.test.js  (6 tests) 58466ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/catalog-writes.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/catalog-writes.pg.test.js
+Supplier org migration finished successfully.
+
+(node:18124) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-05 12:22:44.439 +0200] [31mERROR[39m:
+    requestId: "885d5a40"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/products/shelves"
+    userId: "9895223a-7358-4b74-8616-b102bcefdd1f"
+    userSub: "test-supplier-1cf3e3a5-d003-4671-b7b5-9bc228fdf986"
+    role: "SUPPLIER"
+    tenantId: "d99d62fc-1b0a-444b-96c5-27677b5b6132"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 9
+    paramCount: 3
+    query: {
+      "op": "INSERT",
+      "table": "supplier_shelf",
+      "joins": 0,
+      "length": 259
+    }
+    error: "duplicate key value violates unique constraint \"idx_supplier_shelf_active_name\""
+ ✓ tests/integrity/marketplace/catalog-writes.pg.test.js  (12 tests) 93921ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/chat.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/chat.pg.test.js
+Supplier org migration finished successfully.
+
+(node:18124) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-05 12:23:45.706 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "965bf77c"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/promotions/d7902f73-d799-436c-b48f-d23a09f0a250/message"
+    userId: "169e26d9-c290-4f41-8c4c-c8b38c2232ae"
+    userSub: "test-restaurant-0556bfa3-75fc-4a69-ba36-78dae9b03289"
+    role: "RESTAURANT"
+    tenantId: "34fae68b-e4f5-4af0-b4f0-462aff8696dc"
+    tenantType: "RESTAURANT"
+    branchId: "-"
+    impersonating: false
+    stack: "RelationshipError: Follow this supplier to continue\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\restaurant.js:802:35\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"
+    url: "/api/promotions/d7902f73-d799-436c-b48f-d23a09f0a250/message"
+    error: "Follow this supplier to continue"
+[2026-12-05 12:24:06.881 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "833ee07c"
+    ip: "127.0.0.1"
+    method: "GET"
+    route: "/api/chat/conversations/6a7e0fd6-a400-4e7f-ab74-5a5be9abf7c3/messages"
+    userId: "bb3ca2ec-d77f-4bce-b70c-386abf1de064"
+    userSub: "test-supplier-c0634478-3073-4410-a81e-fcb9ee50d723"
+    role: "SUPPLIER"
+    tenantId: "bd3fd6f1-c409-466b-bbef-f5d794672514"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    stack: "NotFoundError: Conversation not found\n    at C:\myProjects\supplify_erp\apps\api\src\routes\chat\conversations.js:468:13\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"
+    url: "/api/chat/conversations/6a7e0fd6-a400-4e7f-ab74-5a5be9abf7c3/messages"
+    error: "Conversation not found"
+ ✓ tests/integrity/marketplace/chat.pg.test.js  (8 tests) 75817ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/relationship.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/relationship.pg.test.js
+Supplier org migration finished successfully.
+
+(node:18124) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ tests/integrity/marketplace/relationship.pg.test.js  (9 tests) 66714ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/category-requests.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/category-requests.pg.test.js
+Supplier org migration finished successfully.
+
+(node:18124) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ tests/integrity/marketplace/category-requests.pg.test.js  (10 tests) 222297ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ tests/integrity/marketplace/category-schema.pg.test.js  (16 tests) 102713ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18124) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ tests/integrity/marketplace/supplier-intel.pg.test.js  (6 tests) 39392ms
+ ↓ tests/integrity/marketplace/bench.pg.test.js  (9 tests | 9 skipped)
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/catalog-visibility.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/catalog-visibility.pg.test.js
+Supplier org migration finished successfully.
+
+(node:18124) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ tests/integrity/marketplace/catalog-visibility.pg.test.js  (8 tests) 47985ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/sponsorship-deals.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/sponsorship-deals.pg.test.js
+Supplier org migration finished successfully.
+
+ ✓ tests/integrity/marketplace/sponsorship-deals.pg.test.js  (5 tests) 28825ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/supplier-lookups.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/supplier-lookups.pg.test.js
+Supplier org migration finished successfully.
+
+(node:18124) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ tests/integrity/marketplace/supplier-lookups.pg.test.js  (5 tests) 30850ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/orders.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/orders.pg.test.js
+Supplier org migration finished successfully.
+
+(node:18124) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-05 12:34:17.504 +0200] [31mERROR[39m:
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 31
+    paramCount: 4
+    query: {
+      "op": "INSERT",
+      "table": "reorder_forecast_dirty",
+      "joins": 0,
+      "length": 105
+    }
+    error: "duplicate key value violates unique constraint \"uq_reorder_forecast_dirty_scope\""
+[2026-12-05 12:34:17.956 +0200] [31mERROR[39m:
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 21
+    paramCount: 4
+    query: {
+      "op": "INSERT",
+      "table": "reorder_forecast_dirty",
+      "joins": 0,
+      "length": 105
+    }
+    error: "duplicate key value violates unique constraint \"uq_reorder_forecast_dirty_scope\""
+ ✓ tests/integrity/marketplace/orders.pg.test.js  (5 tests) 36495ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/follow-cap.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/follow-cap.pg.test.js
+Supplier org migration finished successfully.
+
+(node:18124) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ tests/integrity/marketplace/follow-cap.pg.test.js  (3 tests) 23531ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/cache-isolation.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/cache-isolation.pg.test.js
+Supplier org migration finished successfully.
+
+(node:18124) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ tests/integrity/marketplace/cache-isolation.pg.test.js  (4 tests) 27285ms
+(node:18124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/harness.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/harness.pg.test.js
+Supplier org migration finished successfully.
+
+(node:18124) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ tests/integrity/marketplace/harness.pg.test.js  (5 tests) 34147ms
+
+ Test Files  17 passed | 1 skipped (18)
+      Tests  140 passed | 9 skipped (149)
+   Start at  12:10:57
+   Duration  1497.04s (transform 18.68s, setup 2ms, collect 17.91s, tests 1466.75s, environment 5ms, prepare 6.65s)
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/marketplace-fresh.json

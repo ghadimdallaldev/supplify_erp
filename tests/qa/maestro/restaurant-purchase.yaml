@@ -1,0 +1,61 @@
+appId: ${QA_APP_ID}
+name: Synthetic restaurant purchase
+tags:
+  - critical
+  - nightly
+---
+- runFlow:
+    when:
+      true: ${typeof QA_APP_ALREADY_OPEN === 'undefined' && typeof QA_EXPO_URL === 'undefined'}
+    commands:
+      - launchApp:
+          stopApp: false
+- runFlow:
+    when:
+      true: ${typeof QA_APP_ALREADY_OPEN === 'undefined' && typeof QA_EXPO_URL !== 'undefined'}
+    commands:
+      - openLink: ${QA_EXPO_URL}
+- extendedWaitUntil:
+    visible: "QA RESTAURANT"
+    timeout: 120000
+- runFlow:
+    when:
+      visible: "(?s).*Device registration failed.*This session is Expo Go.*"
+    commands:
+      - tapOn:
+          text: "Dismiss"
+          optional: true
+      - runFlow:
+          when:
+            visible: "(?s).*Device registration failed.*This session is Expo Go.*"
+          commands:
+            - tapOn: "(?s).*Device registration failed.*This session is Expo Go.*"
+            - tapOn: "Dismiss"
+- swipe:
+    start: 48%, 77%
+    end: 48%, 43%
+- tapOn: "QA SUPPLIER, Following, [0-9]+ products?"
+- tapOn: "Search products or SKU"
+- inputText: "QA-LOCAL-TOMATO"
+- hideKeyboard
+- assertVisible: "QA Fresh Tomatoes"
+- tapOn: "Add QA Fresh Tomatoes to cart"
+- tapOn: "Cart, 1 item.*"
+- assertVisible: "Your cart"
+- runFlow:
+    when:
+      visible: "(?s).*Device registration failed.*This session is Expo Go.*"
+    commands:
+      - tapOn:
+          text: "Dismiss"
+          optional: true
+      - runFlow:
+          when:
+            visible: "(?s).*Device registration failed.*This session is Expo Go.*"
+          commands:
+            - tapOn: "(?s).*Device registration failed.*This session is Expo Go.*"
+            - tapOn: "Dismiss"
+- tapOn: "Review order"
+- assertVisible: "QA RESTAURANT|QA Takeaway Counter"
+- tapOn: "Place order"
+- assertVisible: "Order submitted"

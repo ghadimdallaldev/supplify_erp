@@ -1,0 +1,692 @@
+{
+  "numTotalTestSuites": 38,
+  "numPassedTestSuites": 38,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 70,
+  "numPassedTests": 70,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796464894111,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes GET /status returns billing status and gateways",
+          "status": "passed",
+          "title": "GET /status returns billing status and gateways",
+          "duration": 169,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes GET /status for platform admin without tenant returns unlocked shell",
+          "status": "passed",
+          "title": "GET /status for platform admin without tenant returns unlocked shell",
+          "duration": 10,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes GET /payment-methods returns methods list",
+          "status": "passed",
+          "title": "GET /payment-methods returns methods list",
+          "duration": 13,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes PATCH /auto-renew updates preference",
+          "status": "passed",
+          "title": "PATCH /auto-renew updates preference",
+          "duration": 31,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes POST /checkout completes free plan without payment method",
+          "status": "passed",
+          "title": "POST /checkout completes free plan without payment method",
+          "duration": 16,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes POST /checkout does not forward a client-chosen gateway provider",
+          "status": "passed",
+          "title": "POST /checkout does not forward a client-chosen gateway provider",
+          "duration": 13,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes POST /payment-methods does not forward a client-chosen gateway provider",
+          "status": "passed",
+          "title": "POST /payment-methods does not forward a client-chosen gateway provider",
+          "duration": 10,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes POST /pay-now does not forward a client-chosen gateway provider",
+          "status": "passed",
+          "title": "POST /pay-now does not forward a client-chosen gateway provider",
+          "duration": 9,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes POST /checkout returns 403 while impersonating",
+          "status": "passed",
+          "title": "POST /checkout returns 403 while impersonating",
+          "duration": 12,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796464896685,
+      "endTime": 1796464896968,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/routes/billing.routes.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "checkoutSubscription with the manual gateway"],
+          "fullName": " checkoutSubscription with the manual gateway does not activate a paid plan from a stored manual method when manual is not the configured gateway",
+          "status": "passed",
+          "title": "does not activate a paid plan from a stored manual method when manual is not the configured gateway",
+          "duration": 2583,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkoutSubscription with the manual gateway"],
+          "fullName": " checkoutSubscription with the manual gateway ignores a client-supplied provider and uses the stored method provider",
+          "status": "passed",
+          "title": "ignores a client-supplied provider and uses the stored method provider",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "addPaymentMethod"],
+          "fullName": " addPaymentMethod resolves the gateway server-side, ignoring a client provider",
+          "status": "passed",
+          "title": "resolves the gateway server-side, ignoring a client provider",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796464896221,
+      "endTime": 1796464898810,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/billing-manual-checkout.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "checkoutSubscription paid plan (stub gateway)"],
+          "fullName": " checkoutSubscription paid plan (stub gateway) charges via stub and clears pending_activation on paid checkout",
+          "status": "passed",
+          "title": "charges via stub and clears pending_activation on paid checkout",
+          "duration": 3409,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796464895399,
+      "endTime": 1796464898808,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/billing-paid-checkout.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "billing recovery paths"],
+          "fullName": " billing recovery paths normalizes originalUrl query strings",
+          "status": "passed",
+          "title": "normalizes originalUrl query strings",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing recovery paths"],
+          "fullName": " billing recovery paths allows billing and register prefixes for any method",
+          "status": "passed",
+          "title": "allows billing and register prefixes for any method",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing recovery paths"],
+          "fullName": " billing recovery paths allows subscription recovery GETs",
+          "status": "passed",
+          "title": "allows subscription recovery GETs",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing recovery paths"],
+          "fullName": " billing recovery paths blocks non-recovery APIs",
+          "status": "passed",
+          "title": "blocks non-recovery APIs",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing recovery paths"],
+          "fullName": " billing recovery paths resolves path from request objects used by router middleware",
+          "status": "passed",
+          "title": "resolves path from request objects used by router middleware",
+          "duration": 0,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796464895366,
+      "endTime": 1796464895368,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/billing-recovery-paths.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState free plan does not require payment",
+          "status": "passed",
+          "title": "free plan does not require payment",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState past due with grace period is not locked yet",
+          "status": "passed",
+          "title": "past due with grace period is not locked yet",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState locked when account_locked_at is set",
+          "status": "passed",
+          "title": "locked when account_locked_at is set",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState pending activation is locked without past-due grace",
+          "status": "passed",
+          "title": "pending activation is locked without past-due grace",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState active paid plan is not locked",
+          "status": "passed",
+          "title": "active paid plan is not locked",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState active Free Trial with future expiry is not locked",
+          "status": "passed",
+          "title": "active Free Trial with future expiry is not locked",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState expired Free Trial lock reason is flagged",
+          "status": "passed",
+          "title": "expired Free Trial lock reason is flagged",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState SUSPENDED status is locked",
+          "status": "passed",
+          "title": "SUSPENDED status is locked",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "buildAccountLockedError"],
+          "fullName": " buildAccountLockedError returns pending activation message and upgrade path",
+          "status": "passed",
+          "title": "returns pending activation message and upgrade path",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "buildAccountLockedError"],
+          "fullName": " buildAccountLockedError returns overdue message when not pending activation",
+          "status": "passed",
+          "title": "returns overdue message when not pending activation",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "buildAccountLockedError"],
+          "fullName": " buildAccountLockedError returns Free Trial expired message",
+          "status": "passed",
+          "title": "returns Free Trial expired message",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkoutSubscription free plan"],
+          "fullName": " checkoutSubscription free plan uses a selected active self-serve paid plan as the trial target",
+          "status": "passed",
+          "title": "uses a selected active self-serve paid plan as the trial target",
+          "duration": 327,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkoutSubscription free plan"],
+          "fullName": " checkoutSubscription free plan rejects hidden custom or enterprise trial targets",
+          "status": "passed",
+          "title": "rejects hidden custom or enterprise trial targets",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkoutSubscription free plan"],
+          "fullName": " checkoutSubscription free plan unlocks pending_activation when confirming free plan",
+          "status": "passed",
+          "title": "unlocks pending_activation when confirming free plan",
+          "duration": 5,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "extendFreeSandboxTrial"],
+          "fullName": " extendFreeSandboxTrial extends expiry and clears lock for free plan",
+          "status": "passed",
+          "title": "extends expiry and clears lock for free plan",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "extendFreeSandboxTrial"],
+          "fullName": " extendFreeSandboxTrial clamps extension days to platform bounds at the service layer",
+          "status": "passed",
+          "title": "clamps extension days to platform bounds at the service layer",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "extendFreeSandboxTrial"],
+          "fullName": " extendFreeSandboxTrial rejects extension for non-free plans",
+          "status": "passed",
+          "title": "rejects extension for non-free plans",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "unlockSubscriptionAccount"],
+          "fullName": " unlockSubscriptionAccount extends Free Trial when lock_reason is free_sandbox_expired",
+          "status": "passed",
+          "title": "extends Free Trial when lock_reason is free_sandbox_expired",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "getBillingStatus org branch billing"],
+          "fullName": " getBillingStatus org branch billing uses main-branch subscription for access when active tenant is an org child",
+          "status": "passed",
+          "title": "uses main-branch subscription for access when active tenant is an org child",
+          "duration": 3,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796464896342,
+      "endTime": 1796464896695,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/billing-service.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "billing gateway registry"],
+          "fullName": " billing gateway registry lists stub and manual gateways",
+          "status": "passed",
+          "title": "lists stub and manual gateways",
+          "duration": 916,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing gateway registry"],
+          "fullName": " billing gateway registry returns stub gateway by default",
+          "status": "passed",
+          "title": "returns stub gateway by default",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing gateway registry"],
+          "fullName": " billing gateway registry falls back to stub for unknown provider when not live",
+          "status": "passed",
+          "title": "falls back to stub for unknown provider when not live",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing gateway registry"],
+          "fullName": " billing gateway registry throws when stub is requested under PAYMENTS_MODE=live",
+          "status": "passed",
+          "title": "throws when stub is requested under PAYMENTS_MODE=live",
+          "duration": 15,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing gateway registry"],
+          "fullName": " billing gateway registry registers custom gateway implementations",
+          "status": "passed",
+          "title": "registers custom gateway implementations",
+          "duration": 451,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing gateway registry"],
+          "fullName": " billing gateway registry registers stripe when secret key is configured",
+          "status": "passed",
+          "title": "registers stripe when secret key is configured",
+          "duration": 28,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796464895304,
+      "endTime": 1796464896716,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/gateway-registry.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "isPromotionAdPaymentWaived"],
+          "fullName": " isPromotionAdPaymentWaived never waives when PAYMENTS_MODE=live",
+          "status": "passed",
+          "title": "never waives when PAYMENTS_MODE=live",
+          "duration": 455,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "isPromotionAdPaymentWaived"],
+          "fullName": " isPromotionAdPaymentWaived waives in non-production non-live by default",
+          "status": "passed",
+          "title": "waives in non-production non-live by default",
+          "duration": 53,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "createDealBoostInvoice"],
+          "fullName": " createDealBoostInvoice creates OPEN invoice with deal_boost metadata",
+          "status": "passed",
+          "title": "creates OPEN invoice with deal_boost metadata",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "chargePromotionAdInvoice"],
+          "fullName": " chargePromotionAdInvoice marks invoice PAID and links billing_payment.invoice_id",
+          "status": "passed",
+          "title": "marks invoice PAID and links billing_payment.invoice_id",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "createFeaturedPlacementInvoice"],
+          "fullName": " createFeaturedPlacementInvoice creates OPEN invoice with featured_placement metadata",
+          "status": "passed",
+          "title": "creates OPEN invoice with featured_placement metadata",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "handlePromotionAdDisputeByProviderPaymentId"],
+          "fullName": " handlePromotionAdDisputeByProviderPaymentId pauses deal boost and marks invoice disputed on chargeback",
+          "status": "passed",
+          "title": "pauses deal boost and marks invoice disputed on chargeback",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "handlePromotionAdDisputeByProviderPaymentId"],
+          "fullName": " handlePromotionAdDisputeByProviderPaymentId cancels featured placement on dispute",
+          "status": "passed",
+          "title": "cancels featured placement on dispute",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "handlePromotionAdDisputeByProviderPaymentId"],
+          "fullName": " handlePromotionAdDisputeByProviderPaymentId returns duplicate when invoice already disputed",
+          "status": "passed",
+          "title": "returns duplicate when invoice already disputed",
+          "duration": 2,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796464895305,
+      "endTime": 1796464895828,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/promotion-ad-billing.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "createSupplierSponsorshipInvoice"],
+          "fullName": " createSupplierSponsorshipInvoice creates OPEN invoice with sponsorship metadata and does not upgrade supplier plan",
+          "status": "passed",
+          "title": "creates OPEN invoice with sponsorship metadata and does not upgrade supplier plan",
+          "duration": 380,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "chargeSupplierSponsorshipInvoice failure isolation"],
+          "fullName": " chargeSupplierSponsorshipInvoice failure isolation throws SPONSORSHIP_PAYMENT_FAILED without marking supplier past due",
+          "status": "passed",
+          "title": "throws SPONSORSHIP_PAYMENT_FAILED without marking supplier past due",
+          "duration": 6,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796464895343,
+      "endTime": 1796464895729,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/sponsorship-billing.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "stripe-webhook"],
+          "fullName": " stripe-webhook verifies a valid Stripe signature",
+          "status": "passed",
+          "title": "verifies a valid Stripe signature",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "stripe-webhook"],
+          "fullName": " stripe-webhook rejects bad signatures",
+          "status": "passed",
+          "title": "rejects bad signatures",
+          "duration": 0,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796464896188,
+      "endTime": 1796464896192,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/stripe-webhook.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "createPendingActivationSubscription"],
+          "fullName": " createPendingActivationSubscription inserts locked subscription with pending_activation reason",
+          "status": "passed",
+          "title": "inserts locked subscription with pending_activation reason",
+          "duration": 29,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "createPendingActivationSubscription"],
+          "fullName": " createPendingActivationSubscription links subscription to active free plan row with locked status",
+          "status": "passed",
+          "title": "links subscription to active free plan row with locked status",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "createPendingActivationSubscription"],
+          "fullName": " createPendingActivationSubscription uses default query when no client executor is passed",
+          "status": "passed",
+          "title": "uses default query when no client executor is passed",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "createOrgCoveredBranchSubscription"],
+          "fullName": " createOrgCoveredBranchSubscription inserts an unlocked subscription for org child branches",
+          "status": "passed",
+          "title": "inserts an unlocked subscription for org child branches",
+          "duration": 3,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796464895394,
+      "endTime": 1796464895429,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/subscription-activation.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "manualGateway"],
+          "fullName": " manualGateway settles charges while manual is the configured gateway (pilot mode)",
+          "status": "passed",
+          "title": "settles charges while manual is the configured gateway (pilot mode)",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "manualGateway"],
+          "fullName": " manualGateway never settles a stored manual method once another gateway is configured",
+          "status": "passed",
+          "title": "never settles a stored manual method once another gateway is configured",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "manualGateway"],
+          "fullName": " manualGateway still tokenizes payment methods for admin-recorded payments",
+          "status": "passed",
+          "title": "still tokenizes payment methods for admin-recorded payments",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796464896191,
+      "endTime": 1796464896197,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/providers/manual.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "stripeGateway"],
+          "fullName": " stripeGateway isStripeConfigured is true for sk_ keys",
+          "status": "passed",
+          "title": "isStripeConfigured is true for sk_ keys",
+          "duration": 98,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "stripeGateway"],
+          "fullName": " stripeGateway charge returns succeeded on PaymentIntent succeeded",
+          "status": "passed",
+          "title": "charge returns succeeded on PaymentIntent succeeded",
+          "duration": 12,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "stripeGateway"],
+          "fullName": " stripeGateway charge returns failed on card decline",
+          "status": "passed",
+          "title": "charge returns failed on card decline",
+          "duration": 10,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "stripeGateway"],
+          "fullName": " stripeGateway refund creates Stripe refund",
+          "status": "passed",
+          "title": "refund creates Stripe refund",
+          "duration": 17,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796464895304,
+      "endTime": 1796464895441,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/providers/stripe.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "stubGateway"],
+          "fullName": " stubGateway tokenizes valid card numbers",
+          "status": "passed",
+          "title": "tokenizes valid card numbers",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "stubGateway"],
+          "fullName": " stubGateway rejects invalid card numbers",
+          "status": "passed",
+          "title": "rejects invalid card numbers",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "stubGateway"],
+          "fullName": " stubGateway charges successfully by default",
+          "status": "passed",
+          "title": "charges successfully by default",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "stubGateway"],
+          "fullName": " stubGateway simulates decline when payment method id contains fail",
+          "status": "passed",
+          "title": "simulates decline when payment method id contains fail",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796464895614,
+      "endTime": 1796464895623,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/providers/stub.test.js"
+    }
+  ]
+}

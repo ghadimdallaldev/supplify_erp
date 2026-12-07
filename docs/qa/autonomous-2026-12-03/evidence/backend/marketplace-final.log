@@ -1,0 +1,173 @@
+﻿
+ RUN  v1.6.1 C:/myProjects/supplify_erp
+
+node : (node:10296) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland 
+alternative instead.
+At line:2 char:302
++ ... WAY='stub'; node apps/api/node_modules/vitest/vitest.mjs run --config ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:10296) [D...native instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:10296) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-05 11:53:53.727 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "897b241b"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/promotions"
+    userId: "8bd7d5fb-1d11-4735-a73d-82832f2aec60"
+    userSub: "test-supplier-47df7d3f-4003-41bf-b4ac-bd0da75973fe"
+    role: "SUPPLIER"
+    tenantId: "575bbcf2-4793-48d3-83ef-2ad0bff064f4"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    stack: "VALIDATION_ERROR: One or more shelves are not available for this supplier\n    at Module.catalogValidation (C:\myProjects\supplify_erp\apps\api\src\lib\catalog-errors.js:29:3)\n    at Module.assertOwnShelves (C:\myProjects\supplify_erp\apps\api\src\services\shelves.service.js:60:41)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at Module.validateDealTargets (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:48:15)\n    at Module.syncPromotionTargets (C:\myProjects\supplify_erp\apps\api\src\routes\promotions\promotions.helpers.js:187:49)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:229:9\n    at Module.withTransaction (C:\myProjects\supplify_erp\apps\api\src\lib\db.js:176:20)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:182:23"
+    url: "/api/promotions"
+    error: "One or more shelves are not available for this supplier"
+[2026-12-05 11:53:53.786 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "d0e70b0f"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/promotions"
+    userId: "8bd7d5fb-1d11-4735-a73d-82832f2aec60"
+    userSub: "test-supplier-47df7d3f-4003-41bf-b4ac-bd0da75973fe"
+    role: "SUPPLIER"
+    tenantId: "575bbcf2-4793-48d3-83ef-2ad0bff064f4"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    stack: "VALIDATION_ERROR: One or more products do not belong to this supplier\n    at Module.catalogValidation (C:\myProjects\supplify_erp\apps\api\src\lib\catalog-errors.js:29:3)\n    at assertOwnProducts (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:21:41)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at Module.validateDealTargets (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:46:17)\n    at Module.syncPromotionTargets (C:\myProjects\supplify_erp\apps\api\src\routes\promotions\promotions.helpers.js:187:49)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:229:9\n    at Module.withTransaction (C:\myProjects\supplify_erp\apps\api\src\lib\db.js:176:20)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:182:23"
+    url: "/api/promotions"
+    error: "One or more products do not belong to this supplier"
+[2026-12-05 11:53:53.816 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "485961ef"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/promotions"
+    userId: "8bd7d5fb-1d11-4735-a73d-82832f2aec60"
+    userSub: "test-supplier-47df7d3f-4003-41bf-b4ac-bd0da75973fe"
+    role: "SUPPLIER"
+    tenantId: "575bbcf2-4793-48d3-83ef-2ad0bff064f4"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    stack: "VALIDATION_ERROR: Choose a category, not a department\n    at Module.catalogValidation (C:\myProjects\supplify_erp\apps\api\src\lib\catalog-errors.js:29:3)\n    at assertLeafCategories (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:36:43)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at Module.validateDealTargets (C:\myProjects\supplify_erp\apps\api\src\services\catalog-targets.service.js:47:18)\n    at Module.syncPromotionTargets (C:\myProjects\supplify_erp\apps\api\src\routes\promotions\promotions.helpers.js:187:49)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:229:9\n    at Module.withTransaction (C:\myProjects\supplify_erp\apps\api\src\lib\db.js:176:20)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\supplier.js:182:23"
+    url: "/api/promotions"
+    error: "Choose a category, not a department"
+ ❯ tests/integrity/marketplace/category-consumers.pg.test.js  (13 tests | 1 failed) 222966ms
+   ❯ tests/integrity/marketplace/category-consumers.pg.test.js > warehouse routing and cadence (real PG) > a category cadence on a broad leaf is met by an order from a sibling leaf
+     → Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+(node:10296) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-12-05 11:57:52.477 +0200] [31mERROR[39m: [36mCategory backfill failed[39m
+    event: "category_backfill.failed"
+    error: "injected crash"
+ ✓ tests/integrity/marketplace/category-backfill.pg.test.js  (13 tests) 145739ms
+(node:10296) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:10296) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ tests/integrity/marketplace/category-api.pg.test.js  (12 tests) 126487ms
+(node:10296) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/import-enumeration.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/import-enumeration.pg.test.js
+Supplier org migration finished successfully.
+
+(node:10296) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ tests/integrity/marketplace/import-enumeration.pg.test.js  (6 tests) 84678ms
+(node:10296) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/catalog-writes.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/catalog-writes.pg.test.js
+Supplier org migration finished successfully.
+
+(node:10296) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-05 12:04:52.941 +0200] [31mERROR[39m:
+    requestId: "7a55fc99"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/products/shelves"
+    userId: "d4d48854-fc85-4b00-b479-3b8f35c4ba35"
+    userSub: "test-supplier-6482108b-caa0-4510-ac84-2570911d733c"
+    role: "SUPPLIER"
+    tenantId: "89c668bd-9e73-4897-9090-ef7f7b3630e4"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    event: "db.query.failed"
+    code: "[REDACTED]"
+    durationMs: 7
+    paramCount: 3
+    query: {
+      "op": "INSERT",
+      "table": "supplier_shelf",
+      "joins": 0,
+      "length": 259
+    }
+    error: "duplicate key value violates unique constraint \"idx_supplier_shelf_active_name\""
+ ❯ tests/integrity/marketplace/catalog-writes.pg.test.js  (12 tests | 4 failed) 251639ms
+   ❯ tests/integrity/marketplace/catalog-writes.pg.test.js > product writes require a leaf platform category (real PG) > create without category is 400
+     → Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+   ❯ tests/integrity/marketplace/catalog-writes.pg.test.js > product writes require a leaf platform category (real PG) > department id rejected
+     → Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+   ❯ tests/integrity/marketplace/catalog-writes.pg.test.js > product writes require a leaf platform category (real PG) > creates on a leaf with own shelves, never writes the legacy text
+     → Hook timed out in 30000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+   ❯ tests/integrity/marketplace/catalog-writes.pg.test.js > product writes require a leaf platform category (real PG) > foreign shelf rejected (another supplier, and another branch of the same org)
+     → deadlock detected
+(node:10296) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/chat.pg.test.js
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/chat.pg.test.js
+Supplier org migration finished successfully.
+
+(node:10296) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-05 12:07:31.381 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "77935c84"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/promotions/0c178e8b-2e0c-4d6c-bb32-b81db3ac45be/message"
+    userId: "96769aeb-f4ac-473e-b370-3bf516afb53a"
+    userSub: "test-restaurant-b79e43a0-4524-4654-be76-de724643c2a6"
+    role: "RESTAURANT"
+    tenantId: "35375e11-d511-454d-a0b8-e0c6142e9622"
+    tenantType: "RESTAURANT"
+    branchId: "-"
+    impersonating: false
+    stack: "RelationshipError: Follow this supplier to continue\n    at C:\myProjects\supplify_erp\apps\api\src\routes\promotions\restaurant.js:802:35\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"
+    url: "/api/promotions/0c178e8b-2e0c-4d6c-bb32-b81db3ac45be/message"
+    error: "Follow this supplier to continue"
+[2026-12-05 12:08:17.012 +0200] [31mERROR[39m: [36mUnhandled error:[39m
+    requestId: "5eba41e3"
+    ip: "127.0.0.1"
+    method: "GET"
+    route: "/api/chat/conversations/965d3707-4137-4dc8-aefa-5e37b979af63/messages"
+    userId: "bfe65883-d2b6-468f-8bd5-902c9917252d"
+    userSub: "test-supplier-1ac34530-0efa-4ace-b376-c3fcd0a85738"
+    role: "SUPPLIER"
+    tenantId: "82fca801-3be9-497c-a7bd-aa87b208f872"
+    tenantType: "SUPPLIER"
+    branchId: "-"
+    impersonating: false
+    stack: "NotFoundError: Conversation not found\n    at C:\myProjects\supplify_erp\apps\api\src\routes\chat\conversations.js:468:13\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"
+    url: "/api/chat/conversations/965d3707-4137-4dc8-aefa-5e37b979af63/messages"
+    error: "Conversation not found"

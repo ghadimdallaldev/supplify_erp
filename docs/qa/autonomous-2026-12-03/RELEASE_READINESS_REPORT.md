@@ -1,0 +1,9 @@
+# Release readiness
+
+**NO-GO for release sign-off.** The current evidence comes from local working-tree builds and isolated test services. iOS runtime testing and critical workflow coverage remain open. [Source and artifact provenance](CANDIDATE_PROVENANCE.json) · [Completion audit](COMPLETION_AUDIT.md)
+
+ERP browser testing established restaurant purchase, supplier dispatch and delivery, exact-order receipt, inventory movement and invoice issuance in USD and EUR. Warehouse-backed ordering reserved stock, rejected a reservation overwrite, and cleared the reservation at dispatch. The Android emulator completed a purchase and receiving handoff through supplier ERP. [USD warehouse](evidence/web/real-warehouse-database.json) · [EUR warehouse](evidence/web/real-warehouse-eur-database.json) · [Android](evidence/native/android-order-database.json)
+
+The stub checkout preserved invoice and payment state across concurrent retries. Signed tests checked Free Trial expiry, the Assistant entitlement and conversation boundary, and 12 selected order, invoice, role and branch assertions. The performance retest measured 28.02 ms p95 on the uncached category query against its 50 ms budget. [Billing](evidence/billing-assistant/live-trial-expiry.json) · [Authorization](evidence/backend/signed-access-checks.json) · [Performance](PERFORMANCE_REPORT.md)
+
+Release approval still requires iOS simulator or device execution, native provider login and hardware integrations, driver handoff and proof, payment-provider rollback and webhook reconciliation, registry advisory data, and wider role, workflow and sustained-load coverage against the release candidate. The ledger identifies the unexecuted manual cases. [Manual suite](MASTER_MANUAL_TEST_CASES.xlsx) · [Security](SECURITY_REPORT.md) · [Native](NATIVE_EXECUTION.md) · [Regression results](REGRESSION_REPORT.md)

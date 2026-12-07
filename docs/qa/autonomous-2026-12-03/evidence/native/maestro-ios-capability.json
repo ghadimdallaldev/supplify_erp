@@ -1,0 +1,16 @@
+﻿{
+  "observedAtUtc": "2026-12-04T12:57:38.8961277Z",
+  "host": "Windows_NT",
+  "localXcodePresent": false,
+  "localDeviceRunnerPresent": false,
+  "sshHostConfigurationPresent": false,
+  "easSimulatorAvailable": true,
+  "easActiveIosSessions": 0,
+  "runtimeStatus": "BLOCKED",
+  "sourceBasis": "Current iOS working-tree parity changes",
+  "runtimeRequirement": "A reachable Mac or an authorized isolated Expo Simulator session with the exact candidate and fixture access",
+  "verificationCommands": [
+    "eas simulator:availability --json",
+    "eas simulator:list --platform ios --status in-progress --limit 10 --json"
+  ]
+}

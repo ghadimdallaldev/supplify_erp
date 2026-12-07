@@ -1,0 +1,381 @@
+{
+  "numTotalTestSuites": 15,
+  "numPassedTestSuites": 15,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 39,
+  "numPassedTests": 39,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796306989008,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "load-railway-env"],
+          "fullName": " load-railway-env resolveRailwayDeploySlug maps dev names",
+          "status": "passed",
+          "title": "resolveRailwayDeploySlug maps dev names",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "load-railway-env"],
+          "fullName": " load-railway-env isRailwayRuntime detects Railway",
+          "status": "passed",
+          "title": "isRailwayRuntime detects Railway",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "load-railway-env"],
+          "fullName": " load-railway-env loadRailwayApiEnvDefaults fills unset vars from development/api.env",
+          "status": "passed",
+          "title": "loadRailwayApiEnvDefaults fills unset vars from development/api.env",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "load-railway-env"],
+          "fullName": " load-railway-env does not override existing env vars",
+          "status": "passed",
+          "title": "does not override existing env vars",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307004454,
+      "endTime": 1796307004458,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/config/load-railway-env.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "resolve-env"],
+          "fullName": " resolve-env resolveAppEnv respects APP_ENV",
+          "status": "passed",
+          "title": "resolveAppEnv respects APP_ENV",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "resolve-env"],
+          "fullName": " resolve-env resolvePaymentsMode defaults by app env",
+          "status": "passed",
+          "title": "resolvePaymentsMode defaults by app env",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "resolve-env"],
+          "fullName": " resolve-env resolveBillingGatewayId defaults to manual for live (never silent stub)",
+          "status": "passed",
+          "title": "resolveBillingGatewayId defaults to manual for live (never silent stub)",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "resolve-env"],
+          "fullName": " resolve-env validateBillingGatewayPaymentsMode rejects stub+live",
+          "status": "passed",
+          "title": "validateBillingGatewayPaymentsMode rejects stub+live",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "resolve-env"],
+          "fullName": " resolve-env resolveWebOrigins rejects wildcard",
+          "status": "passed",
+          "title": "resolveWebOrigins rejects wildcard",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "resolve-env"],
+          "fullName": " resolve-env envBool parses common truthy values",
+          "status": "passed",
+          "title": "envBool parses common truthy values",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "resolveNativeDatabaseUrl"],
+          "fullName": " resolveNativeDatabaseUrl returns DATABASE_URL unchanged in production",
+          "status": "passed",
+          "title": "returns DATABASE_URL unchanged in production",
+          "duration": 483,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "resolveNativeDatabaseUrl"],
+          "fullName": " resolveNativeDatabaseUrl prefers SUPPLIFY_DATABASE_URL override",
+          "status": "passed",
+          "title": "prefers SUPPLIFY_DATABASE_URL override",
+          "duration": 448,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307002183,
+      "endTime": 1796307003117,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/config/resolve-env.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "account.routes"],
+          "fullName": " account.routes GET /deletion-status returns status payload",
+          "status": "passed",
+          "title": "GET /deletion-status returns status payload",
+          "duration": 86,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "account.routes"],
+          "fullName": " account.routes DELETE / returns 409 with owner blocker code",
+          "status": "passed",
+          "title": "DELETE / returns 409 with owner blocker code",
+          "duration": 32,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "account.routes"],
+          "fullName": " account.routes DELETE / succeeds for eligible user",
+          "status": "passed",
+          "title": "DELETE / succeeds for eligible user",
+          "duration": 9,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "account.routes"],
+          "fullName": " account.routes POST /close-organization requires confirmation name",
+          "status": "passed",
+          "title": "POST /close-organization requires confirmation name",
+          "duration": 11,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307004222,
+      "endTime": 1796307004360,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/routes/account.routes.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "push.routes"],
+          "fullName": " push.routes POST /devices registers expo push token",
+          "status": "passed",
+          "title": "POST /devices registers expo push token",
+          "duration": 11,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "push.routes"],
+          "fullName": " push.routes DELETE /devices unregisters expo push token",
+          "status": "passed",
+          "title": "DELETE /devices unregisters expo push token",
+          "duration": 9,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307004411,
+      "endTime": 1796307004431,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/routes/push.routes.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "inventory-expiry status"],
+          "fullName": " inventory-expiry status returns expired for past dates",
+          "status": "passed",
+          "title": "returns expired for past dates",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "inventory-expiry status"],
+          "fullName": " inventory-expiry status returns expiring_soon within threshold",
+          "status": "passed",
+          "title": "returns expiring_soon within threshold",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "inventory-expiry status"],
+          "fullName": " inventory-expiry status returns safe beyond threshold",
+          "status": "passed",
+          "title": "returns safe beyond threshold",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "inventory-expiry status"],
+          "fullName": " inventory-expiry status returns null for missing date",
+          "status": "passed",
+          "title": "returns null for missing date",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "inventory-expiry notification dedup"],
+          "fullName": " inventory-expiry notification dedup skips duplicate grouped notifications when dedup claim fails",
+          "status": "passed",
+          "title": "skips duplicate grouped notifications when dedup claim fails",
+          "duration": 161,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "inventory-expiry notification dedup"],
+          "fullName": " inventory-expiry notification dedup skips locked restaurants before expiry dedup logs or notifications",
+          "status": "passed",
+          "title": "skips locked restaurants before expiry dedup logs or notifications",
+          "duration": 90,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "createExpiryLot branch scoping"],
+          "fullName": " createExpiryLot branch scoping rejects a branch_id that does not belong to the restaurant",
+          "status": "passed",
+          "title": "rejects a branch_id that does not belong to the restaurant",
+          "duration": 106,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307001790,
+      "endTime": 1796307002149,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/services/inventory-expiry.service.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "supplier-accounting-export.service"],
+          "fullName": " supplier-accounting-export.service preserves inclusive export calendar dates in Asia/Beirut",
+          "status": "passed",
+          "title": "preserves inclusive export calendar dates in Asia/Beirut",
+          "duration": 3625,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier-accounting-export.service"],
+          "fullName": " supplier-accounting-export.service preserves inclusive export calendar dates in America/Los_Angeles",
+          "status": "passed",
+          "title": "preserves inclusive export calendar dates in America/Los_Angeles",
+          "duration": 581,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier-accounting-export.service"],
+          "fullName": " supplier-accounting-export.service preserves inclusive export calendar dates in Pacific/Kiritimati",
+          "status": "passed",
+          "title": "preserves inclusive export calendar dates in Pacific/Kiritimati",
+          "duration": 559,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier-accounting-export.service"],
+          "fullName": " supplier-accounting-export.service rejects an invalid export calendar date: 2026-02-30",
+          "status": "passed",
+          "title": "rejects an invalid export calendar date: 2026-02-30",
+          "duration": 584,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier-accounting-export.service"],
+          "fullName": " supplier-accounting-export.service rejects an invalid export calendar date: 2026-13-01",
+          "status": "passed",
+          "title": "rejects an invalid export calendar date: 2026-13-01",
+          "duration": 702,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier-accounting-export.service"],
+          "fullName": " supplier-accounting-export.service rejects an invalid export calendar date: not-a-date",
+          "status": "passed",
+          "title": "rejects an invalid export calendar date: not-a-date",
+          "duration": 809,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier-accounting-export.service"],
+          "fullName": " supplier-accounting-export.service rejects an invalid export calendar date: 2026-06-01",
+          "status": "passed",
+          "title": "rejects an invalid export calendar date: 2026-06-01",
+          "duration": 828,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier-accounting-export.service"],
+          "fullName": " supplier-accounting-export.service allows 366 inclusive calendar days and rejects 367",
+          "status": "passed",
+          "title": "allows 366 inclusive calendar days and rejects 367",
+          "duration": 1083,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier-accounting-export.service"],
+          "fullName": " supplier-accounting-export.service parseExportDateRange defaults to last 30 days",
+          "status": "passed",
+          "title": "parseExportDateRange defaults to last 30 days",
+          "duration": 1108,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier-accounting-export.service"],
+          "fullName": " supplier-accounting-export.service parseExportDateRange rejects inverted range",
+          "status": "passed",
+          "title": "parseExportDateRange rejects inverted range",
+          "duration": 857,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier-accounting-export.service"],
+          "fullName": " supplier-accounting-export.service exportInvoicesCsv filters by supplier, date range, and status",
+          "status": "passed",
+          "title": "exportInvoicesCsv filters by supplier, date range, and status",
+          "duration": 104,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier-accounting-export.service"],
+          "fullName": " supplier-accounting-export.service exportInvoicesQuickBooksCsv includes QuickBooks column headers",
+          "status": "passed",
+          "title": "exportInvoicesQuickBooksCsv includes QuickBooks column headers",
+          "duration": 99,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier-accounting-export.service"],
+          "fullName": " supplier-accounting-export.service exportPaymentsCsv lists payment and invoice context",
+          "status": "passed",
+          "title": "exportPaymentsCsv lists payment and invoice context",
+          "duration": 101,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier-accounting-export.service"],
+          "fullName": " supplier-accounting-export.service exportArSummaryCsv aggregates aging buckets per restaurant",
+          "status": "passed",
+          "title": "exportArSummaryCsv aggregates aging buckets per restaurant",
+          "duration": 94,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796306990604,
+      "endTime": 1796307001738,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/services/supplier-accounting-export.service.test.js"
+    }
+  ]
+}

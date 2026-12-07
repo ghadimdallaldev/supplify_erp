@@ -1,0 +1,29 @@
+appId: ${QA_APP_ID}
+name: Welcome and invalid invitation
+tags:
+  - smoke
+  - nightly
+---
+- runFlow:
+    when:
+      true: ${typeof QA_EXPO_URL === 'undefined'}
+    commands:
+      - launchApp:
+          stopApp: false
+- runFlow:
+    when:
+      true: ${typeof QA_EXPO_URL !== 'undefined'}
+    commands:
+      - openLink: ${QA_EXPO_URL}
+- extendedWaitUntil:
+    visible: "Sign in"
+    timeout: 60000
+- tapOn: "Use an invitation"
+- assertVisible: "Accept invitation"
+- tapOn: "Invitation link"
+- inputText: "not-a-link"
+- hideKeyboard
+- tapOn: "Review invitation"
+- assertVisible: "Enter a valid Supplify invitation link for this environment."
+- tapOn: "Go back"
+- assertVisible: "Sign in"

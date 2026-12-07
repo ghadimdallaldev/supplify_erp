@@ -1,0 +1,50 @@
+﻿node : (node:33912) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+At line:2 char:1
++ node docs/qa/autonomous-2026-12-03/evidence/billing-assistant/exercis ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:33912) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33912) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+{"cases":8,"failing":[]}
+[2026-12-05 12:01:42.932 +0200] [31mERROR[39m (BAD_REQUEST): [36mCheckout error[39m
+    requestId: "6df03a50"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/billing/checkout"
+    userId: "1dd2fd0d-c153-42c6-a742-cd7c5720455c"
+    userSub: "qa-billing-restaurant-growth-488970d2-248c-47f3-8f1d-98990da190f7"
+    role: "RESTAURANT"
+    tenantId: "73407b9b-78d2-494e-b6e0-ba191b5e00ba"
+    tenantType: "RESTAURANT"
+    branchId: "-"
+    impersonating: false
+    error: "Checkout key is already associated with a different request"
+[2026-12-05 12:01:43.004 +0200] [31mERROR[39m (BAD_REQUEST): [36mCheckout error[39m
+    requestId: "5369071a"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/billing/checkout"
+    userId: "1dd2fd0d-c153-42c6-a742-cd7c5720455c"
+    userSub: "qa-billing-restaurant-growth-488970d2-248c-47f3-8f1d-98990da190f7"
+    role: "RESTAURANT"
+    tenantId: "73407b9b-78d2-494e-b6e0-ba191b5e00ba"
+    tenantType: "RESTAURANT"
+    branchId: "-"
+    impersonating: false
+    error: "Checkout key is already associated with a different request"
+[2026-12-05 12:01:43.104 +0200] [31mERROR[39m (BAD_REQUEST): [36mCheckout error[39m
+    requestId: "319efd3a"
+    ip: "127.0.0.1"
+    method: "POST"
+    route: "/api/billing/checkout"
+    userId: "1dd2fd0d-c153-42c6-a742-cd7c5720455c"
+    userSub: "qa-billing-restaurant-growth-488970d2-248c-47f3-8f1d-98990da190f7"
+    role: "RESTAURANT"
+    tenantId: "73407b9b-78d2-494e-b6e0-ba191b5e00ba"
+    tenantType: "RESTAURANT"
+    branchId: "-"
+    impersonating: false
+    error: "Checkout key is already associated with a different request"

@@ -1,0 +1,83 @@
+﻿
+ RUN  v1.6.1 C:/myProjects/supplify_erp
+
+node : (node:27044) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland 
+alternative instead.
+At line:2 char:86
++ ... bac_audit'; node apps/api/node_modules/vitest/vitest.mjs run --config ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:27044) [D...native instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:27044) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-05 12:27:52.832 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "5708d09e-df60-4dcc-b361-265ab56d5874"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:27:53.094 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "5708d09e-df60-4dcc-b361-265ab56d5874"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:27:53.117 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "5708d09e-df60-4dcc-b361-265ab56d5874"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:27:53.161 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "5708d09e-df60-4dcc-b361-265ab56d5874"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:27:53.186 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "5708d09e-df60-4dcc-b361-265ab56d5874"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:27:53.212 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "5708d09e-df60-4dcc-b361-265ab56d5874"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:27:53.282 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "5708d09e-df60-4dcc-b361-265ab56d5874"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+ ❯ tests/integrity/restaurant.pg.test.js  (22 tests | 1 failed | 21 skipped) 1057ms
+   ❯ tests/integrity/restaurant.pg.test.js > coalesces concurrent relationship and receiving forecast updates by restaurant and product
+     → expected [ 'fulfilled', 'fulfilled', …(10) ] to deeply equal [ 'fulfilled', 'fulfilled', …(10) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/integrity/restaurant.pg.test.js > coalesces concurrent relationship and receiving forecast updates by 
+restaurant and product
+AssertionError: expected [ 'fulfilled', 'fulfilled', …(10) ] to deeply equal [ 'fulfilled', 'fulfilled', …(10) ]
+
+- Expected
++ Received
+
+  Array [
+    "fulfilled",
+    "fulfilled",
+-   "fulfilled",
+-   "fulfilled",
+-   "fulfilled",
+-   "fulfilled",
+-   "fulfilled",
++   "23505",
++   "23505",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
+    "fulfilled",
++   "23505",
++   "23505",
+    "fulfilled",
++   "23505",
+  ]
+
+ ❯ tests/integrity/restaurant.pg.test.js:110:72
+    108|     })
+    109|   ))
+    110|   expect(attempts.map(({ status, reason }) => reason?.code ?? status))…
+       |                                                                        ^
+    111|     Array(12).fill('fulfilled')
+    112|   )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 skipped (22)
+   Start at  12:27:22
+   Duration  30.66s (transform 6.08s, setup 1ms, collect 26.90s, tests 1.06s, environment 2ms, prepare 1.88s)
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/reorder-dirty-before.json

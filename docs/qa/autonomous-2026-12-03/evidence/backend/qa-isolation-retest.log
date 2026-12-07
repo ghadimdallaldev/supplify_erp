@@ -1,0 +1,9 @@
+﻿node : (node:35492) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+At line:16 char:1
++ node apps/api/node_modules/vitest/vitest.mjs run --root apps/api --po ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:35492) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/qa-isolation-retest.json

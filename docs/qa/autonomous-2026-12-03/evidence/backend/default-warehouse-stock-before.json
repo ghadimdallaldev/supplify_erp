@@ -1,0 +1,8 @@
+{
+  "supplierId": "11ff39d8-a011-4277-b627-ef0ea4236ff5",
+  "productId": "ae54763a-5f0e-4fe3-83e5-ffc2f9d3e84c",
+  "warehouseId": "5df2b889-fab9-4f4a-a5ec-6342301aeb20",
+  "beforeDefaultWarehouse": 25,
+  "afterDefaultWarehouse": 0,
+  "warehouseInventoryRows": []
+}

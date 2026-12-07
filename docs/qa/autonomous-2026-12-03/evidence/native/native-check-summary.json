@@ -1,0 +1,52 @@
+[
+  {
+    "file": "android-jest-results.json",
+    "success": true,
+    "suites": 77,
+    "tests": 313,
+    "passed": 313,
+    "failed": 0,
+    "started_utc": "2026-12-03T13:59:16.506000+00:00",
+    "finished_utc": "2026-12-03T14:03:53.133000+00:00"
+  },
+  {
+    "file": "ios-jest-results.json",
+    "success": true,
+    "suites": 77,
+    "tests": 306,
+    "passed": 306,
+    "failed": 0,
+    "started_utc": "2026-12-03T13:59:14.818000+00:00",
+    "finished_utc": "2026-12-03T14:03:55.959000+00:00"
+  },
+  {
+    "file": "ios-parity-before.json",
+    "success": false,
+    "suites": 3,
+    "tests": 26,
+    "passed": 21,
+    "failed": 5,
+    "started_utc": "2026-12-03T14:05:04.288000+00:00",
+    "finished_utc": "2026-12-03T14:05:21.606000+00:00"
+  },
+  {
+    "file": "ios-parity-after.json",
+    "success": true,
+    "suites": 7,
+    "tests": 42,
+    "passed": 42,
+    "failed": 0,
+    "started_utc": "2026-12-03T14:06:39.419000+00:00",
+    "finished_utc": "2026-12-03T14:06:56.319000+00:00"
+  },
+  {
+    "file": "ios-jest-final.json",
+    "success": true,
+    "suites": 77,
+    "tests": 313,
+    "passed": 313,
+    "failed": 0,
+    "started_utc": "2026-12-03T14:08:49.431000+00:00",
+    "finished_utc": "2026-12-03T14:11:11.952000+00:00"
+  }
+]

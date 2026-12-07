@@ -1,0 +1,209 @@
+{
+  "numTotalTestSuites": 11,
+  "numPassedTestSuites": 11,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 25,
+  "numPassedTests": 24,
+  "numFailedTests": 1,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796342031274,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "Subscription lib", "getTenantSubscription"],
+          "fullName": " Subscription lib getTenantSubscription returns subscription when one exists",
+          "status": "skipped",
+          "title": "returns subscription when one exists",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "getTenantSubscription"],
+          "fullName": " Subscription lib getTenantSubscription creates free subscription when none exists and returns it",
+          "status": "skipped",
+          "title": "creates free subscription when none exists and returns it",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "countSupplierActiveCustomerLocationsMonthly"],
+          "fullName": " Subscription lib countSupplierActiveCustomerLocationsMonthly counts distinct customer branches during the supplier subscription period",
+          "status": "skipped",
+          "title": "counts distinct customer branches during the supplier subscription period",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "countSupplierActiveCustomerLocationsMonthly"],
+          "fullName": " Subscription lib countSupplierActiveCustomerLocationsMonthly falls back to the current UTC calendar month when subscription period is unavailable",
+          "status": "skipped",
+          "title": "falls back to the current UTC calendar month when subscription period is unavailable",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib"],
+          "fullName": " Subscription lib blocks supplier-initiated customer activation when active locations are at the cap",
+          "status": "skipped",
+          "title": "blocks supplier-initiated customer activation when active locations are at the cap",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib"],
+          "fullName": " Subscription lib allows supplier customer activation while active locations remain below the cap",
+          "status": "skipped",
+          "title": "allows supplier customer activation while active locations remain below the cap",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "checkLimit"],
+          "fullName": " Subscription lib checkLimit returns isOverLimit when no subscription",
+          "status": "skipped",
+          "title": "returns isOverLimit when no subscription",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "checkLimit"],
+          "fullName": " Subscription lib checkLimit returns limit info from subscription and usage_meter",
+          "status": "skipped",
+          "title": "returns limit info from subscription and usage_meter",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "checkLimit"],
+          "fullName": " Subscription lib checkLimit applies Free-tier limit patches when plan JSON omits keys (not unlimited)",
+          "status": "skipped",
+          "title": "applies Free-tier limit patches when plan JSON omits keys (not unlimited)",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "checkLimit"],
+          "fullName": " Subscription lib checkLimit fails closed when limit resolution throws",
+          "status": "skipped",
+          "title": "fails closed when limit resolution throws",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib"],
+          "fullName": " Subscription lib checks plan limits against resolved tenant context before proceeding",
+          "status": "failed",
+          "title": "checks plan limits against resolved tenant context before proceeding",
+          "duration": 1223,
+          "failureMessages": ["expected [] to deeply equal [ [] ]"],
+          "location": { "line": 406, "column": 29 }
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "recommendPlan"],
+          "fullName": " Subscription lib recommendPlan returns tenant default Growth plan when no entitlements (synthetic)",
+          "status": "skipped",
+          "title": "returns tenant default Growth plan when no entitlements (synthetic)",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "recommendPlan"],
+          "fullName": " Subscription lib recommendPlan returns CURRENT_BEST when on platinum",
+          "status": "skipped",
+          "title": "returns CURRENT_BEST when on platinum",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "recommendPlan"],
+          "fullName": " Subscription lib recommendPlan returns object with recommendedPlanCode, reasonCode, evidence, comparedToCurrent",
+          "status": "skipped",
+          "title": "returns object with recommendedPlanCode, reasonCode, evidence, comparedToCurrent",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "getEntitlements"],
+          "fullName": " Subscription lib getEntitlements applies overrides to limits and excludes expired",
+          "status": "skipped",
+          "title": "applies overrides to limits and excludes expired",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "getEntitlements"],
+          "fullName": " Subscription lib getEntitlements includes smartReorder block for restaurant with full_90day_trends",
+          "status": "skipped",
+          "title": "includes smartReorder block for restaurant with full_90day_trends",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "evaluateScheduledOrderLimit"],
+          "fullName": " Subscription lib evaluateScheduledOrderLimit allows scheduled orders when under the daily cap",
+          "status": "skipped",
+          "title": "allows scheduled orders when under the daily cap",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "evaluateScheduledOrderLimit"],
+          "fullName": " Subscription lib evaluateScheduledOrderLimit allows one grace order on Free when daily cap is reached",
+          "status": "skipped",
+          "title": "allows one grace order on Free when daily cap is reached",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "evaluateScheduledOrderLimit"],
+          "fullName": " Subscription lib evaluateScheduledOrderLimit blocks when grace is already used for the day",
+          "status": "skipped",
+          "title": "blocks when grace is already used for the day",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "Subscription lib",
+            "incrementUsage with a transaction client (B12)"
+          ],
+          "fullName": " Subscription lib incrementUsage with a transaction client (B12) writes the meter on the supplied client inside a savepoint, not on the pool",
+          "status": "skipped",
+          "title": "writes the meter on the supplied client inside a savepoint, not on the pool",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "Subscription lib",
+            "incrementUsage with a transaction client (B12)"
+          ],
+          "fullName": " Subscription lib incrementUsage with a transaction client (B12) rolls the savepoint back (and stays silent) when the meter write fails",
+          "status": "skipped",
+          "title": "rolls the savepoint back (and stays silent) when the meter write fails",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "invalidateTenantSubscriptionCache"],
+          "fullName": " Subscription lib invalidateTenantSubscriptionCache clears sub, ent, and billingSub caches",
+          "status": "skipped",
+          "title": "clears sub, ent, and billingSub caches",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "AI usage metering"],
+          "fullName": " Subscription lib AI usage metering uses a total trial pool for free trial LLM requests",
+          "status": "skipped",
+          "title": "uses a total trial pool for free trial LLM requests",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "AI usage metering"],
+          "fullName": " Subscription lib AI usage metering reports trial AI usage with reset at trial expiry",
+          "status": "skipped",
+          "title": "reports trial AI usage with reset at trial expiry",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "AI usage metering"],
+          "fullName": " Subscription lib AI usage metering gives each user their own plan AI allowance",
+          "status": "skipped",
+          "title": "gives each user their own plan AI allowance",
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796342032442,
+      "endTime": 1796342033665,
+      "status": "failed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/subscription.test.js"
+    }
+  ]
+}

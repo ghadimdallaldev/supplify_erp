@@ -1,0 +1,27 @@
+﻿{
+  "androidSourceBase": "a42b61f132f34a6b48190c8c9288a4f7d303366a",
+  "runtime": "Expo Go, Android 15/API 35",
+  "testEntry": "In-memory build from the fixture copy with a signed synthetic session provisioned through the original SecureStore wrapper",
+  "sourceFiles": [
+    {
+      "file": "App.tsx",
+      "sha256": "6DA95DB2C1E90348122F9FA473CE86CB0E4DB67A840F90DABB13600781C26376",
+      "matchesCheckout": true
+    },
+    {
+      "file": "src/config/env.ts",
+      "sha256": "55501349B9EA62767D5448F9AD9BB86A7DBB69C19FB7E9FB865CBDD5601A04BD",
+      "matchesCheckout": true
+    },
+    {
+      "file": "src/features/restaurant/screens/CartScreen.tsx",
+      "sha256": "2342630B89D48E945DC7A31AF9B262C137D58FCA78983F7D666B740556B672DD",
+      "matchesCheckout": true
+    },
+    {
+      "file": "src/features/restaurant/screens/ReceiveOrderScreen.tsx",
+      "sha256": "7A2D9A1FD4C4B6F2A813C3C5BD803E6B197DE1DBF759B54FDBE6F709C5C9E654",
+      "matchesCheckout": true
+    }
+  ]
+}

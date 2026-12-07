@@ -1,0 +1,762 @@
+﻿
+ RUN  v1.6.1 C:/myProjects/supplify_erp/apps/api
+
+ ✓ src/services/quote-requests.service.test.js  (23 tests) 54ms
+ ✓ src/services/resolve-product-price.service.test.js  (16 tests) 1681ms
+ ✓ src/services/scheduled-orders.service.test.js  (16 tests) 107ms
+ ✓ src/services/driver-fulfillment.service.test.js  (25 tests) 67ms
+ ✓ src/services/warehouseInventory.test.js  (15 tests) 2610ms
+ ✓ src/services/warehouseRouting.test.js  (22 tests) 239ms
+ ✓ src/services/delivery-routes.service.test.js  (26 tests) 1717ms
+ ✓ src/lib/subscription.test.js  (25 tests) 3036ms
+ ✓ src/lib/billing/billing-service.test.js  (19 tests) 836ms
+ ✓ src/services/notification.service.test.js  (22 tests) 126ms
+ ✓ src/routes/subscriptions.routes.test.js  (16 tests) 3847ms
+node : (node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+At line:2 char:582
++ ... SL='false'; node node_modules/vitest/vitest.mjs run --reporter=defaul ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:32840) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/routes/restaurant-intelligence.routes.test.js  (27 tests) 871ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/driver-location.service.test.js  (19 tests) 49ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/disputes.service.test.js  (25 tests) 335ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/services/assistant-tools/index.test.js  (31 tests) 192ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/lib/rbac.test.js  (27 tests) 92ms
+ ✓ src/jobs/subscription-billing.job.test.js  (10 tests) 125ms
+ ✓ src/services/promotions.service.test.js  (21 tests) 64ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/products.routes.test.js  (24 tests) 682ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/routes/admin-dashboard.routes.test.js  (42 tests) 860ms
+ ✓ src/routes/restaurant-org.routes.test.js  (24 tests) 2151ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/restaurants.routes.test.js  (13 tests) 402ms
+ ✓ src/routes/tenant-roles.routes.test.js  (21 tests) 546ms
+ ✓ src/routes/warehouses.routes.test.js  (11 tests) 385ms
+ ✓ src/routes/restaurant-pricing.routes.test.js  (13 tests) 253ms
+ ✓ src/routes/inventory.routes.test.js  (15 tests) 588ms
+ ✓ src/lib/feature-flags.test.js  (16 tests) 134ms
+ ✓ src/routes/org.routes.test.js  (17 tests) 697ms
+ ✓ src/services/delivery-eta.service.test.js  (19 tests) 44ms
+ ✓ src/routes/receiving.routes.test.js  (7 tests) 305ms
+ ✓ src/lib/validate-config.test.js  (23 tests) 218ms
+ ✓ src/routes/orders.routes.test.js  (32 tests) 943ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/services/storage/upload-security.service.test.js  (9 tests) 51ms
+ ✓ src/lib/tenant-ownership.test.js  (14 tests) 191ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/lib/reservation-availability.test.js  (21 tests) 35ms
+ ✓ src/lib/billing/promotion-ad-billing.test.js  (8 tests) 1254ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/reorder-ai.service.llm.test.js  (10 tests) 392ms
+ ✓ src/routes/public.routes.test.js  (13 tests) 314ms
+ ✓ src/services/push.service.test.js  (14 tests) 1304ms
+ ✓ src/services/supplier-order-stock.service.test.js  (12 tests) 24ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/plan-enforcement.test.js  (14 tests) 34ms
+ ✓ src/lib/permissions.test.js  (15 tests) 30ms
+ ✓ src/lib/invitation-role-assignment.test.js  (11 tests) 34ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/feature-gates.routes.test.js  (17 tests) 6981ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/routes/auth.routes.test.js  (21 tests) 2395ms
+ ✓ src/routes/supplier-intelligence.routes.test.js  (16 tests) 583ms
+ ✓ src/services/waitlistPromotion.test.js  (12 tests) 54ms
+ ✓ src/routes/branch-invitations.routes.test.js  (10 tests) 429ms
+ ✓ src/services/deal-promotions.service.test.js  (10 tests) 39ms
+ ✓ src/routes/chat.routes.test.js  (8 tests) 289ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/rbac-full-app.test.js  (27 tests) 47ms
+ ✓ src/lib/route-permissions.test.js  (43 tests) 139ms
+ ✓ src/middlewares/billingAccess.test.js  (14 tests) 1437ms
+ ✓ src/services/delivery-retry.service.test.js  (4 tests) 27ms
+ ✓ src/services/restaurant-price-intelligence.service.test.js  (17 tests) 36ms
+ ✓ src/services/public-sales.service.test.js  (9 tests) 29ms
+ ✓ src/routes/promotions.boost-money-flow.test.js  (4 tests) 197ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+ ✓ src/services/branding.service.test.js  (18 tests) 101ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/register-account.test.js  (7 tests) 4635ms
+ ✓ src/services/restaurant-reorder-ai-recommend.test.js  (4 tests) 3725ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/pick-lists.service.test.js  (7 tests) 574ms
+ ✓ src/lib/rbac-guards.test.js  (16 tests) 32ms
+ ✓ src/routes/promotions.routes.test.js  (11 tests) 416ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/services/invoice.service.receiving.test.js  (14 tests) 34ms
+ ✓ src/lib/admin-operational-metrics.test.js  (12 tests) 24ms
+ ✓ src/services/delivery-rollover.service.test.js  (7 tests) 22ms
+ ✓ src/services/order-amendments.integrity.test.js  (11 tests) 23ms
+ ✓ src/routes/billing.routes.test.js  (9 tests) 340ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/feature-route-coverage.test.js  (67 tests) 922ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/services/order-amendments.service.test.js  (7 tests) 160ms
+ ✓ src/services/public-supplier-catalog.service.test.js  (7 tests) 30ms
+ ✓ src/routes/quote-requests.routes.test.js  (16 tests) 991ms
+ ✓ src/lib/limit-resolution.test.js  (13 tests) 23ms
+ ✓ src/lib/reorder-ai-normalize.test.js  (18 tests) 29ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/services/org-reports.service.test.js  (5 tests) 18ms
+ ✓ src/routes/orders-driver-access.routes.test.js  (11 tests) 527ms
+ ✓ src/services/loyalty.service.test.js  (9 tests) 24ms
+ ✓ src/lib/relationship.test.js  (15 tests) 93ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+ ✓ src/lib/legal-acceptance.test.js  (10 tests) 21ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/staff.routes.test.js  (5 tests) 184ms
+ ✓ src/services/restaurant-delivery-location.service.test.js  (13 tests) 91ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/middlewares/csrf.test.js  (19 tests) 1466ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/routes/suppliers.routes.test.js  (5 tests) 278ms
+ ✓ src/routes/suppliers/profile.routes.test.js  (6 tests) 255ms
+ ✓ src/services/product-import.service.test.js  (13 tests) 813ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/tenant-role-matrix.test.js  (14 tests) 14ms
+ ✓ src/routes/orders.calendar.routes.test.js  (7 tests) 567ms
+ ✓ src/lib/tenant-switch.test.js  (9 tests) 460ms
+ ✓ src/services/restaurant-reorder-assistance.service.test.js  (4 tests) 8584ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/services/supplier-deliveries.service.test.js  (7 tests) 24ms
+ ✓ src/lib/rbac-suspended-access.test.js  (3 tests) 2395ms
+ ✓ src/routes/register.routes.test.js  (7 tests) 758ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/chat-access.test.js  (17 tests) 176ms
+[2026-12-05 12:02:53.308 +0200] [31mERROR[39m: [36mReservation creation failed[39m
+    stack: "Error: This date is closed: Private event\n    at C:\myProjects\supplify_erp\apps\api\src\routes\reservations.routes.js:580:15\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at C:\myProjects\supplify_erp\apps\api\src\routes\reservations.routes.js:559:25"
+    error: "This date is closed: Private event"
+ ✓ src/routes/fulfillment.routes.test.js  (18 tests) 2825ms
+ ✓ src/routes/admin-dashboard/tenants.routes.test.js  (4 tests) 212ms
+[2026-12-05 12:02:53.928 +0200] [31mERROR[39m: [36mGuest intelligence error[39m
+    error: "[\n  {\n    \"validation\": \"uuid\",\n    \"code\": \"invalid_string\",\n    \"message\": \"Invalid uuid\",\n    \"path\": [\n      \"branchId\"\n    ]\n  }\n]"
+[2026-12-05 12:02:54.063 +0200] [31mERROR[39m: [36mReservation board fetch failed[39m
+    error: "Branch not found for this restaurant"
+ ✓ src/routes/reservations.routes.test.js  (12 tests) 2112ms
+ ✓ src/routes/prices.routes.test.js  (4 tests) 949ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/public-sales.routes.test.js  (8 tests) 1587ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/promotions.supplier-security.test.js  (3 tests) 241ms
+ ✓ src/services/collections-reminders.service.test.js  (4 tests) 976ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/lib/plan-admin-validation.test.js  (20 tests) 47ms
+ ✓ src/routes/restaurant-inventory.routes.test.js  (9 tests) 1680ms
+ ✓ src/services/restaurant-margin-intelligence.service.test.js  (14 tests) 48ms
+ ✓ src/lib/cron-runner.test.js  (8 tests) 52ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/restaurant-order-create.service.test.js  (2 tests) 1473ms
+ ✓ src/lib/mobile-auth.integration.test.js  (7 tests) 262ms
+ ✓ src/services/reorder-cadence.service.test.js  (5 tests) 4141ms
+ ✓ src/lib/category-matcher.test.js  (14 tests) 453ms
+ ✓ src/lib/register-cron-jobs.test.js  (3 tests) 133ms
+ ✓ src/services/reorder-forecast-model.test.js  (14 tests) 38ms
+ ✓ src/services/supplier-run-sheet.service.test.js  (3 tests) 16865ms
+ ✓ src/services/deal-lifecycle.service.test.js  (12 tests) 15ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/supplier-pain-killer.test.js  (8 tests) 38666ms
+ ✓ src/jobs/free-sandbox-expiry.job.test.js  (7 tests) 76ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/assistant-chat.enhancements.test.js  (5 tests) 31ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/demo-campaign.routes.test.js  (10 tests) 294ms
+ ✓ src/routes/restaurant-invitations.routes.test.js  (3 tests) 205ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/public-sales-notification.test.js  (4 tests) 22ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/rbac-role-access.test.js  (13 tests) 22ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/services/product-image-import.service.test.js  (10 tests) 21ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/promotions.rbac.test.js  (5 tests) 197ms
+ ✓ src/services/resend-transport.test.js  (8 tests) 308ms
+ ✓ src/services/recipe-recalc-queue.service.test.js  (5 tests) 51ms
+ ✓ src/lib/admin-overview-metrics.test.js  (3 tests) 13ms
+ ✓ src/services/order-fulfillment-issues.service.test.js  (3 tests) 39ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/services/account-deletion.service.test.js  (3 tests) 335ms
+ ✓ src/routes/orders-driver-tracking.test.js  (5 tests) 280ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/services/whatsapp.service.test.js  (8 tests) 5171ms
+ ✓ src/lib/db.test.js  (9 tests) 33ms
+ ✓ src/routes/payments.routes.test.js  (5 tests) 312ms
+ ✓ src/routes/products.categories.test.js  (9 tests) 167ms
+ ✓ src/lib/supplier-last-order.test.js  (13 tests) 42ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/lib/restaurant-org.test.js  (5 tests) 1873ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/branches.routes.test.js  (6 tests) 187ms
+ ✓ src/services/relationship-writes.service.test.js  (7 tests) 143ms
+ ✓ src/routes/search.routes.test.js  (6 tests) 1277ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/services/restaurant-payables.service.test.js  (7 tests) 13082ms
+ ✓ src/lib/ssrf-guard.test.js  (16 tests) 41ms
+ ✓ src/routes/supplier-summary-security.test.js  (7 tests) 503ms
+ ✓ src/services/staff-labour-summary.service.test.js  (6 tests) 28ms
+ ✓ src/lib/auth.test.js  (5 tests) 33ms
+ ✓ src/services/reorder-forecast-cache.service.test.js  (4 tests) 45ms
+ ✓ src/lib/tenant-feature-gate.test.js  (7 tests) 194ms
+ ✓ src/routes/orders-driver-location.test.js  (5 tests) 278ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/internal-auth.routes.test.js  (6 tests) 535ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/lib/supplier-org.test.js  (5 tests) 1652ms
+ ✓ src/routes/restaurant-onboarding.routes.test.js  (5 tests) 340ms
+ ✓ src/services/delivery-routes-planned.test.js  (2 tests) 1845ms
+ ✓ src/routes/staff-portal-access.test.js  (4 tests) 129ms
+ ✓ src/routes/consumer/consumer-auth.routes.test.js  (5 tests) 376ms
+ ✓ src/lib/feature-flags.default-on.test.js  (6 tests) 54ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/email/email.service.test.js  (10 tests) 519ms
+ ✓ src/routes/restaurants.delivery-location.test.js  (6 tests) 353ms
+ ✓ src/jobs/email-retry.job.test.js  (3 tests) 95ms
+ ✓ src/services/supplier-stock.service.test.js  (5 tests) 29ms
+ ✓ src/routes/restaurant-inventory.pagination.test.js  (3 tests) 1622ms
+ ✓ src/routes/orders/create.follow.test.js  (5 tests) 20ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/inventory-expiry.service.test.js  (7 tests) 744ms
+ ✓ src/lib/billing/sponsorship-billing.test.js  (2 tests) 640ms
+ ✓ src/services/notification/webhook.test.js  (6 tests) 52ms
+ ✓ src/lib/final-intelligence-migrations.test.js  (5 tests) 26ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/admin.routes.test.js  (6 tests) 221ms
+ ✓ src/lib/billing/billing-paid-checkout.test.js  (1 test) 4784ms
+ ✓ src/lib/admin-activity-feed.test.js  (3 tests) 45ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/routes/notifications.routes.test.js  (4 tests) 173ms
+ ✓ src/routes/orders-chat-permissions.routes.test.js  (8 tests) 914ms
+ ✓ src/jobs/invoice-overdue.job.test.js  (3 tests) 21ms
+ ✓ src/lib/tenant-feature-gate.resolution.test.js  (6 tests) 175ms
+ ✓ src/lib/plan-catalog-audit.test.js  (6 tests) 21ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/intelligence-tier.guard.test.js  (8 tests) 36ms
+ ✓ src/routes/products.shelves.test.js  (9 tests) 93ms
+ ✓ src/services/invoice.service.test.js  (12 tests) 101ms
+ ✓ src/lib/auth-session.test.js  (6 tests) 86ms
+ ✓ src/services/supplier-accounting-export.service.test.js  (14 tests) 30975ms
+ ✓ src/lib/tier-matrix-verify.test.js  (6 tests) 20ms
+ ✓ src/services/supplier-growth-audit.service.test.js  (4 tests) 15ms
+ ✓ src/lib/delivery-coordinates.test.js  (11 tests) 15ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/supplier-sponsorship.service.test.js  (5 tests) 800ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/middlewares/errorHandler.test.js  (6 tests) 88ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/pod-requirement.test.js  (8 tests) 50ms
+ ✓ src/config/resolve-env.test.js  (8 tests) 1183ms
+ ✓ src/services/restaurant-weekly-intelligence-summary.service.test.js  (2 tests) 29ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/quick-list-ai.service.test.js  (3 tests) 1628ms
+ ✓ src/routes/invoice-flow.integration.test.js  (5 tests) 31ms
+ ✓ src/lib/impersonation-guards.test.js  (6 tests) 17ms
+ ✓ src/lib/branch-account-billing.test.js  (3 tests) 12ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/suppliers/manage.routes.test.js  (2 tests) 275ms
+ ✓ src/routes/branch-invitations-public.routes.test.js  (3 tests) 184ms
+ ✓ src/lib/billing/billing-manual-checkout.test.js  (3 tests) 12524ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/services/assistant-tools/read-tools.test.js  (5 tests) 27ms
+ ✓ src/routes/invoices.routes.test.js  (3 tests) 105ms
+ ✓ src/services/order-amendments.currency.test.js  (2 tests) 590ms
+ ✓ src/routes/public-sales.limits.test.js  (2 tests) 1371ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/restaurants-delivery-location.routes.test.js  (4 tests) 182ms
+ ✓ src/lib/receiving-line-validation.test.js  (7 tests) 53ms
+ ✓ src/lib/driver-user-link.test.js  (5 tests) 571ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/disputes.resolve-permission.test.js  (6 tests) 318ms
+ ✓ src/routes/account.routes.test.js  (4 tests) 321ms
+ ✓ src/lib/dispute-replacement-order.test.js  (9 tests) 55ms
+ ✓ src/routes/supplier-ops-feature-gates.routes.test.js  (13 tests) 11755ms
+ ✓ src/lib/org-billing-entitlements.test.js  (1 test) 1327ms
+ ✓ src/lib/auth-security.test.js  (5 tests) 1077ms
+ ✓ src/middlewares/sanitizeServerErrors.test.js  (5 tests) 355ms
+ ✓ src/lib/socket-auth.tenant.test.js  (5 tests) 182ms
+ ✓ src/services/warehouse-inventory-heal.test.js  (3 tests) 14ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/reorder-quantity.test.js  (9 tests) 15ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/services/order-placement-idempotency.service.test.js  (6 tests) 26ms
+ ✓ src/services/reports.service.test.js  (11 tests) 33ms
+ ✓ src/services/driver-delivery-detail.service.test.js  (2 tests) 24ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/category-requests.test.js  (7 tests) 30ms
+ ✓ src/routes/assistant.routes.test.js  (5 tests) 239ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/assistant-chat.service.test.js  (3 tests) 14ms
+ ✓ src/routes/reviews.routes.test.js  (4 tests) 154ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/files.routes.test.js  (1 test) 263ms
+ ✓ src/lib/order-status-transitions.test.js  (8 tests) 37ms
+ ✓ src/routes/push.routes.test.js  (2 tests) 160ms
+ ✓ src/services/restaurant-waste-intelligence.service.test.js  (5 tests) 21ms
+ ✓ src/routes/drivers.routes.test.js  (3 tests) 4619ms
+ ✓ src/lib/subscription-addons.test.js  (7 tests) 49ms
+ ✓ src/lib/restaurant-tracking-payload.test.js  (3 tests) 24ms
+ ✓ src/routes/quick-lists.routes.test.js  (4 tests) 843ms
+ ✓ src/services/restaurant-supplier-reliability.service.test.js  (4 tests) 53ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/relationship-cache.test.js  (4 tests) 23ms
+ ✓ src/services/storage/s3CompatibleProvider.privateAccess.test.js  (6 tests) 17ms
+ ✓ src/lib/billing/subscription-activation.test.js  (4 tests) 64ms
+ ✓ src/services/featured-supplier-placement.service.test.js  (3 tests) 19ms
+ ✓ src/services/restaurant-over-ordering-intelligence.service.test.js  (4 tests) 44ms
+ ✓ src/services/reorder-forecast-data.service.test.js  (4 tests) 14ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/services/recipe-cost-engine.service.test.js  (2 tests) 32ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/whatsapp-webhook.routes.test.js  (4 tests) 160ms
+ ✓ src/services/email/templates/registry.test.js  (7 tests) 743ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/invitation-accept.test.js  (10 tests) 55ms
+ ✓ src/routes/consumer/menu.routes.test.js  (4 tests) 325ms
+ ✓ src/services/supplier-slow-moving-intelligence.service.test.js  (3 tests) 37ms
+ ✓ src/lib/tenant-roles.test.js  (9 tests) 49ms
+ ✓ src/services/image-optimization.service.test.js  (6 tests) 69ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/socket-delivery.test.js  (3 tests) 11ms
+ ✓ src/lib/whatsapp-webhook.test.js  (5 tests) 32ms
+ ✓ src/services/reorder-ai.service.test.js  (2 tests) 678ms
+ ✓ src/jobs/email-digest.job.test.js  (2 tests) 103ms
+ ✓ src/lib/intelligence-tier.test.js  (8 tests) 21ms
+ ✓ src/lib/subscription-plan-display.test.js  (1 test) 1242ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/owner-bootstrap.test.js  (3 tests) 14ms
+ ✓ src/services/deal-promotions.boost.test.js  (3 tests) 62ms
+ ✓ src/lib/branch-lifecycle-guards.test.js  (3 tests) 20ms
+ ✓ src/lib/access-cache.test.js  (2 tests) 43ms
+ ✓ src/services/supplier-stockout-intelligence.service.test.js  (2 tests) 24ms
+ ✓ src/routes/orders-feature-gates.routes.test.js  (8 tests) 513ms
+ ✓ src/services/deal-publish.service.test.js  (6 tests) 15ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/supplier-inventory.service.test.js  (5 tests) 20ms
+ ✓ src/lib/rate-limit-store.test.js  (4 tests) 351ms
+ ✓ src/lib/workspace-membership.test.js  (4 tests) 16ms
+ ✓ src/routes/disputes.routes.test.js  (2 tests) 134ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/routes/consumer-reviews.routes.test.js  (3 tests) 159ms
+ ✓ src/services/supplier-reorder-assistance.service.test.js  (3 tests) 23132ms
+ ✓ src/services/restaurant-inventory-import.service.test.js  (4 tests) 32ms
+ ✓ src/services/supplier-warehouse-demand-forecast.service.test.js  (2 tests) 25ms
+ ✓ src/routes/fulfillment/board.test.js  (2 tests) 76ms
+ ✓ src/jobs/promotions-expiry.job.test.js  (3 tests) 58ms
+ ✓ src/lib/impersonation.test.js  (4 tests) 37ms
+ ✓ src/lib/org-role-permissions.test.js  (4 tests) 14ms
+ ✓ src/services/staff-portal-mail.service.test.js  (4 tests) 34ms
+ ✓ src/lib/billing/providers/stripe.test.js  (4 tests) 66ms
+ ✓ src/services/supplier-warehouse-performance-intelligence.service.test.js  (2 tests) 29ms
+ ✓ src/services/reorder-forecast.service.test.js  (5 tests) 26ms
+ ✓ src/services/driver-tracking-session.service.test.js  (4 tests) 22ms
+ ✓ src/lib/delivery-tracking-payload.test.js  (7 tests) 16ms
+ ✓ src/middlewares/request-timing.test.js  (4 tests) 68ms
+ ✓ src/services/supplier-demand-forecast.service.test.js  (2 tests) 15ms
+ ✓ src/services/mailer.service.test.js  (4 tests) 100ms
+ ✓ src/lib/money.test.js  (7 tests) 19ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/auth-refresh-client.test.js  (2 tests) 17ms
+ ✓ src/lib/tenant-context-cache.test.js  (3 tests) 30ms
+ ✓ src/routes/reports.routes.test.js  (2 tests) 91ms
+ ✓ src/services/reorder-ai-context.service.test.js  (3 tests) 16ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/consumer-ordering-hours.test.js  (8 tests) 18ms
+ ✓ src/lib/ai-platform.test.js  (5 tests) 859ms
+ ✓ src/services/supplier-customer-import.service.test.js  (6 tests) 4078ms
+ ✓ src/jobs/stale-gps-alerts.job.test.js  (2 tests) 133ms
+ ✓ src/lib/supplier-business-settings.test.js  (7 tests) 23ms
+ ✓ src/services/supplier-suggested-deals-intelligence.service.test.js  (2 tests) 13ms
+ ✓ src/jobs/fulfillment-exceptions.job.test.js  (3 tests) 142ms
+ ✓ src/routes/e2e.routes.test.js  (4 tests) 168ms
+ ✓ src/lib/ai/openai-provider.tools.test.js  (1 test) 13ms
+ ✓ src/lib/tenant-profile-redaction.test.js  (7 tests) 36ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/middlewares/activeTenantContext.test.js  (3 tests) 15ms
+ ✓ src/services/store-deals.service.test.js  (3 tests) 18ms
+ ✓ src/lib/oauth-callback-origin.test.js  (7 tests) 18ms
+ ✓ src/services/staff-payroll.service.test.js  (3 tests) 22ms
+ ✓ src/lib/category-backfill.test.js  (4 tests) 693ms
+ ✓ src/lib/recipient-rate-limit.test.js  (4 tests) 45ms
+ ✓ src/routes/restaurant-connection-requests.routes.test.js  (2 tests) 114ms
+ ✓ src/lib/conversion-events.test.js  (4 tests) 44ms
+ ✓ src/lib/billing/gateway-registry.test.js  (6 tests) 2302ms
+ ✓ src/services/supplier-reorder-intelligence.service.test.js  (2 tests) 431ms
+ ✓ src/services/reviews.service.test.js  (5 tests) 40ms
+ ✓ src/services/admin-user-password.service.test.js  (3 tests) 1449ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/request-log-context.test.js  (3 tests) 16ms
+ ✓ src/lib/smart-reorder-tier.test.js  (6 tests) 14ms
+ ✓ src/services/supplier-customer-matching.service.test.js  (3 tests) 41ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/supplier-cross-sell-intelligence.service.test.js  (2 tests) 8ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/lib/admin-user-preferences.test.js  (3 tests) 13ms
+ ✓ src/services/notification/quote-notification-dedup.test.js  (2 tests) 15ms
+ ✓ src/lib/mobile-auth.test.js  (8 tests) 13ms
+ ✓ src/services/consumer-auth.service.test.js  (4 tests) 27ms
+ ✓ src/services/supplier-price-comparison.service.test.js  (1 test) 16ms
+ ✓ src/routes/staff/staff.shared.test.js  (10 tests) 22ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/lib/sanitize-upload.test.js  (6 tests) 12ms
+ ✓ src/lib/invoice-access.test.js  (4 tests) 16ms
+ ✓ src/services/dashboard-summary.public-orders.test.js  (1 test) 8ms
+ ✓ src/lib/org-billing-tenant.test.js  (4 tests) 10ms
+ ✓ src/config/load-railway-env.test.js  (4 tests) 21ms
+ ✓ src/services/recipe-price-impact.service.test.js  (2 tests) 775ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/reservation-status.test.js  (6 tests) 13ms
+ ✓ src/lib/branch-invitations.test.js  (5 tests) 26ms
+ ✓ src/lib/billing/billing-recovery-paths.test.js  (5 tests) 10ms
+ ✓ src/services/invitation-mail.service.test.js  (2 tests) 91ms
+ ✓ src/lib/tier-binding.test.js  (4 tests) 20ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/order-amendments.schema.test.js  (6 tests) 36ms
+ ✓ src/lib/warehouse-access.driver.test.js  (8 tests) 58ms
+ ✓ src/lib/viewer-permissions.test.js  (4 tests) 16ms
+ ✓ src/services/deal-boost.helpers.test.js  (4 tests) 12ms
+ ✓ src/routes/receiving.order-item-columns.test.js  (1 test) 1552ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/restaurant-targeting.test.js  (4 tests) 21ms
+ ✓ src/services/restaurant-invoice-anomaly-intelligence.service.test.js  (2 tests) 96ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/jobs/trial-ending-soon.job.test.js  (2 tests) 51ms
+ ✓ src/lib/plan-codes.test.js  (4 tests) 18ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/jobs/reservation-guest-comms.job.test.js  (1 test) 48ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/notification/email.test.js  (2 tests) 18ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/rbac.impersonation.test.js  (2 tests) 22ms
+ ✓ src/lib/socket-auth.test.js  (3 tests) 17ms
+ ✓ src/lib/four-plan-migration-sql.test.js  (3 tests) 17ms
+ ✓ src/routes/recipes.routes.test.js  (2 tests) 272ms
+ ✓ src/services/email/templates/layout.test.js  (5 tests) 13ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/services/storage/s3CompatibleProvider.test.js  (4 tests) 18ms
+ ✓ src/services/consumer-order.service.test.js  (6 tests) 14ms
+ ✓ src/lib/quick-list-tier.test.js  (5 tests) 8ms
+ ✓ src/lib/maintenance-mode.test.js  (3 tests) 39ms
+ ✓ src/lib/order-quantity-rules.test.js  (6 tests) 17ms
+ ✓ src/jobs/operational-reminders.job.test.js  (1 test) 57ms
+ ✓ src/services/deal-banner.service.test.js  (2 tests) 59ms
+ ✓ src/lib/object-download-auth.test.js  (4 tests) 31ms
+ ✓ src/lib/public-sales-migration.test.js  (4 tests) 27ms
+ ✓ src/lib/delivery-zone-input.test.js  (5 tests) 18ms
+ ✓ src/routes/orders/orders.helpers.test.js  (8 tests) 170ms
+ ✓ src/lib/billing/providers/stub.test.js  (4 tests) 25ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/lib/staff-portal-auth.test.js  (4 tests) 11ms
+ ✓ src/services/whatsapp/webhook.service.test.js  (1 test) 11ms
+ ✓ src/services/supplier-weekly-intelligence-summary.service.test.js  (1 test) 18ms
+ ✓ src/routes/fulfillment/warehouse-filter.test.js  (4 tests) 21ms
+ ✓ src/lib/identity-normalize.test.js  (5 tests) 15ms
+ ✓ src/lib/supplier-stock-status.test.js  (5 tests) 10ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/image-import-worker.test.js  (1 test) 37ms
+ ✓ src/services/product-import-worker.test.js  (1 test) 33ms
+ ✓ src/lib/orders-calendar-cache.test.js  (2 tests) 13ms
+ ✓ src/routes/suppliers/admin.routes.test.js  (1 test) 114ms
+ ✓ src/lib/tenant-resolve.test.js  (4 tests) 14ms
+ ✓ src/lib/reservation-policy.test.js  (5 tests) 18ms
+ ✓ src/lib/consumer-checkout-idempotency.test.js  (2 tests) 12ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/reports-fulfillment.test.js  (2 tests) 1077ms
+ ✓ src/lib/assign-owner-role.test.js  (1 test) 296ms
+ ✓ src/lib/fulfillment-exceptions.test.js  (2 tests) 28ms
+ ✓ src/lib/billing/providers/manual.test.js  (3 tests) 10ms
+ ✓ src/lib/subscription/free-trial-plan-features.test.js  (2 tests) 38ms
+ ✓ src/lib/rbac-guards.membership.test.js  (2 tests) 27ms
+ ✓ src/lib/tenant-timezone.test.js  (3 tests) 31ms
+ ✓ src/lib/concurrency.test.js  (4 tests) 47ms
+ ✓ src/lib/app-url.test.js  (4 tests) 32ms
+ ✓ src/lib/dispatch-cache.test.js  (2 tests) 29ms
+ ✓ src/lib/tenant-timezone.validation.test.js  (3 tests) 17ms
+ ✓ src/routes/consumer/orders.routes.test.js  (2 tests) 237ms
+ ✓ src/lib/branch-scope.test.js  (3 tests) 566ms
+ ✓ src/lib/driver-location-validation.test.js  (3 tests) 14ms
+ ✓ src/routes/products.visibility.test.js  (3 tests) 10ms
+ ✓ src/lib/staff-list-cache.test.js  (2 tests) 2957ms
+ ✓ src/lib/pinned-fetch.test.js  (3 tests) 23ms
+ ✓ src/lib/warehouse-helpers.test.js  (2 tests) 438ms
+ ✓ src/lib/db.keepalive.test.js  (1 test) 413ms
+ ✓ src/lib/delivery-rollover-time.test.js  (3 tests) 8ms
+ ✓ src/config/resolve-redis-url.test.js  (4 tests) 23ms
+ ✓ src/lib/delivery-route-order-statuses.test.js  (3 tests) 14ms
+ ✓ src/lib/billing/stripe-webhook.test.js  (2 tests) 25ms
+ ✓ src/services/invitationTokens.test.js  (4 tests) 7ms
+ ✓ src/lib/delivery-zone-join.test.js  (2 tests) 11ms
+ ✓ src/lib/workspace-tenant.test.js  (2 tests) 16ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/email/template-resolver.test.js  (3 tests) 8ms
+ ✓ src/services/notification/channels.test.js  (6 tests) 20ms
+ ✓ src/services/recipe-unit-conversion.service.test.js  (4 tests) 14ms
+ ✓ src/lib/search-query.test.js  (8 tests) 137ms
+ ✓ src/lib/start-crons-after-migrations.test.js  (2 tests) 228ms
+ ✓ src/lib/reservation-board-date.test.js  (3 tests) 10ms
+ ✓ src/lib/driver-location-path.test.js  (2 tests) 9ms
+ ✓ src/lib/admin-tenant-usage-metrics.test.js  (2 tests) 9ms
+ ✓ src/lib/singleflight.test.js  (2 tests) 36ms
+ ✓ src/jobs/driver-location-retention.job.test.js  (1 test) 21ms
+ ✓ src/lib/log-helpers.test.js  (2 tests) 12ms
+ ✓ src/lib/order-statuses.test.js  (2 tests) 13ms
+ ✓ src/services/consumer-menu-import.service.test.js  (3 tests) 26ms
+ ✓ src/lib/postal-code-match.test.js  (3 tests) 47ms
+ ✓ src/lib/legal-pack-version-sync.test.js  (2 tests) 7ms
+ ✓ src/i18n/index.test.js  (5 tests) 9ms
+ ✓ src/lib/file-security-migration.test.js  (1 test) 8ms
+ ✓ src/lib/sql-migrator.split.test.js  (1 test) 8ms
+ ✓ src/lib/email-verification-gate.test.js  (3 tests) 6ms
+ ✓ src/services/reservation-guest-reviews.service.test.js  (1 test) 8ms
+ ✓ src/lib/keycloak-admin.test.js  (1 test) 10ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/socket-redis-adapter.test.js  (4 tests) 97ms
+ ✓ src/lib/safe-compare.test.js  (3 tests) 21ms
+ ✓ src/lib/active-gps-deliveries.test.js  (1 test) 221ms
+ ✓ src/routes/quick-lists-ordering.test.js  (1 test) 117ms
+ ✓ src/lib/quick-list-schedule.test.js  (3 tests) 10ms
+ ✓ src/lib/keycloak-realm-required-actions.test.js  (3 tests) 16ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/restaurant-invitations.test.js  (1 test) 5ms
+ ✓ src/lib/socket.test.js  (3 tests) 16ms
+ ✓ src/services/supplier-growth-program.test.js  (1 test) 5ms
+ ✓ src/lib/memory-monitor.test.js  (2 tests) 12ms
+ ✓ src/lib/whatsapp.test.js  (4 tests) 22ms
+ ✓ src/lib/platform-settings.test.js  (4 tests) 12ms
+ ✓ src/lib/quantity-unit.test.js  (3 tests) 52ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/storage-upload.test.js  (7 tests) 7ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/lib/branding-tier.test.js  (3 tests) 9ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/services/consumer-menu.service.test.js  (2 tests) 5ms
+ ✓ src/services/notification/templates.order-short-id.test.js  (1 test) 6ms
+(node:32840) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ ✓ src/services/route-optimization.service.test.js  (2 tests) 9ms
+(node:32840) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/routes/orders.calendar.routes.feature.test.js  (1 test) 62ms
+ ✓ src/app.rate-limits.test.js  (1 test) 20137ms
+
+ Test Files  426 passed (426)
+      Tests  2930 passed (2930)
+   Start at  12:02:12
+   Duration  129.86s (transform 38.67s, setup 5.71s, collect 1314.85s, tests 327.81s, environment 350ms, prepare 555.19s)
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/api-candidate-final.json

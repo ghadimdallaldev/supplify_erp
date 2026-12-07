@@ -1,0 +1,13 @@
+﻿node : (node:41188) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland 
+alternative instead.
+At line:14 char:1
++ node apps/api/node_modules/vitest/vitest.mjs run --root apps/api --po ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:41188) [D...native instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-12-04 02:39:14.182 +0200] [31mERROR[39m: [36mRelationship change hook failed[39m
+    kind: "block"
+    error: "boom"
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/category-unit-regression.json

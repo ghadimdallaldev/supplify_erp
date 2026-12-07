@@ -1,0 +1,115 @@
+Supplify
+Overview
+Command Center
+Analytics
+Operations
+Orders
+4
+Products
+Contract Pricing
+Fulfillment
+Run sheet
+Restaurants
+Quote inbox
+Disputes
+Intelligence
+Customer Growth
+Reports
+Deals
+Loyalty program
+Invoices
+Chat
+Account
+Settings
+QS
+QA SUPPLIER owner
+Supplier
+Supplier Scale
+QA SUPPLIER
+Orders
+QA SUPPLIER
+Plans
+Find a page…
+Ctrl K
+QS
+Back to Orders
+Order #823D0D9A
+
+QA RESTAURANT
+
+Processing
+Mark as Shipped
+
+Total
+
+$2.50
+
+Created
+
+Dec 4, 2026
+
+Timeline
+Order Details
+Items
+Picking Notes
+Delivery Info
+Packing Slip
+
+No substitute mappings for items on this order. Add substitutes on the product detail page first.
+
+Shortage & substitution
+
+Report shortages or open a structured chat. The restaurant must accept before order lines change.
+
+Affected line
+QA Fresh Tomatoes (1.000 unit)
+Shortage qty
+Available qty
+Replacement qty
+Replacement unit
+Note (optional)
+Report shortage
+Suggest substitution
+Open chat
+Operations timeline
+
+Fulfillment progress from order receipt through dispatch and delivery.
+
+Order received
+
+Dec 4, 2026, 2:11 AM
+
+New order from QA RESTAURANT.
+
+Order acknowledged
+
+Dec 4, 2026, 2:15 AM
+
+You acknowledged this order.
+
+Picking & processing
+In progress
+
+Dec 4, 2026, 2:15 AM
+
+Items are being picked and prepared for dispatch.
+
+Order shipped
+
+Dispatch will begin once the order is marked as shipped.
+
+Marked delivered
+
+Mark delivered when the handoff or drop-off is complete.
+
+ORDER LIFECYCLE
+Order received
+Acknowledged
+Substitutions
+Picking
+Shipped
+Delivered
+Restaurant receipt
+Dispute
+Order status updated to Processing
+Order status updated to Acknowledged

@@ -1,0 +1,75 @@
+Supplify
+Overview
+Restaurant dashboard
+Operations
+Orders
+4
+Products
+My Prices
+Ordering Lists
+Cart
+Quote requests
+Receiving
+Intelligence
+Suppliers
+Reports
+Disputes
+Deals
+Price Intelligence
+Invoices
+Chat
+Account
+Recipe Costing
+Recipes
+Inventory
+Settings
+Hospitality add-ons
+Reservations
+Staff
+Guest menu
+Guest orders
+Guest rewards
+QR
+QA Restaurant Owner
+Restaurant
+Restaurant Scale
+QA RESTAURANT
+Receiving
+QA RESTAURANT
+Plans
+Find a page…
+Ctrl K
+QR
+Receiving desk
+
+Confirm deliveries and record quality issues
+
+Delivered does not mean received. Confirm quantities on site even when the supplier marks an order as delivered.
+
+Awaiting receipt
+
+0
+
+Completed reports
+
+3
+
+Supplier reliability
+
+Observed delivery, receiving, completion, and dispute facts from the last 90 days.
+
+QA SUPPLIER
+3 of 7 orders completed
+Fill rate: 100.0%
+Quality: 5
+On time: 100.0%
+Open disputes: 0
+Pending Orders
+Receiving History
+
+No orders awaiting receiving
+
+Delivered orders ready to receive will show up here.
+
+Receiving complete — invoice issued
+View invoice

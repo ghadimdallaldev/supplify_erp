@@ -1,0 +1,110 @@
+﻿
+ RUN  v1.6.1 C:/myProjects/supplify_erp
+
+node : (node:35844) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland 
+alternative instead.
+At line:2 char:86
++ ... bac_audit'; node apps/api/node_modules/vitest/vitest.mjs run --config ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:35844) [D...native instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:35844) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-05 12:29:14.556 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "6bad50db-5db1-48f0-924d-f4cfeca48a03"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:14.558 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "6bad50db-5db1-48f0-924d-f4cfeca48a03"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:14.560 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "6bad50db-5db1-48f0-924d-f4cfeca48a03"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:14.561 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "6bad50db-5db1-48f0-924d-f4cfeca48a03"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:14.562 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "6bad50db-5db1-48f0-924d-f4cfeca48a03"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:14.700 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "6bad50db-5db1-48f0-924d-f4cfeca48a03"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:14.728 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "6bad50db-5db1-48f0-924d-f4cfeca48a03"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:14.743 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "6bad50db-5db1-48f0-924d-f4cfeca48a03"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:14.762 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "6bad50db-5db1-48f0-924d-f4cfeca48a03"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:14.786 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "6bad50db-5db1-48f0-924d-f4cfeca48a03"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:14.798 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "6bad50db-5db1-48f0-924d-f4cfeca48a03"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:14.808 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "6bad50db-5db1-48f0-924d-f4cfeca48a03"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:14.828 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "6bad50db-5db1-48f0-924d-f4cfeca48a03"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:14.830 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "95889861-243b-47c1-ae94-12a0bf509cd9"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:14.832 +0200] [33mWARN[39m: [36mFailed to invalidate reorder AI recommend cache[39m
+    restaurantId: "6bad50db-5db1-48f0-924d-f4cfeca48a03"
+    error: "[vitest] No \"deleteCacheByPrefix\" export is defined on the \"../../apps/api/src/lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-05 12:29:15.088 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "96f0bfa5-26df-41f4-811a-9aa02d663e5b"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-05 12:29:15.164 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "7bb815c7-f849-46cb-a656-a9c8f9a91777"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-05 12:29:15.226 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "edc01e64-941d-4775-8dd1-0a3723664320"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-05 12:29:15.256 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "5551d30c-3355-4da5-b151-b73ce04f7a93"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-05 12:29:15.307 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "ed07e235-dfda-4de2-b7ff-2d4810bfe8a1"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-05 12:29:15.420 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "ac464722-8280-4acb-b688-c4794e3ef1f7"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-05 12:29:15.475 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "a7fd9230-b256-46b1-9e2c-b4b64c75a64f"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-05 12:29:15.526 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "c18990c2-c41c-4e5b-bc56-f0ff46228411"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-05 12:29:15.561 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "c18990c2-c41c-4e5b-bc56-f0ff46228411"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-05 12:29:15.607 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "5c2ed2ec-c6a9-4fe5-ae18-3f5679af9449"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-05 12:29:15.713 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "78ae4bf8-8c02-44fb-9746-e1e1b7275f28"
+    tenantType: "SUPPLIER"
+    plan: "free"
+ ✓ tests/integrity/restaurant.pg.test.js  (22 tests) 1929ms
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  12:29:03
+   Duration  13.25s (transform 1.84s, setup 0ms, collect 9.68s, tests 1.93s, environment 0ms, prepare 950ms)
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/reorder-dirty-after.json

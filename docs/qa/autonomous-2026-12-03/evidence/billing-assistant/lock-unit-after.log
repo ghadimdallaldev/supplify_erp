@@ -1,0 +1,41 @@
+﻿
+ RUN  v1.6.1 C:/myProjects/supplify_erp/apps/api
+
+ ✓ src/lib/billing/subscription-activation.test.js  (4 tests) 151ms
+ ✓ src/lib/billing/billing-recovery-paths.test.js  (6 tests) 10ms
+ ✓ src/lib/billing/providers/stripe.test.js  (4 tests) 232ms
+ ✓ src/lib/billing/providers/stub.test.js  (4 tests) 28ms
+ ✓ src/lib/billing/sponsorship-billing.test.js  (2 tests) 962ms
+ ✓ src/lib/billing/promotion-ad-billing.test.js  (8 tests) 1519ms
+ ✓ src/lib/billing/stripe-webhook.test.js  (2 tests) 11ms
+ ✓ src/lib/billing/providers/manual.test.js  (3 tests) 18ms
+ ✓ src/jobs/free-sandbox-expiry.job.test.js  (7 tests) 77ms
+ ✓ src/lib/billing/gateway-registry.test.js  (6 tests) 2140ms
+ ✓ src/middlewares/billingAccess.test.js  (14 tests) 2768ms
+ ✓ src/lib/billing/billing-service.test.js  (19 tests) 367ms
+ ✓ src/routes/billing.routes.test.js  (9 tests) 430ms
+node : (node:30760) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland 
+alternative instead.
+At line:2 char:199
++ ... V_FILE='1'; node node_modules/vitest/vitest.mjs run src/lib/rbac.test ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:30760) [D...native instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:30760) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:30760) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/billing/billing-paid-checkout.test.js  (1 test) 4815ms
+ ✓ src/lib/billing/billing-manual-checkout.test.js  (3 tests) 3529ms
+ ✓ src/lib/rbac.test.js  (27 tests) 70ms
+
+ Test Files  16 passed (16)
+      Tests  119 passed (119)
+   Start at  12:24:13
+   Duration  8.31s (transform 11.04s, setup 993ms, collect 28.27s, tests 17.13s, environment 18ms, prepare 22.23s)
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/billing-assistant/lock-unit-after.json

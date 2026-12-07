@@ -1,0 +1,444 @@
+{
+  "numFailedTestSuites": 3,
+  "numFailedTests": 5,
+  "numPassedTestSuites": 0,
+  "numPassedTests": 21,
+  "numPendingTestSuites": 0,
+  "numPendingTests": 0,
+  "numRuntimeErrorTestSuites": 0,
+  "numTodoTests": 0,
+  "numTotalTestSuites": 3,
+  "numTotalTests": 26,
+  "openHandles": [],
+  "snapshot": {
+    "added": 0,
+    "didUpdate": false,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0
+  },
+  "startTime": 1796306704288,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["api client"],
+          "duration": 10,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "api client does not sign out a newer session when credential cleanup finishes late",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "does not sign out a newer session when credential cleanup finishes late"
+        },
+        {
+          "ancestorTitles": ["api client"],
+          "duration": 2,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "api client unwraps ok envelope",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "unwraps ok envelope"
+        },
+        {
+          "ancestorTitles": ["api client"],
+          "duration": 2,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "api client throws ApiError on 403",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "throws ApiError on 403"
+        },
+        {
+          "ancestorTitles": ["api client"],
+          "duration": 1,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "api client throws ApiError on 402",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "throws ApiError on 402"
+        },
+        {
+          "ancestorTitles": ["api client"],
+          "duration": 1,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "api client throws PaymentRequiredError on promotion 402 without locking account path",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "throws PaymentRequiredError on promotion 402 without locking account path"
+        },
+        {
+          "ancestorTitles": ["api client"],
+          "duration": 1,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "api client omits auth and does not refresh or clear the session for guest requests",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "omits auth and does not refresh or clear the session for guest requests"
+        },
+        {
+          "ancestorTitles": ["api client"],
+          "duration": 1,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "api client aborts an old account request and ignores its late 401 without clearing new tokens",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "aborts an old account request and ignores its late 401 without clearing new tokens"
+        },
+        {
+          "ancestorTitles": ["api client"],
+          "duration": 0,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "api client rejects a response whose body finishes after a workspace switch",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "rejects a response whose body finishes after a workspace switch"
+        },
+        {
+          "ancestorTitles": ["api client", "when the access token is rejected"],
+          "duration": 8,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(received).toMatchObject(expected)\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"code\": \"NETWORK\",\n-   \"status\": 0,\n+   \"code\": \"JWT_EXPIRED\",\n+   \"status\": 401,\n  }",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toMatchObject(expected)\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"code\": \"NETWORK\",\n-   \"status\": 0,\n+   \"code\": \"JWT_EXPIRED\",\n+   \"status\": 401,\n  }\n    at Object.toMatchObject (C:\\myProjects\\supplify-mobile-ios\\src\\services\\api\\client.test.ts:184:21)\n    at Generator.next (<anonymous>)\n    at asyncGeneratorStep (C:\\myProjects\\supplify-mobile-ios\\node_modules\\.pnpm\\@babel+runtime@7.29.14\\node_modules\\@babel\\runtime\\helpers\\asyncToGenerator.js:3:17)\n    at _next (C:\\myProjects\\supplify-mobile-ios\\node_modules\\.pnpm\\@babel+runtime@7.29.14\\node_modules\\@babel\\runtime\\helpers\\asyncToGenerator.js:17:9)"
+          ],
+          "fullName": "api client when the access token is rejected keeps the session when the refresh fails on the network",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryReasons": [],
+          "status": "failed",
+          "title": "keeps the session when the refresh fails on the network"
+        },
+        {
+          "ancestorTitles": ["api client", "when the access token is rejected"],
+          "duration": 3,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(received).toMatchObject(expected)\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"code\": \"NETWORK\",\n-   \"status\": 0,\n+   \"code\": \"JWT_EXPIRED\",\n+   \"status\": 401,\n  }",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).toMatchObject(expected)\n\n- Expected  - 2\n+ Received  + 2\n\n  Object {\n-   \"code\": \"NETWORK\",\n-   \"status\": 0,\n+   \"code\": \"JWT_EXPIRED\",\n+   \"status\": 401,\n  }\n    at Object.toMatchObject (C:\\myProjects\\supplify-mobile-ios\\src\\services\\api\\client.test.ts:193:21)\n    at Generator.next (<anonymous>)\n    at asyncGeneratorStep (C:\\myProjects\\supplify-mobile-ios\\node_modules\\.pnpm\\@babel+runtime@7.29.14\\node_modules\\@babel\\runtime\\helpers\\asyncToGenerator.js:3:17)\n    at _next (C:\\myProjects\\supplify-mobile-ios\\node_modules\\.pnpm\\@babel+runtime@7.29.14\\node_modules\\@babel\\runtime\\helpers\\asyncToGenerator.js:17:9)"
+          ],
+          "fullName": "api client when the access token is rejected keeps the session when the auth service is unavailable",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryReasons": [],
+          "status": "failed",
+          "title": "keeps the session when the auth service is unavailable"
+        },
+        {
+          "ancestorTitles": ["api client", "when the access token is rejected"],
+          "duration": 1,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "api client when the access token is rejected signs out when the server rejects the refresh token",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "signs out when the server rejects the refresh token"
+        }
+      ],
+      "endTime": 1796306716965,
+      "message": "  ● api client › when the access token is rejected › keeps the session when the refresh fails on the network\n\n    expect(received).toMatchObject(expected)\n\n    - Expected  - 2\n    + Received  + 2\n\n      Object {\n    -   \"code\": \"NETWORK\",\n    -   \"status\": 0,\n    +   \"code\": \"JWT_EXPIRED\",\n    +   \"status\": 401,\n      }\n\n      182 |         Promise.reject(new TypeError('Network request failed'))\n      183 |       )\n    > 184 |       expect(error).toMatchObject({ status: 0, code: 'NETWORK' })\n          |                     ^\n      185 |       expect(clearTokens).not.toHaveBeenCalled()\n      186 |       expect(listener).not.toHaveBeenCalled()\n      187 |     })\n\n      at Object.toMatchObject (src/services/api/client.test.ts:184:21)\n      at asyncGeneratorStep (node_modules/.pnpm/@babel+runtime@7.29.14/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)\n      at _next (node_modules/.pnpm/@babel+runtime@7.29.14/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)\n\n  ● api client › when the access token is rejected › keeps the session when the auth service is unavailable\n\n    expect(received).toMatchObject(expected)\n\n    - Expected  - 2\n    + Received  + 2\n\n      Object {\n    -   \"code\": \"NETWORK\",\n    -   \"status\": 0,\n    +   \"code\": \"JWT_EXPIRED\",\n    +   \"status\": 401,\n      }\n\n      191 |         Promise.resolve({ status: 503, ok: false, json: async () => ({ ok: false }) })\n      192 |       )\n    > 193 |       expect(error).toMatchObject({ status: 0, code: 'NETWORK' })\n          |                     ^\n      194 |       expect(clearTokens).not.toHaveBeenCalled()\n      195 |     })\n      196 |\n\n      at Object.toMatchObject (src/services/api/client.test.ts:193:21)\n      at asyncGeneratorStep (node_modules/.pnpm/@babel+runtime@7.29.14/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)\n      at _next (node_modules/.pnpm/@babel+runtime@7.29.14/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)\n",
+      "name": "C:\\myProjects\\supplify-mobile-ios\\src\\services\\api\\client.test.ts",
+      "startTime": 1796306706426,
+      "status": "failed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["useDriverGpsTracking"],
+          "duration": 149,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "useDriverGpsTracking waits for an explicit location action before prompting",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "waits for an explicit location action before prompting"
+        },
+        {
+          "ancestorTitles": ["useDriverGpsTracking"],
+          "duration": 60,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "useDriverGpsTracking removes a watcher that finishes starting after the screen was left (no orphan watcher)",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "removes a watcher that finishes starting after the screen was left (no orphan watcher)"
+        },
+        {
+          "ancestorTitles": ["useDriverGpsTracking"],
+          "duration": 63,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "useDriverGpsTracking reports \"not updating\" instead of an unhandled rejection when location services are off",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "reports \"not updating\" instead of an unhandled rejection when location services are off"
+        },
+        {
+          "ancestorTitles": ["useDriverGpsTracking"],
+          "duration": 69,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(jest.fn()).toHaveBeenCalledTimes(expected)\n\nExpected number of calls: 1\nReceived number of calls: 2",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(jest.fn()).toHaveBeenCalledTimes(expected)\n\nExpected number of calls: 1\nReceived number of calls: 2\n    at Object.toHaveBeenCalledTimes (C:\\myProjects\\supplify-mobile-ios\\src\\hooks\\useDriverGpsTracking.test.ts:93:22)\n    at Generator.next (<anonymous>)\n    at asyncGeneratorStep (C:\\myProjects\\supplify-mobile-ios\\node_modules\\.pnpm\\@babel+runtime@7.29.14\\node_modules\\@babel\\runtime\\helpers\\asyncToGenerator.js:3:17)\n    at _next (C:\\myProjects\\supplify-mobile-ios\\node_modules\\.pnpm\\@babel+runtime@7.29.14\\node_modules\\@babel\\runtime\\helpers\\asyncToGenerator.js:17:9)"
+          ],
+          "fullName": "useDriverGpsTracking does not start a second upload while one is still in flight",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "status": "failed",
+          "title": "does not start a second upload while one is still in flight"
+        },
+        {
+          "ancestorTitles": ["useDriverGpsTracking"],
+          "duration": 1055,
+          "failureDetails": [
+            {
+              "matcherResult": {
+                "message": "expect(jest.fn()).toHaveBeenCalledTimes(expected)\n\nExpected number of calls: 2\nReceived number of calls: 1",
+                "pass": false
+              }
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(jest.fn()).toHaveBeenCalledTimes(expected)\n\nExpected number of calls: 2\nReceived number of calls: 1\n    at Object.<anonymous> (C:\\myProjects\\supplify-mobile-ios\\src\\hooks\\useDriverGpsTracking.test.ts:102:18)\n    at Generator.next (<anonymous>)\n    at asyncGeneratorStep (C:\\myProjects\\supplify-mobile-ios\\node_modules\\.pnpm\\@babel+runtime@7.29.14\\node_modules\\@babel\\runtime\\helpers\\asyncToGenerator.js:3:17)\n    at _next (C:\\myProjects\\supplify-mobile-ios\\node_modules\\.pnpm\\@babel+runtime@7.29.14\\node_modules\\@babel\\runtime\\helpers\\asyncToGenerator.js:17:9)"
+          ],
+          "fullName": "useDriverGpsTracking restarts the watch when the connection returns",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "status": "failed",
+          "title": "restarts the watch when the connection returns"
+        },
+        {
+          "ancestorTitles": ["useDriverGpsTracking"],
+          "duration": 62,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "useDriverGpsTracking says tracking is off (not \"Location active\") when the API declines pings with gps_disabled",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 4,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "says tracking is off (not \"Location active\") when the API declines pings with gps_disabled"
+        },
+        {
+          "ancestorTitles": ["useDriverGpsTracking"],
+          "duration": 62,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "useDriverGpsTracking treats a throttled ping as healthy, not as a failure",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 3,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "treats a throttled ping as healthy, not as a failure"
+        },
+        {
+          "ancestorTitles": ["useDriverGpsTracking"],
+          "duration": 61,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "useDriverGpsTracking reports not updating when every ping request fails",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 2,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "reports not updating when every ping request fails"
+        },
+        {
+          "ancestorTitles": ["useDriverGpsTracking"],
+          "duration": 63,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "useDriverGpsTracking retries denied permissions and pings an order only once across split deliveries",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 5,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "retries denied permissions and pings an order only once across split deliveries"
+        }
+      ],
+      "endTime": 1796306720027,
+      "message": "  ● useDriverGpsTracking › does not start a second upload while one is still in flight\n\n    expect(jest.fn()).toHaveBeenCalledTimes(expected)\n\n    Expected number of calls: 1\n    Received number of calls: 2\n\n      91 |     void onPosition(fix)\n      92 |     clock.mockRestore()\n    > 93 |     expect(mockSend).toHaveBeenCalledTimes(1)\n         |                      ^\n      94 |   })\n      95 |\n      96 |   it('restarts the watch when the connection returns', async () => {\n\n      at Object.toHaveBeenCalledTimes (src/hooks/useDriverGpsTracking.test.ts:93:22)\n      at asyncGeneratorStep (node_modules/.pnpm/@babel+runtime@7.29.14/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)\n      at _next (node_modules/.pnpm/@babel+runtime@7.29.14/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)\n\n  ● useDriverGpsTracking › restarts the watch when the connection returns\n\n    expect(jest.fn()).toHaveBeenCalledTimes(expected)\n\n    Expected number of calls: 2\n    Received number of calls: 1\n\n      100 |     act(() => mockNetListener?.({ isConnected: false }))\n      101 |     act(() => mockNetListener?.({ isConnected: true }))\n    > 102 |     await waitFor(() => expect(mockWatchPosition).toHaveBeenCalledTimes(2))\n          |                  ^\n      103 |   })\n      104 |\n      105 |   async function firePing(result: unknown) {\n\n      at Object.<anonymous> (src/hooks/useDriverGpsTracking.test.ts:102:18)\n      at asyncGeneratorStep (node_modules/.pnpm/@babel+runtime@7.29.14/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)\n      at _next (node_modules/.pnpm/@babel+runtime@7.29.14/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)\n",
+      "name": "C:\\myProjects\\supplify-mobile-ios\\src\\hooks\\useDriverGpsTracking.test.ts",
+      "startTime": 1796306717049,
+      "status": "failed",
+      "summary": ""
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["session token helpers"],
+          "duration": 2,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "session token helpers reads exp from JWT",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "reads exp from JWT"
+        },
+        {
+          "ancestorTitles": ["session token helpers"],
+          "duration": 0,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "session token helpers returns null for malformed token",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "returns null for malformed token"
+        },
+        {
+          "ancestorTitles": ["session token helpers"],
+          "duration": 0,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "session token helpers detects expired access token with skew",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "detects expired access token with skew"
+        },
+        {
+          "ancestorTitles": ["session token helpers"],
+          "duration": 1,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "session token helpers treats valid token as not expired",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "treats valid token as not expired"
+        },
+        {
+          "ancestorTitles": ["ensureValidAccessToken"],
+          "duration": 4,
+          "failureDetails": [
+            {
+              "message": "expect(received).rejects.toThrow()\n\nReceived promise resolved instead of rejected\nResolved to value: false"
+            }
+          ],
+          "failureMessages": [
+            "Error: expect(received).rejects.toThrow()\n\nReceived promise resolved instead of rejected\nResolved to value: false\n    at expect (C:\\myProjects\\supplify-mobile-ios\\node_modules\\expect\\build\\index.js:113:15)\n    at Object.expect (C:\\myProjects\\supplify-mobile-ios\\src\\features\\auth\\session.test.ts:48:11)\n    at Generator.next (<anonymous>)\n    at asyncGeneratorStep (C:\\myProjects\\supplify-mobile-ios\\node_modules\\.pnpm\\@babel+runtime@7.29.14\\node_modules\\@babel\\runtime\\helpers\\asyncToGenerator.js:3:17)\n    at _next (C:\\myProjects\\supplify-mobile-ios\\node_modules\\.pnpm\\@babel+runtime@7.29.14\\node_modules\\@babel\\runtime\\helpers\\asyncToGenerator.js:17:9)\n    at C:\\myProjects\\supplify-mobile-ios\\node_modules\\.pnpm\\@babel+runtime@7.29.14\\node_modules\\@babel\\runtime\\helpers\\asyncToGenerator.js:22:7\n    at new Promise (<anonymous>)\n    at Object.<anonymous> (C:\\myProjects\\supplify-mobile-ios\\node_modules\\.pnpm\\@babel+runtime@7.29.14\\node_modules\\@babel\\runtime\\helpers\\asyncToGenerator.js:14:12)\n    at Promise.then.completed (C:\\myProjects\\supplify-mobile-ios\\node_modules\\jest-circus\\build\\utils.js:298:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (C:\\myProjects\\supplify-mobile-ios\\node_modules\\jest-circus\\build\\utils.js:231:10)\n    at _callCircusTest (C:\\myProjects\\supplify-mobile-ios\\node_modules\\jest-circus\\build\\run.js:316:40)\n    at _runTest (C:\\myProjects\\supplify-mobile-ios\\node_modules\\jest-circus\\build\\run.js:252:3)\n    at _runTestsForDescribeBlock (C:\\myProjects\\supplify-mobile-ios\\node_modules\\jest-circus\\build\\run.js:126:9)\n    at _runTestsForDescribeBlock (C:\\myProjects\\supplify-mobile-ios\\node_modules\\jest-circus\\build\\run.js:121:9)\n    at run (C:\\myProjects\\supplify-mobile-ios\\node_modules\\jest-circus\\build\\run.js:71:3)\n    at runAndTransformResultsToJestFormat (C:\\myProjects\\supplify-mobile-ios\\node_modules\\jest-circus\\build\\legacy-code-todo-rewrite\\jestAdapterInit.js:122:21)\n    at jestAdapter (C:\\myProjects\\supplify-mobile-ios\\node_modules\\jest-circus\\build\\legacy-code-todo-rewrite\\jestAdapter.js:79:19)\n    at runTestInternal (C:\\myProjects\\supplify-mobile-ios\\node_modules\\jest-runner\\build\\runTest.js:367:16)\n    at runTest (C:\\myProjects\\supplify-mobile-ios\\node_modules\\jest-runner\\build\\runTest.js:444:34)"
+          ],
+          "fullName": "ensureValidAccessToken throws instead of ending the session when offline",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 0,
+          "retryReasons": [],
+          "status": "failed",
+          "title": "throws instead of ending the session when offline"
+        },
+        {
+          "ancestorTitles": ["ensureValidAccessToken"],
+          "duration": 2,
+          "failureDetails": [],
+          "failureMessages": [],
+          "fullName": "ensureValidAccessToken reports the session over when the refresh token is rejected",
+          "invocations": 1,
+          "location": null,
+          "numPassingAsserts": 1,
+          "retryReasons": [],
+          "status": "passed",
+          "title": "reports the session over when the refresh token is rejected"
+        }
+      ],
+      "endTime": 1796306721606,
+      "message": "  ● ensureValidAccessToken › throws instead of ending the session when offline\n\n    expect(received).rejects.toThrow()\n\n    Received promise resolved instead of rejected\n    Resolved to value: false\n\n      46 |   it('throws instead of ending the session when offline', async () => {\n      47 |     global.fetch = jest.fn().mockRejectedValue(new TypeError('Network request failed'))\n    > 48 |     await expect(ensureValidAccessToken()).rejects.toThrow('Network request failed')\n         |           ^\n      49 |   })\n      50 |\n      51 |   it('reports the session over when the refresh token is rejected', async () => {\n\n      at expect (node_modules/expect/build/index.js:113:15)\n      at Object.expect (src/features/auth/session.test.ts:48:11)\n      at asyncGeneratorStep (node_modules/.pnpm/@babel+runtime@7.29.14/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)\n      at _next (node_modules/.pnpm/@babel+runtime@7.29.14/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)\n      at node_modules/.pnpm/@babel+runtime@7.29.14/node_modules/@babel/runtime/helpers/asyncToGenerator.js:22:7\n      at Object.<anonymous> (node_modules/.pnpm/@babel+runtime@7.29.14/node_modules/@babel/runtime/helpers/asyncToGenerator.js:14:12)\n",
+      "name": "C:\\myProjects\\supplify-mobile-ios\\src\\features\\auth\\session.test.ts",
+      "startTime": 1796306720385,
+      "status": "failed",
+      "summary": ""
+    }
+  ],
+  "wasInterrupted": false
+}

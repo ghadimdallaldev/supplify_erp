@@ -1,0 +1,659 @@
+﻿[2026-12-03 16:11:13.681 +0200] [32mINFO[39m:
+    event: "order.create.transaction_timing"
+    requestId: "checkout-audit"
+    restaurantId: "f43494e4-72ed-4682-9766-91b6355ec9b9"
+    orderId: "9ada2fac-5486-4f31-98b4-09698b2a9ed5"
+    orderIds: [
+      "9ada2fac-5486-4f31-98b4-09698b2a9ed5"
+    ]
+    lineCount: 1
+    supplierCount: 1
+    totalTransactionMs: 54
+    transactionQueryCount: 5
+    usageMeterMs: 0
+    orderHeaderInsertMs: 22
+    orderItemsInsertMs: 18
+    stockLockAndReserveMs: 0
+    warehouseRoutingMs: 0
+    orderTotalsUpdateMs: 3
+    promotionMs: 0
+[2026-12-03 16:11:13.682 +0200] [32mINFO[39m: [36mOrder created[39m
+    orderId: "9ada2fac-5486-4f31-98b4-09698b2a9ed5"
+    restaurantId: "f43494e4-72ed-4682-9766-91b6355ec9b9"
+    supplierId: "f96538d7-e091-496b-a364-ddd1bdfdcf49"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "2a894a8e-67ec-4876-90ff-929f0948474c"
+[2026-12-03 16:11:13.683 +0200] [32mINFO[39m:
+    event: "order.create.timing"
+    requestId: "checkout-audit"
+    restaurantId: "f43494e4-72ed-4682-9766-91b6355ec9b9"
+    orderCount: 1
+    restaurantLookupMs: 4
+    productPriceLookupMs: 220
+    itemGroupingMs: 0
+    dailyLimitCheckMs: 0
+    orderTransactionMs: 76
+    promotionMs: 0
+    warehouseMs: 0
+    auditLogMs: 0
+    notificationScheduleMs: 0
+    notificationsScheduled: 0
+    totalHandlerMs: 319
+[2026-12-03 16:11:13.706 +0200] [32mINFO[39m: [36mOrder update request[39m
+    id: "9ada2fac-5486-4f31-98b4-09698b2a9ed5"
+    body: {
+      "status": "PLACED"
+    }
+    contentType: "application/json"
+[2026-12-03 16:11:13.931 +0200] [32mINFO[39m: [36mOrder updated[39m
+    orderId: "9ada2fac-5486-4f31-98b4-09698b2a9ed5"
+    status: "PLACED"
+    actor: "2a894a8e-67ec-4876-90ff-929f0948474c"
+[2026-12-03 16:11:13.933 +0200] [32mINFO[39m:
+    event: "order.notification.background_complete"
+    orderId: "9ada2fac-5486-4f31-98b4-09698b2a9ed5"
+    status: "PLACED"
+    supplierId: "f96538d7-e091-496b-a364-ddd1bdfdcf49"
+    recipientCount: 0
+    failedRecipientCount: 0
+    notificationDurationMs: 0
+[2026-12-03 16:11:14.079 +0200] [32mINFO[39m:
+    event: "order.create.transaction_timing"
+    requestId: "checkout-audit"
+    restaurantId: "c04cd0c2-15bd-4d45-8e98-1a3bbe18e14a"
+    orderId: "e88f5b52-e7f0-49bf-b8c0-244fe5d92ad7"
+    orderIds: [
+      "e88f5b52-e7f0-49bf-b8c0-244fe5d92ad7"
+    ]
+    lineCount: 1
+    supplierCount: 1
+    totalTransactionMs: 32
+    transactionQueryCount: 10
+    usageMeterMs: 10
+    orderHeaderInsertMs: 2
+    orderItemsInsertMs: 2
+    stockLockAndReserveMs: 7
+    warehouseRoutingMs: 0
+    orderTotalsUpdateMs: 3
+    promotionMs: 0
+[2026-12-03 16:11:14.079 +0200] [32mINFO[39m: [36mOrder created[39m
+    orderId: "e88f5b52-e7f0-49bf-b8c0-244fe5d92ad7"
+    restaurantId: "c04cd0c2-15bd-4d45-8e98-1a3bbe18e14a"
+    supplierId: "51aef69b-5a29-4a1a-9efb-19588456477e"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "a31ffa33-d490-47ec-8877-013fb9c37799"
+[2026-12-03 16:11:14.080 +0200] [32mINFO[39m:
+    event: "order.create.timing"
+    requestId: "checkout-audit"
+    restaurantId: "c04cd0c2-15bd-4d45-8e98-1a3bbe18e14a"
+    orderCount: 1
+    restaurantLookupMs: 1
+    productPriceLookupMs: 31
+    itemGroupingMs: 0
+    dailyLimitCheckMs: 4
+    orderTransactionMs: 37
+    promotionMs: 0
+    warehouseMs: 0
+    auditLogMs: 0
+    notificationScheduleMs: 0
+    notificationsScheduled: 1
+    totalHandlerMs: 81
+[2026-12-03 16:11:14.081 +0200] [32mINFO[39m:
+    event: "order.notification.background_complete"
+    orderId: "e88f5b52-e7f0-49bf-b8c0-244fe5d92ad7"
+    status: "PLACED"
+    supplierId: "51aef69b-5a29-4a1a-9efb-19588456477e"
+    recipientCount: 0
+    failedRecipientCount: 0
+    notificationDurationMs: 0
+[2026-12-03 16:11:14.513 +0200] [32mINFO[39m: [36mOrder update request[39m
+    id: "e88f5b52-e7f0-49bf-b8c0-244fe5d92ad7"
+    body: {
+      "notes": "Calendar regression"
+    }
+    contentType: "application/json"
+[2026-12-03 16:11:14.527 +0200] [32mINFO[39m: [36mOrder updated[39m
+    orderId: "e88f5b52-e7f0-49bf-b8c0-244fe5d92ad7"
+    status: "PLACED"
+    actor: "a31ffa33-d490-47ec-8877-013fb9c37799"
+[2026-12-03 16:11:14.540 +0200] [32mINFO[39m: [36mOrder update request[39m
+    id: "e88f5b52-e7f0-49bf-b8c0-244fe5d92ad7"
+    body: {
+      "notes": ""
+    }
+    contentType: "application/json"
+[2026-12-03 16:11:14.549 +0200] [32mINFO[39m: [36mOrder updated[39m
+    orderId: "e88f5b52-e7f0-49bf-b8c0-244fe5d92ad7"
+    status: "PLACED"
+    actor: "a31ffa33-d490-47ec-8877-013fb9c37799"
+[2026-12-03 16:11:14.832 +0200] [32mINFO[39m:
+    event: "order.create.transaction_timing"
+    requestId: "checkout-audit"
+    restaurantId: "b1c9e801-a8d8-45ef-9045-22d2e4a3b982"
+    orderId: "7b7cb93c-d7ed-45dd-86fa-99fbeddedc2b"
+    orderIds: [
+      "7b7cb93c-d7ed-45dd-86fa-99fbeddedc2b"
+    ]
+    lineCount: 1
+    supplierCount: 1
+    totalTransactionMs: 32
+    transactionQueryCount: 10
+    usageMeterMs: 3
+    orderHeaderInsertMs: 3
+    orderItemsInsertMs: 5
+    stockLockAndReserveMs: 9
+    warehouseRoutingMs: 0
+    orderTotalsUpdateMs: 1
+    promotionMs: 0
+[2026-12-03 16:11:14.832 +0200] [32mINFO[39m: [36mOrder created[39m
+    orderId: "7b7cb93c-d7ed-45dd-86fa-99fbeddedc2b"
+    restaurantId: "b1c9e801-a8d8-45ef-9045-22d2e4a3b982"
+    supplierId: "cc54417f-802c-442e-9b8e-e4162f83f697"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "b4856d77-2ad3-4708-8671-7cd1cc071d0e"
+[2026-12-03 16:11:14.832 +0200] [32mINFO[39m:
+    event: "order.create.timing"
+    requestId: "checkout-audit"
+    restaurantId: "b1c9e801-a8d8-45ef-9045-22d2e4a3b982"
+    orderCount: 1
+    restaurantLookupMs: 1
+    productPriceLookupMs: 45
+    itemGroupingMs: 0
+    dailyLimitCheckMs: 3
+    orderTransactionMs: 42
+    promotionMs: 0
+    warehouseMs: 0
+    auditLogMs: 0
+    notificationScheduleMs: 0
+    notificationsScheduled: 1
+    totalHandlerMs: 95
+[2026-12-03 16:11:14.834 +0200] [32mINFO[39m:
+    event: "order.notification.background_complete"
+    orderId: "7b7cb93c-d7ed-45dd-86fa-99fbeddedc2b"
+    status: "PLACED"
+    supplierId: "cc54417f-802c-442e-9b8e-e4162f83f697"
+    recipientCount: 0
+    failedRecipientCount: 0
+    notificationDurationMs: 0
+[2026-12-03 16:11:14.905 +0200] [32mINFO[39m: [36mOrder update request[39m
+    id: "7b7cb93c-d7ed-45dd-86fa-99fbeddedc2b"
+    body: {
+      "notes": "Calendar regression"
+    }
+    contentType: "application/json"
+[2026-12-03 16:11:14.917 +0200] [32mINFO[39m: [36mOrder updated[39m
+    orderId: "7b7cb93c-d7ed-45dd-86fa-99fbeddedc2b"
+    status: "PLACED"
+    actor: "b4856d77-2ad3-4708-8671-7cd1cc071d0e"
+[2026-12-03 16:11:14.925 +0200] [32mINFO[39m: [36mOrder update request[39m
+    id: "7b7cb93c-d7ed-45dd-86fa-99fbeddedc2b"
+    body: {
+      "notes": ""
+    }
+    contentType: "application/json"
+[2026-12-03 16:11:14.934 +0200] [32mINFO[39m: [36mOrder updated[39m
+    orderId: "7b7cb93c-d7ed-45dd-86fa-99fbeddedc2b"
+    status: "PLACED"
+    actor: "b4856d77-2ad3-4708-8671-7cd1cc071d0e"
+[2099-02-02 09:00:00.000 +0200] [32mINFO[39m:
+    event: "order.create.transaction_timing"
+    requestId: "checkout-audit"
+    restaurantId: "9dadc8b5-fc56-4cf5-85d2-4396ef98488f"
+    orderId: "c5742d94-de70-4e8f-8bc1-26e6c79fa818"
+    orderIds: [
+      "c5742d94-de70-4e8f-8bc1-26e6c79fa818"
+    ]
+    lineCount: 1
+    supplierCount: 1
+    totalTransactionMs: 24
+    transactionQueryCount: 9
+    usageMeterMs: 3
+    orderHeaderInsertMs: 3
+    orderItemsInsertMs: 6
+    stockLockAndReserveMs: 8
+    warehouseRoutingMs: 0
+    orderTotalsUpdateMs: 2
+    promotionMs: 0
+[2099-02-02 09:00:00.000 +0200] [32mINFO[39m: [36mOrder created[39m
+    orderId: "c5742d94-de70-4e8f-8bc1-26e6c79fa818"
+    restaurantId: "9dadc8b5-fc56-4cf5-85d2-4396ef98488f"
+    supplierId: "3a5b64ef-98df-4df0-8d4a-60a55689969c"
+    totalAmount: 8
+    itemCount: 1
+    actor: "1ae1cd2f-62ae-45c7-9079-6f4d3bca6fbb"
+[2099-02-02 09:00:00.000 +0200] [32mINFO[39m:
+    event: "order.create.timing"
+    requestId: "checkout-audit"
+    restaurantId: "9dadc8b5-fc56-4cf5-85d2-4396ef98488f"
+    orderCount: 1
+    restaurantLookupMs: 1
+    productPriceLookupMs: 27
+    itemGroupingMs: 0
+    dailyLimitCheckMs: 3
+    orderTransactionMs: 34
+    promotionMs: 0
+    warehouseMs: 0
+    auditLogMs: 0
+    notificationScheduleMs: 0
+    notificationsScheduled: 1
+    totalHandlerMs: 67
+[2099-02-02 09:00:00.000 +0200] [32mINFO[39m:
+    event: "order.notification.background_complete"
+    orderId: "c5742d94-de70-4e8f-8bc1-26e6c79fa818"
+    status: "PLACED"
+    supplierId: "3a5b64ef-98df-4df0-8d4a-60a55689969c"
+    recipientCount: 0
+    failedRecipientCount: 0
+    notificationDurationMs: 0
+[2099-02-02 09:00:00.000 +0200] [32mINFO[39m: [36mManual order created by supplier[39m
+    orderId: "a20a5373-4a74-4ccd-ae88-119c2e4b06cd"
+    restaurantId: "4386ac6f-65f7-4569-9c17-5b3e55736111"
+    totalAmount: 8
+    itemCount: 1
+    actor: "be186d93-bdcd-4840-a9fa-5009169f5666"
+[2099-02-02 14:01:00.000 +0200] [32mINFO[39m:
+    event: "order.create.transaction_timing"
+    requestId: "checkout-audit"
+    restaurantId: "f8ff944b-83ef-4bfc-916d-dd8280172130"
+    orderId: "133b46ac-7a9f-44a7-95dc-47048209d9be"
+    orderIds: [
+      "133b46ac-7a9f-44a7-95dc-47048209d9be"
+    ]
+    lineCount: 1
+    supplierCount: 1
+    totalTransactionMs: 16
+    transactionQueryCount: 9
+    usageMeterMs: 2
+    orderHeaderInsertMs: 3
+    orderItemsInsertMs: 3
+    stockLockAndReserveMs: 5
+    warehouseRoutingMs: 0
+    orderTotalsUpdateMs: 1
+    promotionMs: 0
+[2099-02-02 14:01:00.000 +0200] [32mINFO[39m: [36mOrder created[39m
+    orderId: "133b46ac-7a9f-44a7-95dc-47048209d9be"
+    restaurantId: "f8ff944b-83ef-4bfc-916d-dd8280172130"
+    supplierId: "25e13a56-ea88-4a9f-83ac-d251d2f40a07"
+    totalAmount: 8
+    itemCount: 1
+    actor: "962215d5-6974-4028-a388-65d0f411cc6b"
+[2099-02-02 14:01:00.000 +0200] [32mINFO[39m:
+    event: "order.create.timing"
+    requestId: "checkout-audit"
+    restaurantId: "f8ff944b-83ef-4bfc-916d-dd8280172130"
+    orderCount: 1
+    restaurantLookupMs: 0
+    productPriceLookupMs: 15
+    itemGroupingMs: 0
+    dailyLimitCheckMs: 3
+    orderTransactionMs: 24
+    promotionMs: 0
+    warehouseMs: 0
+    auditLogMs: 0
+    notificationScheduleMs: 0
+    notificationsScheduled: 1
+    totalHandlerMs: 44
+[2099-02-02 14:01:00.000 +0200] [32mINFO[39m:
+    event: "order.notification.background_complete"
+    orderId: "133b46ac-7a9f-44a7-95dc-47048209d9be"
+    status: "PLACED"
+    supplierId: "25e13a56-ea88-4a9f-83ac-d251d2f40a07"
+    recipientCount: 0
+    failedRecipientCount: 0
+    notificationDurationMs: 0
+[2026-12-03 16:11:17.033 +0200] [32mINFO[39m:
+    event: "order.create.transaction_timing"
+    requestId: "checkout-audit"
+    restaurantId: "f29ddd0f-ab4c-47fb-8a93-06bdc21b2d9e"
+    orderId: "977db979-b628-4785-9c69-8cb922f7ad94"
+    orderIds: [
+      "977db979-b628-4785-9c69-8cb922f7ad94"
+    ]
+    lineCount: 1
+    supplierCount: 1
+    totalTransactionMs: 20
+    transactionQueryCount: 10
+    usageMeterMs: 1
+    orderHeaderInsertMs: 2
+    orderItemsInsertMs: 3
+    stockLockAndReserveMs: 4
+    warehouseRoutingMs: 0
+    orderTotalsUpdateMs: 1
+    promotionMs: 0
+[2026-12-03 16:11:17.033 +0200] [32mINFO[39m: [36mOrder created[39m
+    orderId: "977db979-b628-4785-9c69-8cb922f7ad94"
+    restaurantId: "f29ddd0f-ab4c-47fb-8a93-06bdc21b2d9e"
+    supplierId: "24574f5e-756d-46c4-8374-233576f298d0"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "13eabed6-69db-4029-9ab6-972bc8a55183"
+[2026-12-03 16:11:17.034 +0200] [32mINFO[39m:
+    event: "order.create.timing"
+    requestId: "checkout-audit"
+    restaurantId: "f29ddd0f-ab4c-47fb-8a93-06bdc21b2d9e"
+    orderCount: 1
+    restaurantLookupMs: 0
+    productPriceLookupMs: 23
+    itemGroupingMs: 0
+    dailyLimitCheckMs: 3
+    orderTransactionMs: 38
+    promotionMs: 0
+    warehouseMs: 0
+    auditLogMs: 0
+    notificationScheduleMs: 0
+    notificationsScheduled: 1
+    totalHandlerMs: 75
+[2026-12-03 16:11:17.036 +0200] [32mINFO[39m:
+    event: "order.notification.background_complete"
+    orderId: "977db979-b628-4785-9c69-8cb922f7ad94"
+    status: "PLACED"
+    supplierId: "24574f5e-756d-46c4-8374-233576f298d0"
+    recipientCount: 0
+    failedRecipientCount: 0
+    notificationDurationMs: 0
+[2026-12-03 16:11:17.485 +0200] [32mINFO[39m: [36mManual order created by supplier[39m
+    orderId: "bcf44075-1eb7-4aec-b910-fc082b17fa66"
+    restaurantId: "58d9fafc-5274-4f1c-a39b-6893b45b3395"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "dda3ad7c-59d1-4895-a0f9-c029f71710d3"
+[2026-12-03 16:11:17.704 +0200] [32mINFO[39m: [36mManual order created by supplier[39m
+    orderId: "01485892-eafa-4a01-a0fa-83a5dd3c058c"
+    restaurantId: "0690c150-6bd9-4b57-bd96-2ba4316e0a04"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "66eeef98-740e-4b85-b0cd-b1b1b434092e"
+[2026-12-03 16:11:17.872 +0200] [32mINFO[39m: [36mManual order created by supplier[39m
+    orderId: "d5513723-cbb4-4728-945f-cd5030f7e573"
+    restaurantId: "77d965bc-850f-43bd-bced-49ff01bce0ff"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "f34229f0-3f57-4543-9e15-3b25eed18337"
+[2026-12-03 16:11:18.064 +0200] [32mINFO[39m: [36mManual order created by supplier[39m
+    orderId: "d0d87301-e8ba-4c55-bb69-ff1b22a00813"
+    restaurantId: "87f73ab5-ed0a-48f3-9fc8-24e56c366933"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "9a418f44-bbb9-4eb5-b710-fe4e6701bd53"
+[2026-12-03 16:11:18.196 +0200] [32mINFO[39m: [36mManual order created by supplier[39m
+    orderId: "babf3019-de38-4d50-b5ba-bc4c9dbc6e15"
+    restaurantId: "daa4d92f-b261-4e8e-9ccd-2f9dc246d6d0"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "0eaa8d23-521b-4304-aaa6-b3869f0bc266"
+[2026-12-03 16:11:18.326 +0200] [32mINFO[39m: [36mManual order created by supplier[39m
+    orderId: "47ec71df-840c-427e-a740-3af54ad97b53"
+    restaurantId: "471e67aa-b60f-4656-8480-12b8adb3e6f6"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "20e0de8d-bb09-4b4b-9b21-3cb23e086b66"
+[2026-12-03 16:11:18.373 +0200] [32mINFO[39m: [36mManual order created by supplier[39m
+    orderId: "46a372e0-1674-47de-b88d-75c638db677f"
+    restaurantId: "471e67aa-b60f-4656-8480-12b8adb3e6f6"
+    totalAmount: 20
+    itemCount: 1
+    actor: "20e0de8d-bb09-4b4b-9b21-3cb23e086b66"
+[2026-12-03 16:11:18.490 +0200] [32mINFO[39m: [36mManual order created by supplier[39m
+    orderId: "0114a806-7a3e-49d6-a5f8-26cd4aafbf57"
+    restaurantId: "9253a6e8-0f5c-41d0-b5f6-bfcef7986a76"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "aa23ecf9-385a-4b7f-9749-b7318ffc5dec"
+[2026-12-03 16:11:18.600 +0200] [32mINFO[39m: [36mManual order created by supplier[39m
+    orderId: "a2923f59-0fdd-4837-9285-89b721d1ffa8"
+    restaurantId: "750603e7-cee0-4e6d-858b-9454540fc0fd"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "22708e44-ad44-4f60-8dd4-e065d132b57c"
+[2026-12-03 16:11:18.755 +0200] [32mINFO[39m: [36mManual order created by supplier[39m
+    orderId: "94b49063-f286-4d83-bb64-9df9de641fa9"
+    restaurantId: "73116765-e108-4294-8c3a-ee0c0fde7c0c"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "a93575e4-8baa-4857-8ca2-8aec9f7cb46a"
+[2026-12-03 16:11:18.944 +0200] [31mERROR[39m: [36mCreate order error:[39m
+    err: {
+      "type": "Object",
+      "message": "Injected checkout rollback",
+      "stack":
+          Error: Injected checkout rollback
+              at Object.hooks.beforeCommit (C:\myProjects\supplify_erp\tests\integrity\supplier-order-checkout.pg.test.js:739:13)
+              at Proxy.withTransaction (C:\myProjects\supplify_erp\tests\integrity\supplier-order-checkout.pg.test.js:138:43)
+              at processTicksAndRejections (node:internal/process/task_queues:105:5)
+              at C:\myProjects\supplify_erp\apps\api\src\routes\orders\create.js:483:18
+      "name": "Error",
+      "code": "[REDACTED]"
+    }
+[2026-12-03 16:11:19.036 +0200] [32mINFO[39m:
+    event: "order.create.transaction_timing"
+    requestId: "checkout-audit"
+    restaurantId: "20c87c93-4e13-4636-b10a-7c8b93a9dde7"
+    orderId: "6fea2333-fe6a-4f36-80b3-8dce4bbf79ca"
+    orderIds: [
+      "6fea2333-fe6a-4f36-80b3-8dce4bbf79ca"
+    ]
+    lineCount: 1
+    supplierCount: 1
+    totalTransactionMs: 19
+    transactionQueryCount: 10
+    usageMeterMs: 1
+    orderHeaderInsertMs: 1
+    orderItemsInsertMs: 2
+    stockLockAndReserveMs: 4
+    warehouseRoutingMs: 0
+    orderTotalsUpdateMs: 1
+    promotionMs: 0
+[2026-12-03 16:11:19.036 +0200] [32mINFO[39m: [36mOrder created[39m
+    orderId: "6fea2333-fe6a-4f36-80b3-8dce4bbf79ca"
+    restaurantId: "20c87c93-4e13-4636-b10a-7c8b93a9dde7"
+    supplierId: "ebcd8d9e-8200-48eb-9415-9dd0b7d58bb1"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "d520f669-a19e-4575-8388-255611f975bf"
+[2026-12-03 16:11:19.036 +0200] [32mINFO[39m:
+    event: "order.create.timing"
+    requestId: "checkout-audit"
+    restaurantId: "20c87c93-4e13-4636-b10a-7c8b93a9dde7"
+    orderCount: 1
+    restaurantLookupMs: 0
+    productPriceLookupMs: 26
+    itemGroupingMs: 0
+    dailyLimitCheckMs: 3
+    orderTransactionMs: 28
+    promotionMs: 0
+    warehouseMs: 0
+    auditLogMs: 0
+    notificationScheduleMs: 0
+    notificationsScheduled: 1
+    totalHandlerMs: 63
+[2026-12-03 16:11:19.037 +0200] [32mINFO[39m:
+    event: "order.notification.background_complete"
+    orderId: "6fea2333-fe6a-4f36-80b3-8dce4bbf79ca"
+    status: "PLACED"
+    supplierId: "ebcd8d9e-8200-48eb-9415-9dd0b7d58bb1"
+    recipientCount: 0
+    failedRecipientCount: 0
+    notificationDurationMs: 0
+[2026-12-03 16:11:19.177 +0200] [32mINFO[39m:
+    event: "order.create.transaction_timing"
+    requestId: "checkout-audit"
+    restaurantId: "050dc9a6-8e36-4565-990a-3c4bf0fbb487"
+    orderId: "86c747c9-760c-4e95-840c-0e01f3733016"
+    orderIds: [
+      "86c747c9-760c-4e95-840c-0e01f3733016"
+    ]
+    lineCount: 1
+    supplierCount: 1
+    totalTransactionMs: 33
+    transactionQueryCount: 10
+    usageMeterMs: 2
+    orderHeaderInsertMs: 2
+    orderItemsInsertMs: 2
+    stockLockAndReserveMs: 4
+    warehouseRoutingMs: 0
+    orderTotalsUpdateMs: 2
+    promotionMs: 0
+[2026-12-03 16:11:19.177 +0200] [32mINFO[39m: [36mOrder created[39m
+    orderId: "86c747c9-760c-4e95-840c-0e01f3733016"
+    restaurantId: "050dc9a6-8e36-4565-990a-3c4bf0fbb487"
+    supplierId: "cd368296-4f25-4f22-a250-ed898f3b14df"
+    totalAmount: 5.5
+    itemCount: 1
+    actor: "e1b3487b-f56f-485f-9767-e6df0df2d792"
+[2026-12-03 16:11:19.178 +0200] [32mINFO[39m:
+    event: "order.create.timing"
+    requestId: "checkout-audit"
+    restaurantId: "050dc9a6-8e36-4565-990a-3c4bf0fbb487"
+    orderCount: 1
+    restaurantLookupMs: 0
+    productPriceLookupMs: 28
+    itemGroupingMs: 0
+    dailyLimitCheckMs: 4
+    orderTransactionMs: 39
+    promotionMs: 0
+    warehouseMs: 0
+    auditLogMs: 0
+    notificationScheduleMs: 0
+    notificationsScheduled: 1
+    totalHandlerMs: 76
+[2026-12-03 16:11:19.179 +0200] [32mINFO[39m:
+    event: "order.notification.background_complete"
+    orderId: "86c747c9-760c-4e95-840c-0e01f3733016"
+    status: "PLACED"
+    supplierId: "cd368296-4f25-4f22-a250-ed898f3b14df"
+    recipientCount: 0
+    failedRecipientCount: 0
+    notificationDurationMs: 0
+node : (node:18588) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland 
+alternative instead.
+At line:17 char:1
++ node apps/api/node_modules/vitest/vitest.mjs run --config tests/integ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:18588) [D...native instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-12-03 16:11:26.523 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "e42acf5e-8e3f-4031-a267-79cd6e386a47"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:11:27.502 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "722b5c1b-8d1e-4d4e-9206-db02b4251fa3"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:11:27.652 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "48b9440f-e955-41ca-af62-b0ca478d671e"
+    tenantType: "SUPPLIER"
+    plan: "free"
+(node:18588) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18588) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:18588) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-03 16:12:00.481 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "124192a6-8150-43d0-a502-2f909e56f509"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:00.620 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "4d88e6ad-1c47-4058-806a-571bc112b8d4"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:00.746 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "028cc4d2-9800-40d9-8b63-cfdd527e3e93"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:00.811 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "6b972cb0-5290-4bfd-91da-b10401cb6752"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:00.918 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "59006bbc-2706-454e-b604-97ecebe9a5fa"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:01.441 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "4ccc633a-4438-4842-9c91-3cf505566923"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:01.559 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "e7291a02-8b44-4084-ac72-28581d0839ec"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:01.659 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "6c490cd1-2973-41b1-92be-c9acb0f4bd09"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:01.725 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "6c490cd1-2973-41b1-92be-c9acb0f4bd09"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:01.817 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "379edfc3-178d-4c24-bf82-73a9d372950a"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:02.034 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "b2253651-2425-4ad8-8ead-dca608c65549"
+    tenantType: "SUPPLIER"
+    plan: "free"
+(node:18588) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18588) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+[2026-12-03 16:12:14.556 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "ac8dcd6b-08c0-4765-a570-c28642eed250"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:14.888 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "ee9362db-8514-46df-891d-189dd813b542"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:15.021 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "d4989659-c1d9-4f47-a269-093a7062b274"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:15.465 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "bfe2c1da-2c64-4495-ab22-d99b1fb1745d"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:15.569 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "4213f3c9-da6a-47ab-8578-16e8951903d7"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:15.697 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "0c23fd89-71b8-4397-a130-a1be38e10207"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:17.970 +0200] [32mINFO[39m: [36mdelivery_rollover.complete[39m
+    rolled: 1
+    skipped: 0
+    errors: 0
+    candidates: 1
+[2026-12-03 16:12:17.978 +0200] [32mINFO[39m: [36mdelivery_rollover.complete[39m
+    rolled: 0
+    skipped: 0
+    errors: 0
+    candidates: 0
+(node:18588) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-12-03 16:12:22.708 +0200] [33mWARN[39m: [36mDelivery board query failed — retrying minimal board SQL[39m
+    code: "[REDACTED]"
+    error: "Simulated unavailable enrichment column"
+[2026-12-03 16:12:22.771 +0200] [33mWARN[39m: [36mDelivery board query failed — retrying minimal board SQL[39m
+    code: "[REDACTED]"
+    error: "Simulated unavailable enrichment column"
+[2026-12-03 16:12:25.164 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "12053256-b83b-4eb5-89fc-d07c1aa0aeca"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:25.190 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "23688289-bedd-4daa-9d7b-0a8ed10acf29"
+    tenantType: "SUPPLIER"
+    plan: "free"
+[2026-12-03 16:12:25.191 +0200] [32mINFO[39m: [36mCreated pending-activation Free subscription for tenant[39m
+    tenantId: "23688289-bedd-4daa-9d7b-0a8ed10acf29"
+    tenantType: "SUPPLIER"
+    plan: "free"
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/operations-pg-baseline.json

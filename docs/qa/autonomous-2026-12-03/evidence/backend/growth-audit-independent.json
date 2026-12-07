@@ -1,0 +1,56 @@
+{
+  "numTotalTestSuites": 2,
+  "numPassedTestSuites": 2,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 4,
+  "numPassedTests": 4,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796307876634,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "growth audit persistence contract"],
+          "fullName": " growth audit persistence contract persists invitation action, tenant, resource and channel using the real audit writer",
+          "status": "passed",
+          "title": "persists invitation action, tenant, resource and channel using the real audit writer",
+          "duration": 11,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "growth audit persistence contract"],
+          "fullName": " growth audit persistence contract persists connection response accept=true for its restaurant",
+          "status": "passed",
+          "title": "persists connection response accept=true for its restaurant",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "growth audit persistence contract"],
+          "fullName": " growth audit persistence contract persists connection response accept=false for its restaurant",
+          "status": "passed",
+          "title": "persists connection response accept=false for its restaurant",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "growth audit persistence contract"],
+          "fullName": " growth audit persistence contract persists sponsorship lifecycle actions and metadata",
+          "status": "passed",
+          "title": "persists sponsorship lifecycle actions and metadata",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796307880414,
+      "endTime": 1796307880430,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/services/supplier-growth-audit.service.test.js"
+    }
+  ]
+}

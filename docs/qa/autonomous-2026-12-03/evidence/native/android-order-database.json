@@ -1,0 +1,50 @@
+{
+  "orderId": "823d0d9a-7af6-42c4-b52d-d03980858c88",
+  "lines": [
+    {
+      "quantity": 1,
+      "lineTotal": 2.5,
+      "unitPrice": 2.5
+    }
+  ],
+  "reports": [
+    {
+      "id": "f49fe6e1-0b93-43d2-b9b6-f93ae835dae8",
+      "status": "ACCEPTED",
+      "received": 1,
+      "actualCost": 2.5
+    }
+  ],
+  "invoices": [
+    {
+      "id": "4d510363-a0d1-4ab3-803a-115bca075454",
+      "tax": 0,
+      "total": 2.5,
+      "status": "ISSUED",
+      "balance": 2.5,
+      "currency": "USD"
+    }
+  ],
+  "movements": [
+    {
+      "qty": 1,
+      "after": 2,
+      "before": 1
+    }
+  ],
+  "orderTotal": 2.5,
+  "assignments": [
+    {
+      "driver": "53c84851-dea9-42f6-8430-0a02b96dcc5d",
+      "status": "delivered"
+    }
+  ],
+  "orderStatus": "INVOICED",
+  "orderCurrency": "USD",
+  "supplierStock": {
+    "reserved": 3,
+    "available": 95
+  },
+  "restaurantStock": 2,
+  "reservationCommitted": true
+}

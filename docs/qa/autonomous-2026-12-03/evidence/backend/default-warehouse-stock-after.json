@@ -1,0 +1,27 @@
+{
+  "supplierId": "ce874d44-b4d9-4896-92a0-1d9f10db33a9",
+  "productId": "bb1d4652-bcd2-4d28-9c30-1e4b925d72ef",
+  "warehouseId": "9b2aba6c-1b62-4745-bd11-5893df1884e7",
+  "beforeDefaultWarehouse": 25,
+  "afterDefaultWarehouse": 25,
+  "warehouseInventoryRows": [
+    {
+      "quantity_available": 25,
+      "quantity_reserved": 2,
+      "quantity_on_hand": 27
+    }
+  ],
+  "inactiveTransferCheck": {
+    "healResult": {
+      "seeded": 1,
+      "transferredFromInactive": 1
+    },
+    "transferredRows": [
+      {
+        "quantity_available": 7,
+        "quantity_reserved": 2,
+        "quantity_on_hand": 9
+      }
+    ]
+  }
+}

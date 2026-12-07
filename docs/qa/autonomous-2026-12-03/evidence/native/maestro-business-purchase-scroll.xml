@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Supplify_API_35" tests="1" failures="1" time="155.378" timestamp="2026-12-05T12:22:39">
+    <testcase id="Synthetic restaurant purchase" name="Synthetic restaurant purchase" classname="Synthetic restaurant purchase" file="tests\qa\maestro\restaurant-purchase.yaml" time="155.351" timestamp="2026-12-05T12:22:39" status="ERROR">
+      <properties>
+        <property name="tags" value="critical, nightly"/>
+      </properties>
+      <failure>Element not found: Text matching regex: Add QA Fresh Tomatoes to cart</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

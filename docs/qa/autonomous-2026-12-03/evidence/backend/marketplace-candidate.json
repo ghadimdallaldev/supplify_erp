@@ -1,0 +1,1361 @@
+{
+  "numTotalTestSuites": 52,
+  "numPassedTestSuites": 52,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 149,
+  "numPassedTests": 148,
+  "numFailedTests": 1,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796389151352,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) getRelationship",
+          "status": "skipped",
+          "title": "getRelationship",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) restaurant product list, 24 rows",
+          "status": "skipped",
+          "title": "restaurant product list, 24 rows",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) restaurant category tree, uncached",
+          "status": "skipped",
+          "title": "restaurant category tree, uncached",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) restaurant category page product list, 24 rows",
+          "status": "skipped",
+          "title": "restaurant category page product list, 24 rows",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) grouped /api/search",
+          "status": "skipped",
+          "title": "grouped /api/search",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) supplier customer list, 50 rows",
+          "status": "skipped",
+          "title": "supplier customer list, 50 rows",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) deal list",
+          "status": "skipped",
+          "title": "deal list",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) conversation list",
+          "status": "skipped",
+          "title": "conversation list",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace performance budgets (large dataset)"],
+          "fullName": " marketplace performance budgets (large dataset) no endpoint issues per-row relationship queries",
+          "status": "skipped",
+          "title": "no endpoint issues per-row relationship queries",
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389151352,
+      "endTime": 1796389151352,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/bench.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) two restaurants never share a category-count cache entry",
+          "status": "passed",
+          "title": "two restaurants never share a category-count cache entry",
+          "duration": 5964,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) block invalidates the blocker dashboard summary and reorder recommendations immediately",
+          "status": "passed",
+          "title": "block invalidates the blocker dashboard summary and reorder recommendations immediately",
+          "duration": 6193,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) bulk import bumps catalog version",
+          "status": "passed",
+          "title": "bulk import bumps catalog version",
+          "duration": 5631,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware caches (real PG, in-memory cache)"],
+          "fullName": " relationship-aware caches (real PG, in-memory cache) supplier command center drops a restaurant right after unfollow",
+          "status": "passed",
+          "title": "supplier command center drops a restaurant right after unfollow",
+          "duration": 5336,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796390796156,
+      "endTime": 1796390819280,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/cache-isolation.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "restaurant catalog visibility (real PG)"],
+          "fullName": " restaurant catalog visibility (real PG) non-follower opens a public supplier's product: list price yes, qty no",
+          "status": "passed",
+          "title": "non-follower opens a public supplier's product: list price yes, qty no",
+          "duration": 5384,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant catalog visibility (real PG)"],
+          "fullName": " restaurant catalog visibility (real PG) public_catalog_enabled=false hides products and deals from non-followers only",
+          "status": "passed",
+          "title": "public_catalog_enabled=false hides products and deals from non-followers only",
+          "duration": 5508,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant catalog visibility (real PG)"],
+          "fullName": " restaurant catalog visibility (real PG) supplier directory for a signed-in restaurant: follow status set, blocked hidden",
+          "status": "passed",
+          "title": "supplier directory for a signed-in restaurant: follow status set, blocked hidden",
+          "duration": 4935,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant catalog visibility (real PG)"],
+          "fullName": " restaurant catalog visibility (real PG) supplier directory sort=followed lists followed suppliers first",
+          "status": "passed",
+          "title": "supplier directory sort=followed lists followed suppliers first",
+          "duration": 5498,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant catalog visibility (real PG)"],
+          "fullName": " restaurant catalog visibility (real PG) blocked supplier is invisible even when it was followed",
+          "status": "passed",
+          "title": "blocked supplier is invisible even when it was followed",
+          "duration": 4687,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant catalog visibility (real PG)"],
+          "fullName": " restaurant catalog visibility (real PG) contract price only to its restaurant",
+          "status": "passed",
+          "title": "contract price only to its restaurant",
+          "duration": 5598,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant catalog visibility (real PG)"],
+          "fullName": " restaurant catalog visibility (real PG) deal of a public supplier visible to a non-follower; deal of a private supplier only to followers",
+          "status": "passed",
+          "title": "deal of a public supplier visible to a non-follower; deal of a private supplier only to followers",
+          "duration": 5530,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "restaurant catalog visibility (real PG)"],
+          "fullName": " restaurant catalog visibility (real PG) private-catalog images need org follow; sibling branch image allowed",
+          "status": "passed",
+          "title": "private-catalog images need org follow; sibling branch image allowed",
+          "duration": 5236,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796390622437,
+      "endTime": 1796390664813,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/catalog-visibility.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "product writes require a leaf platform category (real PG)"],
+          "fullName": " product writes require a leaf platform category (real PG) create without category is 400",
+          "status": "passed",
+          "title": "create without category is 400",
+          "duration": 11002,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "product writes require a leaf platform category (real PG)"],
+          "fullName": " product writes require a leaf platform category (real PG) department id rejected",
+          "status": "passed",
+          "title": "department id rejected",
+          "duration": 15645,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "product writes require a leaf platform category (real PG)"],
+          "fullName": " product writes require a leaf platform category (real PG) creates on a leaf with own shelves, never writes the legacy text",
+          "status": "passed",
+          "title": "creates on a leaf with own shelves, never writes the legacy text",
+          "duration": 13709,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "product writes require a leaf platform category (real PG)"],
+          "fullName": " product writes require a leaf platform category (real PG) foreign shelf rejected (another supplier, and another branch of the same org)",
+          "status": "passed",
+          "title": "foreign shelf rejected (another supplier, and another branch of the same org)",
+          "duration": 14623,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "product writes require a leaf platform category (real PG)"],
+          "fullName": " product writes require a leaf platform category (real PG) archived shelf rejected",
+          "status": "passed",
+          "title": "archived shelf rejected",
+          "duration": 15630,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "product writes require a leaf platform category (real PG)"],
+          "fullName": " product writes require a leaf platform category (real PG) update: same rules; shelfIds replace; a resolved category clears the review flag",
+          "status": "passed",
+          "title": "update: same rules; shelfIds replace; a resolved category clears the review flag",
+          "duration": 13277,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "shelves API (real PG)"],
+          "fullName": " shelves API (real PG) shelf product_count distinct; archived shelves hidden",
+          "status": "passed",
+          "title": "shelf product_count distinct; archived shelves hidden",
+          "duration": 13695,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "shelves API (real PG)"],
+          "fullName": " shelves API (real PG) PATCH shelf products adds and removes without touching other members",
+          "status": "passed",
+          "title": "PATCH shelf products adds and removes without touching other members",
+          "duration": 10852,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "shelves API (real PG)"],
+          "fullName": " shelves API (real PG) foreign productIds and foreign shelves are refused",
+          "status": "passed",
+          "title": "foreign productIds and foreign shelves are refused",
+          "duration": 10315,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "shelves API (real PG)"],
+          "fullName": " shelves API (real PG) archive in-use shelf is SHELF_IN_USE with names",
+          "status": "passed",
+          "title": "archive in-use shelf is SHELF_IN_USE with names",
+          "duration": 10244,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "shelves API (real PG)"],
+          "fullName": " shelves API (real PG) reorders shelves in one call",
+          "status": "passed",
+          "title": "reorders shelves in one call",
+          "duration": 10334,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "shelves API (real PG)"],
+          "fullName": " shelves API (real PG) old supplier /categories CRUD is 404",
+          "status": "passed",
+          "title": "old supplier /categories CRUD is 404",
+          "duration": 15896,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389910265,
+      "endTime": 1796390065488,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/catalog-writes.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "GET /api/products/categories (real PG)"],
+          "fullName": " GET /api/products/categories (real PG) tree nests leaves under departments",
+          "status": "passed",
+          "title": "tree nests leaves under departments",
+          "duration": 10764,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "GET /api/products/categories (real PG)"],
+          "fullName": " GET /api/products/categories (real PG) restaurant counts are per-viewer and exclude private and blocked suppliers",
+          "status": "passed",
+          "title": "restaurant counts are per-viewer and exclude private and blocked suppliers",
+          "duration": 10923,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "GET /api/products/categories (real PG)"],
+          "fullName": " GET /api/products/categories (real PG) counts distinct products",
+          "status": "passed",
+          "title": "counts distinct products",
+          "duration": 14778,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "GET /api/products/categories (real PG)"],
+          "fullName": " GET /api/products/categories (real PG) combines explicit Other and uncategorized products within each visible catalog",
+          "status": "passed",
+          "title": "combines explicit Other and uncategorized products within each visible catalog",
+          "duration": 19841,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "GET /api/products?categoryId= (real PG)"],
+          "fullName": " GET /api/products?categoryId= (real PG) department filter includes leaves",
+          "status": "passed",
+          "title": "department filter includes leaves",
+          "duration": 13139,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "GET /api/products?categoryId= (real PG)"],
+          "fullName": " GET /api/products?categoryId= (real PG) a product on a supplier-owned or non-leaf id reads as Other",
+          "status": "passed",
+          "title": "a product on a supplier-owned or non-leaf id reads as Other",
+          "duration": 17556,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "category search (real PG)"],
+          "fullName": " category search (real PG) search finds category for خبز and pain",
+          "status": "passed",
+          "title": "search finds category for خبز and pain",
+          "duration": 18640,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "category search (real PG)"],
+          "fullName": " category search (real PG) restaurants do not see categories with no visible products",
+          "status": "passed",
+          "title": "restaurants do not see categories with no visible products",
+          "duration": 13794,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "category search (real PG)"],
+          "fullName": " category search (real PG) category-suggestions names leaves and auto-selects a confident match",
+          "status": "passed",
+          "title": "category-suggestions names leaves and auto-selects a confident match",
+          "duration": 12914,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "readers on platform categories (real PG)"],
+          "fullName": " readers on platform categories (real PG) spend report groups by platform category with department",
+          "status": "passed",
+          "title": "spend report groups by platform category with department",
+          "duration": 19955,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "readers on platform categories (real PG)"],
+          "fullName": " readers on platform categories (real PG) orders calendar filters by platform category and lists categories as objects",
+          "status": "passed",
+          "title": "orders calendar filters by platform category and lists categories as objects",
+          "duration": 15766,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "readers on platform categories (real PG)"],
+          "fullName": " readers on platform categories (real PG) inventory category filter uses platform category",
+          "status": "passed",
+          "title": "inventory category filter uses platform category",
+          "duration": 14401,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389629551,
+      "endTime": 1796389812024,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/category-api.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "before the backfill"],
+          "fullName": " before the backfill cadence job keeps inserting with supplier-owned ids before the backfill (trigger allowance)",
+          "status": "passed",
+          "title": "cadence job keeps inserting with supplier-owned ids before the backfill (trigger allowance)",
+          "duration": 9937,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "before the backfill"],
+          "fullName": " before the backfill promotion target with both ids is split into two rows",
+          "status": "passed",
+          "title": "promotion target with both ids is split into two rows",
+          "duration": 12359,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "runCategoryBackfill"],
+          "fullName": " runCategoryBackfill merges colliding supplier categories into one shelf",
+          "status": "passed",
+          "title": "merges colliding supplier categories into one shelf",
+          "duration": 15632,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "runCategoryBackfill"],
+          "fullName": " runCategoryBackfill rewrites deal and routing targets before deleting the category; deal still discounts the same products",
+          "status": "passed",
+          "title": "rewrites deal and routing targets before deleting the category; deal still discounts the same products",
+          "duration": 11313,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "runCategoryBackfill"],
+          "fullName": " runCategoryBackfill cadence remapped or converted, row count unchanged",
+          "status": "passed",
+          "title": "cadence remapped or converted, row count unchanged",
+          "duration": 16922,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "runCategoryBackfill"],
+          "fullName": " runCategoryBackfill product-level cadence rows follow their product's new category; unique conflicts deactivate, never delete",
+          "status": "passed",
+          "title": "product-level cadence rows follow their product's new category; unique conflicts deactivate, never delete",
+          "duration": 11853,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "runCategoryBackfill"],
+          "fullName": " runCategoryBackfill products on the 16 broad categories move to a narrower leaf only on an auto match",
+          "status": "passed",
+          "title": "products on the 16 broad categories move to a narrower leaf only on an auto match",
+          "duration": 14968,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "runCategoryBackfill"],
+          "fullName": " runCategoryBackfill inactive and legacy-text products classified",
+          "status": "passed",
+          "title": "inactive and legacy-text products classified",
+          "duration": 12354,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "runCategoryBackfill"],
+          "fullName": " runCategoryBackfill concurrent startup runs once",
+          "status": "passed",
+          "title": "concurrent startup runs once",
+          "duration": 10811,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "runCategoryBackfill"],
+          "fullName": " runCategoryBackfill resume after crash",
+          "status": "passed",
+          "title": "resume after crash",
+          "duration": 16011,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "runCategoryBackfill"],
+          "fullName": " runCategoryBackfill a failed verification repairs rows written behind the cursor, sparing broad-leaf choices",
+          "status": "passed",
+          "title": "a failed verification repairs rows written behind the cursor, sparing broad-leaf choices",
+          "duration": 10602,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "runCategoryBackfill"],
+          "fullName": " runCategoryBackfill second run is a no-op",
+          "status": "passed",
+          "title": "second run is a no-op",
+          "duration": 12921,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "runCategoryBackfill"],
+          "fullName": " runCategoryBackfill verify fails and records violations when a bad row is injected",
+          "status": "passed",
+          "title": "verify fails and records violations when a bad row is injected",
+          "duration": 11168,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389444765,
+      "endTime": 1796389611616,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/category-backfill.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "product import on platform categories and shelves (real PG)"],
+          "fullName": " product import on platform categories and shelves (real PG) import matches category text",
+          "status": "passed",
+          "title": "import matches category text",
+          "duration": 20617,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "product import on platform categories and shelves (real PG)"],
+          "fullName": " product import on platform categories and shelves (real PG) unknown category imports as other with review flag; a per-row categoryId wins",
+          "status": "passed",
+          "title": "unknown category imports as other with review flag; a per-row categoryId wins",
+          "duration": 26238,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "product import on platform categories and shelves (real PG)"],
+          "fullName": " product import on platform categories and shelves (real PG) a re-import with unknown text keeps an existing category",
+          "status": "passed",
+          "title": "a re-import with unknown text keeps an existing category",
+          "duration": 19341,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "product import on platform categories and shelves (real PG)"],
+          "fullName": " product import on platform categories and shelves (real PG) shelf column creates and links shelf",
+          "status": "passed",
+          "title": "shelf column creates and links shelf",
+          "duration": 21993,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "deals on platform categories and shelves (real PG)"],
+          "fullName": " deals on platform categories and shelves (real PG) deal by shelf discounts shelf products once even if also matched by category",
+          "status": "passed",
+          "title": "deal by shelf discounts shelf products once even if also matched by category",
+          "duration": 19206,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "deals on platform categories and shelves (real PG)"],
+          "fullName": " deals on platform categories and shelves (real PG) deal category target only own products",
+          "status": "passed",
+          "title": "deal category target only own products",
+          "duration": 15206,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "deals on platform categories and shelves (real PG)"],
+          "fullName": " deals on platform categories and shelves (real PG) foreign shelf/category/product ids rejected in deals and routing",
+          "status": "passed",
+          "title": "foreign shelf/category/product ids rejected in deals and routing",
+          "duration": 20060,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "warehouse routing and cadence (real PG)"],
+          "fullName": " warehouse routing and cadence (real PG) routing rule by shelf routes",
+          "status": "passed",
+          "title": "routing rule by shelf routes",
+          "duration": 21117,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "warehouse routing and cadence (real PG)"],
+          "fullName": " warehouse routing and cadence (real PG) cadence label localised from platform category",
+          "status": "passed",
+          "title": "cadence label localised from platform category",
+          "duration": 27777,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "warehouse routing and cadence (real PG)"],
+          "fullName": " warehouse routing and cadence (real PG) a category cadence on a broad leaf is met by an order from a sibling leaf",
+          "status": "passed",
+          "title": "a category cadence on a broad leaf is met by an order from a sibling leaf",
+          "duration": 21430,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier page shelves and categories for restaurants (real PG)"],
+          "fullName": " supplier page shelves and categories for restaurants (real PG) lists active non-empty shelves in order and the leaf categories with visible counts",
+          "status": "passed",
+          "title": "lists active non-empty shelves in order and the leaf categories with visible counts",
+          "duration": 20305,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier page shelves and categories for restaurants (real PG)"],
+          "fullName": " supplier page shelves and categories for restaurants (real PG) a supplier's own product list carries each product's active shelf ids",
+          "status": "passed",
+          "title": "a supplier's own product list carries each product's active shelf ids",
+          "duration": 13289,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier page shelves and categories for restaurants (real PG)"],
+          "fullName": " supplier page shelves and categories for restaurants (real PG) a followers-only catalog shows no shelves or categories until the restaurant follows",
+          "status": "passed",
+          "title": "a followers-only catalog shows no shelves or categories until the restaurant follows",
+          "duration": 10146,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389170185,
+      "endTime": 1796389426913,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/category-consumers.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "supplier category requests (real PG)"],
+          "fullName": " supplier category requests (real PG) a request parks its products on Other for review",
+          "status": "passed",
+          "title": "a request parks its products on Other for review",
+          "duration": 7818,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier category requests (real PG)"],
+          "fullName": " supplier category requests (real PG) a second product on the same pending name joins that request",
+          "status": "passed",
+          "title": "a second product on the same pending name joins that request",
+          "duration": 8333,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier category requests (real PG)"],
+          "fullName": " supplier category requests (real PG) foreign productIds rejected",
+          "status": "passed",
+          "title": "foreign productIds rejected",
+          "duration": 7979,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier category requests (real PG)"],
+          "fullName": " supplier category requests (real PG) a supplier lists only its own requests",
+          "status": "passed",
+          "title": "a supplier lists only its own requests",
+          "duration": 8790,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "admin resolution (real PG)"],
+          "fullName": " admin resolution (real PG) concurrent approvals create one category",
+          "status": "passed",
+          "title": "concurrent approvals create one category",
+          "duration": 7875,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "admin resolution (real PG)"],
+          "fullName": " admin resolution (real PG) approve after reject is 409, and nothing changes",
+          "status": "passed",
+          "title": "approve after reject is 409, and nothing changes",
+          "duration": 7840,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "admin resolution (real PG)"],
+          "fullName": " admin resolution (real PG) approve moves all flagged products",
+          "status": "passed",
+          "title": "approve moves all flagged products",
+          "duration": 8078,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "admin resolution (real PG)"],
+          "fullName": " admin resolution (real PG) merge maps to an existing leaf and learns the proposed name as an alias",
+          "status": "passed",
+          "title": "merge maps to an existing leaf and learns the proposed name as an alias",
+          "duration": 8893,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "admin resolution (real PG)"],
+          "fullName": " admin resolution (real PG) merge into a department is refused",
+          "status": "passed",
+          "title": "merge into a department is refused",
+          "duration": 8611,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "admin resolution (real PG)"],
+          "fullName": " admin resolution (real PG) the supplier is notified when the request is resolved",
+          "status": "passed",
+          "title": "the supplier is notified when the request is resolved",
+          "duration": 8235,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796390316830,
+      "endTime": 1796390399282,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/category-requests.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "platform category tree"],
+          "fullName": " platform category tree existing 16 ids survive, now level 2",
+          "status": "passed",
+          "title": "existing 16 ids survive, now level 2",
+          "duration": 6911,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "platform category tree"],
+          "fullName": " platform category tree every leaf has name_ar, name_fr, ≥4 aliases, icon_key",
+          "status": "passed",
+          "title": "every leaf has name_ar, name_fr, ≥4 aliases, icon_key",
+          "duration": 7009,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "platform category tree"],
+          "fullName": " platform category tree platform slugs and sibling names are unique",
+          "status": "passed",
+          "title": "platform slugs and sibling names are unique",
+          "duration": 6896,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "leaf-category trigger"],
+          "fullName": " leaf-category trigger product with a department id is rejected by trigger",
+          "status": "passed",
+          "title": "product with a department id is rejected by trigger",
+          "duration": 7647,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "leaf-category trigger"],
+          "fullName": " leaf-category trigger product with a leaf id or NULL is accepted",
+          "status": "passed",
+          "title": "product with a leaf id or NULL is accepted",
+          "duration": 7131,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "leaf-category trigger"],
+          "fullName": " leaf-category trigger supplier-owned ids pass only while the backfill is not verified",
+          "status": "passed",
+          "title": "supplier-owned ids pass only while the backfill is not verified",
+          "duration": 7306,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "leaf-category trigger"],
+          "fullName": " leaf-category trigger routing rule and cadence with a department id are rejected",
+          "status": "passed",
+          "title": "routing rule and cadence with a department id are rejected",
+          "duration": 7478,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "shelves and targets"],
+          "fullName": " shelves and targets product_shelf rejects a shelf of another supplier",
+          "status": "passed",
+          "title": "product_shelf rejects a shelf of another supplier",
+          "duration": 8655,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "shelves and targets"],
+          "fullName": " shelves and targets shelf names are unique per supplier among non-archived shelves",
+          "status": "passed",
+          "title": "shelf names are unique per supplier among non-archived shelves",
+          "duration": 8951,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "shelves and targets"],
+          "fullName": " shelves and targets promotion target with two ids rejected",
+          "status": "passed",
+          "title": "promotion target with two ids rejected",
+          "duration": 9107,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "shelves and targets"],
+          "fullName": " shelves and targets deleting a shelf referenced by a deal is restricted",
+          "status": "passed",
+          "title": "deleting a shelf referenced by a deal is restricted",
+          "duration": 8373,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "shelves and targets"],
+          "fullName": " shelves and targets deleting a platform category referenced by a deal is restricted",
+          "status": "passed",
+          "title": "deleting a platform category referenced by a deal is restricted",
+          "duration": 10365,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "shelves and targets"],
+          "fullName": " shelves and targets supplier delete still cascades through shelves and deals",
+          "status": "passed",
+          "title": "supplier delete still cascades through shelves and deals",
+          "duration": 13795,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "shelves and targets"],
+          "fullName": " shelves and targets applies_to accepts specific_shelves and routing accepts shelf rules",
+          "status": "passed",
+          "title": "applies_to accepts specific_shelves and routing accepts shelf rules",
+          "duration": 15243,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "category requests"],
+          "fullName": " category requests duplicate pending category request rejected",
+          "status": "passed",
+          "title": "duplicate pending category request rejected",
+          "duration": 12925,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "category requests"],
+          "fullName": " category requests example product must belong to the requester",
+          "status": "passed",
+          "title": "example product must belong to the requester",
+          "duration": 10959,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796390410349,
+      "endTime": 1796390559101,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/category-schema.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "relationship-aware chat (real PG)"],
+          "fullName": " relationship-aware chat (real PG) supplier cannot create a conversation with a non-follower: RESTAURANT_NOT_AVAILABLE, same body as unknown id",
+          "status": "passed",
+          "title": "supplier cannot create a conversation with a non-follower: RESTAURANT_NOT_AVAILABLE, same body as unknown id",
+          "duration": 13626,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware chat (real PG)"],
+          "fullName": " relationship-aware chat (real PG) restaurant needs follow to start chat or deal chat",
+          "status": "passed",
+          "title": "restaurant needs follow to start chat or deal chat",
+          "duration": 21195,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware chat (real PG)"],
+          "fullName": " relationship-aware chat (real PG) general send without follow is CHAT_READ_ONLY with openOrderIds",
+          "status": "passed",
+          "title": "general send without follow is CHAT_READ_ONLY with openOrderIds",
+          "duration": 14656,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware chat (real PG)"],
+          "fullName": " relationship-aware chat (real PG) order-tagged message allowed while open after unfollow; refused after block",
+          "status": "passed",
+          "title": "order-tagged message allowed while open after unfollow; refused after block",
+          "duration": 12978,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware chat (real PG)"],
+          "fullName": " relationship-aware chat (real PG) supplier cannot open conversation after block; restaurant reads history",
+          "status": "passed",
+          "title": "supplier cannot open conversation after block; restaurant reads history",
+          "duration": 22704,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware chat (real PG)"],
+          "fullName": " relationship-aware chat (real PG) block revokes live socket",
+          "status": "passed",
+          "title": "block revokes live socket",
+          "duration": 19008,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware chat (real PG)"],
+          "fullName": " relationship-aware chat (real PG) attachment link re-checks access and expires",
+          "status": "passed",
+          "title": "attachment link re-checks access and expires",
+          "duration": 23038,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship-aware chat (real PG)"],
+          "fullName": " relationship-aware chat (real PG) message notification only after authorised send",
+          "status": "passed",
+          "title": "message notification only after authorised send",
+          "duration": 14136,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796390072422,
+      "endTime": 1796390213763,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/chat.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "follow cap and relationship write races (real PG)"],
+          "fullName": " follow cap and relationship write races (real PG) concurrent follows at cap: exactly one of 10 parallel follows is inserted",
+          "status": "passed",
+          "title": "concurrent follows at cap: exactly one of 10 parallel follows is inserted",
+          "duration": 6702,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "follow cap and relationship write races (real PG)"],
+          "fullName": " follow cap and relationship write races (real PG) follow and block race leaves no follow row",
+          "status": "passed",
+          "title": "follow and block race leaves no follow row",
+          "duration": 6900,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "follow cap and relationship write races (real PG)"],
+          "fullName": " follow cap and relationship write races (real PG) HTTP follow is idempotent, blocked follow is 409 SUPPLIER_BLOCKED, unblock restores following",
+          "status": "passed",
+          "title": "HTTP follow is idempotent, blocked follow is 409 SUPPLIER_BLOCKED, unblock restores following",
+          "duration": 5621,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796390769724,
+      "endTime": 1796390788947,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/follow-cap.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "marketplace real-postgres harness"],
+          "fullName": " marketplace real-postgres harness applies all migrations and fixtures create an org with two branches",
+          "status": "passed",
+          "title": "applies all migrations and fixtures create an org with two branches",
+          "duration": 6157,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace real-postgres harness"],
+          "fullName": " marketplace real-postgres harness serves authenticated requests for a fixture restaurant user over HTTP",
+          "status": "passed",
+          "title": "serves authenticated requests for a fixture restaurant user over HTTP",
+          "duration": 6460,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace real-postgres harness"],
+          "fullName": " marketplace real-postgres harness fixtures create products with price and stock, orders, conversations and blocks",
+          "status": "passed",
+          "title": "fixtures create products with price and stock, orders, conversations and blocks",
+          "duration": 6446,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace real-postgres harness"],
+          "fullName": " marketplace real-postgres harness reset removes business rows but keeps the seeded platform categories",
+          "status": "passed",
+          "title": "reset removes business rows but keeps the seeded platform categories",
+          "duration": 12459,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "marketplace real-postgres harness"],
+          "fullName": " marketplace real-postgres harness rejects requests without a test identity",
+          "status": "passed",
+          "title": "rejects requests without a test identity",
+          "duration": 6169,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796390826095,
+      "endTime": 1796390863786,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/harness.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "reviews reveal no restaurant (real PG)"],
+          "fullName": " reviews reveal no restaurant (real PG) review lists never contain restaurant identity; own review marked is_own",
+          "status": "passed",
+          "title": "review lists never contain restaurant identity; own review marked is_own",
+          "duration": 15726,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "customer import reveals no Supplify membership (real PG)"],
+          "fullName": " customer import reveals no Supplify membership (real PG) prospect payloads contain no match fields",
+          "status": "passed",
+          "title": "prospect payloads contain no match fields",
+          "duration": 12867,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "customer import reveals no Supplify membership (real PG)"],
+          "fullName": " customer import reveals no Supplify membership (real PG) name fragments never match",
+          "status": "passed",
+          "title": "name fragments never match",
+          "duration": 11032,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "customer import reveals no Supplify membership (real PG)"],
+          "fullName": " customer import reveals no Supplify membership (real PG) invite responses identical for matched, unmatched and blocked prospects",
+          "status": "passed",
+          "title": "invite responses identical for matched, unmatched and blocked prospects",
+          "duration": 13922,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "customer import reveals no Supplify membership (real PG)"],
+          "fullName": " customer import reveals no Supplify membership (real PG) /rematch and /connect are 404",
+          "status": "passed",
+          "title": "/rematch and /connect are 404",
+          "duration": 15574,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "quotes show only §11.3 fields (real PG)"],
+          "fullName": " quotes show only §11.3 fields (real PG) quote detail shows only allowed fields; hidden after block",
+          "status": "passed",
+          "title": "quote detail shows only allowed fields; hidden after block",
+          "duration": 14342,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389819844,
+      "endTime": 1796389903308,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/import-enumeration.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "orders require a follow (real PG)"],
+          "fullName": " orders require a follow (real PG) a followed supplier can be ordered from",
+          "status": "passed",
+          "title": "a followed supplier can be ordered from",
+          "duration": 6335,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "orders require a follow (real PG)"],
+          "fullName": " orders require a follow (real PG) cart with an unfollowed supplier is FOLLOW_REQUIRED listing it",
+          "status": "passed",
+          "title": "cart with an unfollowed supplier is FOLLOW_REQUIRED listing it",
+          "duration": 6098,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "orders require a follow (real PG)"],
+          "fullName": " orders require a follow (real PG) past order no longer grants ordering",
+          "status": "passed",
+          "title": "past order no longer grants ordering",
+          "duration": 5970,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "orders require a follow (real PG)"],
+          "fullName": " orders require a follow (real PG) multi-supplier cart takes locks in org-id order (no deadlock under 20 concurrent carts and 20 concurrent unfollows)",
+          "status": "passed",
+          "title": "multi-supplier cart takes locks in org-id order (no deadlock under 20 concurrent carts and 20 concurrent unfollows)",
+          "duration": 7436,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "orders require a follow (real PG)"],
+          "fullName": " orders require a follow (real PG) order vs unfollow is serialised",
+          "status": "failed",
+          "title": "order vs unfollow is serialised",
+          "duration": 1033,
+          "failureMessages": ["deadlock detected"],
+          "location": { "line": 45, "column": 11 }
+        }
+      ],
+      "startTime": 1796390735938,
+      "endTime": 1796390762812,
+      "status": "failed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/orders.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "organisation-level relationship migration"],
+          "fullName": " organisation-level relationship migration migration creates organisations for orgless suppliers and makes organization_id NOT NULL",
+          "status": "passed",
+          "title": "migration creates organisations for orgless suppliers and makes organization_id NOT NULL",
+          "duration": 10699,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "organisation-level relationship migration"],
+          "fullName": " organisation-level relationship migration migration merges duplicate org follows and drops follows that have a block",
+          "status": "passed",
+          "title": "migration merges duplicate org follows and drops follows that have a block",
+          "duration": 9596,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "organisation-level relationship migration"],
+          "fullName": " organisation-level relationship migration two concurrent migration runs apply each file once",
+          "status": "passed",
+          "title": "two concurrent migration runs apply each file once",
+          "duration": 8497,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship module against real SQL"],
+          "fullName": " relationship module against real SQL follow on branch B row of an org is visible as org follow",
+          "status": "passed",
+          "title": "follow on branch B row of an org is visible as org follow",
+          "duration": 8080,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship module against real SQL"],
+          "fullName": " relationship module against real SQL block on any branch blocks the whole organisation and catalogVisibleSql agrees",
+          "status": "passed",
+          "title": "block on any branch blocks the whole organisation and catalogVisibleSql agrees",
+          "duration": 10941,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship module against real SQL"],
+          "fullName": " relationship module against real SQL linking a supplier to another organisation re-keys and merges its follows",
+          "status": "passed",
+          "title": "linking a supplier to another organisation re-keys and merges its follows",
+          "duration": 11773,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship module against real SQL"],
+          "fullName": " relationship module against real SQL a supplier that already shares its organisation with other branches cannot be linked away",
+          "status": "passed",
+          "title": "a supplier that already shares its organisation with other branches cannot be linked away",
+          "duration": 8648,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship module against real SQL"],
+          "fullName": " relationship module against real SQL unlinking a branch gives it its own organisation and leaves follows with the old one",
+          "status": "passed",
+          "title": "unlinking a branch gives it its own organisation and leaves follows with the old one",
+          "duration": 11991,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "relationship module against real SQL"],
+          "fullName": " relationship module against real SQL org-level relationship does not widen branch data scope",
+          "status": "passed",
+          "title": "org-level relationship does not widen branch data scope",
+          "duration": 11339,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796390219572,
+      "endTime": 1796390311136,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/relationship.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "followers-only sponsorships (real PG)"],
+          "fullName": " followers-only sponsorships (real PG) sponsorship offer only to followers; never reveals another supplier sponsorship",
+          "status": "passed",
+          "title": "sponsorship offer only to followers; never reveals another supplier sponsorship",
+          "duration": 5220,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "followers-only sponsorships (real PG)"],
+          "fullName": " followers-only sponsorships (real PG) same response for unknown and non-follower on sponsorship create",
+          "status": "passed",
+          "title": "same response for unknown and non-follower on sponsorship create",
+          "duration": 4502,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "followers-only sponsorships (real PG)"],
+          "fullName": " followers-only sponsorships (real PG) sponsorship offer racing an unfollow is serialised",
+          "status": "passed",
+          "title": "sponsorship offer racing an unfollow is serialised",
+          "duration": 5256,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "followers-only sponsorships (real PG)"],
+          "fullName": " followers-only sponsorships (real PG) active paid sponsorship continues after unfollow and block; no renewal offered",
+          "status": "passed",
+          "title": "active paid sponsorship continues after unfollow and block; no renewal offered",
+          "duration": 4664,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "app-wide deals (real PG)"],
+          "fullName": " app-wide deals (real PG) deal-approved notifies org followers except blocked",
+          "status": "passed",
+          "title": "deal-approved notifies org followers except blocked",
+          "duration": 5360,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796390668371,
+      "endTime": 1796390693373,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/sponsorship-deals.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "supplier intelligence respects the follow rule (real PG)"],
+          "fullName": " supplier intelligence respects the follow rule (real PG) at-risk, cross-sell, cadence and loyalty exclude non-followers",
+          "status": "passed",
+          "title": "at-risk, cross-sell, cadence and loyalty exclude non-followers",
+          "duration": 7992,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier intelligence respects the follow rule (real PG)"],
+          "fullName": " supplier intelligence respects the follow rule (real PG) reminder draft and open-chat require follow",
+          "status": "passed",
+          "title": "reminder draft and open-chat require follow",
+          "duration": 6503,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier intelligence respects the follow rule (real PG)"],
+          "fullName": " supplier intelligence respects the follow rule (real PG) top restaurants groups non-followers as Other customers",
+          "status": "passed",
+          "title": "top restaurants groups non-followers as Other customers",
+          "duration": 6030,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier intelligence respects the follow rule (real PG)"],
+          "fullName": " supplier intelligence respects the follow rule (real PG) assistant reorder suggestions never include blocked suppliers and label non-followed ones",
+          "status": "passed",
+          "title": "assistant reorder suggestions never include blocked suppliers and label non-followed ones",
+          "duration": 5862,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier intelligence respects the follow rule (real PG)"],
+          "fullName": " supplier intelligence respects the follow rule (real PG) packing slip after unfollow shows order snapshot, not live profile",
+          "status": "passed",
+          "title": "packing slip after unfollow shows order snapshot, not live profile",
+          "duration": 6709,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier intelligence respects the follow rule (real PG)"],
+          "fullName": " supplier intelligence respects the follow rule (real PG) accounting CSV exports stay order-scoped: own invoices only, kept after unfollow",
+          "status": "passed",
+          "title": "accounting CSV exports stay order-scoped: own invoices only, kept after unfollow",
+          "duration": 6361,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796390575558,
+      "endTime": 1796390615016,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/supplier-intel.pg.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "suppliers reach only following restaurants (real PG)"],
+          "fullName": " suppliers reach only following restaurants (real PG) same response for unknown and non-follower",
+          "status": "passed",
+          "title": "same response for unknown and non-follower",
+          "duration": 5917,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "suppliers reach only following restaurants (real PG)"],
+          "fullName": " suppliers reach only following restaurants (real PG) PATCH after unfollow is 404; following again shows the contract",
+          "status": "passed",
+          "title": "PATCH after unfollow is 404; following again shows the contract",
+          "duration": 5663,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "suppliers reach only following restaurants (real PG)"],
+          "fullName": " suppliers reach only following restaurants (real PG) contract write racing a block: the write commits first or fails, never after the block",
+          "status": "passed",
+          "title": "contract write racing a block: the write commits first or fails, never after the block",
+          "duration": 5879,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "suppliers reach only following restaurants (real PG)"],
+          "fullName": " suppliers reach only following restaurants (real PG) list hides blocked followers and non-followers",
+          "status": "passed",
+          "title": "list hides blocked followers and non-followers",
+          "duration": 5907,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "suppliers reach only following restaurants (real PG)"],
+          "fullName": " suppliers reach only following restaurants (real PG) manual order issues no restaurant/location query before the check",
+          "status": "passed",
+          "title": "manual order issues no restaurant/location query before the check",
+          "duration": 5717,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796390699898,
+      "endTime": 1796390728981,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/supplier-lookups.pg.test.js"
+    }
+  ]
+}

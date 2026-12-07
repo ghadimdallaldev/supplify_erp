@@ -1,0 +1,1637 @@
+{
+  "numTotalTestSuites": 80,
+  "numPassedTestSuites": 80,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 175,
+  "numPassedTests": 175,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796389096165,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "billingAccessMiddleware"],
+          "fullName": " billingAccessMiddleware allows OPTIONS preflight",
+          "status": "passed",
+          "title": "allows OPTIONS preflight",
+          "duration": 2913,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billingAccessMiddleware"],
+          "fullName": " billingAccessMiddleware allows billing API when locked",
+          "status": "passed",
+          "title": "allows billing API when locked",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billingAccessMiddleware"],
+          "fullName": " billingAccessMiddleware allows register API when locked",
+          "status": "passed",
+          "title": "allows register API when locked",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billingAccessMiddleware"],
+          "fullName": " billingAccessMiddleware allows entitlements GET when locked",
+          "status": "passed",
+          "title": "allows entitlements GET when locked",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billingAccessMiddleware"],
+          "fullName": " billingAccessMiddleware skips check for admin users not impersonating",
+          "status": "passed",
+          "title": "skips check for admin users not impersonating",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billingAccessMiddleware"],
+          "fullName": " billingAccessMiddleware enforces billing lock when admin is impersonating a locked tenant",
+          "status": "passed",
+          "title": "enforces billing lock when admin is impersonating a locked tenant",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billingAccessMiddleware"],
+          "fullName": " billingAccessMiddleware returns 402 when tenant billing access is locked (non-trial)",
+          "status": "passed",
+          "title": "returns 402 when tenant billing access is locked (non-trial)",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billingAccessMiddleware"],
+          "fullName": " billingAccessMiddleware allows GET when locked for expired Free Trial",
+          "status": "passed",
+          "title": "allows GET when locked for expired Free Trial",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billingAccessMiddleware"],
+          "fullName": " billingAccessMiddleware returns 402 on POST when locked for expired Free Trial",
+          "status": "passed",
+          "title": "returns 402 on POST when locked for expired Free Trial",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billingAccessMiddleware"],
+          "fullName": " billingAccessMiddleware blocks GET on sensitive export paths when locked for expired Free Trial",
+          "status": "passed",
+          "title": "blocks GET on sensitive export paths when locked for expired Free Trial",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billingAccessMiddleware"],
+          "fullName": " billingAccessMiddleware allows subscriptions/plans GET when locked (non-trial)",
+          "status": "passed",
+          "title": "allows subscriptions/plans GET when locked (non-trial)",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billingAccessMiddleware"],
+          "fullName": " billingAccessMiddleware blocks PATCH when locked for overdue payment",
+          "status": "passed",
+          "title": "blocks PATCH when locked for overdue payment",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billingAccessMiddleware"],
+          "fullName": " billingAccessMiddleware returns 503 when billing check throws",
+          "status": "passed",
+          "title": "returns 503 when billing check throws",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billingAccessMiddleware"],
+          "fullName": " billingAccessMiddleware calls next when tenant is not locked",
+          "status": "passed",
+          "title": "calls next when tenant is not locked",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389098315,
+      "endTime": 1796389101254,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/middlewares/billingAccess.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "assistant routes"],
+          "fullName": " assistant routes GET /capabilities returns tools",
+          "status": "passed",
+          "title": "GET /capabilities returns tools",
+          "duration": 43,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant routes"],
+          "fullName": " assistant routes does not expose conversational assistant endpoints to drivers",
+          "status": "passed",
+          "title": "does not expose conversational assistant endpoints to drivers",
+          "duration": 11,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant routes"],
+          "fullName": " assistant routes POST /messages validates body and returns reply",
+          "status": "passed",
+          "title": "POST /messages validates body and returns reply",
+          "duration": 32,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant routes"],
+          "fullName": " assistant routes POST /messages rejects empty message",
+          "status": "passed",
+          "title": "POST /messages rejects empty message",
+          "duration": 12,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant routes"],
+          "fullName": " assistant routes POST /messages validates attachment types",
+          "status": "passed",
+          "title": "POST /messages validates attachment types",
+          "duration": 15,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389104585,
+      "endTime": 1796389104702,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/routes/assistant.routes.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes GET /status returns billing status and gateways",
+          "status": "passed",
+          "title": "GET /status returns billing status and gateways",
+          "duration": 469,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes GET /status for platform admin without tenant returns unlocked shell",
+          "status": "passed",
+          "title": "GET /status for platform admin without tenant returns unlocked shell",
+          "duration": 17,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes GET /payment-methods returns methods list",
+          "status": "passed",
+          "title": "GET /payment-methods returns methods list",
+          "duration": 15,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes PATCH /auto-renew updates preference",
+          "status": "passed",
+          "title": "PATCH /auto-renew updates preference",
+          "duration": 57,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes POST /checkout completes free plan without payment method",
+          "status": "passed",
+          "title": "POST /checkout completes free plan without payment method",
+          "duration": 20,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes POST /checkout does not forward a client-chosen gateway provider",
+          "status": "passed",
+          "title": "POST /checkout does not forward a client-chosen gateway provider",
+          "duration": 17,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes POST /payment-methods does not forward a client-chosen gateway provider",
+          "status": "passed",
+          "title": "POST /payment-methods does not forward a client-chosen gateway provider",
+          "duration": 15,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes POST /pay-now does not forward a client-chosen gateway provider",
+          "status": "passed",
+          "title": "POST /pay-now does not forward a client-chosen gateway provider",
+          "duration": 14,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing.routes"],
+          "fullName": " billing.routes POST /checkout returns 403 while impersonating",
+          "status": "passed",
+          "title": "POST /checkout returns 403 while impersonating",
+          "duration": 15,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389100729,
+      "endTime": 1796389101369,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/routes/billing.routes.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "Subscriptions Routes", "GET /api/subscriptions/current"],
+          "fullName": " Subscriptions Routes GET /api/subscriptions/current returns subscription for restaurant when found",
+          "status": "passed",
+          "title": "returns subscription for restaurant when found",
+          "duration": 75,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscriptions Routes", "GET /api/subscriptions/current"],
+          "fullName": " Subscriptions Routes GET /api/subscriptions/current returns subscription for supplier when found",
+          "status": "passed",
+          "title": "returns subscription for supplier when found",
+          "duration": 17,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscriptions Routes", "GET /api/subscriptions/current"],
+          "fullName": " Subscriptions Routes GET /api/subscriptions/current returns 404 when tenant not found",
+          "status": "passed",
+          "title": "returns 404 when tenant not found",
+          "duration": 17,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscriptions Routes", "GET /api/subscriptions/plans"],
+          "fullName": " Subscriptions Routes GET /api/subscriptions/plans returns tenant-specific public plan names and DB-derived annual savings",
+          "status": "passed",
+          "title": "returns tenant-specific public plan names and DB-derived annual savings",
+          "duration": 30,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscriptions Routes", "GET /api/subscriptions/usage/:meterType"],
+          "fullName": " Subscriptions Routes GET /api/subscriptions/usage/:meterType returns usage for restaurant",
+          "status": "passed",
+          "title": "returns usage for restaurant",
+          "duration": 19,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "Subscriptions Routes",
+            "GET /api/subscriptions/features/:featureKey"
+          ],
+          "fullName": " Subscriptions Routes GET /api/subscriptions/features/:featureKey returns feature flag for tenant",
+          "status": "passed",
+          "title": "returns feature flag for tenant",
+          "duration": 15,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscriptions Routes", "GET /api/subscriptions/entitlements"],
+          "fullName": " Subscriptions Routes GET /api/subscriptions/entitlements returns entitlements with plan, limits, overrides, usage",
+          "status": "passed",
+          "title": "returns entitlements with plan, limits, overrides, usage",
+          "duration": 16,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscriptions Routes", "GET /api/subscriptions/entitlements"],
+          "fullName": " Subscriptions Routes GET /api/subscriptions/entitlements returns Restaurant Scale entitlements with tier limits",
+          "status": "passed",
+          "title": "returns Restaurant Scale entitlements with tier limits",
+          "duration": 21,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscriptions Routes", "GET /api/subscriptions/entitlements"],
+          "fullName": " Subscriptions Routes GET /api/subscriptions/entitlements returns synthetic Free entitlements when getEntitlements returns null",
+          "status": "passed",
+          "title": "returns synthetic Free entitlements when getEntitlements returns null",
+          "duration": 1122,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscriptions Routes", "GET /api/subscriptions/entitlements"],
+          "fullName": " Subscriptions Routes GET /api/subscriptions/entitlements returns Free Trial display name when entitlements plan code is free",
+          "status": "passed",
+          "title": "returns Free Trial display name when entitlements plan code is free",
+          "duration": 11,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscriptions Routes", "GET /api/subscriptions/recommendation"],
+          "fullName": " Subscriptions Routes GET /api/subscriptions/recommendation returns recommendation for tenant",
+          "status": "passed",
+          "title": "returns recommendation for tenant",
+          "duration": 10,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscriptions Routes", "GET /api/subscriptions/recommendation"],
+          "fullName": " Subscriptions Routes GET /api/subscriptions/recommendation accepts blocked query param",
+          "status": "passed",
+          "title": "accepts blocked query param",
+          "duration": 17,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscriptions Routes", "GET /api/subscriptions/recommendation"],
+          "fullName": " Subscriptions Routes GET /api/subscriptions/recommendation returns 404 when tenant not found",
+          "status": "passed",
+          "title": "returns 404 when tenant not found",
+          "duration": 12,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "Subscriptions Routes",
+            "POST /api/subscriptions/conversion-event"
+          ],
+          "fullName": " Subscriptions Routes POST /api/subscriptions/conversion-event records VIEW_PLANS and returns 200",
+          "status": "passed",
+          "title": "records VIEW_PLANS and returns 200",
+          "duration": 47,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "Subscriptions Routes",
+            "POST /api/subscriptions/conversion-event"
+          ],
+          "fullName": " Subscriptions Routes POST /api/subscriptions/conversion-event records OPEN_UPGRADE with metadata",
+          "status": "passed",
+          "title": "records OPEN_UPGRADE with metadata",
+          "duration": 11,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "Subscriptions Routes",
+            "POST /api/subscriptions/conversion-event"
+          ],
+          "fullName": " Subscriptions Routes POST /api/subscriptions/conversion-event returns 400 for invalid eventType",
+          "status": "passed",
+          "title": "returns 400 for invalid eventType",
+          "duration": 10,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389101132,
+      "endTime": 1796389102584,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/routes/subscriptions.routes.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "assistant documents and history"],
+          "fullName": " assistant documents and history sends approved PDF bytes as inline file content, not just a filename",
+          "status": "passed",
+          "title": "sends approved PDF bytes as inline file content, not just a filename",
+          "duration": 5,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant documents and history"],
+          "fullName": " assistant documents and history rejects spoofed MIME, unreadable PDFs, and oversized buffers",
+          "status": "passed",
+          "title": "rejects spoofed MIME, unreadable PDFs, and oversized buffers",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant documents and history"],
+          "fullName": " assistant documents and history checks entitlement before retrieving private file contents",
+          "status": "passed",
+          "title": "checks entitlement before retrieving private file contents",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant documents and history"],
+          "fullName": " assistant documents and history loads latest history in stable chronological order and scopes pagination cursor",
+          "status": "passed",
+          "title": "loads latest history in stable chronological order and scopes pagination cursor",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant documents and history"],
+          "fullName": " assistant documents and history keeps historical references as refreshable context and untrusted documents in the prompt",
+          "status": "passed",
+          "title": "keeps historical references as refreshable context and untrusted documents in the prompt",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389104583,
+      "endTime": 1796389104595,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/services/assistant-chat.enhancements.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "assistant tenant isolation"],
+          "fullName": " assistant tenant isolation builds context only from authenticated tenant state, never body or query tenant ids",
+          "status": "passed",
+          "title": "builds context only from authenticated tenant state, never body or query tenant ids",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tenant isolation"],
+          "fullName": " assistant tenant isolation scopes conversation listing and creation by tenant, type, and authenticated user",
+          "status": "passed",
+          "title": "scopes conversation listing and creation by tenant, type, and authenticated user",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tenant isolation"],
+          "fullName": " assistant tenant isolation returns not found before reading messages from another tenant conversation",
+          "status": "passed",
+          "title": "returns not found before reading messages from another tenant conversation",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389105721,
+      "endTime": 1796389105726,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/services/assistant-chat.service.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "org billing entitlements"],
+          "fullName": " org billing entitlements child branch receives main branch plan and features",
+          "status": "passed",
+          "title": "child branch receives main branch plan and features",
+          "duration": 2548,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389098629,
+      "endTime": 1796389101177,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/org-billing-entitlements.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "Subscription lib", "getTenantSubscription"],
+          "fullName": " Subscription lib getTenantSubscription returns subscription when one exists",
+          "status": "passed",
+          "title": "returns subscription when one exists",
+          "duration": 2656,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "getTenantSubscription"],
+          "fullName": " Subscription lib getTenantSubscription creates free subscription when none exists and returns it",
+          "status": "passed",
+          "title": "creates free subscription when none exists and returns it",
+          "duration": 9,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "countSupplierActiveCustomerLocationsMonthly"],
+          "fullName": " Subscription lib countSupplierActiveCustomerLocationsMonthly counts distinct customer branches during the supplier subscription period",
+          "status": "passed",
+          "title": "counts distinct customer branches during the supplier subscription period",
+          "duration": 5,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "countSupplierActiveCustomerLocationsMonthly"],
+          "fullName": " Subscription lib countSupplierActiveCustomerLocationsMonthly falls back to the current UTC calendar month when subscription period is unavailable",
+          "status": "passed",
+          "title": "falls back to the current UTC calendar month when subscription period is unavailable",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib"],
+          "fullName": " Subscription lib blocks supplier-initiated customer activation when active locations are at the cap",
+          "status": "passed",
+          "title": "blocks supplier-initiated customer activation when active locations are at the cap",
+          "duration": 5,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib"],
+          "fullName": " Subscription lib allows supplier customer activation while active locations remain below the cap",
+          "status": "passed",
+          "title": "allows supplier customer activation while active locations remain below the cap",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "checkLimit"],
+          "fullName": " Subscription lib checkLimit returns isOverLimit when no subscription",
+          "status": "passed",
+          "title": "returns isOverLimit when no subscription",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "checkLimit"],
+          "fullName": " Subscription lib checkLimit returns limit info from subscription and usage_meter",
+          "status": "passed",
+          "title": "returns limit info from subscription and usage_meter",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "checkLimit"],
+          "fullName": " Subscription lib checkLimit applies Free-tier limit patches when plan JSON omits keys (not unlimited)",
+          "status": "passed",
+          "title": "applies Free-tier limit patches when plan JSON omits keys (not unlimited)",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "checkLimit"],
+          "fullName": " Subscription lib checkLimit fails closed when limit resolution throws",
+          "status": "passed",
+          "title": "fails closed when limit resolution throws",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib"],
+          "fullName": " Subscription lib checks plan limits against resolved tenant context before proceeding",
+          "status": "passed",
+          "title": "checks plan limits against resolved tenant context before proceeding",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "recommendPlan"],
+          "fullName": " Subscription lib recommendPlan returns tenant default Growth plan when no entitlements (synthetic)",
+          "status": "passed",
+          "title": "returns tenant default Growth plan when no entitlements (synthetic)",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "recommendPlan"],
+          "fullName": " Subscription lib recommendPlan returns CURRENT_BEST when on platinum",
+          "status": "passed",
+          "title": "returns CURRENT_BEST when on platinum",
+          "duration": 5,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "recommendPlan"],
+          "fullName": " Subscription lib recommendPlan returns object with recommendedPlanCode, reasonCode, evidence, comparedToCurrent",
+          "status": "passed",
+          "title": "returns object with recommendedPlanCode, reasonCode, evidence, comparedToCurrent",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "getEntitlements"],
+          "fullName": " Subscription lib getEntitlements applies overrides to limits and excludes expired",
+          "status": "passed",
+          "title": "applies overrides to limits and excludes expired",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "getEntitlements"],
+          "fullName": " Subscription lib getEntitlements includes smartReorder block for restaurant with full_90day_trends",
+          "status": "passed",
+          "title": "includes smartReorder block for restaurant with full_90day_trends",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "evaluateScheduledOrderLimit"],
+          "fullName": " Subscription lib evaluateScheduledOrderLimit allows scheduled orders when under the daily cap",
+          "status": "passed",
+          "title": "allows scheduled orders when under the daily cap",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "evaluateScheduledOrderLimit"],
+          "fullName": " Subscription lib evaluateScheduledOrderLimit allows one grace order on Free when daily cap is reached",
+          "status": "passed",
+          "title": "allows one grace order on Free when daily cap is reached",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "evaluateScheduledOrderLimit"],
+          "fullName": " Subscription lib evaluateScheduledOrderLimit blocks when grace is already used for the day",
+          "status": "passed",
+          "title": "blocks when grace is already used for the day",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "Subscription lib",
+            "incrementUsage with a transaction client (B12)"
+          ],
+          "fullName": " Subscription lib incrementUsage with a transaction client (B12) writes the meter on the supplied client inside a savepoint, not on the pool",
+          "status": "passed",
+          "title": "writes the meter on the supplied client inside a savepoint, not on the pool",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "",
+            "Subscription lib",
+            "incrementUsage with a transaction client (B12)"
+          ],
+          "fullName": " Subscription lib incrementUsage with a transaction client (B12) rolls the savepoint back (and stays silent) when the meter write fails",
+          "status": "passed",
+          "title": "rolls the savepoint back (and stays silent) when the meter write fails",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "invalidateTenantSubscriptionCache"],
+          "fullName": " Subscription lib invalidateTenantSubscriptionCache clears sub, ent, and billingSub caches",
+          "status": "passed",
+          "title": "clears sub, ent, and billingSub caches",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "AI usage metering"],
+          "fullName": " Subscription lib AI usage metering uses a total trial pool for free trial LLM requests",
+          "status": "passed",
+          "title": "uses a total trial pool for free trial LLM requests",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "AI usage metering"],
+          "fullName": " Subscription lib AI usage metering reports trial AI usage with reset at trial expiry",
+          "status": "passed",
+          "title": "reports trial AI usage with reset at trial expiry",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "Subscription lib", "AI usage metering"],
+          "fullName": " Subscription lib AI usage metering gives each user their own plan AI allowance",
+          "status": "passed",
+          "title": "gives each user their own plan AI allowance",
+          "duration": 3,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389098499,
+      "endTime": 1796389101235,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/subscription.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools offers inventory tool for restaurant with INVENTORY_VIEW",
+          "status": "passed",
+          "title": "offers inventory tool for restaurant with INVENTORY_VIEW",
+          "duration": 6,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools lists the authenticated restaurant followed suppliers from live records",
+          "status": "passed",
+          "title": "lists the authenticated restaurant followed suppliers from live records",
+          "duration": 44,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools keeps public orders visible in supplier order list and detail tools",
+          "status": "passed",
+          "title": "keeps public orders visible in supplier order list and detail tools",
+          "duration": 7,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools offers and runs price history only with catalog permission and intelligence",
+          "status": "passed",
+          "title": "offers and runs price history only with catalog permission and intelligence",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools runs price changes for advanced intelligence",
+          "status": "passed",
+          "title": "runs price changes for advanced intelligence",
+          "duration": 6,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools runs waste intelligence with source and advanced-intelligence gates",
+          "status": "passed",
+          "title": "runs waste intelligence with source and advanced-intelligence gates",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools runs supplier reliability with source and advanced-intelligence gates",
+          "status": "passed",
+          "title": "runs supplier reliability with source and advanced-intelligence gates",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools runs recipe profitability with cost and advanced-intelligence gates",
+          "status": "passed",
+          "title": "runs recipe profitability with cost and advanced-intelligence gates",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools runs over-ordering with both source permissions and advanced intelligence",
+          "status": "passed",
+          "title": "runs over-ordering with both source permissions and advanced intelligence",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools runs invoice anomalies with source and advanced-intelligence gates",
+          "status": "passed",
+          "title": "runs invoice anomalies with source and advanced-intelligence gates",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools runs branch comparison with matching org source gates and scale intelligence",
+          "status": "passed",
+          "title": "runs branch comparison with matching org source gates and scale intelligence",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools runs transfer suggestions with multi-branch and forecast gates",
+          "status": "passed",
+          "title": "runs transfer suggestions with multi-branch and forecast gates",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools rejects fulfillment board for restaurant",
+          "status": "passed",
+          "title": "rejects fulfillment board for restaurant",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools searches restaurant inventory by product name",
+          "status": "passed",
+          "title": "searches restaurant inventory by product name",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools lists restaurant inventory when no search term is supplied",
+          "status": "passed",
+          "title": "lists restaurant inventory when no search term is supplied",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools returns only low stock rows when lowStockOnly is set",
+          "status": "passed",
+          "title": "returns only low stock rows when lowStockOnly is set",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools exposes broad lookup tools without requiring a product name",
+          "status": "passed",
+          "title": "exposes broad lookup tools without requiring a product name",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools builds a whole-account overview for a restaurant",
+          "status": "passed",
+          "title": "builds a whole-account overview for a restaurant",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools omits order figures from the overview without ORDERS_VIEW",
+          "status": "passed",
+          "title": "omits order figures from the overview without ORDERS_VIEW",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "assistant tools"],
+          "fullName": " assistant tools only offers driver stops when driverId is set",
+          "status": "passed",
+          "title": "only offers driver stops when driverId is set",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier slow-moving Assistant tool"],
+          "fullName": " supplier slow-moving Assistant tool uses the supplier-scoped service only with warehouse, inventory, and Scale access",
+          "status": "passed",
+          "title": "uses the supplier-scoped service only with warehouse, inventory, and Scale access",
+          "duration": 5,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier demand-forecast Assistant tool"],
+          "fullName": " supplier demand-forecast Assistant tool reuses the forecast service with Supplier Scale and a bounded horizon",
+          "status": "passed",
+          "title": "reuses the forecast service with Supplier Scale and a bounded horizon",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier demand-forecast Assistant tool"],
+          "fullName": " supplier demand-forecast Assistant tool is not discoverable without the source permission or Supplier Scale tier",
+          "status": "passed",
+          "title": "is not discoverable without the source permission or Supplier Scale tier",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier stockout-risk Assistant tool"],
+          "fullName": " supplier stockout-risk Assistant tool reuses the stockout service with Supplier Scale and a bounded horizon",
+          "status": "passed",
+          "title": "reuses the stockout service with Supplier Scale and a bounded horizon",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier stockout-risk Assistant tool"],
+          "fullName": " supplier stockout-risk Assistant tool is not discoverable without both source permissions, forecast capability, and Supplier Scale",
+          "status": "passed",
+          "title": "is not discoverable without both source permissions, forecast capability, and Supplier Scale",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier cross-sell Assistant tool"],
+          "fullName": " supplier cross-sell Assistant tool reuses the exact-product-pair service with Supplier Scale and bounded days",
+          "status": "passed",
+          "title": "reuses the exact-product-pair service with Supplier Scale and bounded days",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier cross-sell Assistant tool"],
+          "fullName": " supplier cross-sell Assistant tool is not discoverable without ORDERS_VIEW or Supplier Scale",
+          "status": "passed",
+          "title": "is not discoverable without ORDERS_VIEW or Supplier Scale",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier suggested-deals Assistant tool"],
+          "fullName": " supplier suggested-deals Assistant tool reads bounded deal-review candidates only with the matching Supplier Scale gates",
+          "status": "passed",
+          "title": "reads bounded deal-review candidates only with the matching Supplier Scale gates",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier warehouse-performance Assistant tool"],
+          "fullName": " supplier warehouse-performance Assistant tool reads bounded warehouse facts only with matching Supplier Scale gates",
+          "status": "passed",
+          "title": "reads bounded warehouse facts only with matching Supplier Scale gates",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier warehouse-demand-forecast Assistant tool"],
+          "fullName": " supplier warehouse-demand-forecast Assistant tool reads bounded warehouse forecasts only with matching Supplier Scale gates",
+          "status": "passed",
+          "title": "reads bounded warehouse forecasts only with matching Supplier Scale gates",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "supplier weekly-summary Assistant tool"],
+          "fullName": " supplier weekly-summary Assistant tool reuses bounded composed evidence with every source gate at Supplier Scale",
+          "status": "passed",
+          "title": "reuses bounded composed evidence with every source gate at Supplier Scale",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389104622,
+      "endTime": 1796389104736,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/services/assistant-tools/index.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "targeted read-only assistant tools"],
+          "fullName": " targeted read-only assistant tools does not expose restaurant reservations to suppliers or users without the permission",
+          "status": "passed",
+          "title": "does not expose restaurant reservations to suppliers or users without the permission",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "targeted read-only assistant tools"],
+          "fullName": " targeted read-only assistant tools returns full reservation counts separately from the bounded guest list",
+          "status": "passed",
+          "title": "returns full reservation counts separately from the bounded guest list",
+          "duration": 13,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "targeted read-only assistant tools"],
+          "fullName": " targeted read-only assistant tools uses the shared availability engine and explains missing table configuration",
+          "status": "passed",
+          "title": "uses the shared availability engine and explains missing table configuration",
+          "duration": 10,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "targeted read-only assistant tools"],
+          "fullName": " targeted read-only assistant tools keeps catalog results scoped and hides blocked supplier organizations",
+          "status": "passed",
+          "title": "keeps catalog results scoped and hides blocked supplier organizations",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "targeted read-only assistant tools"],
+          "fullName": " targeted read-only assistant tools labels unavailable and bounded evidence honestly",
+          "status": "passed",
+          "title": "labels unavailable and bounded evidence honestly",
+          "duration": 4,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389099552,
+      "endTime": 1796389099591,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/services/assistant-tools/read-tools.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "checkoutSubscription with the manual gateway"],
+          "fullName": " checkoutSubscription with the manual gateway does not activate a paid plan from a stored manual method when manual is not the configured gateway",
+          "status": "passed",
+          "title": "does not activate a paid plan from a stored manual method when manual is not the configured gateway",
+          "duration": 3884,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkoutSubscription with the manual gateway"],
+          "fullName": " checkoutSubscription with the manual gateway ignores a client-supplied provider and uses the stored method provider",
+          "status": "passed",
+          "title": "ignores a client-supplied provider and uses the stored method provider",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "addPaymentMethod"],
+          "fullName": " addPaymentMethod resolves the gateway server-side, ignoring a client provider",
+          "status": "passed",
+          "title": "resolves the gateway server-side, ignoring a client provider",
+          "duration": 2,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389100764,
+      "endTime": 1796389104653,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/billing-manual-checkout.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "checkoutSubscription paid plan (stub gateway)"],
+          "fullName": " checkoutSubscription paid plan (stub gateway) charges via stub and clears pending_activation on paid checkout",
+          "status": "passed",
+          "title": "charges via stub and clears pending_activation on paid checkout",
+          "duration": 6211,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389098443,
+      "endTime": 1796389104654,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/billing-paid-checkout.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "billing recovery paths"],
+          "fullName": " billing recovery paths normalizes originalUrl query strings",
+          "status": "passed",
+          "title": "normalizes originalUrl query strings",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing recovery paths"],
+          "fullName": " billing recovery paths allows billing and register prefixes for any method",
+          "status": "passed",
+          "title": "allows billing and register prefixes for any method",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing recovery paths"],
+          "fullName": " billing recovery paths allows subscription recovery GETs",
+          "status": "passed",
+          "title": "allows subscription recovery GETs",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing recovery paths"],
+          "fullName": " billing recovery paths blocks non-recovery APIs",
+          "status": "passed",
+          "title": "blocks non-recovery APIs",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing recovery paths"],
+          "fullName": " billing recovery paths resolves path from request objects used by router middleware",
+          "status": "passed",
+          "title": "resolves path from request objects used by router middleware",
+          "duration": 0,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389098463,
+      "endTime": 1796389098467,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/billing-recovery-paths.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState free plan does not require payment",
+          "status": "passed",
+          "title": "free plan does not require payment",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState past due with grace period is not locked yet",
+          "status": "passed",
+          "title": "past due with grace period is not locked yet",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState locked when account_locked_at is set",
+          "status": "passed",
+          "title": "locked when account_locked_at is set",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState pending activation is locked without past-due grace",
+          "status": "passed",
+          "title": "pending activation is locked without past-due grace",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState active paid plan is not locked",
+          "status": "passed",
+          "title": "active paid plan is not locked",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState active Free Trial with future expiry is not locked",
+          "status": "passed",
+          "title": "active Free Trial with future expiry is not locked",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState expired Free Trial lock reason is flagged",
+          "status": "passed",
+          "title": "expired Free Trial lock reason is flagged",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "computeBillingAccessState"],
+          "fullName": " computeBillingAccessState SUSPENDED status is locked",
+          "status": "passed",
+          "title": "SUSPENDED status is locked",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "buildAccountLockedError"],
+          "fullName": " buildAccountLockedError returns pending activation message and upgrade path",
+          "status": "passed",
+          "title": "returns pending activation message and upgrade path",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "buildAccountLockedError"],
+          "fullName": " buildAccountLockedError returns overdue message when not pending activation",
+          "status": "passed",
+          "title": "returns overdue message when not pending activation",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "buildAccountLockedError"],
+          "fullName": " buildAccountLockedError returns Free Trial expired message",
+          "status": "passed",
+          "title": "returns Free Trial expired message",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkoutSubscription free plan"],
+          "fullName": " checkoutSubscription free plan uses a selected active self-serve paid plan as the trial target",
+          "status": "passed",
+          "title": "uses a selected active self-serve paid plan as the trial target",
+          "duration": 308,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkoutSubscription free plan"],
+          "fullName": " checkoutSubscription free plan rejects hidden custom or enterprise trial targets",
+          "status": "passed",
+          "title": "rejects hidden custom or enterprise trial targets",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "checkoutSubscription free plan"],
+          "fullName": " checkoutSubscription free plan unlocks pending_activation when confirming free plan",
+          "status": "passed",
+          "title": "unlocks pending_activation when confirming free plan",
+          "duration": 10,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "extendFreeSandboxTrial"],
+          "fullName": " extendFreeSandboxTrial extends expiry and clears lock for free plan",
+          "status": "passed",
+          "title": "extends expiry and clears lock for free plan",
+          "duration": 5,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "extendFreeSandboxTrial"],
+          "fullName": " extendFreeSandboxTrial clamps extension days to platform bounds at the service layer",
+          "status": "passed",
+          "title": "clamps extension days to platform bounds at the service layer",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "extendFreeSandboxTrial"],
+          "fullName": " extendFreeSandboxTrial rejects extension for non-free plans",
+          "status": "passed",
+          "title": "rejects extension for non-free plans",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "unlockSubscriptionAccount"],
+          "fullName": " unlockSubscriptionAccount extends Free Trial when lock_reason is free_sandbox_expired",
+          "status": "passed",
+          "title": "extends Free Trial when lock_reason is free_sandbox_expired",
+          "duration": 7,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "getBillingStatus org branch billing"],
+          "fullName": " getBillingStatus org branch billing uses main-branch subscription for access when active tenant is an org child",
+          "status": "passed",
+          "title": "uses main-branch subscription for access when active tenant is an org child",
+          "duration": 5,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389100919,
+      "endTime": 1796389101274,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/billing-service.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "billing gateway registry"],
+          "fullName": " billing gateway registry lists stub and manual gateways",
+          "status": "passed",
+          "title": "lists stub and manual gateways",
+          "duration": 2471,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing gateway registry"],
+          "fullName": " billing gateway registry returns stub gateway by default",
+          "status": "passed",
+          "title": "returns stub gateway by default",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing gateway registry"],
+          "fullName": " billing gateway registry falls back to stub for unknown provider when not live",
+          "status": "passed",
+          "title": "falls back to stub for unknown provider when not live",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing gateway registry"],
+          "fullName": " billing gateway registry throws when stub is requested under PAYMENTS_MODE=live",
+          "status": "passed",
+          "title": "throws when stub is requested under PAYMENTS_MODE=live",
+          "duration": 25,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing gateway registry"],
+          "fullName": " billing gateway registry registers custom gateway implementations",
+          "status": "passed",
+          "title": "registers custom gateway implementations",
+          "duration": 927,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "billing gateway registry"],
+          "fullName": " billing gateway registry registers stripe when secret key is configured",
+          "status": "passed",
+          "title": "registers stripe when secret key is configured",
+          "duration": 21,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389098299,
+      "endTime": 1796389101747,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/gateway-registry.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "isPromotionAdPaymentWaived"],
+          "fullName": " isPromotionAdPaymentWaived never waives when PAYMENTS_MODE=live",
+          "status": "passed",
+          "title": "never waives when PAYMENTS_MODE=live",
+          "duration": 690,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "isPromotionAdPaymentWaived"],
+          "fullName": " isPromotionAdPaymentWaived waives in non-production non-live by default",
+          "status": "passed",
+          "title": "waives in non-production non-live by default",
+          "duration": 279,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "createDealBoostInvoice"],
+          "fullName": " createDealBoostInvoice creates OPEN invoice with deal_boost metadata",
+          "status": "passed",
+          "title": "creates OPEN invoice with deal_boost metadata",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "chargePromotionAdInvoice"],
+          "fullName": " chargePromotionAdInvoice marks invoice PAID and links billing_payment.invoice_id",
+          "status": "passed",
+          "title": "marks invoice PAID and links billing_payment.invoice_id",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "createFeaturedPlacementInvoice"],
+          "fullName": " createFeaturedPlacementInvoice creates OPEN invoice with featured_placement metadata",
+          "status": "passed",
+          "title": "creates OPEN invoice with featured_placement metadata",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "handlePromotionAdDisputeByProviderPaymentId"],
+          "fullName": " handlePromotionAdDisputeByProviderPaymentId pauses deal boost and marks invoice disputed on chargeback",
+          "status": "passed",
+          "title": "pauses deal boost and marks invoice disputed on chargeback",
+          "duration": 6,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "handlePromotionAdDisputeByProviderPaymentId"],
+          "fullName": " handlePromotionAdDisputeByProviderPaymentId cancels featured placement on dispute",
+          "status": "passed",
+          "title": "cancels featured placement on dispute",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "handlePromotionAdDisputeByProviderPaymentId"],
+          "fullName": " handlePromotionAdDisputeByProviderPaymentId returns duplicate when invoice already disputed",
+          "status": "passed",
+          "title": "returns duplicate when invoice already disputed",
+          "duration": 3,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389098309,
+      "endTime": 1796389099301,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/promotion-ad-billing.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "createSupplierSponsorshipInvoice"],
+          "fullName": " createSupplierSponsorshipInvoice creates OPEN invoice with sponsorship metadata and does not upgrade supplier plan",
+          "status": "passed",
+          "title": "creates OPEN invoice with sponsorship metadata and does not upgrade supplier plan",
+          "duration": 796,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "chargeSupplierSponsorshipInvoice failure isolation"],
+          "fullName": " chargeSupplierSponsorshipInvoice failure isolation throws SPONSORSHIP_PAYMENT_FAILED without marking supplier past due",
+          "status": "passed",
+          "title": "throws SPONSORSHIP_PAYMENT_FAILED without marking supplier past due",
+          "duration": 7,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389098463,
+      "endTime": 1796389099267,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/sponsorship-billing.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "stripe-webhook"],
+          "fullName": " stripe-webhook verifies a valid Stripe signature",
+          "status": "passed",
+          "title": "verifies a valid Stripe signature",
+          "duration": 6,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "stripe-webhook"],
+          "fullName": " stripe-webhook rejects bad signatures",
+          "status": "passed",
+          "title": "rejects bad signatures",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389101133,
+      "endTime": 1796389101140,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/stripe-webhook.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "createPendingActivationSubscription"],
+          "fullName": " createPendingActivationSubscription inserts locked subscription with pending_activation reason",
+          "status": "passed",
+          "title": "inserts locked subscription with pending_activation reason",
+          "duration": 132,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "createPendingActivationSubscription"],
+          "fullName": " createPendingActivationSubscription links subscription to active free plan row with locked status",
+          "status": "passed",
+          "title": "links subscription to active free plan row with locked status",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "createPendingActivationSubscription"],
+          "fullName": " createPendingActivationSubscription uses default query when no client executor is passed",
+          "status": "passed",
+          "title": "uses default query when no client executor is passed",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "createOrgCoveredBranchSubscription"],
+          "fullName": " createOrgCoveredBranchSubscription inserts an unlocked subscription for org child branches",
+          "status": "passed",
+          "title": "inserts an unlocked subscription for org child branches",
+          "duration": 4,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389098496,
+      "endTime": 1796389098637,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/subscription-activation.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "manualGateway"],
+          "fullName": " manualGateway settles charges while manual is the configured gateway (pilot mode)",
+          "status": "passed",
+          "title": "settles charges while manual is the configured gateway (pilot mode)",
+          "duration": 5,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "manualGateway"],
+          "fullName": " manualGateway never settles a stored manual method once another gateway is configured",
+          "status": "passed",
+          "title": "never settles a stored manual method once another gateway is configured",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "manualGateway"],
+          "fullName": " manualGateway still tokenizes payment methods for admin-recorded payments",
+          "status": "passed",
+          "title": "still tokenizes payment methods for admin-recorded payments",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389100777,
+      "endTime": 1796389100786,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/providers/manual.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "stripeGateway"],
+          "fullName": " stripeGateway isStripeConfigured is true for sk_ keys",
+          "status": "passed",
+          "title": "isStripeConfigured is true for sk_ keys",
+          "duration": 221,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "stripeGateway"],
+          "fullName": " stripeGateway charge returns succeeded on PaymentIntent succeeded",
+          "status": "passed",
+          "title": "charge returns succeeded on PaymentIntent succeeded",
+          "duration": 60,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "stripeGateway"],
+          "fullName": " stripeGateway charge returns failed on card decline",
+          "status": "passed",
+          "title": "charge returns failed on card decline",
+          "duration": 51,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "stripeGateway"],
+          "fullName": " stripeGateway refund creates Stripe refund",
+          "status": "passed",
+          "title": "refund creates Stripe refund",
+          "duration": 12,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389098284,
+      "endTime": 1796389098628,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/providers/stripe.test.js"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "stubGateway"],
+          "fullName": " stubGateway tokenizes valid card numbers",
+          "status": "passed",
+          "title": "tokenizes valid card numbers",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "stubGateway"],
+          "fullName": " stubGateway rejects invalid card numbers",
+          "status": "passed",
+          "title": "rejects invalid card numbers",
+          "duration": 4,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "stubGateway"],
+          "fullName": " stubGateway charges successfully by default",
+          "status": "passed",
+          "title": "charges successfully by default",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "stubGateway"],
+          "fullName": " stubGateway simulates decline when payment method id contains fail",
+          "status": "passed",
+          "title": "simulates decline when payment method id contains fail",
+          "duration": 1,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796389098937,
+      "endTime": 1796389098949,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/lib/billing/providers/stub.test.js"
+    }
+  ]
+}

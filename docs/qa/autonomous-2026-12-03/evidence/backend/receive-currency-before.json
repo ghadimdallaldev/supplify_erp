@@ -1,0 +1,77 @@
+{
+  "numTotalTestSuites": 6,
+  "numPassedTestSuites": 6,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 7,
+  "numPassedTests": 6,
+  "numFailedTests": 1,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796388863860,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "receiving.routes pending-orders"],
+          "fullName": " receiving.routes pending-orders includes DELIVERED orders in pending query",
+          "status": "skipped",
+          "title": "includes DELIVERED orders in pending query",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "receiving.routes pending-orders/supplier"],
+          "fullName": " receiving.routes pending-orders/supplier includes DELIVERED and legacy COMPLETED in supplier pending query",
+          "status": "skipped",
+          "title": "includes DELIVERED and legacy COMPLETED in supplier pending query",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "receiving.routes POST /receive line completeness"],
+          "fullName": " receiving.routes POST /receive line completeness rejects partial line payloads before creating a report",
+          "status": "skipped",
+          "title": "rejects partial line payloads before creating a report",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "receiving.routes POST /receive line completeness"],
+          "fullName": " receiving.routes POST /receive line completeness rejects unknown order item ids",
+          "status": "skipped",
+          "title": "rejects unknown order item ids",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "receiving.routes POST /receive ownership before line validation"],
+          "fullName": " receiving.routes POST /receive ownership before line validation does not leak another tenant's ordered quantities through line validation errors",
+          "status": "skipped",
+          "title": "does not leak another tenant's ordered quantities through line validation errors",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "receiving.routes POST /receive best-effort steps use savepoints"],
+          "fullName": " receiving.routes POST /receive best-effort steps use savepoints rolls back to a savepoint when auto-invoice fails and the receive still succeeds",
+          "status": "skipped",
+          "title": "rolls back to a savepoint when auto-invoice fails and the receive still succeeds",
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "receiving.routes POST /receive best-effort steps use savepoints"],
+          "fullName": " receiving.routes POST /receive best-effort steps use savepoints passes the issued invoice currency to recipe costing after receiving",
+          "status": "failed",
+          "title": "passes the issued invoice currency to recipe costing after receiving",
+          "duration": 186,
+          "failureMessages": [
+            "expected \"spy\" to be called with arguments: [ 'rest-1', …(2) ]\n\nReceived: \n\n  1st spy call:\n\n  Array [\n    \"rest-1\",\n    Array [\n-     ObjectContaining {\n+     Object {\n        \"currency\": \"EUR\",\n+       \"productId\": \"p-eur\",\n+       \"supplierId\": \"sup-1\",\n+       \"unit\": \"kg\",\n        \"unitPrice\": 5,\n      },\n    ],\n-   Object {\n-     \"currency\": \"EUR\",\n-   },\n  ]\n\n\nNumber of calls: 1\n"
+          ],
+          "location": { "line": 411, "column": 43 }
+        }
+      ],
+      "startTime": 1796388871495,
+      "endTime": 1796388871681,
+      "status": "failed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/routes/receiving.routes.test.js"
+    }
+  ]
+}

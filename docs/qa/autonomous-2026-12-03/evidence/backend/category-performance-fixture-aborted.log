@@ -1,0 +1,33 @@
+﻿
+ RUN  v1.6.1 C:/myProjects/supplify_erp
+
+node : (node:44688) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland 
+alternative instead.
+At line:13 char:1
++ node apps/api/node_modules/vitest/vitest.mjs run --config tests/integ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:44688) [D...native instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+stdout | tests/integrity/marketplace/bench.pg.test.js > marketplace performance budgets (large dataset)
+Migrating users to tenant named roles...
+
+
+stdout | tests/integrity/marketplace/bench.pg.test.js > marketplace performance budgets (large dataset)
+Restaurants processed: 2001
+
+stdout | tests/integrity/marketplace/bench.pg.test.js > marketplace performance budgets (large dataset)
+Suppliers processed: 601
+
+All users assigned without fallback.
+
+Tenant role user migration complete.
+
+stdout | tests/integrity/marketplace/bench.pg.test.js > marketplace performance budgets (large dataset)
+Migrating suppliers to organizations...
+
+
+stdout | tests/integrity/marketplace/bench.pg.test.js > marketplace performance budgets (large dataset)
+Supplier org migration finished successfully.
+

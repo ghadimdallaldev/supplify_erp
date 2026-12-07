@@ -1,0 +1,68 @@
+{
+  "numTotalTestSuites": 2,
+  "numPassedTestSuites": 2,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 4,
+  "numPassedTests": 0,
+  "numFailedTests": 4,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796307614563,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "growth audit persistence contract"],
+          "fullName": " growth audit persistence contract persists invitation action, tenant, resource and channel using the real audit writer",
+          "status": "failed",
+          "title": "persists invitation action, tenant, resource and channel using the real audit writer",
+          "duration": 34,
+          "failureMessages": [
+            "expected [ undefined, 'owner', null, …(3) ] to deeply equal [ 'growth.invite_sent', 'owner', …(4) ]"
+          ],
+          "location": { "line": 64, "column": 32 }
+        },
+        {
+          "ancestorTitles": ["", "growth audit persistence contract"],
+          "fullName": " growth audit persistence contract persists connection response accept=true for its restaurant",
+          "status": "failed",
+          "title": "persists connection response accept=true for its restaurant",
+          "duration": 4,
+          "failureMessages": [
+            "expected [ undefined, 'owner', null, …(3) ] to deeply equal [ 'growth.connection_accepted', …(5) ]"
+          ],
+          "location": { "line": 72, "column": 32 }
+        },
+        {
+          "ancestorTitles": ["", "growth audit persistence contract"],
+          "fullName": " growth audit persistence contract persists connection response accept=false for its restaurant",
+          "status": "failed",
+          "title": "persists connection response accept=false for its restaurant",
+          "duration": 3,
+          "failureMessages": [
+            "expected [ undefined, 'owner', null, …(3) ] to deeply equal [ 'growth.connection_declined', …(5) ]"
+          ],
+          "location": { "line": 72, "column": 32 }
+        },
+        {
+          "ancestorTitles": ["", "growth audit persistence contract"],
+          "fullName": " growth audit persistence contract persists sponsorship lifecycle actions and metadata",
+          "status": "failed",
+          "title": "persists sponsorship lifecycle actions and metadata",
+          "duration": 3,
+          "failureMessages": [
+            "expected undefined to be 'growth.sponsorship.declined' // Object.is equality"
+          ],
+          "location": { "line": 82, "column": 23 }
+        }
+      ],
+      "startTime": 1796307618944,
+      "endTime": 1796307618988,
+      "status": "failed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/apps/api/src/services/supplier-growth-audit.service.test.js"
+    }
+  ]
+}

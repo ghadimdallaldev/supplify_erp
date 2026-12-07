@@ -1,0 +1,145 @@
+﻿
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[137/561]⎯
+
+ FAIL  src/pages/promotions/PromotionsPage.locked.test.tsx > PromotionsPage locked state > renders the standard 
+FeatureLockedCard with upgrade CTA when deals are not on the plan
+Error: Should not already be working.
+ ❯ performConcurrentWorkOnRoot 
+../../node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/cjs/react-dom.development.js:25742:11
+ ❯ flushActQueue ../../node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.development.js:2667:24
+ ❯ act ../../node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.development.js:2582:11
+ ❯ ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3.1/node_modul
+es/@testing-library/react/dist/act-compat.js:47:25
+ ❯ renderRoot ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3.1
+/node_modules/@testing-library/react/dist/pure.js:180:26
+ ❯ Proxy.render ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3
+.1/node_modules/@testing-library/react/dist/pure.js:271:10
+ ❯ src/pages/promotions/PromotionsPage.locked.test.tsx:50:5
+     48| describe('PromotionsPage locked state', () => {
+     49|   it('renders the standard FeatureLockedCard with upgrade CTA when dea…
+     50|     render(
+       |     ^
+     51|       <MemoryRouter>
+     52|         <PromotionsPage />
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[138/561]⎯
+
+ FAIL  src/pages/deals/DealsPage.test.tsx > deals discovery > keeps all supplier choices while filtering offers
+ FAIL  src/pages/deals/DealsPage.test.tsx > deals discovery > provides a retry when loading fails
+Error: Should not already be working.
+ ❯ performConcurrentWorkOnRoot 
+../../node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/cjs/react-dom.development.js:25742:11
+ ❯ flushActQueue ../../node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.development.js:2667:24
+ ❯ act ../../node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.development.js:2582:11
+ ❯ ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3.1/node_modul
+es/@testing-library/react/dist/act-compat.js:47:25
+ ❯ ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3.1/node_modul
+es/@testing-library/react/dist/pure.js:285:28
+ ❯ Proxy.cleanup ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.
+3.1/node_modules/@testing-library/react/dist/pure.js:281:22
+ ❯ src/pages/deals/DealsPage.test.tsx:26:3
+     24| }))
+     25| beforeEach(() => {
+     26|   cleanup()
+       |   ^
+     27|   vi.clearAllMocks()
+     28|   result = {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[139/561]⎯
+
+ FAIL  src/pages/recipes/RecipesListPage.test.tsx > RecipesListPage > renders recipe list with cost columns
+Error: Should not already be working.
+ ❯ performConcurrentWorkOnRoot 
+../../node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/cjs/react-dom.development.js:25742:11
+ ❯ flushActQueue ../../node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.development.js:2667:24
+ ❯ act ../../node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.development.js:2582:11
+ ❯ ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3.1/node_modul
+es/@testing-library/react/dist/act-compat.js:47:25
+ ❯ renderRoot ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3.1
+/node_modules/@testing-library/react/dist/pure.js:180:26
+ ❯ Proxy.render ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3
+.1/node_modules/@testing-library/react/dist/pure.js:271:10
+ ❯ src/pages/recipes/RecipesListPage.test.tsx:63:5
+     61| describe('RecipesListPage', () => {
+     62|   it('renders recipe list with cost columns', () => {
+     63|     render(
+       |     ^
+     64|       <MemoryRouter>
+     65|         <RecipesListPage />
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[140/561]⎯
+
+ FAIL  src/components/staff/tabs/StaffTodayTab.test.tsx > StaffTodayTab > renders KPI cards with real counts
+Error: Should not already be working.
+ ❯ performConcurrentWorkOnRoot 
+../../node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/cjs/react-dom.development.js:25742:11
+ ❯ flushActQueue ../../node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.development.js:2667:24
+ ❯ act ../../node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.development.js:2582:11
+ ❯ ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3.1/node_modul
+es/@testing-library/react/dist/act-compat.js:47:25
+ ❯ renderRoot ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3.1
+/node_modules/@testing-library/react/dist/pure.js:180:26
+ ❯ Proxy.render ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3
+.1/node_modules/@testing-library/react/dist/pure.js:271:10
+ ❯ renderTab src/components/staff/tabs/StaffTodayTab.test.tsx:16:10
+     14| function renderTab() {
+     15|   testI18n.addResourceBundle('en', 'staff', enStaff, true, true)
+     16|   return render(
+       |          ^
+     17|     <I18nextProvider i18n={testI18n}>
+     18|       <StaffTodayTab onTabChange={vi.fn()} />
+ ❯ src/components/staff/tabs/StaffTodayTab.test.tsx:51:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[141/561]⎯
+
+ FAIL  src/components/staff/tabs/StaffTodayTab.test.tsx > StaffTodayTab > shows healthy state when no alerts
+Error: Should not already be working.
+ ❯ performConcurrentWorkOnRoot 
+../../node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/cjs/react-dom.development.js:25742:11
+ ❯ flushActQueue ../../node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.development.js:2667:24
+ ❯ act ../../node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.development.js:2582:11
+ ❯ ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3.1/node_modul
+es/@testing-library/react/dist/act-compat.js:47:25
+ ❯ renderRoot ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3.1
+/node_modules/@testing-library/react/dist/pure.js:180:26
+ ❯ Proxy.render ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3
+.1/node_modules/@testing-library/react/dist/pure.js:271:10
+ ❯ renderTab src/components/staff/tabs/StaffTodayTab.test.tsx:16:10
+     14| function renderTab() {
+     15|   testI18n.addResourceBundle('en', 'staff', enStaff, true, true)
+     16|   return render(
+       |          ^
+     17|     <I18nextProvider i18n={testI18n}>
+     18|       <StaffTodayTab onTabChange={vi.fn()} />
+ ❯ src/components/staff/tabs/StaffTodayTab.test.tsx:81:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[142/561]⎯
+ Test Files  154 failed | 34 passed (188)
+      Tests  418 failed | 263 passed (681)
+   Start at  15:58:06
+   Duration  224.20s (transform 32.22s, setup 78.33s, collect 68.65s, tests 56.93s, environment 10.43s, prepare 949ms)
+
+
+ FAIL  src/components/supplier/settings/tabs/SupplierBusinessTab.test.tsx > SupplierBusinessTab cutoff timezone > 
+loads and saves the selected timezone with the existing cutoff settings
+Error: Should not already be working.
+ ❯ performConcurrentWorkOnRoot 
+../../node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/cjs/react-dom.development.js:25742:11
+ ❯ flushActQueue ../../node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.development.js:2667:24
+ ❯ act ../../node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.development.js:2582:11
+ ❯ ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3.1/node_modul
+es/@testing-library/react/dist/act-compat.js:47:25
+ ❯ renderRoot ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3.1
+/node_modules/@testing-library/react/dist/pure.js:180:26
+ ❯ Proxy.render ../../node_modules/.pnpm/@testing-library+react@14.3.1_@types+react@18.3.26_react-dom@18.3.1_react@18.3
+.1/node_modules/@testing-library/react/dist/pure.js:271:10
+ ❯ src/components/supplier/settings/tabs/SupplierBusinessTab.test.tsx:37:5
+     35| describe('SupplierBusinessTab cutoff timezone', () => {
+     36|   it('loads and saves the selected timezone with the existing cutoff s…
+     37|     render(<SupplierBusinessTab />)
+       |     ^
+     38|     const timezone = screen.getByLabelText('Timezone')
+     39|     expect(timezone).toHaveValue('UTC')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[143/561]⎯
+

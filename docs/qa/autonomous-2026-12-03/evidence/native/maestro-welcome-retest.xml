@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="Supplify_API_35" tests="1" failures="0" time="26.098" timestamp="2026-12-05T11:57:23">
+    <testcase id="Welcome and invalid invitation" name="Welcome and invalid invitation" classname="Welcome and invalid invitation" file="tests\qa\maestro\welcome-invitation.yaml" time="26.077" timestamp="2026-12-05T11:57:23" status="SUCCESS">
+      <properties>
+        <property name="tags" value="smoke, nightly"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

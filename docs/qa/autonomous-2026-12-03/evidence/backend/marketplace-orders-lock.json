@@ -1,0 +1,64 @@
+{
+  "numTotalTestSuites": 2,
+  "numPassedTestSuites": 2,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 5,
+  "numPassedTests": 5,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "startTime": 1796466255863,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["", "orders require a follow (real PG)"],
+          "fullName": " orders require a follow (real PG) a followed supplier can be ordered from",
+          "status": "passed",
+          "title": "a followed supplier can be ordered from",
+          "duration": 8025,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "orders require a follow (real PG)"],
+          "fullName": " orders require a follow (real PG) cart with an unfollowed supplier is FOLLOW_REQUIRED listing it",
+          "status": "passed",
+          "title": "cart with an unfollowed supplier is FOLLOW_REQUIRED listing it",
+          "duration": 8661,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "orders require a follow (real PG)"],
+          "fullName": " orders require a follow (real PG) past order no longer grants ordering",
+          "status": "passed",
+          "title": "past order no longer grants ordering",
+          "duration": 7610,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "orders require a follow (real PG)"],
+          "fullName": " orders require a follow (real PG) multi-supplier cart takes locks in org-id order (no deadlock under 20 concurrent carts and 20 concurrent unfollows)",
+          "status": "passed",
+          "title": "multi-supplier cart takes locks in org-id order (no deadlock under 20 concurrent carts and 20 concurrent unfollows)",
+          "duration": 10368,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": ["", "orders require a follow (real PG)"],
+          "fullName": " orders require a follow (real PG) order vs unfollow is serialised",
+          "status": "passed",
+          "title": "order vs unfollow is serialised",
+          "duration": 8567,
+          "failureMessages": []
+        }
+      ],
+      "startTime": 1796466278455,
+      "endTime": 1796466321687,
+      "status": "passed",
+      "message": "",
+      "name": "C:/myProjects/supplify_erp/tests/integrity/marketplace/orders.pg.test.js"
+    }
+  ]
+}

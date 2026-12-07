@@ -1,0 +1,32 @@
+{
+  "orderId": "965f0f4a-a044-4dd2-9be1-b0a9d2ff1df8",
+  "warehouseId": "78ce3c41-f61c-4b96-9053-9c307629c3fb",
+  "productId": "e4d3f770-2f7c-4aa8-af28-849e44123550",
+  "before": {
+    "available": 10,
+    "reserved": 0,
+    "physical": 10
+  },
+  "reserved": {
+    "available": 9,
+    "reserved": 1,
+    "physical": 10
+  },
+  "after": {
+    "available": 9,
+    "reserved": 0,
+    "physical": 9
+  },
+  "rejectedReservationOverwrite": 400,
+  "invoice": {
+    "id": "ce7f8f00-3cdc-462b-ab5e-ba20fb28f880",
+    "currency": "EUR",
+    "total": 2.5
+  },
+  "ingredientCost": [
+    {
+      "currency": "EUR",
+      "price": 2.5
+    }
+  ]
+}

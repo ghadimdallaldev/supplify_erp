@@ -1,0 +1,22 @@
+{
+  "id": "2678cb38-e3d7-4658-b4cf-659fd81041a8",
+  "scheduledAt": "2026-12-07T15:00:00.000Z",
+  "before": {
+    "startTime": "2026-12-07T15:00:00.000Z",
+    "endTime": "2026-12-07T15:30:00.000Z",
+    "capacityAvailable": 2,
+    "seatsLeft": 2,
+    "isAvailable": true,
+    "status": "available"
+  },
+  "availableWhileBooked": false,
+  "after": {
+    "startTime": "2026-12-07T15:00:00.000Z",
+    "endTime": "2026-12-07T15:30:00.000Z",
+    "capacityAvailable": 2,
+    "seatsLeft": 2,
+    "isAvailable": true,
+    "status": "available"
+  },
+  "finalStatus": "CANCELLED"
+}

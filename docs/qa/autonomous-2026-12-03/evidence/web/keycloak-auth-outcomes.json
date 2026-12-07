@@ -1,0 +1,8 @@
+{
+  "invalidCredentialRejected": true,
+  "returnedToOrders": true,
+  "loginStatus": 200,
+  "refreshStatus": 200,
+  "refreshedAccessCookie": true,
+  "logoutStatus": 401
+}

@@ -1,0 +1,35 @@
+﻿
+ RUN  v1.6.1 C:/myProjects/supplify_erp/apps/api
+
+ ✓ src/lib/billing/billing-recovery-paths.test.js  (5 tests) 3ms
+ ✓ src/lib/billing/subscription-activation.test.js  (4 tests) 35ms
+ ✓ src/lib/billing/providers/stripe.test.js  (4 tests) 139ms
+ ✓ src/lib/billing/providers/stub.test.js  (4 tests) 10ms
+ ✓ src/lib/billing/sponsorship-billing.test.js  (2 tests) 387ms
+ ✓ src/lib/billing/promotion-ad-billing.test.js  (8 tests) 524ms
+ ✓ src/lib/billing/stripe-webhook.test.js  (2 tests) 5ms
+ ✓ src/lib/billing/providers/manual.test.js  (3 tests) 7ms
+ ✓ src/lib/billing/billing-service.test.js  (19 tests) 354ms
+ ✓ src/lib/billing/gateway-registry.test.js  (6 tests) 1413ms
+ ✓ src/routes/billing.routes.test.js  (9 tests) 285ms
+node : (node:40152) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland 
+alternative instead.
+At line:2 char:199
++ ... V_FILE='1'; node node_modules/vitest/vitest.mjs run src/lib/billing s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:40152) [D...native instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:40152) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative 
+instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ✓ src/lib/billing/billing-paid-checkout.test.js  (1 test) 3411ms
+ ✓ src/lib/billing/billing-manual-checkout.test.js  (3 tests) 2590ms
+
+ Test Files  13 passed (13)
+      Tests  70 passed (70)
+   Start at  12:01:34
+   Duration  4.74s (transform 2.29s, setup 526ms, collect 7.77s, tests 9.16s, environment 4ms, prepare 6.92s)
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/billing-assistant/unit-after.json
