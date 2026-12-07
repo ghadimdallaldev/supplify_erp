@@ -135,6 +135,11 @@ export async function createDefaultWarehouseForSupplier(client, supplier, db = q
     [warehouseId, supplier.id]
   )
 
+  const { seedMissingWarehouseInventoryForSupplier } = await import(
+    '../services/supplier-stock.service.js'
+  )
+  await seedMissingWarehouseInventoryForSupplier(supplier.id, warehouseId, { client })
+
   return warehouseId
 }
 

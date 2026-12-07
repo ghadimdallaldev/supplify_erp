@@ -42,7 +42,14 @@ function ScrollToHash() {
 
   useEffect(() => {
     if (!hash) return
-    const id = decodeURIComponent(hash.slice(1))
+    let id: string
+    try {
+      id = decodeURIComponent(hash.slice(1))
+    } catch {
+      // A malformed fragment can arrive from an edited or shared URL. Ignore
+      // the anchor rather than letting URIError take down the workspace shell.
+      return
+    }
     if (!id) return
 
     let cancelled = false

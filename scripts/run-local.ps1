@@ -241,7 +241,7 @@ elseif ($cmd -eq "seed") {
         Write-Host "Running full feature seed (migrations + prod-like data + chats + Keycloak)..."
         docker exec -e ALLOW_PRODLIKE_SEED=true -e KEYCLOAK_BASE_URL=http://keycloak:8080 -e KEYCLOAK_ADMIN_PASSWORD=admin supplify-api node apps/api/scripts/seed-full.mjs
     } else {
-        Write-Host "API container not running — full feature seed via host Node/pnpm..."
+        Write-Host "API container not running -- full feature seed via host Node/pnpm..."
         node (Join-Path $RepoRoot "scripts\dev-infra.mjs")
         npx --yes pnpm@8.15.9 seed:full
     }

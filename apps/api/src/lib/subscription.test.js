@@ -379,6 +379,35 @@ describe('Subscription lib', () => {
     })
   })
 
+  it('checks plan limits against resolved tenant context before proceeding', async () => {
+    const { requireWithinLimit } = await import('./subscription.js')
+    const routeQuery = createSubscriptionQueryRouter({
+      subId: { rows: [subscriptionIdRow()] },
+      fullSub: {
+        rows: [subscriptionRow({ tenant_id: 'supplier-1', limits: { chats_per_day: 10 } })],
+      },
+      usage: { rows: [{ current_value: 3 }] },
+    })
+    mockQuery.mockImplementation((sql, params = []) => {
+      expect(params.some((param) => param instanceof Promise)).toBe(false)
+      return routeQuery(sql, params)
+    })
+    const req = { tenantContext: { tenantId: 'supplier-1', tenantType: 'SUPPLIER' } }
+    const next = vi.fn()
+    const res = { status: vi.fn().mockReturnThis(), json: vi.fn() }
+    const guard = requireWithinLimit(
+      'chats_per_day',
+      async ({ tenantContext }) => tenantContext.tenantId,
+      async ({ tenantContext }) => tenantContext.tenantType
+    )
+
+    await guard(req, res, next)
+
+    expect(next.mock.calls).toEqual([[]])
+    expect(res.status).not.toHaveBeenCalled()
+    expect(req.planLimit).toMatchObject({ current: 3, limit: 10, isOverLimit: false })
+  })
+
   describe('recommendPlan', () => {
     it('returns tenant default Growth plan when no entitlements (synthetic)', async () => {
       const { recommendPlan } = await import('./subscription.js')

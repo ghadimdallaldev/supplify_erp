@@ -88,8 +88,25 @@ describe('followers-only sponsorships (real PG)', () => {
     // The rival sponsors the follower first; my eligibility must not say why I'm refused.
     const rivalOffer = await sponsorship.createSponsorshipOffer(rival.branchIds[0], {
       restaurantId: follower.id,
+      req: {
+        userData: { id: rival.users[0].userId, role: 'SUPPLIER' },
+        tenantContext: { tenantId: rival.branchIds[0], tenantType: 'SUPPLIER' },
+        requestId: 'qa-sponsorship-audit',
+      },
     })
     expect(rivalOffer.sponsorship.status).toBe('offered')
+    const { rows: audit } = await db.pool.query(
+      `SELECT action_type, tenant_id, payload_json FROM audit_logs
+       WHERE actor_user_id=$1 AND target_id=$2 AND request_id='qa-sponsorship-audit'`,
+      [rival.users[0].userId, rivalOffer.sponsorship.id]
+    )
+    expect(audit).toEqual([
+      expect.objectContaining({
+        action_type: 'growth.sponsorship.offer_created',
+        tenant_id: rival.branchIds[0],
+        payload_json: expect.objectContaining({ resource_type: 'supplier_sponsorship' }),
+      }),
+    ])
     const eligibility = await sponsorship.canCreateSponsorship(mine.branchIds[0], {
       restaurantId: follower.id,
     })

@@ -8,6 +8,7 @@ Conversational, **read-only** chatbot for restaurant, supplier, driver, and plat
 - Tenant access requires `ai_assistant`; it is not granted by `ai_platform`. The latter remains the LLM gate for Smart Reorder.
 - Drivers are denied assistant endpoints and use the existing guided delivery screens and status actions instead.
 - Android and iOS gate restaurant and supplier assistant screens on `ai_assistant` plus the same baseline view permissions as `assistantAccessGuard`; driver navigation intentionally has no assistant entry.
+- After a checkout changes the workspace plan, the server refreshes its plan and feature caches so the next request evaluates `ai_assistant` against the new subscription.
 - The tool table below describes permitted read-only data domains. Driver-only tools are not exposed while the driver conversational surface is disabled.
 
 ## Behaviour

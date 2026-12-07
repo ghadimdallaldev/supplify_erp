@@ -30,6 +30,11 @@ Per staff member with `STAFF_EDIT` / `STAFF_MANAGE`:
 
 Authenticated (`/api/staff/self/*`) or legacy magic link (`/api/public/staff/*`):
 
+The staff portal retains a valid magic-link session when it removes the token
+from the address bar. Reload uses the stored session if browser storage is
+available. Expiry clears the stored session and returns a signed-out staff
+member to the sign-in page.
+
 - Clock in / out
 - Upcoming shifts (own only)
 

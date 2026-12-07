@@ -380,4 +380,64 @@ describe('receiving.routes POST /receive best-effort steps use savepoints', () =
     expect(statements.filter((q) => q === 'SAVEPOINT sp_test')).toHaveLength(2)
     expect(statements.filter((q) => q === 'ROLLBACK TO SAVEPOINT sp_test')).toHaveLength(2)
   })
+
+  it('passes the issued invoice currency to recipe costing after receiving', async () => {
+    const { createInvoiceFromReceiving, lockOrderForReceiving } = await import(
+      '../services/invoice.service.js'
+    )
+    const { hookRecipeCostingAfterInvoice } = await import(
+      '../services/recipe-purchasing-hooks.service.js'
+    )
+    hookRecipeCostingAfterInvoice.mockClear()
+    lockOrderForReceiving.mockResolvedValueOnce({
+      id: 'order-eur',
+      status: 'DELIVERED',
+      currency: 'EUR',
+    })
+    createInvoiceFromReceiving.mockResolvedValueOnce({
+      invoice: { id: 'invoice-eur', currency: 'EUR' },
+      created: true,
+    })
+    db.query.mockImplementation(async (sql) => {
+      const text = String(sql)
+      if (text.includes('FROM order_item oi')) {
+        return {
+          rows: [
+            {
+              id: 'oi-eur',
+              quantity: 2,
+              product_id: 'p-eur',
+              unit_price: 5,
+              supplier_id: 'sup-1',
+              unit: 'kg',
+            },
+          ],
+        }
+      }
+      if (text.includes('INSERT INTO receiving_report')) return { rows: [{ id: 'rep-eur' }] }
+      if (text.includes('INSERT INTO receiving_line_item')) return { rows: [{ id: 'li-eur' }] }
+      return { rows: [] }
+    })
+
+    await request(app)
+      .post('/api/receiving/receive')
+      .send({
+        orderId: 'order-eur',
+        lineItems: [
+          {
+            orderItemId: 'oi-eur',
+            productId: 'p-eur',
+            received_quantity: 2,
+            quality_status: 'ACCEPTED',
+          },
+        ],
+      })
+      .expect(201)
+
+    expect(hookRecipeCostingAfterInvoice).toHaveBeenCalledWith(
+      'rest-1',
+      [expect.objectContaining({ unitPrice: 5, currency: 'EUR' })],
+      { currency: 'EUR' }
+    )
+  })
 })

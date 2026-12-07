@@ -33,7 +33,7 @@ function isFreeTrialExpiredLock(access) {
 }
 
 /**
- * Block tenant API access when subscription account is locked (overdue after grace).
+ * Check authenticated tenant access when the subscription account is locked.
  * Billing and read-only subscription endpoints remain available.
  * Expired Free Trial: allow GET (read-only); block writes.
  *
@@ -86,6 +86,18 @@ export async function billingAccessMiddleware(req, res, next) {
           name: 'ACCOUNT_LOCKED',
           code: 'noSubscription',
           message: 'No active subscription found for this account',
+        },
+        requestId: req.requestId,
+      })
+    }
+    if (subscription.status === 'SUSPENDED' && req.userData.role !== 'ADMIN') {
+      mark(req, 'billing')
+      return res.status(403).json({
+        ok: false,
+        data: null,
+        error: {
+          name: 'SUBSCRIPTION_SUSPENDED',
+          message: 'Access is suspended. Please contact support.',
         },
         requestId: req.requestId,
       })

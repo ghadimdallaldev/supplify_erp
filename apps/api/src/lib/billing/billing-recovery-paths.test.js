@@ -24,6 +24,14 @@ describe('billing recovery paths', () => {
     expect(isBillingRecoveryPath('HEAD', '/api/subscriptions/entitlements')).toBe(true)
   })
 
+  it('keeps personal account lifecycle and ending impersonation available', () => {
+    expect(isBillingRecoveryPath('DELETE', '/api/account')).toBe(true)
+    expect(isBillingRecoveryPath('GET', '/api/account/deletion-status')).toBe(true)
+    expect(isBillingRecoveryPath('POST', '/api/admin-dashboard/impersonate/stop')).toBe(true)
+    expect(isBillingRecoveryPath('POST', '/api/admin-dashboard/impersonate')).toBe(false)
+    expect(isBillingRecoveryPath('GET', '/api/accounting/export')).toBe(false)
+  })
+
   it('blocks non-recovery APIs', () => {
     expect(isBillingRecoveryPath('GET', '/api/branches')).toBe(false)
     expect(isBillingRecoveryPath('GET', '/api/supplier/command-center')).toBe(false)

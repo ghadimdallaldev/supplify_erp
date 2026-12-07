@@ -6,6 +6,11 @@ const saveExpoPushDevice = vi.fn()
 const removeExpoPushDevice = vi.fn()
 const setPushEnabledPreference = vi.fn()
 
+// Keep device-route units isolated from the global feature-flag database/cache.
+vi.mock('../lib/tenant-feature-gate.js', () => ({
+  platformFeatureGate: () => (_req, _res, next) => next(),
+}))
+
 vi.mock('../lib/logger.js', () => ({
   logger: { info: vi.fn(), error: vi.fn(), warn: vi.fn(), debug: vi.fn() },
 }))

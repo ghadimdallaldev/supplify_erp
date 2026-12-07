@@ -38,12 +38,22 @@ Requires auth and tenant context (`RESTAURANT` or `SUPPLIER`).
 
 Use `writeAuditLog(req, opts)` from `apps/api/src/lib/audit.js`. Tenant context is filled from `req.tenantContext` when omitted.
 
+Pass `action_type`, `target_id` and `payload_json: { resource_type, ...details }`.
+The writer does not accept the legacy `action`, `entityType`, `entityId` or
+`metadata` option names. Incorrect names can leave a successful mutation without
+an audit entry because PostgreSQL requires `action_type`.
+
 Audited mutations include (non-exhaustive):
 
 - Order placement (`order.created`)
 - Product create/update (`product.created`, `product.updated`)
 - Promotion create/update
 - Order amendment lifecycle
+- Growth invitations (`growth.invite_sent`), restaurant connection responses
+  (`growth.connection_accepted`, `growth.connection_declined`) and sponsorship
+  lifecycle events (`growth.sponsorship.*`). These callers use the unified writer
+  contract after the 2026-12-03 QA correction; real PostgreSQL regressions verify
+  actor, tenant, target and resource metadata persistence.
 
 `resource_type` is stored in `payload_json`; no extra migration (`0075`) required.
 

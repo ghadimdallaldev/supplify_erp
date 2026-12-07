@@ -5,6 +5,13 @@ vi.mock('../../../apps/api/src/lib/auth.js', async (importOriginal) => {
   return withTestAuth(await importOriginal())
 })
 
+// Transaction assertions end with the HTTP request. Keep asynchronous notification reads
+// out of the next case's fixture reset.
+vi.mock('../../../apps/api/src/services/notification.service.js', async (importOriginal) => ({
+  ...(await importOriginal()),
+  notifyOrderStatusChange: vi.fn(async () => ({})),
+}))
+
 import { resetMarketplaceDb, startApiForTest, startMarketplaceDb } from './harness.js'
 import {
   createOrder,

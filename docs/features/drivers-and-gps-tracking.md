@@ -562,3 +562,7 @@ Supplier tracking drawer, order detail panel, and driver portal use the same map
 - A driver can enter `out_for_delivery` only from an active `PROCESSING` or `SHIPPED` order, and the transition promotes processing orders to shipped atomically.
 - Delivery routes and route stops now reject skipped/reverse terminal transitions, so planning, dispatch, transit, completion, failure, and cancellation have reproducible state changes.
 - Drivers use guided delivery tools and status actions; conversational assistant access is intentionally denied.
+
+## Driver quota verification
+
+Driver creation resolves the supplier before checking the plan's driver allowance. Eligible requests create a driver and return the existing driver record. A supplier at its allowance receives the existing limit error. The isolated ERP business regression exercises driver creation, assignment, dispatch and delivery. [QA evidence](../qa/autonomous-2026-12-03/evidence/web/real-driver-assignment.json)

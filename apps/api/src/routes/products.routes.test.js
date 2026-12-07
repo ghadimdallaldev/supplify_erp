@@ -198,9 +198,11 @@ describe('Products Routes', () => {
       // Admin/supplier view (no restaurant) keeps empty nodes.
       expect(departments[1].categories[0]).toMatchObject({ id: 'c-2', product_count: 0 })
       const sql = String(db.query.mock.calls[0][0])
-      // Visible suppliers once, hash-joined (a per-product EXISTS switched on JIT at scale).
+      // Resolve visible suppliers once, then group products before resolving their categories.
       expect(sql).toContain('WITH vis AS MATERIALIZED')
-      expect(sql).toContain('JOIN vis ON vis.id = p.supplier_id')
+      expect(sql).toContain('p.supplier_id = ANY(ARRAY(SELECT id FROM vis))')
+      expect(sql).toContain('GROUP BY p.category_id')
+      expect(sql).toContain('SUM(raw_counts.product_count)')
       expect(sql).toContain('pc.supplier_id IS NULL')
     })
   })

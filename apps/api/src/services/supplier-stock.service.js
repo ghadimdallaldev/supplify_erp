@@ -259,7 +259,7 @@ export async function seedMissingWarehouseInventoryForSupplier(
       await db(
         `INSERT INTO warehouse_inventory (
            warehouse_id, product_id, quantity_available, quantity_reserved, quantity_on_hand, updated_at
-         ) VALUES ($1, $2, $3, $4, $3 + $4, now())
+         ) VALUES ($1, $2, $3::numeric, $4::numeric, ($3::numeric + $4::numeric), now())
          ON CONFLICT (warehouse_id, product_id) DO UPDATE SET
            quantity_available = warehouse_inventory.quantity_available + EXCLUDED.quantity_available,
            quantity_reserved = warehouse_inventory.quantity_reserved + EXCLUDED.quantity_reserved,
@@ -284,7 +284,7 @@ export async function seedMissingWarehouseInventoryForSupplier(
     await db(
       `INSERT INTO warehouse_inventory (
          warehouse_id, product_id, quantity_available, quantity_reserved, quantity_on_hand, updated_at
-       ) VALUES ($1, $2, $3, $4, $3, now())
+       ) VALUES ($1, $2, $3::numeric, $4::numeric, ($3::numeric + $4::numeric), now())
        ON CONFLICT (warehouse_id, product_id) DO NOTHING`,
       [targetWarehouseId, row.product_id, available, reserved]
     )

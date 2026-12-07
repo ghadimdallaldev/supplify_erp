@@ -139,6 +139,10 @@ after commit. Registered hooks:
 ≈1.5 ms, product list ≈28 ms, grouped search ≈55 ms, customer list ≈29 ms, deal list ≈33 ms,
 conversation list ≈25 ms on the audit dataset.
 
+Category-tree requests collect visible supplier IDs once and use the existing product supplier
+index. They group products by stored category before resolving uncategorized and legacy values
+to Other. Reads use a single database statement, including when the per-viewer cache misses.
+
 ## Tests
 
 - Real-database suite: `pnpm test:marketplace:pg` (needs `SUPPLIFY_MARKETPLACE_DATABASE_URL`):

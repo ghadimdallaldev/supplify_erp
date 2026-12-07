@@ -231,18 +231,11 @@ describe('checkoutSubscription free plan', () => {
           },
         ],
       })
-      .mockResolvedValueOnce({ rows: [] })
-      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [{ lock_reason: 'pending_activation' }] })
       .mockResolvedValueOnce({
-        rows: [
-          {
-            id: 'sub-1',
-            tenant_id: 'rest-1',
-            tenant_type: 'RESTAURANT',
-            free_sandbox_expires_at: new Date().toISOString(),
-          },
-        ],
+        rows: [{ free_sandbox_expires_at: new Date().toISOString() }],
       })
+      .mockResolvedValueOnce({ rows: [] })
 
     const result = await checkoutSubscription({
       tenantId: 'rest-1',
@@ -340,18 +333,11 @@ describe('checkoutSubscription free plan', () => {
           },
         ],
       })
-      .mockResolvedValueOnce({ rows: [] })
-      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [{ lock_reason: 'pending_activation' }] })
       .mockResolvedValueOnce({
-        rows: [
-          {
-            id: 'sub-1',
-            tenant_id: 'sup-1',
-            tenant_type: 'SUPPLIER',
-            free_sandbox_expires_at: new Date().toISOString(),
-          },
-        ],
+        rows: [{ free_sandbox_expires_at: new Date().toISOString() }],
       })
+      .mockResolvedValueOnce({ rows: [] })
 
     const result = await checkoutSubscription({
       tenantId: 'sup-1',

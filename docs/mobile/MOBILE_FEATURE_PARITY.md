@@ -1,5 +1,33 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-12-07 — Local Docker stack, nginx auth callback, and Maestro QA flows
+
+**Mobile skipped (infrastructure only, no client contract change):** `.dockerignore` now excludes local scratch folders (`tmp`, `test-results`, `playwright-report`, `output`, `.worktrees`, `.release-checkouts`, and similar), which cuts the Docker build context from more than 13 GB to about 9 MB. The `migrate` service in `docker-compose.yml` now closes its database pool after the schema bootstrap, so `api`, `web`, and `nginx` start after it exits. `docker/nginx/nginx.conf` sets the proxy buffers and `X-Forwarded-Host` on `/api/` and `/auth/`, which fixes a `502` on the Keycloak `/auth/callback` when response headers are large. The Maestro purchase and receiving flows in `tests/qa/maestro/` now dismiss the Expo Go LogBox after the cart loads and accept the QA takeaway branch. None of these change an endpoint, payload, auth flow, or permission, so Android and iOS need no update.
+
+## 2026-12-07 — Default warehouse inventory seeding, Arabic pluralization, forecast dirty-marker upsert, and mobile-auth integration harness
+
+`createDefaultWarehouseForSupplier` now seeds legacy `inventory` into `warehouse_inventory` via `seedMissingWarehouseInventoryForSupplier`, and `seedMissingWarehouseInventoryForSupplier` explicitly casts `$3::numeric + $4::numeric` when inserting `quantity_on_hand` so PostgreSQL 16 does not raise SQLSTATE `42725`. Both changes preserve existing API response shapes and mobile client contracts (server-side exception). See [before/after PG evidence](../qa/autonomous-2026-12-03/evidence/backend/default-warehouse-stock-after.json).
+
+`apps/web/src/i18n/locales/ar/products.json` now includes Arabic CLDR plural variants (`_zero`, `_two`, `_few`, `_many`) for `categories.productCount`, `categories.resultsSummary`, and `categories.needsReviewBanner`, and `scripts/run-local.ps1` replaces a raw em-dash so Windows PowerShell 5.1 parses it cleanly. These are web-only UI localization and local dev launcher fixes; mobile apps are unaffected.
+
+`markReorderForecastDirty` now uses an atomic `INSERT ... ON CONFLICT` upsert on the `uq_reorder_forecast_dirty_scope` expression index instead of a split `DELETE` + `INSERT`, eliminating `23505` duplicate-key races under concurrent orders and receiving hooks. This is an internal database write-path change with no client API, auth, RBAC, or payload change and qualifies for the server-side exception. See [marketplace orders log](../qa/autonomous-2026-12-03/evidence/backend/marketplace-orders-2026-12-07.log) and [restaurant PostgreSQL evidence](../qa/autonomous-2026-12-03/evidence/backend/restaurant-pg-2026-12-07.json).
+
+`apps/api/src/lib/mobile-auth.integration.test.js` was updated so its `db.query` mock returns representative tenant and subscription state for the post-auth billing lock guard moved into `requireAuth` (plus new bearer expired-trial, suspended, and pending-activation assertions). No production API or mobile code changed, so Android and iOS require no update (`api-2026-12-07`: 2,934/2,934 API tests passing).
+
+## 2026-12-05 — Checkout retries
+
+The ERP payment dialog retains the attempt key when retrying after a connection failure. The server replays committed paid and Free Trial requests and preserves settled billing state. Web is the only client that calls `/api/billing/checkout`. Android and iOS continue to consume the existing subscription and entitlement contracts, so these changes qualify for the web-only and server-side exceptions. See the [billing regression evidence](../qa/autonomous-2026-12-03/evidence/billing-assistant/live-after.json).
+
+Plan changes now also clear per-feature server cache entries, including the existing `ai_assistant` gate. Both native clients already use the same resolved feature key and permissions. This cache fix qualifies for the server-side exception. See the [signed entitlement retest](../qa/autonomous-2026-12-03/evidence/billing-assistant/live-assistant-no-provider.json).
+
+The API now checks the existing billing lock after authenticating the user. Both native API clients already map HTTP `402 ACCOUNT_LOCKED`, so moving the server guard requires no client contract changes and qualifies for the server-side exception. The signed retest covers ordinary reads, denied writes and reports, and account and billing recovery. [Trial expiry verification](../qa/autonomous-2026-12-03/evidence/billing-assistant/live-trial-expiry.json)
+
+## 2026-12-03 — Autonomous QA and cross-platform regressions
+
+iOS received Android's existing auth recovery, bounded token refresh, driver GPS upload/reconnect and chat reconnect behavior, with the same focused regression tests. Both native checkouts record their QA results. The parity checker now compares the remaining Expo configuration independently of each platform's EAS slug and project ID. See [native evidence](../qa/autonomous-2026-12-03/NATIVE_EXECUTION.md).
+
+The malformed navigation fragment, English/Arabic catalog label, and staff portal magic-link state fixes are web-only. Server changes cover supplier growth audit persistence, asynchronous driver tenant resolution, recipe cost cache writes and invoice currency, and category count query performance. These changes preserve the mobile request, response, permission and entitlement contracts and qualify for the server-side exception. See the [QA fix log](../qa/autonomous-2026-12-03/FIX_CHANGELOG.md).
+
 ## 2026-12-03 — Pay now works after a failed renewal
 
 **Mobile skipped (no client change):** a failed auto-renewal marked the subscription overdue but created no invoice, so "Pay now" answered "No open invoices" and the payment window showed $0. Now `POST /api/billing/pay-now` creates the renewal invoice on demand, `GET /api/billing/status` reports the renewal total as `amountDue`, and a later successful auto-renewal voids that invoice so nobody pays twice. Same endpoints and response shapes, so no mobile change is needed.

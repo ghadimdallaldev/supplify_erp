@@ -7,6 +7,11 @@ const deletePersonalAccount = vi.fn()
 const transferOrganizationOwnership = vi.fn()
 const closeOrganization = vi.fn()
 
+// Feature-gate behavior has its own tests; route units must not query a developer database.
+vi.mock('../lib/tenant-feature-gate.js', () => ({
+  platformFeatureGate: () => (_req, _res, next) => next(),
+}))
+
 vi.mock('../services/account-deletion.service.js', () => ({
   OWNER_BLOCKER_CODE: 'ORG_OWNER_MUST_TRANSFER_OR_CLOSE',
   getDeletionStatus: (...args) => getDeletionStatus(...args),

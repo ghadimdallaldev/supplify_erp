@@ -117,9 +117,11 @@ export async function respondToConnectionRequest(
 
   if (req) {
     await writeAuditLog(req, {
-      action: accept ? 'growth.connection_accepted' : 'growth.connection_declined',
-      entityType: 'supplier_connection_request',
-      entityId: requestId,
+      action_type: accept ? 'growth.connection_accepted' : 'growth.connection_declined',
+      tenant_type: 'RESTAURANT',
+      tenant_id: restaurantId,
+      target_id: requestId,
+      payload_json: { resource_type: 'supplier_connection_request' },
     })
   }
 

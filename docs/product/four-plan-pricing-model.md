@@ -18,6 +18,12 @@ The internal codes are deliberately preserved for compatibility with existing su
 
 The public experience is a 30-day free trial, not a permanent no-cost plan. The implementation keeps the existing internal `free` row and `subscription.free_sandbox_expires_at` lock behavior. New/internal trial subscriptions record a `trial_target_plan_id`; by default restaurants target Restaurant Growth and suppliers target Supplier Growth.
 
+After the expiry job locks an account, authenticated requests can still read ordinary workspace data and access billing recovery. Workspace mutations and protected reports return `402 ACCOUNT_LOCKED`. Personal account lifecycle operations stay available.
+
+## Checkout retries
+
+Retain the checkout idempotency key when retrying the same plan, billing cycle, and payment method after a connection failure. Paid checkout returns the settled invoice and payment and the current subscription. Retrying a completed paid checkout returns its existing invoice and payment even if a later checkout changed the subscription. A completed Free Trial checkout keeps its original expiry and selected target when replayed. A key reused for different checkout details receives a `400 BAD_REQUEST` response.
+
 ## Supplier active customer locations
 
 `active_customer_locations_monthly` counts distinct `COALESCE(customer_order.branch_id, customer_order.restaurant_id)` for a supplier during the subscription billing period. If the subscription period is unavailable, the fallback is the current UTC calendar month.

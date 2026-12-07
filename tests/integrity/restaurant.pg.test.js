@@ -54,12 +54,17 @@ import { getWasteIntelligence } from '../../apps/api/src/services/restaurant-was
 import { getWeeklyIntelligenceSummary } from '../../apps/api/src/services/restaurant-weekly-intelligence-summary.service.js'
 import { createExpiryLot } from '../../apps/api/src/services/inventory-expiry.service.js'
 import { getReorderAssistance } from '../../apps/api/src/services/restaurant-reorder-assistance.service.js'
+import { markReorderForecastDirty } from '../../apps/api/src/services/reorder-forecast-cache.service.js'
 import orderListRouter from '../../apps/api/src/routes/orders/list.js'
 import {
   createRecipe,
   getRecipeById,
   updateRecipe,
 } from '../../apps/api/src/services/recipe.service.js'
+import {
+  getCachedIngredientCost,
+  upsertIngredientCostCache,
+} from '../../apps/api/src/services/ingredient-cost-resolver.service.js'
 import {
   createQuoteRequest,
   getQuoteRequestDetail,
@@ -94,6 +99,36 @@ async function fixture(stock = 10) {
   }
   return ids
 }
+
+it('coalesces concurrent relationship and receiving forecast updates by restaurant and product', async () => {
+  const { restaurant, otherRestaurant, product } = await fixture()
+  const attempts = await Promise.allSettled(
+    Array.from({ length: 12 }, (_, index) =>
+      markReorderForecastDirty(restaurant, {
+        reason: index % 2 === 0 ? 'relationship_change' : 'receiving_completed',
+      })
+    )
+  )
+  expect(attempts.map(({ status, reason }) => reason?.code ?? status)).toEqual(
+    Array(12).fill('fulfilled')
+  )
+  await markReorderForecastDirty(restaurant, { productId: product, reason: 'product_change' })
+  await markReorderForecastDirty(otherRestaurant)
+  await markReorderForecastDirty(restaurant, { reason: 'final_receiving' })
+  const { rows } = await pool.query(
+    `SELECT restaurant_id, product_id, reason FROM reorder_forecast_dirty
+     WHERE restaurant_id = ANY($1::uuid[])`,
+    [[restaurant, otherRestaurant]]
+  )
+  expect(rows).toHaveLength(3)
+  expect(rows).toEqual(
+    expect.arrayContaining([
+      { restaurant_id: restaurant, product_id: null, reason: 'final_receiving' },
+      { restaurant_id: restaurant, product_id: product, reason: 'product_change' },
+      { restaurant_id: otherRestaurant, product_id: null, reason: 'data_change' },
+    ])
+  )
+})
 
 function groupsFor(ids, quantity = 2, includeOther = false) {
   const line = (product, currency = 'USD') => ({
@@ -153,6 +188,57 @@ async function ordersFor(restaurant) {
 }
 
 describe('restaurant purchasing transactions in disposable PostgreSQL', () => {
+  it('keeps the latest ingredient cost when invoice and receiving writes share a scope', async () => {
+    const ids = await fixture()
+    const scope = {
+      restaurantId: ids.restaurant,
+      productId: ids.product,
+      supplierId: ids.supplier,
+      unit: 'kg',
+      currency: 'USD',
+    }
+    const receipt = {
+      ...scope,
+      unitPrice: 2.5,
+      costSource: 'LAST_RECEIVED',
+      effectiveAt: '2026-12-03T12:00:00Z',
+    }
+    const invoice = {
+      ...scope,
+      unitPrice: 3.75,
+      costSource: 'INVOICE',
+      effectiveAt: '2026-12-03T12:00:01Z',
+    }
+    let deleteCount = 0
+    let bothDeletesFinished
+    const interleavedDelete = new Promise((resolve) => {
+      bothDeletesFinished = resolve
+    })
+    async function queryWithForcedInterleaving(sql, params) {
+      const result = await pool.query(sql, params)
+      // Force the former DELETE/INSERT split to run both deletes before either insert.
+      if (/DELETE FROM restaurant_ingredient_costs/.test(sql)) {
+        deleteCount += 1
+        if (deleteCount === 2) bothDeletesFinished()
+        await interleavedDelete
+      }
+      return result
+    }
+    const writes = await Promise.allSettled([
+      upsertIngredientCostCache(receipt, queryWithForcedInterleaving),
+      upsertIngredientCostCache(invoice, queryWithForcedInterleaving),
+    ])
+    expect(writes.map(({ status }) => status)).toEqual(['fulfilled', 'fulfilled'])
+    await upsertIngredientCostCache(receipt)
+    expect(
+      await getCachedIngredientCost(ids.restaurant, ids.product, ids.supplier, null)
+    ).toMatchObject({
+      unitPrice: 3.75,
+      currency: 'USD',
+      costSource: 'INVOICE',
+    })
+  })
+
   it('splits suppliers, retains each currency, persists totals, and reserves each product once', async () => {
     const ids = await fixture()
     const result = await place(ids, { groups: groupsFor(ids, 2, true) })

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   envBool,
   resolveAppEnv,
@@ -10,6 +10,7 @@ import {
 import { resolveNativeDatabaseUrl } from './resolve-database-url.js'
 
 describe('resolve-env', () => {
+  afterEach(() => vi.unstubAllEnvs())
   it('resolveAppEnv respects APP_ENV', () => {
     expect(resolveAppEnv('production')).toBe('prod')
     expect(resolveAppEnv('development')).toBe('dev')
@@ -48,6 +49,8 @@ describe('resolve-env', () => {
   })
 
   it('resolveWebOrigins rejects wildcard', () => {
+    // The assertion covers this input, independent of the developer's local web origins.
+    for (const key of ['WEB_ORIGINS', 'WEB_ORIGIN', 'PUBLIC_FRONTEND_URL']) vi.stubEnv(key, '')
     const prev = process.env.CORS_ORIGIN
     process.env.CORS_ORIGIN = 'https://app.example.com,*'
     const origins = resolveWebOrigins({ appEnv: 'preprod', nodeEnv: 'production' })

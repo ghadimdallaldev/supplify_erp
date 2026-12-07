@@ -72,6 +72,10 @@ Run: `npm run db:migrate` then `npm run db:sync-roles`
 4. Sum ingredients → cost per portion → food cost %, margin, suggested selling price
 5. Missing price/conversion → `MISSING_DATA` (never silent zero)
 
+Receiving and invoice hooks may update the same cached purchase cost. Each write uses the unique restaurant, product, supplier and branch scope atomically. An older effective timestamp cannot replace a newer cached cost.
+
+When receiving issues an invoice, the invoice costing hook uses that invoice's currency. It falls back to the order currency when the invoice does not carry one.
+
 ## Permissions
 
 | Role               | View recipes | View costs | Edit |

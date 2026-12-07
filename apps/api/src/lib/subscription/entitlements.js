@@ -1824,8 +1824,8 @@ export async function assertTenantUserSeatAvailable(
 export function requireWithinLimit(meterType, getTenantId, getTenantType) {
   return async (req, res, next) => {
     try {
-      const tenantId = getTenantId(req)
-      const tenantType = getTenantType(req)
+      const tenantId = await getTenantId(req)
+      const tenantType = await getTenantType(req)
 
       const [limitCheck, subscription] = await Promise.all([
         checkLimit(tenantId, tenantType, meterType),

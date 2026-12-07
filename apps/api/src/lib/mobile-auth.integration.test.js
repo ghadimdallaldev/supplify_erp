@@ -14,11 +14,6 @@ vi.mock('../config/env.js', () => ({
   },
 }))
 
-vi.mock('../middlewares/billingAccess.js', () => ({
-  enforceBillingAccess: vi.fn().mockResolvedValue(false),
-  billingAccessMiddleware: (_req, _res, next) => next(),
-}))
-
 vi.mock('./db.js', () => ({
   query: vi.fn(),
 }))
@@ -57,6 +52,7 @@ describe('mobile bearer auth integration', () => {
 
     verifyToken = (await import('./auth.js')).verifyToken
     query = (await import('./db.js')).query
+    query.mockImplementation(async () => ({ rows: [] }))
 
     app = express()
     app.use(cookieParser())
@@ -93,17 +89,80 @@ describe('mobile bearer auth integration', () => {
     vi.clearAllMocks()
   })
 
-  function mockUserLookup(role = 'RESTAURANT') {
-    query.mockResolvedValueOnce({
-      rows: [
-        {
-          id: 'user-1',
-          email: 'user@test.com',
-          keycloak_sub: 'sub-1',
-          role,
-          display_name: 'Test User',
-        },
-      ],
+  function mockUserLookup(
+    role = 'RESTAURANT',
+    {
+      userId = 'user-1',
+      email = 'user@test.com',
+      sub = 'sub-1',
+      displayName = 'Test User',
+      tenantId = role === 'SUPPLIER' ? 'supplier-1' : 'restaurant-1',
+      tenantName = role === 'SUPPLIER' ? 'Test Supplier' : 'Test Restaurant',
+      roleName = 'Owner',
+      withTenant = true,
+      subscription = {
+        id: 'sub-1',
+        tenant_id: tenantId,
+        tenant_type: role,
+        plan_id: 'plan-1',
+        plan_code: role === 'SUPPLIER' ? 'gold' : 'silver',
+        plan_name: role === 'SUPPLIER' ? 'Supplier Growth' : 'Restaurant Growth',
+        status: 'ACTIVE',
+        billing_cycle: 'MONTHLY',
+        price_per_month: role === 'SUPPLIER' ? 149 : 49,
+        price_per_year: role === 'SUPPLIER' ? 1490 : 490,
+        account_locked_at: null,
+        lock_reason: null,
+        grace_period_ends_at: null,
+        past_due_since: null,
+        free_sandbox_expires_at: null,
+        auto_renew: true,
+      },
+    } = {}
+  ) {
+    query.mockImplementation(async (sql) => {
+      const text = String(sql)
+      if (text.includes('FROM app_user WHERE keycloak_sub')) {
+        return {
+          rows: [
+            {
+              id: userId,
+              email,
+              keycloak_sub: sub,
+              role,
+              display_name: displayName,
+            },
+          ],
+        }
+      }
+      if (!withTenant) {
+        return { rows: [] }
+      }
+      if (text.includes('FROM tenant_user_roles tur')) {
+        return {
+          rows: [
+            {
+              tenant_id: tenantId,
+              tenant_type: role,
+              tenant_name: tenantName,
+              role_name: roleName,
+            },
+          ],
+        }
+      }
+      if (text.includes('t.is_branch_active')) {
+        return { rows: [{ is_branch_active: true }] }
+      }
+      if (text.includes('FROM user_role') || text.includes('FROM tenant_user_roles')) {
+        return { rows: [{ '?column?': 1 }] }
+      }
+      if (text.includes('SELECT organization_id FROM')) {
+        return { rows: [{ organization_id: null }] }
+      }
+      if (text.includes('FROM subscription s')) {
+        return { rows: subscription ? [subscription] : [] }
+      }
+      return { rows: [] }
     })
   }
 
@@ -178,16 +237,13 @@ describe('mobile bearer auth integration', () => {
 
   it('driver bearer token cannot access supplier fulfillment routes', async () => {
     verifyToken.mockResolvedValueOnce({ sub: 'sub-driver' })
-    query.mockResolvedValueOnce({
-      rows: [
-        {
-          id: 'driver-user',
-          email: 'driver@test.com',
-          keycloak_sub: 'sub-driver',
-          role: 'SUPPLIER',
-          display_name: 'Driver User',
-        },
-      ],
+    mockUserLookup('SUPPLIER', {
+      userId: 'driver-user',
+      email: 'driver@test.com',
+      sub: 'sub-driver',
+      displayName: 'Driver User',
+      tenantId: 'supplier-1',
+      roleName: 'Driver',
     })
 
     const driverOnly = requirePermission(P.FULFILLMENT_VIEW)
@@ -220,5 +276,94 @@ describe('mobile bearer auth integration', () => {
 
     expect(res.status).toBe(403)
     expect(res.body.error.name).toBe('FORBIDDEN')
+  })
+
+  it('allows bearer GET for an authenticated user with no tenant assignment yet', async () => {
+    verifyToken.mockResolvedValueOnce({ sub: 'sub-1' })
+    mockUserLookup('RESTAURANT', { withTenant: false })
+
+    const res = await request(app).get('/api/protected').set('Authorization', 'Bearer valid.jwt')
+
+    expect(res.status).toBe(200)
+    expect(res.body.data.authMethod).toBe('bearer')
+  })
+
+  it('post-auth billing guard enforces expired Free Trial on bearer GET vs POST', async () => {
+    verifyToken.mockResolvedValue({ sub: 'sub-1' })
+    mockUserLookup('RESTAURANT', {
+      subscription: {
+        id: 'sub-trial',
+        tenant_id: 'restaurant-1',
+        tenant_type: 'RESTAURANT',
+        plan_id: 'plan-free',
+        plan_code: 'free',
+        plan_name: 'Free Trial',
+        status: 'ACTIVE',
+        billing_cycle: 'MONTHLY',
+        price_per_month: 0,
+        price_per_year: 0,
+        account_locked_at: new Date(Date.now() - 3_600_000).toISOString(),
+        lock_reason: 'free_sandbox_expired',
+        grace_period_ends_at: null,
+        past_due_since: null,
+        free_sandbox_expires_at: new Date(Date.now() - 3_600_000).toISOString(),
+        auto_renew: false,
+      },
+    })
+
+    const getRes = await request(app).get('/api/protected').set('Authorization', 'Bearer valid.jwt')
+    expect(getRes.status).toBe(200)
+
+    const postRes = await request(app)
+      .post('/api/protected-mutation')
+      .set('Authorization', 'Bearer valid.jwt')
+      .send({ test: true })
+    expect(postRes.status).toBe(402)
+    expect(postRes.body.error.name).toBe('ACCOUNT_LOCKED')
+    expect(postRes.body.error.code).toBe('freeTrialExpired')
+  })
+
+  it('post-auth billing guard blocks SUSPENDED and pending_activation bearer sessions', async () => {
+    verifyToken.mockResolvedValue({ sub: 'sub-1' })
+    mockUserLookup('SUPPLIER', {
+      subscription: {
+        id: 'sub-susp',
+        tenant_id: 'supplier-1',
+        tenant_type: 'SUPPLIER',
+        plan_id: 'plan-gold',
+        plan_code: 'gold',
+        plan_name: 'Supplier Growth',
+        status: 'SUSPENDED',
+        account_locked_at: null,
+        lock_reason: null,
+      },
+    })
+
+    const suspRes = await request(app)
+      .get('/api/protected')
+      .set('Authorization', 'Bearer valid.jwt')
+    expect(suspRes.status).toBe(403)
+    expect(suspRes.body.error.name).toBe('SUBSCRIPTION_SUSPENDED')
+
+    mockUserLookup('RESTAURANT', {
+      subscription: {
+        id: 'sub-pending',
+        tenant_id: 'restaurant-1',
+        tenant_type: 'RESTAURANT',
+        plan_id: 'plan-free',
+        plan_code: 'free',
+        plan_name: 'Free Trial',
+        status: 'ACTIVE',
+        account_locked_at: new Date(Date.now() - 3_600_000).toISOString(),
+        lock_reason: 'pending_activation',
+      },
+    })
+
+    const lockedRes = await request(app)
+      .get('/api/protected')
+      .set('Authorization', 'Bearer valid.jwt')
+    expect(lockedRes.status).toBe(402)
+    expect(lockedRes.body.error.name).toBe('ACCOUNT_LOCKED')
+    expect(lockedRes.body.error.code).toBe('pendingActivation')
   })
 })

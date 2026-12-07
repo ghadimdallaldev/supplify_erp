@@ -583,7 +583,7 @@ const router = createBrowserRouter([
         element: (
           <LazyPage>
             <StaffPortalGuard>
-              <StaffSelfServiceDashboard />
+              {(session) => <StaffSelfServiceDashboard {...session} />}
             </StaffPortalGuard>
           </LazyPage>
         ),

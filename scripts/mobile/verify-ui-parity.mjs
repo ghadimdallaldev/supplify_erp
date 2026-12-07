@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import ts from 'typescript';
+import { isDeepStrictEqual } from 'node:util';
+import { sharedAppConfig } from './parity-config.mjs';
 
 const roots = ['C:/myProjects/supplify-mobile', 'C:/myProjects/supplify-mobile-ios'];
 const walk = (dir, prefix = '') => fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
@@ -25,7 +27,9 @@ for (const file of files) {
   if (!other.delete(file) || hash(fs.readFileSync(path.join(roots[0], 'src', file))) !== hash(fs.readFileSync(path.join(roots[1], 'src', file)))) errors.push('Source differs: ' + file);
 }
 for (const file of other) errors.push('iOS-only source: ' + file);
-for (const file of ['App.tsx', 'app.json', 'jest.setup.js', 'pnpm-lock.yaml']) {
+const appConfigs = roots.map(root => sharedAppConfig(JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8'))));
+if (!isDeepStrictEqual(appConfigs[0], appConfigs[1])) errors.push('Shared configuration differs: app.json');
+for (const file of ['App.tsx', 'jest.setup.js', 'pnpm-lock.yaml']) {
   if (hash(fs.readFileSync(path.join(roots[0], file))) !== hash(fs.readFileSync(path.join(roots[1], file)))) errors.push('Configuration differs: ' + file);
 }
 const en = JSON.parse(fs.readFileSync(path.join(roots[0], 'src/i18n/en.json'), 'utf8'));

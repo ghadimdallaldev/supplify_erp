@@ -85,7 +85,7 @@ Branch attribution uses `COALESCE(inventory_movement_log.branch_id, customer_ord
 Migration `0166_reorder_forecast.sql`:
 
 - `reorder_forecast` - cached outputs (`confidence`, `explanation`, `signals`, `backtest`)
-- `reorder_forecast_dirty` - invalidation queue
+- `reorder_forecast_dirty` - invalidation queue, written atomically via `ON CONFLICT` against `uq_reorder_forecast_dirty_scope` (`(restaurant_id, COALESCE(branch_id, NULL_UUID), COALESCE(product_id, NULL_UUID))`) so concurrent order and receiving hooks coalesce without `23505` unique-index collisions
 
 AI request logs and feedback use the later reorder AI migrations noted in the implementation docs and tests.
 

@@ -14,6 +14,8 @@ describe('load-railway-env', () => {
 
   beforeEach(() => {
     process.env = { ...envBackup }
+    // Exercise the loader even when the QA runner explicitly disables runtime defaults.
+    delete process.env.SKIP_RAILWAY_ENV_FILE
   })
 
   afterEach(() => {

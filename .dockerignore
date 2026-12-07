@@ -29,6 +29,17 @@ agent-transcripts
 docs
 # QA evidence, screenshots and audit logs (~180 MB). Docs link to it, so it stays in git, but no image needs it.
 output
+tmp
+test-results
+playwright-report
+design-audit
+graphify-out
+.worktrees
+.release-checkouts
+.gradle-user-home
+.playwright-mcp
+.superpowers
+debug.log
 .husky
 docker-compose.yml
 scripts/dev-*

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { getFormatLocale } from '../i18n/formatters'
 import { Button } from '../components/ui/button'
@@ -51,70 +51,26 @@ import { getWeekdayLabels } from '../components/staff/staffShared'
 
 const PTO_TYPE_VALUES = ['VACATION', 'SICK', 'PERSONAL', 'UNPAID', 'OTHER'] as const
 
-const STAFF_TOKEN_KEY = 'staff.portal.token'
-
-// localStorage can throw (private mode, blocked site data), so every access is guarded.
-function readStoredStaffToken(): string {
-  try {
-    return localStorage.getItem(STAFF_TOKEN_KEY) ?? ''
-  } catch {
-    return ''
-  }
-}
-
-function writeStoredStaffToken(token: string) {
-  try {
-    localStorage.setItem(STAFF_TOKEN_KEY, token)
-  } catch {
-    /* storage unavailable: the token still works for this page load via state */
-  }
-}
-
-function removeStoredStaffToken() {
-  try {
-    localStorage.removeItem(STAFF_TOKEN_KEY)
-  } catch {
-    /* ignore */
-  }
-}
-
 /** True when the API says the magic-link session is expired, invalid or forbidden. */
 function isStaffTokenAuthError(error: unknown): boolean {
   const status = (error as { status?: unknown } | undefined)?.status
   return status === 401 || status === 403 || status === 404 || status === 410
 }
 
-function useStaffToken() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const urlToken = searchParams.get('token')
-  const [storedToken, setStoredToken] = useState(readStoredStaffToken)
-
-  useEffect(() => {
-    if (!urlToken) return
-    writeStoredStaffToken(urlToken)
-    setStoredToken(urlToken)
-    const next = new URLSearchParams(searchParams)
-    next.delete('token')
-    setSearchParams(next, { replace: true })
-  }, [urlToken, searchParams, setSearchParams])
-
-  const clearToken = useCallback(() => {
-    removeStoredStaffToken()
-    setStoredToken('')
-  }, [])
-
-  return { token: urlToken ?? storedToken, clearToken }
-}
-
 function formatShiftTime(iso: string) {
   return new Date(iso).toLocaleTimeString(getFormatLocale(), { hour: '2-digit', minute: '2-digit' })
 }
 
-export function StaffSelfServiceDashboard() {
+export function StaffSelfServiceDashboard({
+  token,
+  clearToken,
+}: {
+  token: string
+  clearToken: () => void
+}) {
   const { t } = useTranslation('staff')
   const locale = getFormatLocale()
   const navigate = useNavigate()
-  const { token, clearToken } = useStaffToken()
   const magicLinkMode = Boolean(token)
   const [activeTab, setActiveTab] = useState<StaffPortalTab>('home')
 
@@ -287,7 +243,7 @@ export function StaffSelfServiceDashboard() {
 
   const handleEndSession = async () => {
     if (magicLinkMode) {
-      localStorage.removeItem('staff.portal.token')
+      clearToken()
       navigate('/staff/login', { replace: true })
       return
     }

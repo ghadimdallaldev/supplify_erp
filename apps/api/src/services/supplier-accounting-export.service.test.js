@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 vi.mock('../lib/tenant-timezone.js', () => ({ getSupplierTimezone: vi.fn(async () => 'UTC') }))
+const initialTimezone = process.env.TZ || Intl.DateTimeFormat().resolvedOptions().timeZone
 
 describe('supplier-accounting-export.service', () => {
   beforeEach(() => {
@@ -8,6 +9,9 @@ describe('supplier-accounting-export.service', () => {
 
   afterEach(() => {
     vi.unstubAllEnvs()
+    // On Windows deleting TZ does not restore Date's native timezone after a TZ assignment.
+    // Restore it explicitly so a shared worker does not leak Kiritimati into later suites.
+    process.env.TZ = initialTimezone
     vi.useRealTimers()
   })
 

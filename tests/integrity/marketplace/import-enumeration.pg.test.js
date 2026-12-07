@@ -196,6 +196,23 @@ describe('customer import reveals no Supplify membership (real PG)', () => {
     expect(shape(responses[1])).toEqual(shape(responses[0]))
     expect(shape(responses[2])).toEqual(shape(responses[0]))
     expect(responses[0].status).toBe(200)
+    const { rows: invitationAudit } = await db.pool.query(
+      `SELECT action_type, target_id, payload_json FROM audit_logs
+       WHERE actor_user_id=$1 AND tenant_id=$2 AND action_type='growth.invite_sent'
+       ORDER BY created_at, id`,
+      [org.users[0].userId, org.branchIds[0]]
+    )
+    expect(invitationAudit).toHaveLength(3)
+    expect(invitationAudit.map((row) => row.target_id).sort()).toEqual(
+      responses.map((res) => res.body.data.invitation.id).sort()
+    )
+    for (const entry of invitationAudit) {
+      expect(entry.payload_json).toMatchObject({
+        resource_type: 'supplier_growth_invitation',
+        channel: 'email',
+      })
+      expect(prospects.map((prospect) => prospect.id)).toContain(entry.payload_json.prospectId)
+    }
     for (const res of responses) {
       expect(JSON.stringify(res.body)).not.toMatch(/already on Supplify|connection/i)
       expect(JSON.stringify(res.body)).not.toContain(member.id)
@@ -232,6 +249,18 @@ describe('customer import reveals no Supplify membership (real PG)', () => {
       `/api/restaurant/growth/connection-requests/${crs[0].id}/accept`
     )
     expect(accept.status, JSON.stringify(accept.body)).toBe(200)
+    const { rows: connectionAudit } = await db.pool.query(
+      `SELECT action_type, tenant_type, payload_json FROM audit_logs
+       WHERE actor_user_id=$1 AND tenant_id=$2 AND target_id=$3`,
+      [member.userId, member.id, crs[0].id]
+    )
+    expect(connectionAudit).toEqual([
+      expect.objectContaining({
+        action_type: 'growth.connection_accepted',
+        tenant_type: 'RESTAURANT',
+        payload_json: expect.objectContaining({ resource_type: 'supplier_connection_request' }),
+      }),
+    ])
     const final = await call(sub, 'GET', '/api/supplier/growth/customers/prospects?limit=50')
     const matched = final.body.data.prospects.find((p) => p.name === 'Matched')
     expect(matched.status).toBe('following')

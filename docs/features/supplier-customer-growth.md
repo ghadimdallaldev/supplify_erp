@@ -10,6 +10,11 @@ Suppliers can import their existing restaurant customer base, match records to S
 
 **Related:** [free-trial-expiry.md](./free-trial-expiry.md) · [tenant-registration.md](./tenant-registration.md) · [supplier-follow.md](./supplier-follow.md) · [supplier-ops.md](./supplier-ops.md) · [four-plan-pricing-model.md](../product/four-plan-pricing-model.md)
 
+Audit persistence correction (2026-12-03): invitations, restaurant connection
+responses and sponsorship lifecycle events now pass the canonical action, target
+and resource metadata fields to the unified audit writer. This restores missing
+`audit_logs` rows without changing the public request or response contract.
+
 ## Product rules
 
 | Rule                  | Behavior                                                                                                                                                                                                                                                                              |

@@ -791,7 +791,9 @@ router.post(
         }))
       hookRecipeCostingAfterReceiving(result.restaurantId, costingItems)
       if (result.createdInvoice) {
-        hookRecipeCostingAfterInvoice(result.restaurantId, costingItems)
+        hookRecipeCostingAfterInvoice(result.restaurantId, costingItems, {
+          currency: result.createdInvoice.currency || result.currency || 'USD',
+        })
       }
 
       res.status(201).json({

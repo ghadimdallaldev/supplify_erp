@@ -119,6 +119,38 @@ describe('GET /api/products/categories (real PG)', () => {
     const cheese = leaves(await tree(r.userSub)).find((c) => c.slug === 'cheese')
     expect(cheese.product_count).toBe(1)
   })
+
+  it('combines explicit Other and uncategorized products within each visible catalog', async () => {
+    const open = await createSupplierOrg(db.pool)
+    const privateOrg = await createSupplierOrg(db.pool, { publicCatalog: false })
+    for (const categoryId of [null, id('other'), null, id('cheese')]) {
+      await createProduct(db.pool, open.branchIds[0], { categoryId })
+    }
+    for (const categoryId of [null, id('other')]) {
+      await createProduct(db.pool, privateOrg.branchIds[0], { categoryId })
+    }
+    const stranger = await createRestaurant(db.pool)
+    const follower = await createRestaurant(db.pool)
+    await follow(db.pool, follower.id, privateOrg.orgId)
+
+    for (const [sub, otherCount, cheeseCount] of [
+      [stranger.userSub, 3, 1],
+      [follower.userSub, 5, 1],
+      [open.users[0].userSub, 3, 1],
+      [privateOrg.users[0].userSub, 2, 0],
+    ]) {
+      const categories = leaves(await tree(sub))
+      expect(categories.find((category) => category.slug === 'other').product_count).toBe(
+        otherCount
+      )
+      expect(categories.find((category) => category.slug === 'cheese')?.product_count ?? 0).toBe(
+        cheeseCount
+      )
+      expect(categories.reduce((total, category) => total + category.product_count, 0)).toBe(
+        otherCount + cheeseCount
+      )
+    }
+  })
 })
 
 describe('GET /api/products?categoryId= (real PG)', () => {

@@ -237,6 +237,7 @@ services:
       - |
         node apps/api/scripts/run-migration.js || echo "WARN: partial SQL migrations"
         node --input-type=module -e "
+        import { pool } from './apps/api/src/lib/db.js';
         import { ensureReservationsSchema, ensureStaffAppSchema } from './apps/api/src/lib/migrator.js';
         try {
           await ensureStaffAppSchema();
@@ -244,6 +245,8 @@ services:
           console.log('Runtime schema migrator finished');
         } catch (e) {
           console.warn('Runtime migrator warning:', e.message);
+        } finally {
+          await pool.end().catch(() => {});
         }
         " || true
         node apps/api/scripts/sync-system-roles.mjs || echo "WARN: sync-system-roles"

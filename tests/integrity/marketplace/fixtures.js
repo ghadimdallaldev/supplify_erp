@@ -7,6 +7,19 @@ import { randomUUID } from 'node:crypto'
 
 const short = () => randomUUID().slice(0, 8)
 
+async function seedActiveSubscription(pool, tenantId, tenantType) {
+  const planCode = tenantType === 'RESTAURANT' ? 'silver' : 'gold'
+  await pool.query(
+    `INSERT INTO subscription (tenant_id, tenant_type, plan_id, plan_name, status,
+                               current_period_start, current_period_end)
+     SELECT $1, sp.tenant_type, sp.id, sp.name, 'ACTIVE', now(), now() + interval '30 days'
+     FROM subscription_plan sp
+     WHERE sp.tenant_type = $2 AND sp.code = $3 AND sp.is_active
+       AND NOT EXISTS (SELECT 1 FROM subscription WHERE tenant_id = $1 AND tenant_type = $2)`,
+    [tenantId, tenantType, planCode]
+  )
+}
+
 async function createTenantUser(pool, { tenantId, tenantType, label }) {
   const sub = `test-${tenantType.toLowerCase()}-${randomUUID()}`
   const email = `${label}-${short()}@marketplace.test`
@@ -59,6 +72,7 @@ export async function createSupplierOrg(
       await createTenantUser(pool, { tenantId: s.id, tenantType: 'SUPPLIER', label: `sup${i}` })
     )
   }
+  await seedActiveSubscription(pool, branchIds[0], 'SUPPLIER')
   return { orgId: org.id, branchIds, users, name }
 }
 
@@ -87,6 +101,7 @@ export async function createRestaurant(pool, { name = `Restaurant ${short()}` } 
     tenantType: 'RESTAURANT',
     label: 'rest',
   })
+  await seedActiveSubscription(pool, r.id, 'RESTAURANT')
   return { id: r.id, name, ...user }
 }
 

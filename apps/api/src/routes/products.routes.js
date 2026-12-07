@@ -53,6 +53,7 @@ import { getWarehouseSupplierColumn } from '../lib/warehouse-helpers.js'
 import {
   categoryFilterSql,
   leafCategoryColumnsSql,
+  OTHER_CATEGORY_ID_SQL,
   productShelfIdsSql,
   leafCategoryJoinSql,
 } from '../lib/category-sql.js'
@@ -299,22 +300,29 @@ router.get('/categories', async (req, res) => {
     const { supplierId, restaurantId, cacheKey } = await catalogMetaScope(req, 'categoryTree')
     let tree = await getCache(cacheKey)
     if (!Array.isArray(tree?.departments)) {
-      // The visible suppliers are resolved once and hash-joined: a per-product EXISTS made the
-      // planner cost this whole-catalog count at ~1.5M, which switched on JIT (~650ms on 60k
-      // products). The leaf join is one row per product, so COUNT(*) needs no DISTINCT sort.
+      // Collect the visible supplier IDs once so PostgreSQL can use the product supplier index.
+      // Group by raw category before resolving legacy categories to Other.
       const { rows } = await query(
         `
         WITH vis AS MATERIALIZED (
           SELECT vis_s.id FROM supplier vis_s
-          WHERE $2::uuid IS NULL OR ${catalogVisibleSql('$2::uuid', 'vis_s')}
+          WHERE ($1::uuid IS NULL OR vis_s.id = $1)
+            AND ($2::uuid IS NULL OR ${catalogVisibleSql('$2::uuid', 'vis_s')})
+        ),
+        raw_counts AS (
+          SELECT p.category_id, COUNT(*)::int AS product_count
+          FROM product p
+          WHERE ($1::uuid IS NULL OR p.supplier_id = $1)
+            AND p.supplier_id = ANY(ARRAY(SELECT id FROM vis))
+          GROUP BY p.category_id
         ),
         counts AS (
-          SELECT lc.id AS category_id, COUNT(*)::int AS product_count
-          FROM product p
-          JOIN vis ON vis.id = p.supplier_id
-          ${leafCategoryJoinSql('p', 'lc')}
-          WHERE ($1::uuid IS NULL OR p.supplier_id = $1)
-          GROUP BY lc.id
+          SELECT COALESCE(lc.id, ${OTHER_CATEGORY_ID_SQL}) AS category_id,
+                 SUM(raw_counts.product_count)::int AS product_count
+          FROM raw_counts
+          LEFT JOIN product_category lc ON lc.id = raw_counts.category_id
+            AND lc.supplier_id IS NULL AND lc.parent_category_id IS NOT NULL
+          GROUP BY COALESCE(lc.id, ${OTHER_CATEGORY_ID_SQL})
         )
         SELECT pc.id, pc.slug, pc.name, pc.name_ar, pc.name_fr, pc.icon_key,
                pc.parent_category_id, pc.display_order,

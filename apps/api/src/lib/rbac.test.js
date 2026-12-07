@@ -10,6 +10,7 @@ import {
   clearAuthCookies,
 } from './rbac.js'
 import { config } from '../config/env.js'
+import { enforceBillingAccess } from '../middlewares/billingAccess.js'
 
 vi.mock('../middlewares/billingAccess.js', () => ({
   enforceBillingAccess: vi.fn().mockResolvedValue(false),
@@ -132,6 +133,8 @@ describe('RBAC Utilities', () => {
 
       expect(verifyToken).toHaveBeenCalledWith('valid-bearer-token')
       expect(req.authMethod).toBe('bearer')
+      expect(enforceBillingAccess).toHaveBeenCalledWith(req, res)
+      expect(req.userData).toMatchObject({ id: 'user-1', role: 'RESTAURANT' })
       expect(next).toHaveBeenCalled()
       expect(res.status).not.toHaveBeenCalled()
     })

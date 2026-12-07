@@ -93,10 +93,10 @@ describe('checkoutSubscription paid plan (stub gateway)', () => {
         return { rows: [{ id: 'pay-1', status: 'PROCESSING' }] }
       }
       if (text.includes("UPDATE billing_payment SET status = 'SUCCEEDED'")) {
-        return { rows: [] }
+        return { rows: [{ id: 'pay-1', status: 'SUCCEEDED' }] }
       }
       if (text.includes("UPDATE billing_invoice SET status = 'PAID'")) {
-        return { rows: [] }
+        return { rows: [{ ...invoiceRow, status: 'PAID' }] }
       }
       if (text.includes('UPDATE subscription SET') && text.includes('last_payment_at')) {
         return { rows: [] }
@@ -128,6 +128,9 @@ describe('checkoutSubscription paid plan (stub gateway)', () => {
     })
 
     expect(result?.success).toBe(true)
+    expect(result.invoice.status).toBe('PAID')
+    expect(result.payment.status).toBe('SUCCEEDED')
+    expect(result.subscription.plan_code).toBe('silver')
     expect(mockCharge).toHaveBeenCalled()
     const unlockCall = mockQuery.mock.calls.find(
       (call) =>
