@@ -34,9 +34,15 @@ Dockerfile (all envs): `kc.sh build --db=postgres --health-enabled=true`.
 
 Railway "App Sleeping" (serverless) was on for the Keycloak services. After a few idle minutes Railway stopped the container, and the next sign-in had to wait for a full JVM cold start: the Android Custom Tab showed Keycloak's "bootstrap … will retry in 1 second" page, and sign-in took 20–60 s.
 
-- `sleepApplication` was set to `false` on the Keycloak service in development, preprod and production through the Railway API (`serviceInstanceUpdate`), and redeployed.
+- `sleepApplication` was set to `false` on the Keycloak service in development, preprod and production through the Railway API (`serviceInstanceUpdate`). The setting reads `false` in all three, but it only applies to a new deployment: the deployments already running in preprod and production kept sleeping. Each environment needs a successful fresh Keycloak deploy, and then 15+ idle minutes without the deployment showing `SLEEPING`, before it counts as fixed.
 - It is pinned in `deploy/railway/{development,preprod,production}/keycloak/railway.json` (`deploy.sleepApplication: false`), so a config-as-code sync cannot turn it back on.
 - Cost: the 512 MB heap now runs all the time. That is the price of a sign-in page that answers immediately; do not re-enable sleeping on Keycloak.
+
+## Local cache, no cluster (2026-12-08)
+
+The first preprod deploy after the theme change built fine but failed its health check: the new container tried to join the previous one through Keycloak's default clustered cache (JGroups, discovered through the `JGROUPS_PING` table in the database), timed out because the old container was asleep, logged `Split-brain detected … this node is in the losing partition` and never became ready. Railway kept the old deployment serving.
+
+Railway runs a single Keycloak replica, so clustering buys nothing. The image now builds with `kc.sh build --cache=local` and the entrypoint starts with `--cache=local` (and drops any `KC_CACHE` / `KC_CACHE_STACK` dashboard variable). User sessions are persisted in the database by Keycloak 26, so a restart does not sign people out. If Keycloak ever runs more than one replica, this must change back to a clustered cache with a per-environment `cache-embedded-cluster-name`.
 
 ## Hosted page theme
 
