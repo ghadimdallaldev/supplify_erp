@@ -149,6 +149,7 @@ ensure_postgres_optimized_build() {
   JAVA_OPTS_APPEND="-Xms256m -Xmx768m -XX:+UseContainerSupport" \
     /opt/keycloak/bin/kc.sh build \
       --db=postgres \
+      --cache=local \
       --health-enabled=true \
       --http-management-health-enabled=false \
       --metrics-enabled="$metrics"
@@ -195,9 +196,11 @@ if [ "${1:-}" = "start" ]; then
   strip_start_flags "$@"
   # Railway's existing health probe targets the application's HTTP port.
   extra_args+=(--http-management-health-enabled=false)
+  # Single replica, no JGroups cluster (see Dockerfile): prevents split-brain on redeploy.
+  extra_args+=(--cache=local)
 
   # Remove dashboard vars that conflict with CLI or are deprecated.
-  unset KC_DB KC_PROXY KC_HOSTNAME_STRICT_HTTPS KC_HEALTH_ENABLED KC_METRICS_ENABLED || true
+  unset KC_DB KC_PROXY KC_HOSTNAME_STRICT_HTTPS KC_HEALTH_ENABLED KC_METRICS_ENABLED KC_CACHE KC_CACHE_STACK || true
 
   use_optimized="${KEYCLOAK_USE_OPTIMIZED:-false}"
   if [ "$use_optimized" = "true" ]; then

@@ -1,4 +1,5 @@
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { preloadNavigationLinks } from '../lib/routePreload'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
@@ -161,21 +162,9 @@ export function Layout() {
 
   useNotificationAlerts()
 
-  // Prefetch common route chunks after initial load settles (idle + delay).
-  useEffect(() => {
-    const prefetch = () => {
-      import('../pages/DashboardPage')
-      import('../pages/OrdersPage')
-      import('../pages/StaffPage')
-      import('../pages/InventoryPage')
-    }
-    const schedule =
-      typeof requestIdleCallback === 'function'
-        ? (cb: () => void) => requestIdleCallback(cb, { timeout: 4000 })
-        : (cb: () => void) => window.setTimeout(cb, 2500)
-    const t = window.setTimeout(() => schedule(prefetch), 2500)
-    return () => clearTimeout(t)
-  }, [])
+  // Preload the pages linked from the sidebar while the browser is idle, so opening one does
+  // not wait for its chunk and translations (link hover/focus preloads on demand as well).
+  useEffect(() => preloadNavigationLinks(), [user?.id])
 
   useEffect(() => {
     dispatch(refreshBlockedCount())
