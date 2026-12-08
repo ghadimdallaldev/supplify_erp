@@ -379,7 +379,15 @@ if (process.env.QA_WAREHOUSE_QA === '1')
           expect(released.reserved, 'cancellation released every stale reservation').toBe(0)
           fs.writeFileSync(
             path.join(output, `${prefix}-stale-cancellation.json`),
-            JSON.stringify({ productId: product.id, cancelled: staleOrders.map((o) => o.id), reservedAfter: released.reserved }, null, 2)
+            JSON.stringify(
+              {
+                productId: product.id,
+                cancelled: staleOrders.map((o) => o.id),
+                reservedAfter: released.reserved,
+              },
+              null,
+              2
+            )
           )
         }
         const adjustment = `${apiOrigin}/api/warehouses/${warehouse.id}/inventory/${product.id}`
