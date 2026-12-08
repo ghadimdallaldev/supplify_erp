@@ -11,7 +11,7 @@ import {
 } from '../../lib/rbac.js'
 import { query, withTransaction } from '../../lib/db.js'
 import { logger } from '../../lib/logger.js'
-import { ValidationError, NotFoundError } from '../../middlewares/errorHandler.js'
+import { ValidationError, NotFoundError, sendClientError } from '../../middlewares/errorHandler.js'
 import {
   DailyUsageLimitExceededError,
   resolveDailyMeterEnforcementFromSubscription,
@@ -233,6 +233,7 @@ router.get('/:id', async (req, res, next) => {
       return next(error)
     }
     logger.error('Get order error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

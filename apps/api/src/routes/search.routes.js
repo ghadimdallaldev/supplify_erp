@@ -10,7 +10,7 @@ import {
 } from '../lib/rbac.js'
 import { query } from '../lib/db.js'
 import { logger } from '../lib/logger.js'
-import { ValidationError } from '../middlewares/errorHandler.js'
+import { ValidationError, sendClientError } from '../middlewares/errorHandler.js'
 import { enrichProductsWithResolvedPricing } from '../services/resolve-product-price.service.js'
 import { blockedExistsSql, catalogVisibleSql, followExistsSql } from '../lib/relationship.js'
 import { applyRestaurantStockViewToRows } from '../lib/restaurant-catalog-view.js'
@@ -45,7 +45,7 @@ const searchQuerySchema = z.object({
       const parsed = Number.isFinite(n) ? n : 10
       return Math.min(Math.max(parsed, 1), 50)
     })
-    .default('10'),
+    .prefault('10'),
 })
 
 const historyListSchema = z.object({
@@ -57,7 +57,7 @@ const historyListSchema = z.object({
       const parsed = Number.isFinite(n) ? n : 10
       return Math.min(Math.max(parsed, 1), 50)
     })
-    .default('10'),
+    .prefault('10'),
 })
 
 const historyUpsertSchema = z.object({
@@ -251,7 +251,7 @@ router.get('/', async (req, res) => {
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid query parameters',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
@@ -265,6 +265,7 @@ router.get('/', async (req, res) => {
       })
     }
     logger.error('Search error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -317,7 +318,7 @@ router.get('/history', async (req, res) => {
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid query parameters',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
@@ -331,6 +332,7 @@ router.get('/history', async (req, res) => {
       })
     }
     logger.error('List search history error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -371,7 +373,7 @@ router.post('/history', async (req, res) => {
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid request body',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
@@ -385,6 +387,7 @@ router.post('/history', async (req, res) => {
       })
     }
     logger.error('Upsert search history error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -434,7 +437,7 @@ router.delete('/history', async (req, res) => {
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid parameters',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
@@ -448,6 +451,7 @@ router.delete('/history', async (req, res) => {
       })
     }
     logger.error('Delete search history error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

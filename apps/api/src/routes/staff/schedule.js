@@ -293,7 +293,7 @@ router.post('/shifts', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), async 
         error: {
           name: 'SHIFT_CREATE_ERROR',
           message: 'Please provide role, date, start time, and end time when creating a shift.',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })

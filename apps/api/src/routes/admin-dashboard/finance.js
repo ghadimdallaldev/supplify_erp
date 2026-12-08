@@ -75,6 +75,7 @@ import {
 } from '../../services/admin-user-password.service.js'
 import { adminDashboardPermissionGuard, requireAnyPermission } from '../../lib/route-permissions.js'
 import { PERMISSION_KEYS as P } from '../../lib/permission-keys.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 const router = Router()
 
@@ -203,6 +204,7 @@ router.get('/financial-overview', async (req, res) => {
     })
   } catch (error) {
     logger.error('Financial overview error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

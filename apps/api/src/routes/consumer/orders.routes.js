@@ -23,6 +23,7 @@ import {
 import { resolveRestaurantBySlug } from '../../services/consumer-menu.service.js'
 import { optionalAuthConsumer } from '../../middlewares/consumerAuth.js'
 import { emitConsumerOrderNew } from '../../lib/socket.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 const noopLimiter = (_req, _res, next) => next()
 function consumerPublicLimiter({ windowMs, limit, prefix }) {
@@ -67,22 +68,22 @@ function jsonError(res, status, name, message, details) {
 }
 
 const orderLineSchema = z.object({
-  menuItemId: z.string().uuid(),
+  menuItemId: z.string().guid(),
   quantity: z.number().int().positive(),
-  modifierOptionIds: z.array(z.string().uuid()).optional(),
+  modifierOptionIds: z.array(z.string().guid()).optional(),
   notes: z.string().optional(),
 })
 
 const createOrderSchema = z.object({
-  idempotencyKey: z.string().uuid().optional(),
-  branchId: z.string().uuid(),
+  idempotencyKey: z.string().guid().optional(),
+  branchId: z.string().guid(),
   fulfillmentType: z.enum(['DELIVERY', 'TAKEAWAY', 'DINE_IN']),
   lines: z.array(orderLineSchema).min(1),
   guestName: z.string().min(1),
   guestEmail: z.string().email().optional(),
   guestPhone: z.string().optional(),
   deliveryAddress: z.record(z.any()).optional(),
-  deliveryZoneId: z.string().uuid().optional(),
+  deliveryZoneId: z.string().guid().optional(),
   notes: z.string().optional(),
   scheduledFor: z.string().optional(),
   pointsToRedeem: z.number().int().positive().optional(),
@@ -97,7 +98,7 @@ const consumerOrderStatusEnum = z.enum([
 ])
 
 const listQuerySchema = z.object({
-  branchId: z.string().uuid().optional(),
+  branchId: z.string().guid().optional(),
   status: consumerOrderStatusEnum.optional(),
   limit: z.coerce.number().int().positive().optional(),
 })
@@ -169,6 +170,7 @@ consumerOrdersPublicRoutes.post('/', createOrderLimiter, optionalAuthConsumer, a
       return jsonError(res, status, error.name, error.message, error.details)
     }
     logger.error('Create consumer order failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     jsonError(res, 500, 'CREATE_ORDER_ERROR', 'Unable to place order')
   }
 })
@@ -191,15 +193,24 @@ consumerOrdersPublicRoutes.post('/track', trackOrderLimiter, async (req, res) =>
       return jsonError(res, 400, error.name, error.message)
     }
     if (error.name === 'ZodError') {
-      return jsonError(res, 400, 'VALIDATION_ERROR', error.errors?.[0]?.message || 'Invalid input')
+      return jsonError(res, 400, 'VALIDATION_ERROR', error.issues?.[0]?.message || 'Invalid input')
     }
     logger.error('Track consumer order failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     jsonError(res, 500, 'TRACK_ORDER_ERROR', 'Unable to track order')
   }
 })
 
 consumerOrdersPublicRoutes.get('/:receiptToken/receipt', async (req, res) => {
   try {
+    // Receipt tokens are UUIDs; anything else cannot match and would fail the uuid cast.
+    if (
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        req.params.receiptToken
+      )
+    ) {
+      return jsonError(res, 404, 'RECEIPT_NOT_FOUND', 'Receipt not found')
+    }
     const receipt = await getOrderReceipt(req.params.receiptToken)
     if (!receipt) {
       return jsonError(res, 404, 'RECEIPT_NOT_FOUND', 'Receipt not found')
@@ -207,6 +218,7 @@ consumerOrdersPublicRoutes.get('/:receiptToken/receipt', async (req, res) => {
     jsonOk(res, receipt)
   } catch (error) {
     logger.error('Consumer order receipt fetch failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     jsonError(res, 500, 'RECEIPT_ERROR', 'Unable to load receipt')
   }
 })
@@ -234,6 +246,7 @@ consumerOrdersAdminRoutes.get('/', async (req, res) => {
       return jsonError(res, 400, 'VALIDATION_ERROR', error.message || 'Invalid request')
     }
     logger.error('List consumer orders failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     jsonError(res, 500, 'LIST_ORDERS_ERROR', 'Unable to load orders')
   }
 })

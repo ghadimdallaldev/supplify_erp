@@ -27,6 +27,7 @@ import {
 } from '../lib/tenant-switch.js'
 import { config } from '../config/env.js'
 import { tenantFeatureGate } from '../lib/tenant-feature-gate.js'
+import { sendClientError } from '../middlewares/errorHandler.js'
 
 const router = express.Router()
 
@@ -110,6 +111,7 @@ router.get('/', requireRole(['RESTAURANT', 'SUPPLIER', 'ADMIN']), async (req, re
     })
   } catch (error) {
     logger.error('Get linked accounts error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -165,7 +167,7 @@ router.post('/', requireRole(['RESTAURANT', 'SUPPLIER']), multiBranchFeature, as
 
     const { name, phone, address, contact_phone } = req.body
     const branchName = name || req.body.branchName
-    if (!branchName) {
+    if (typeof branchName !== 'string' || !branchName.trim()) {
       return res.status(400).json({
         ok: false,
         data: null,
@@ -199,6 +201,7 @@ router.post('/', requireRole(['RESTAURANT', 'SUPPLIER']), multiBranchFeature, as
     })
   } catch (error) {
     logger.error('Create linked branch account error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -302,6 +305,7 @@ router.post('/switch', requireRole(['RESTAURANT', 'SUPPLIER']), async (req, res)
     })
   } catch (error) {
     logger.error('Switch branch account error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -360,6 +364,7 @@ router.delete(
       })
     } catch (error) {
       logger.error('Delete linked branch account error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

@@ -9,7 +9,7 @@ import {
 } from '../lib/rbac.js'
 import { query, withTransaction } from '../lib/db.js'
 import { logger } from '../lib/logger.js'
-import { NotFoundError, ValidationError } from '../middlewares/errorHandler.js'
+import { NotFoundError, ValidationError, sendClientError } from '../middlewares/errorHandler.js'
 import { checkLimit } from '../lib/subscription.js'
 import { z } from 'zod'
 import { tenantFeatureGate } from '../lib/tenant-feature-gate.js'
@@ -82,6 +82,7 @@ router.get('/profile', requirePermission('SETTINGS_VIEW'), async (req, res) => {
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -171,6 +172,7 @@ router.patch('/profile', requirePermission('SETTINGS_EDIT'), async (req, res) =>
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -214,6 +216,7 @@ router.get('/team', requirePermission('STAFF_VIEW'), async (req, res) => {
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -277,7 +280,7 @@ router.post('/team', requireAnyPermission('STAFF_INVITE', 'STAFF_MANAGE'), async
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid team member data',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
@@ -288,6 +291,7 @@ router.post('/team', requireAnyPermission('STAFF_INVITE', 'STAFF_MANAGE'), async
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -332,6 +336,7 @@ router.delete('/team/:id', requirePermission('STAFF_MANAGE'), async (req, res) =
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

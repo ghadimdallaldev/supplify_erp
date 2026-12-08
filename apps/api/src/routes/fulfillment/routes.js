@@ -215,8 +215,8 @@ router.get('/routes/:id', async (req, res, next) => {
 })
 
 const createRouteSchema = z.object({
-  order_ids: z.array(z.string().uuid()).min(1),
-  driver_id: z.string().uuid(),
+  order_ids: z.array(z.string().guid()).min(1),
+  driver_id: z.string().guid(),
   scheduled_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   route_label: z.string().max(120).optional(),
   area: z.string().max(120).optional(),
@@ -250,7 +250,7 @@ router.post('/routes', requirePermission('FULFILLMENT_MANAGE'), async (req, res,
 })
 
 const addRouteStopsSchema = z.object({
-  order_ids: z.array(z.string().uuid()).min(1),
+  order_ids: z.array(z.string().guid()).min(1),
 })
 
 router.post(
@@ -326,7 +326,7 @@ router.patch('/routes/:id', requirePermission('FULFILLMENT_MANAGE'), async (req,
           .string()
           .regex(/^\d{4}-\d{2}-\d{2}$/)
           .optional(),
-        driver_id: z.string().uuid().optional(),
+        driver_id: z.string().guid().optional(),
         status: z.enum(['PLANNED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED']).optional(),
       })
       .parse(req.body ?? {})
@@ -400,7 +400,7 @@ router.post('/routes/:id/stops/reorder', async (req, res, next) => {
         requestId: req.requestId,
       })
     }
-    const body = z.object({ stop_ids: z.array(z.string().uuid()).min(1) }).parse(req.body ?? {})
+    const body = z.object({ stop_ids: z.array(z.string().guid()).min(1) }).parse(req.body ?? {})
     const route = await reorderRouteStops(access.supplierId, req.params.id, body.stop_ids, {
       driverIdScope: access.driverScope,
     })
@@ -414,7 +414,7 @@ const reorderStopsByOrderSchema = z.object({
   stops: z
     .array(
       z.object({
-        orderId: z.string().uuid(),
+        orderId: z.string().guid(),
         stopSequence: z.number().int().positive(),
       })
     )
@@ -453,7 +453,7 @@ router.patch('/routes/:id/next-stop', async (req, res, next) => {
         requestId: req.requestId,
       })
     }
-    const body = z.object({ orderId: z.string().uuid() }).parse(req.body ?? {})
+    const body = z.object({ orderId: z.string().guid() }).parse(req.body ?? {})
     const route = await setNextRouteStop(access.supplierId, req.params.id, body.orderId, {
       driverIdScope: access.driverScope,
     })

@@ -1167,7 +1167,11 @@ export async function assertSupplierActiveCustomerLocationCapacity(
       action,
     }).catch(() => {})
 
-    const recommendedPlans = await getRecommendedPlanNames('SUPPLIER')
+    const recommendedPlans = await getRecommendedPlanNames('SUPPLIER', {
+      limitKey: 'active_customer_locations_monthly',
+      currentLimit: limitCheck.limit,
+      currentPlanCode: subscription?.plan_code,
+    })
     const payload = buildLimitExceededPayload(
       limitCheck,
       'active_customer_locations_monthly',
@@ -1839,7 +1843,11 @@ export function requireWithinLimit(meterType, getTenantId, getTenantType) {
           current: limitCheck.current,
           limit: limitCheck.limit,
         }).catch(() => {})
-        const recommendedPlans = await getRecommendedPlanNames(tenantType)
+        const recommendedPlans = await getRecommendedPlanNames(tenantType, {
+          limitKey: meterType,
+          currentLimit: limitCheck.limit,
+          currentPlanCode: subscription?.plan_code,
+        })
         return res.status(403).json({
           ok: false,
           data: null,

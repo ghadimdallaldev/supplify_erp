@@ -32,7 +32,12 @@ import {
   getOrderTracking,
   isGpsTrackingEnabled,
 } from '../services/driver-location.service.js'
-import { ValidationError, ForbiddenError, NotFoundError } from '../middlewares/errorHandler.js'
+import {
+  ValidationError,
+  ForbiddenError,
+  NotFoundError,
+  sendClientError,
+} from '../middlewares/errorHandler.js'
 import { resolveDeliveryPodFlags } from '../lib/pod-requirement.js'
 import { hasPermission } from '../lib/permissions.js'
 import { PERMISSION_KEYS as P } from '../lib/permission-keys.js'
@@ -68,8 +73,8 @@ async function resolveSupplierId(req) {
 }
 
 const assignSchema = z.object({
-  driver_id: z.string().uuid(),
-  warehouse_assignment_id: z.string().uuid().optional().nullable(),
+  driver_id: z.string().guid(),
+  warehouse_assignment_id: z.string().guid().optional().nullable(),
   assign_all_warehouse_legs: z.boolean().optional().default(false),
 })
 const deliveryStatusSchema = z.object({
@@ -83,19 +88,19 @@ const deliveryStatusSchema = z.object({
   ]),
   notes: z.string().optional().nullable(),
   failure_reason: z.string().optional().nullable(),
-  driver_assignment_id: z.string().uuid().optional().nullable(),
-  warehouse_assignment_id: z.string().uuid().optional().nullable(),
+  driver_assignment_id: z.string().guid().optional().nullable(),
+  warehouse_assignment_id: z.string().guid().optional().nullable(),
 })
 const reassignSchema = z.object({
-  driver_id: z.string().uuid(),
+  driver_id: z.string().guid(),
   reason: z.string().trim().min(3).max(2000),
-  driver_assignment_id: z.string().uuid().optional().nullable(),
-  warehouse_assignment_id: z.string().uuid().optional().nullable(),
+  driver_assignment_id: z.string().guid().optional().nullable(),
+  warehouse_assignment_id: z.string().guid().optional().nullable(),
 })
 const retryDeliverySchema = z.object({
-  source_driver_assignment_id: z.string().uuid(),
-  driver_id: z.string().uuid(),
-  warehouse_id: z.string().uuid().optional().nullable(),
+  source_driver_assignment_id: z.string().guid(),
+  driver_id: z.string().guid(),
+  warehouse_id: z.string().guid().optional().nullable(),
   reason: z.string().min(3).max(2000),
 })
 const podSchema = z
@@ -104,7 +109,7 @@ const podSchema = z
     signature_file_key: z.string().optional().nullable(),
     notes: z.string().max(2000).optional().nullable(),
     recipient_name: z.string().max(255).optional().nullable(),
-    driver_assignment_id: z.string().uuid().optional().nullable(),
+    driver_assignment_id: z.string().guid().optional().nullable(),
     latitude: z.number().min(-90).max(90).optional().nullable(),
     longitude: z.number().min(-180).max(180).optional().nullable(),
   })
@@ -120,8 +125,8 @@ const completeDeliverySchema = z
     signature_file_key: z.string().optional().nullable(),
     notes: z.string().max(2000).optional().nullable(),
     recipient_name: z.string().max(255).optional().nullable(),
-    driver_assignment_id: z.string().uuid().optional().nullable(),
-    warehouse_assignment_id: z.string().uuid().optional().nullable(),
+    driver_assignment_id: z.string().guid().optional().nullable(),
+    warehouse_assignment_id: z.string().guid().optional().nullable(),
     latitude: z.number().min(-90).max(90).optional().nullable(),
     longitude: z.number().min(-180).max(180).optional().nullable(),
   })
@@ -145,8 +150,8 @@ const locationSchema = z.object({
   speedMps: z.number().optional().nullable(),
   headingDegrees: z.number().optional().nullable(),
   recordedAt: z.string().datetime().optional().nullable(),
-  route_id: z.string().uuid().optional().nullable(),
-  route_stop_id: z.string().uuid().optional().nullable(),
+  route_id: z.string().guid().optional().nullable(),
+  route_stop_id: z.string().guid().optional().nullable(),
 })
 
 router.get(
@@ -262,6 +267,7 @@ router.post(
         })
       }
       logger.error('Assign driver error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -367,6 +373,7 @@ router.patch(
         })
       }
       logger.error('Update delivery status error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -421,6 +428,7 @@ router.post(
         })
       }
       logger.error('Reassign driver error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -534,6 +542,7 @@ router.post(
         })
       }
       logger.error('POD presign error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -632,6 +641,7 @@ router.post(
         })
       }
       logger.error('Submit POD error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -804,6 +814,7 @@ router.get('/:id/proof-of-delivery', requireAuth, resolveTenantContext, async (r
       })
     }
     logger.error('Get POD error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -911,6 +922,7 @@ router.post(
         })
       }
       logger.error('Record driver location error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1004,6 +1016,7 @@ router.get('/:id/tracking', requireAuth, resolveTenantContext, async (req, res) 
       })
     }
     logger.error('Get order tracking error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1060,6 +1073,7 @@ router.post(
         })
       }
       logger.error('Confirm POD error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

@@ -48,6 +48,7 @@ import {
   resolveSupplierId,
   loadStopsForRoutes,
 } from './fulfillment.helpers.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 const router = express.Router()
 
@@ -160,6 +161,7 @@ router.get('/exceptions', async (req, res) => {
       code: error?.code,
       detail: error?.detail,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -211,6 +213,7 @@ router.post(
       })
     } catch (error) {
       logger.error('Resolve fulfillment exception error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -255,6 +258,7 @@ router.post('/exceptions/:id/ignore', requirePermission('FULFILLMENT_MANAGE'), a
     })
   } catch (error) {
     logger.error('Ignore fulfillment exception error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

@@ -20,8 +20,8 @@ supplierPublicSalesRoutes.use(
 
 const updateSchema = z.object({
   enabled: z.boolean(),
-  deliveryWarehouseIds: z.array(z.string().uuid()).max(100).default([]),
-  pickupWarehouseId: z.string().uuid().nullable().optional(),
+  deliveryWarehouseIds: z.array(z.string().guid()).max(100).default([]),
+  pickupWarehouseId: z.string().guid().nullable().optional(),
   paymentMethods: z
     .array(z.enum(['CASH_ON_DELIVERY', 'CASH_ON_PICKUP', 'BANK_TRANSFER']))
     .max(3)

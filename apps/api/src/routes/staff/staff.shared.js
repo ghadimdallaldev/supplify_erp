@@ -53,6 +53,7 @@ import {
   getStaffPortalAccessRow,
   mapPortalAccessInfo,
 } from '../../services/staff-portal-account.service.js'
+import { partialPatch } from '../../lib/zod-partial.js'
 
 const staffStatusEnum = z.enum(['ACTIVE', 'INACTIVE', 'ARCHIVED'])
 
@@ -71,8 +72,7 @@ const createStaffSchema = z.object({
   profileColor: z.string().optional(),
 })
 
-const updateStaffSchema = createStaffSchema
-  .partial()
+const updateStaffSchema = partialPatch(createStaffSchema)
   .extend({
     status: staffStatusEnum.optional(),
   })
@@ -247,7 +247,7 @@ function getShiftWindowError(startsAt, endsAt) {
 }
 
 const createShiftSchema = z.object({
-  staffId: z.string().uuid().optional(),
+  staffId: z.string().guid().optional(),
   role: z.string().min(1),
   shiftDate: z.string().min(1),
   startsAt: z.string().min(1),
@@ -256,15 +256,16 @@ const createShiftSchema = z.object({
   notes: z.string().optional(),
 })
 
-const updateShiftSchema = createShiftSchema
-  .partial()
-  .refine((data) => Object.keys(data).length > 0, {
+const updateShiftSchema = partialPatch(createShiftSchema).refine(
+  (data) => Object.keys(data).length > 0,
+  {
     message: 'At least one field must be provided for update',
-  })
+  }
+)
 
 const checkInSchema = z.object({
-  staffId: z.string().uuid(),
-  shiftId: z.string().uuid().optional(),
+  staffId: z.string().guid(),
+  shiftId: z.string().guid().optional(),
   clockInAt: z.string().optional(),
   method: z.string().optional(),
   note: z.string().optional(),
@@ -282,7 +283,7 @@ const ptoTypeEnum = z.enum(['VACATION', 'SICK', 'PERSONAL', 'UNPAID', 'OTHER'])
 const ptoStatusEnum = z.enum(['PENDING', 'APPROVED', 'DECLINED', 'CANCELLED'])
 
 const createPtoSchema = z.object({
-  staffId: z.string().uuid(),
+  staffId: z.string().guid(),
   type: ptoTypeEnum,
   startDate: z.string(),
   endDate: z.string(),
@@ -296,7 +297,7 @@ const updatePtoSchema = z.object({
 })
 
 const availabilitySchema = z.object({
-  staffId: z.string().uuid(),
+  staffId: z.string().guid(),
   weekday: z.number().int().min(0).max(6),
   availability: z
     .object({
@@ -316,9 +317,9 @@ const availabilitySchema = z.object({
 const swapStatusEnum = z.enum(['REQUESTED', 'APPROVED', 'DECLINED', 'CANCELLED', 'COMPLETED'])
 
 const createSwapSchema = z.object({
-  shiftId: z.string().uuid(),
-  requestedBy: z.string().uuid(),
-  proposedCoverId: z.string().uuid().optional(),
+  shiftId: z.string().guid(),
+  requestedBy: z.string().guid(),
+  proposedCoverId: z.string().guid().optional(),
   reason: z.string().optional(),
 })
 
@@ -334,17 +335,17 @@ const createAnnouncementSchema = z.object({
   audience: z
     .object({
       roles: z.array(z.string()).optional(),
-      staffIds: z.array(z.string().uuid()).optional(),
+      staffIds: z.array(z.string().guid()).optional(),
     })
     .optional(),
 })
 
 const acknowledgeAnnouncementSchema = z.object({
-  staffId: z.string().uuid(),
+  staffId: z.string().guid(),
 })
 
 const createDocumentSchema = z.object({
-  staffId: z.string().uuid(),
+  staffId: z.string().guid(),
   docType: z.string().min(1),
   title: z.string().optional(),
   fileUrl: z.string().url(),
@@ -355,7 +356,7 @@ const createDocumentSchema = z.object({
 })
 
 const createIncidentSchema = z.object({
-  staffId: z.string().uuid().optional(),
+  staffId: z.string().guid().optional(),
   category: z.string().min(1),
   severity: z.enum(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']).optional(),
   occurredAt: z.string(),
@@ -365,7 +366,7 @@ const createIncidentSchema = z.object({
 })
 
 const createPerformanceNoteSchema = z.object({
-  staffId: z.string().uuid(),
+  staffId: z.string().guid(),
   noteType: z.enum(['COACHING', 'KUDOS', 'GENERAL']).optional(),
   body: z.string().min(1),
 })

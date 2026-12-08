@@ -5,7 +5,12 @@ import { getEntitlements } from '../lib/subscription.js'
 import { query } from '../lib/db.js'
 import { logger } from '../lib/logger.js'
 import { config } from '../config/env.js'
-import { ForbiddenError, NotFoundError, ValidationError } from '../middlewares/errorHandler.js'
+import {
+  ForbiddenError,
+  NotFoundError,
+  ValidationError,
+  sendClientError,
+} from '../middlewares/errorHandler.js'
 import { z } from 'zod'
 import {
   ensureNotificationPreferences,
@@ -96,6 +101,7 @@ router.get('/', async (req, res) => {
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -131,6 +137,7 @@ router.get('/unread-count', async (req, res) => {
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -164,6 +171,7 @@ router.get('/preferences', async (req, res) => {
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -241,7 +249,7 @@ router.patch('/preferences', ...tenantMutationGuard, async (req, res) => {
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid preferences data',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
@@ -252,6 +260,7 @@ router.patch('/preferences', ...tenantMutationGuard, async (req, res) => {
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -411,6 +420,7 @@ router.post('/:id/read', async (req, res) => {
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -462,6 +472,7 @@ router.post('/read-all', async (req, res) => {
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -513,8 +524,8 @@ router.post('/test', ...tenantMutationGuard, async (req, res) => {
       userType: req.userData.role,
       notificationType,
       notificationCategory,
-      title,
-      message,
+      title: title || 'Supplify test notification',
+      message: message || 'This is a test notification from Supplify.',
       metadata: { test: true },
     })
 
@@ -530,6 +541,7 @@ router.post('/test', ...tenantMutationGuard, async (req, res) => {
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

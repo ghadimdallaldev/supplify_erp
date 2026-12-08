@@ -34,9 +34,9 @@ accountRoutes.post('/transfer-ownership', organizationLifecycleGate, async (req,
   try {
     const body = z
       .object({
-        organizationId: z.string().uuid(),
+        organizationId: z.string().guid(),
         workspaceType: z.enum(['SUPPLIER', 'RESTAURANT']),
-        newOwnerUserId: z.string().uuid(),
+        newOwnerUserId: z.string().guid(),
       })
       .parse(req.body)
     const result = await transferOrganizationOwnership({
@@ -53,7 +53,7 @@ accountRoutes.post('/close-organization', organizationLifecycleGate, async (req,
   try {
     const body = z
       .object({
-        organizationId: z.string().uuid(),
+        organizationId: z.string().guid(),
         workspaceType: z.enum(['SUPPLIER', 'RESTAURANT']),
         confirmationName: z.string().min(1).max(255),
         reason: z.string().max(500).nullable().optional(),

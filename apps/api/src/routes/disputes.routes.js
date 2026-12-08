@@ -35,7 +35,7 @@ const featureGate = requireFeature(
 router.use(featureGate)
 
 const disputeItemSchema = z.object({
-  orderItemId: z.string().uuid().optional(),
+  orderItemId: z.string().guid().optional(),
   productName: z.string().max(255).optional(),
   quantityOrdered: z.number().nonnegative().optional(),
   quantityReceived: z.number().nonnegative().optional(),
@@ -44,10 +44,10 @@ const disputeItemSchema = z.object({
 })
 
 const createDisputeSchema = z.object({
-  orderId: z.string().uuid(),
-  supplierId: z.string().uuid(),
-  receivingReportId: z.string().uuid().optional().nullable(),
-  invoiceId: z.string().uuid().optional().nullable(),
+  orderId: z.string().guid(),
+  supplierId: z.string().guid(),
+  receivingReportId: z.string().guid().optional().nullable(),
+  invoiceId: z.string().guid().optional().nullable(),
   type: z.enum([
     'short_delivery',
     'damaged_goods',

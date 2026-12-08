@@ -53,6 +53,7 @@ import {
   resolveSupplierId,
   loadStopsForRoutes,
 } from './fulfillment.helpers.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 const router = express.Router()
 
@@ -218,6 +219,7 @@ router.get('/board', async (req, res) => {
       })
     }
     logger.error('Get fulfillment board error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -267,6 +269,7 @@ router.get('/routes', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get fulfillment routes error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -577,6 +580,7 @@ router.get('/dispatch', async (req, res) => {
       code: error?.code,
       detail: error?.detail,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -645,6 +649,7 @@ router.post(
       })
     } catch (error) {
       logger.error('Manual delivery rollover error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

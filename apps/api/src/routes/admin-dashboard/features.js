@@ -77,6 +77,7 @@ import { adminDashboardPermissionGuard, requireAnyPermission } from '../../lib/r
 import { PERMISSION_KEYS as P } from '../../lib/permission-keys.js'
 
 import { logAudit } from './audit.helpers.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 const router = Router()
 
@@ -91,6 +92,7 @@ router.get('/feature-flags', async (req, res) => {
     res.json({ ok: true, data: { flags }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('List feature flags error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -175,6 +177,7 @@ router.get('/tenants/:tenantType/:id/feature-overrides', async (req, res) => {
     })
   } catch (error) {
     logger.error('List tenant feature overrides error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -285,6 +288,7 @@ router.delete('/tenants/:tenantType/:id/feature-overrides/:featureKey', async (r
     res.json({ ok: true, data: { cleared: true }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('Clear tenant feature override error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

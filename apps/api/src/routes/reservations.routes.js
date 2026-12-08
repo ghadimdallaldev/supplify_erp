@@ -81,17 +81,17 @@ function mapReservationRow(row) {
 
 const boardQuerySchema = z.object({
   date: z.string().optional(),
-  branchId: z.string().uuid().optional(),
+  branchId: z.string().guid().optional(),
 })
 
 const upsertTablesSchema = z.object({
   tables: z
     .array(
       z.object({
-        id: z.string().uuid().optional(),
+        id: z.string().guid().optional(),
         name: z.string().min(1),
         capacity: z.number().min(1),
-        branchId: z.string().uuid().nullable().optional(),
+        branchId: z.string().guid().nullable().optional(),
         layout: z.record(z.any()).optional(),
         position: z
           .object({
@@ -112,12 +112,12 @@ const reservationCreateSchema = z.object({
   partySize: z.number().min(1),
   scheduledAt: z.string(),
   durationMinutes: z.number().min(30).max(240).default(90),
-  branchId: z.string().uuid().optional(),
+  branchId: z.string().guid().optional(),
   notes: z.string().optional(),
   occasion: z.string().max(120).optional(),
   allergies: z.string().max(500).optional(),
   bookingSource: z.enum(['staff', 'public', 'walk_in']).optional().default('staff'),
-  tableIds: z.array(z.string().uuid()).optional(),
+  tableIds: z.array(z.string().guid()).optional(),
   allowWaitlist: z.boolean().optional().default(true),
 })
 
@@ -142,16 +142,16 @@ const reviewReplySchema = z.object({
 const blackoutSchema = z.object({
   blackoutDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   reason: z.string().max(500).optional(),
-  branchId: z.string().uuid().nullable().optional(),
+  branchId: z.string().guid().nullable().optional(),
 })
 
 const analyticsQuerySchema = z.object({
   range: z.enum(['day', 'week', 'month']).default('week'),
-  branchId: z.string().uuid().optional(),
+  branchId: z.string().guid().optional(),
 })
 
 const guestIntelQuerySchema = z.object({
-  branchId: z.string().uuid().optional(),
+  branchId: z.string().guid().optional(),
 })
 
 async function fetchTables(restaurantId, branchId) {
@@ -800,7 +800,7 @@ router.post('/', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), async (req, 
 })
 
 const reservationAssignTablesSchema = z.object({
-  tableIds: z.array(z.string().uuid()),
+  tableIds: z.array(z.string().guid()),
 })
 
 router.patch('/:id/tables', requireRole(['RESTAURANT', 'ADMIN']), async (req, res) => {
@@ -1116,7 +1116,7 @@ router.patch('/:id', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), async (r
 })
 
 const waitlistQuerySchema = z.object({
-  branchId: z.string().uuid().optional(),
+  branchId: z.string().guid().optional(),
 })
 
 router.get('/waitlist', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), async (req, res) => {

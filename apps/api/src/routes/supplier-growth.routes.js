@@ -40,6 +40,7 @@ import { createRateLimitStore } from '../lib/rate-limit-store.js'
 import { requireFeature } from '../lib/subscription.js'
 import { writeAuditLog } from '../lib/audit.js'
 import { platformFeatureGate } from '../lib/tenant-feature-gate.js'
+import { partialPatch } from '../lib/zod-partial.js'
 
 const router = express.Router()
 
@@ -196,7 +197,7 @@ router.post(
 
 const sponsorSchema = z.object({
   planCode: z.enum(['silver', 'gold', 'platinum']).optional(),
-  planId: z.string().uuid().optional(),
+  planId: z.string().guid().optional(),
   idempotencyKey: z.string().max(128).optional(),
 })
 
@@ -230,11 +231,11 @@ router.post(
 )
 
 const createSponsorshipSchema = z.object({
-  prospectId: z.string().uuid(),
+  prospectId: z.string().guid(),
   planCode: z.enum(['silver', 'gold', 'platinum']).optional(),
-  restaurantId: z.string().uuid().optional().nullable(),
-  invitationId: z.string().uuid().optional().nullable(),
-  suggestedPlanId: z.string().uuid().optional().nullable(),
+  restaurantId: z.string().guid().optional().nullable(),
+  invitationId: z.string().guid().optional().nullable(),
+  suggestedPlanId: z.string().guid().optional().nullable(),
   idempotencyKey: z.string().max(128).optional().nullable(),
 })
 
@@ -277,8 +278,8 @@ router.get(
 )
 
 const quoteSchema = z.object({
-  planId: z.string().uuid(),
-  prospectId: z.string().uuid().optional().nullable(),
+  planId: z.string().guid(),
+  prospectId: z.string().guid().optional().nullable(),
 })
 
 router.post(
@@ -339,7 +340,7 @@ router.post(
 )
 
 const paySchema = z.object({
-  paymentMethodId: z.string().uuid().optional().nullable(),
+  paymentMethodId: z.string().guid().optional().nullable(),
   idempotencyKey: z.string().min(8).max(128),
 })
 
@@ -367,7 +368,7 @@ router.post(
   async (req, res, next) => {
     try {
       const supplierId = await resolveSupplierId(req)
-      const body = paySchema.partial().parse(req.body || {})
+      const body = partialPatch(paySchema).parse(req.body || {})
       const data = await retrySupplierPayment(supplierId, req.params.id, {
         paymentMethodId: body.paymentMethodId,
         idempotencyKey: body.idempotencyKey,

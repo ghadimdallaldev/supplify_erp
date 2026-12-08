@@ -79,6 +79,7 @@ import { adminDashboardPermissionGuard, requireAnyPermission } from '../../lib/r
 import { PERMISSION_KEYS as P } from '../../lib/permission-keys.js'
 
 import { logAudit } from './audit.helpers.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 const router = Router()
 
@@ -187,11 +188,12 @@ router.post('/tenants/:tenantType/:id/override-limit', async (req, res) => {
       return res.status(400).json({
         ok: false,
         data: null,
-        error: { name: 'VALIDATION_ERROR', message: error.errors[0]?.message || 'Invalid body' },
+        error: { name: 'VALIDATION_ERROR', message: error.issues[0]?.message || 'Invalid body' },
         requestId: req.requestId,
       })
     }
     logger.error('Override limit error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -246,6 +248,7 @@ router.delete('/tenants/:tenantType/:id/override-limit/:overrideId', async (req,
     })
   } catch (error) {
     logger.error('Remove override error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -276,6 +279,7 @@ router.get('/tenants/:tenantType/:id/operational-snapshot', async (req, res) => 
     })
   } catch (error) {
     logger.error('Get tenant operational snapshot error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -315,6 +319,7 @@ router.get('/tenants/:tenantType/:id/entitlements', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get tenant entitlements error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -342,6 +347,7 @@ router.get('/limit-keys', async (req, res) => {
     res.json({ ok: true, data: { keys }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('List limit keys error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -424,6 +430,7 @@ router.get('/limit-overrides', async (req, res) => {
     })
   } catch (error) {
     logger.error('List limit overrides error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -532,11 +539,12 @@ router.post('/plans/:planId/override-limit', async (req, res) => {
       return res.status(400).json({
         ok: false,
         data: null,
-        error: { name: 'VALIDATION_ERROR', message: error.errors[0]?.message || 'Invalid body' },
+        error: { name: 'VALIDATION_ERROR', message: error.issues[0]?.message || 'Invalid body' },
         requestId: req.requestId,
       })
     }
     logger.error('Plan override error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -617,11 +625,12 @@ router.patch('/plan-overrides/:overrideId', async (req, res) => {
       return res.status(400).json({
         ok: false,
         data: null,
-        error: { name: 'VALIDATION_ERROR', message: error.errors[0]?.message || 'Invalid body' },
+        error: { name: 'VALIDATION_ERROR', message: error.issues[0]?.message || 'Invalid body' },
         requestId: req.requestId,
       })
     }
     logger.error('Update plan override error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -704,11 +713,12 @@ router.patch('/tenant-overrides/:overrideId', async (req, res) => {
       return res.status(400).json({
         ok: false,
         data: null,
-        error: { name: 'VALIDATION_ERROR', message: error.errors[0]?.message || 'Invalid body' },
+        error: { name: 'VALIDATION_ERROR', message: error.issues[0]?.message || 'Invalid body' },
         requestId: req.requestId,
       })
     }
     logger.error('Update tenant override error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -762,6 +772,7 @@ router.get('/tenants/:tenantType/:id/subscription-addons', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get subscription addons error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -912,11 +923,12 @@ router.put('/tenants/:tenantType/:id/subscription-addons/:addonKey', async (req,
       return res.status(400).json({
         ok: false,
         data: null,
-        error: { name: 'VALIDATION_ERROR', message: error.errors[0]?.message || 'Invalid body' },
+        error: { name: 'VALIDATION_ERROR', message: error.issues[0]?.message || 'Invalid body' },
         requestId: req.requestId,
       })
     }
     logger.error('Upsert subscription addon error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -973,6 +985,7 @@ router.get('/tenants/:tenantType/:id/effective-limit/:limitKey', async (req, res
     })
   } catch (error) {
     logger.error('Resolve effective limit error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1004,6 +1017,7 @@ router.get('/tenants/suppliers/:id/usage', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get supplier usage error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1035,6 +1049,7 @@ router.get('/tenants/restaurants/:id/usage', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get restaurant usage error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

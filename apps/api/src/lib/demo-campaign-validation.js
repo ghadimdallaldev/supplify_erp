@@ -32,7 +32,7 @@ export function normalizePhone(raw) {
 
 const trimmed = (min, max, label) =>
   z
-    .string({ required_error: `${label} is required` })
+    .string({ error: `${label} is required` })
     .trim()
     .min(min, `${label} is required`)
     .max(max, `${label} is too long`)
@@ -49,7 +49,7 @@ export const leadSchema = z
   .object({
     name: trimmed(2, 100, 'Name'),
     company: trimmed(2, 120, 'Company'),
-    role: z.enum(ROLES, { errorMap: () => ({ message: 'Choose restaurant or supplier' }) }),
+    role: z.enum(ROLES, { error: 'Choose restaurant or supplier' }),
     whatsapp: trimmed(6, 32, 'WhatsApp number'),
     email: z
       .string()
@@ -61,7 +61,7 @@ export const leadSchema = z
     locations: z.enum(LOCATION_BANDS).optional(),
     restaurantCustomers: z.enum(CUSTOMER_BANDS).optional(),
     consent: z.literal(true, {
-      errorMap: () => ({ message: 'Please confirm you agree to be contacted' }),
+      error: 'Please confirm you agree to be contacted',
     }),
     // Honeypot: real people never fill this in.
     website: z.string().max(200).optional(),

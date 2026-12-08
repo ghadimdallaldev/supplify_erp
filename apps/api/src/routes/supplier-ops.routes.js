@@ -243,7 +243,7 @@ const imageImportPresignSchema = z.object({
   fileType: z.string().min(1),
   fileSize: z.number().int().positive().optional(),
   purpose: z.enum(['zip', 'csv']),
-  jobId: z.string().uuid().optional(),
+  jobId: z.string().guid().optional(),
 })
 
 const commandCenterGate = requireAnyPermission('ORDERS_MANAGE', 'INVOICES_VIEW', 'FULFILLMENT_VIEW')
@@ -775,7 +775,7 @@ const importPreviewSchema = z.object({
 })
 
 /** `{ [rowNumber]: categoryId }`: the supplier's category pick per row from the preview. */
-const categoryOverridesSchema = z.record(z.string().regex(/^\d+$/), z.string().uuid()).optional()
+const categoryOverridesSchema = z.record(z.string().regex(/^\d+$/), z.string().guid()).optional()
 
 const PRODUCT_IMPORT_EXTENSIONS = new Set(['.csv', '.xlsx'])
 
@@ -1228,7 +1228,7 @@ router.get(
 )
 
 const substituteCreateSchema = z.object({
-  substituteProductId: z.string().uuid(),
+  substituteProductId: z.string().guid(),
   priority: z.number().int().min(1).optional(),
   notes: z.string().max(500).optional(),
 })
@@ -1265,8 +1265,8 @@ router.delete(
 )
 
 const proposeSubstitutionSchema = z.object({
-  orderItemId: z.string().uuid(),
-  substituteProductId: z.string().uuid(),
+  orderItemId: z.string().guid(),
+  substituteProductId: z.string().guid(),
   description: z.string().min(1).optional(),
 })
 
@@ -1411,10 +1411,10 @@ router.post(
 )
 
 const fulfillmentIssueBaseSchema = z.object({
-  orderItemId: z.string().uuid(),
+  orderItemId: z.string().guid(),
   shortageQuantity: z.number().optional(),
   availableQuantity: z.number().optional(),
-  replacementProductId: z.string().uuid().optional(),
+  replacementProductId: z.string().guid().optional(),
   replacementQuantity: z.number().optional(),
   replacementUnit: z.string().optional(),
   message: z.string().optional(),
@@ -1474,7 +1474,7 @@ router.post(
       const supplierId = await resolveSupplier(req)
       const body = fulfillmentIssueBaseSchema
         .extend({
-          substituteProductId: z.string().uuid().optional(),
+          substituteProductId: z.string().guid().optional(),
         })
         .parse(req.body)
       const result = await createSubstitutionIssue({
@@ -1503,7 +1503,7 @@ router.post(
       const supplierId = await resolveSupplier(req)
       const body = z
         .object({
-          orderItemId: z.string().uuid(),
+          orderItemId: z.string().guid(),
           message: z.string().optional(),
         })
         .parse(req.body)

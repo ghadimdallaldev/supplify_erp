@@ -481,13 +481,31 @@ export async function recommendPlan({ tenantId, tenantType, blockedEvents = [] }
  * @param {string} tenantType - RESTAURANT | SUPPLIER
  * @returns {Promise<string[]>} Public plan names
  */
-export async function getRecommendedPlanNames(tenantType) {
+/**
+ * Paid plans to suggest in an upgrade prompt. With a limit context, only plans other than the
+ * current one whose limit for `limitKey` is unlimited (-1) or above `currentLimit` qualify, so a
+ * tenant is never told to "upgrade" to its own plan or to one with the same cap.
+ */
+export async function getRecommendedPlanNames(
+  tenantType,
+  { limitKey, currentLimit, currentPlanCode } = {}
+) {
   try {
     const { rows } = await query(
-      `SELECT code, name FROM subscription_plan WHERE tenant_type = $1 AND code != 'free' AND is_active = true ORDER BY display_order, name`,
+      `SELECT code, name, limits FROM subscription_plan WHERE tenant_type = $1 AND code != 'free' AND is_active = true ORDER BY display_order, name`,
       [tenantType]
     )
-    return rows.map((r) => formatTenantPlanDisplayName(r.code, tenantType, r.name))
+    const raisesLimit = (plan) => {
+      if (!limitKey) return true
+      const value = Number(plan.limits?.[limitKey])
+      if (!Number.isFinite(value)) return false
+      if (value === -1) return true
+      return currentLimit == null || value > Number(currentLimit)
+    }
+    return rows
+      .filter((r) => !currentPlanCode || r.code !== currentPlanCode)
+      .filter(raisesLimit)
+      .map((r) => formatTenantPlanDisplayName(r.code, tenantType, r.name))
   } catch (e) {
     if (e.code === '42703') {
       const fallbackCode = defaultPaidPlanCodeForTenant(tenantType)
