@@ -77,6 +77,7 @@ import { adminDashboardPermissionGuard, requireAnyPermission } from '../../lib/r
 import { PERMISSION_KEYS as P } from '../../lib/permission-keys.js'
 
 import { logAudit } from './audit.helpers.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 const router = Router()
 
@@ -160,6 +161,7 @@ router.get('/audit-logs', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get audit logs error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -174,7 +176,7 @@ router.get('/audit-logs', async (req, res) => {
 // ========================================
 
 const impersonateSchema = z.object({
-  tenantId: z.string().uuid(),
+  tenantId: z.string().guid(),
   tenantType: z.enum(['RESTAURANT', 'SUPPLIER']),
   /** Required when target tenant subscription is SUSPENDED or inactive */
   acknowledgeSuspended: z.boolean().optional(),
@@ -299,11 +301,12 @@ router.post('/impersonate', async (req, res) => {
       return res.status(400).json({
         ok: false,
         data: null,
-        error: { name: 'VALIDATION_ERROR', message: 'Invalid body', details: error.errors },
+        error: { name: 'VALIDATION_ERROR', message: 'Invalid body', details: error.issues },
         requestId: req.requestId,
       })
     }
     logger.error('Impersonate start error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -344,6 +347,7 @@ router.post('/impersonate/stop', async (req, res) => {
     })
   } catch (error) {
     logger.error('Impersonate stop error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -386,6 +390,7 @@ router.get('/impersonate', async (req, res) => {
     })
   } catch (error) {
     logger.error('Impersonate status error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -401,7 +406,7 @@ router.get('/impersonate', async (req, res) => {
 
 const adminResetPasswordSchema = z
   .object({
-    userId: z.string().uuid().optional(),
+    userId: z.string().guid().optional(),
     email: z.string().email().optional(),
     password: z.string().min(10).optional(),
     temporary: z.boolean().optional(),
@@ -439,6 +444,7 @@ router.get('/users', async (req, res) => {
     })
   } catch (error) {
     logger.error('List admin users error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -486,10 +492,11 @@ router.post('/users/reset-password', async (req, res) => {
       return res.status(400).json({
         ok: false,
         data: null,
-        error: { name: 'VALIDATION_ERROR', message: 'Invalid body', details: error.errors },
+        error: { name: 'VALIDATION_ERROR', message: 'Invalid body', details: error.issues },
         requestId: req.requestId,
       })
     }
+    if (sendClientError(req, res, error)) return
     const status = error.status || 500
     if (status < 500) {
       return res.status(status).json({
@@ -500,6 +507,7 @@ router.post('/users/reset-password', async (req, res) => {
       })
     }
     logger.error('Admin reset password error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

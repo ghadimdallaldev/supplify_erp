@@ -37,7 +37,8 @@ const dayHoursSchema = z
     })
   })
 
-const operatingHoursSchema = z.record(z.enum(BUSINESS_DAY_KEYS), dayHoursSchema)
+// partialRecord keeps zod 3 semantics: any subset of the day keys is accepted.
+const operatingHoursSchema = z.partialRecord(z.enum(BUSINESS_DAY_KEYS), dayHoursSchema)
 
 export const supplierBusinessSettingsUpdateSchema = z
   .object({

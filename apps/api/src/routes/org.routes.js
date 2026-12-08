@@ -48,6 +48,7 @@ import {
 } from '../lib/branch-account-billing.js'
 import { supplierOrgConsolidatedOverview } from '../services/org-reports.service.js'
 import { tenantFeatureGate } from '../lib/tenant-feature-gate.js'
+import { sendClientError } from '../middlewares/errorHandler.js'
 
 const router = express.Router()
 
@@ -269,6 +270,7 @@ router.get('/', async (req, res) => {
     })
   } catch (error) {
     logger.error('GET /api/org error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -311,6 +313,7 @@ router.get('/branches', async (req, res) => {
     })
   } catch (error) {
     logger.error('GET /api/org/branches error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -359,7 +362,7 @@ router.post('/branches', requireOrgOwner, multiBranchFeature, async (req, res) =
 
     const { name, branchName, branch_code, phone, address, contact_phone } = req.body
     const resolvedName = name || branchName
-    if (!resolvedName) {
+    if (typeof resolvedName !== 'string' || !resolvedName.trim()) {
       return res.status(400).json({
         ok: false,
         data: null,
@@ -402,6 +405,7 @@ router.post('/branches', requireOrgOwner, multiBranchFeature, async (req, res) =
         requestId: req.requestId,
       })
     logger.error('POST /api/org/branches error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -457,6 +461,7 @@ router.get('/branches/:supplierId', async (req, res) => {
     })
   } catch (error) {
     logger.error('GET /api/org/branches/:id error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -550,6 +555,7 @@ router.patch('/branches/:supplierId', async (req, res) => {
     })
   } catch (error) {
     logger.error('PATCH /api/org/branches/:id error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -614,6 +620,7 @@ router.delete('/branches/:supplierId', requireOrgOwner, async (req, res) => {
     })
   } catch (error) {
     logger.error('DELETE /api/org/branches/:id error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -695,6 +702,7 @@ router.post(
           requestId: req.requestId,
         })
       logger.error('POST org reactivate error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -826,6 +834,7 @@ router.get('/link-invitations', requireOrgOwner, async (req, res) => {
     res.json({ ok: true, data: { invitations }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('GET org link-invitations error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -858,6 +867,7 @@ router.post('/link-invitations', requireOrgOwner, multiBranchFeature, async (req
     })
   } catch (error) {
     logger.error('POST org link-invitations error:', error)
+    if (sendClientError(req, res, error)) return
     const status =
       error.code === 'LIMIT_EXCEEDED'
         ? 403
@@ -869,7 +879,7 @@ router.post('/link-invitations', requireOrgOwner, multiBranchFeature, async (req
       data: null,
       error: {
         name: error.code || 'INTERNAL_ERROR',
-        message: error.message || 'Failed to create link invitation',
+        message: status === 500 ? 'Failed to create link invitation' : error.message,
         details: error.details,
       },
       requestId: req.requestId,
@@ -895,6 +905,7 @@ router.delete('/link-invitations/:id', requireOrgOwner, async (req, res) => {
     res.json({ ok: true, data: { cancelled: true }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('DELETE org link-invitation error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -927,6 +938,7 @@ router.post('/link-invitations/:id/resend', requireOrgOwner, async (req, res) =>
     })
   } catch (error) {
     logger.error('POST org link-invitation resend error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -963,6 +975,7 @@ router.get('/users', requireOrgOwner, async (req, res) => {
     res.json({ ok: true, data: { users: rows }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('GET /api/org/users error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1075,6 +1088,7 @@ router.post('/users/:userId/role', requireOrgOwner, async (req, res) => {
     })
   } catch (error) {
     logger.error('POST org user role error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1161,6 +1175,7 @@ router.post('/context/switch', async (req, res) => {
     })
   } catch (error) {
     logger.error('POST /api/org/context/switch error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1184,6 +1199,7 @@ router.get('/reports/overview', async (req, res) => {
     res.json({ ok: true, ...result, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('GET /api/org/reports/overview error:', error)
+    if (sendClientError(req, res, error)) return
     const status = error.statusCode || error.status || 500
     res.status(status).json({
       ok: false,

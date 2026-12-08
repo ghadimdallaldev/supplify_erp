@@ -11,7 +11,7 @@ import {
 import { query } from '../lib/db.js'
 import { logger } from '../lib/logger.js'
 import { requireFeature, requireWithinLimit } from '../lib/subscription.js'
-import { ValidationError, NotFoundError } from '../middlewares/errorHandler.js'
+import { ValidationError, NotFoundError, sendClientError } from '../middlewares/errorHandler.js'
 import {
   assertWarehouseOwnedBySupplier,
   getWarehouseSupplierColumn,
@@ -23,6 +23,7 @@ import {
   assertUserNotLinkedToOtherDriver,
   LINKED_USER_IS_SUPPLIER_MEMBER_SQL,
 } from '../lib/driver-user-link.js'
+import { partialPatch } from '../lib/zod-partial.js'
 
 const router = express.Router()
 
@@ -59,12 +60,12 @@ const createDriverSchema = z.object({
   phone: z.string().max(50).optional().nullable(),
   vehicle_type: z.enum(['motorcycle', 'van', 'truck', 'car', 'other']).optional().nullable(),
   vehicle_plate: z.string().max(50).optional().nullable(),
-  warehouse_id: z.string().uuid().optional().nullable(),
+  warehouse_id: z.string().guid().optional().nullable(),
   notes: z.string().optional().nullable(),
-  user_id: z.string().uuid().optional().nullable(),
+  user_id: z.string().guid().optional().nullable(),
 })
 
-const updateDriverSchema = createDriverSchema.partial().extend({
+const updateDriverSchema = partialPatch(createDriverSchema).extend({
   is_active: z.boolean().optional(),
 })
 
@@ -106,6 +107,7 @@ router.get('/unlinked', requirePermission('FULFILLMENT_VIEW'), async (req, res) 
     })
   } catch (error) {
     logger.error('List unlinked drivers error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -165,6 +167,7 @@ router.get('/', requirePermission('FULFILLMENT_VIEW'), async (req, res) => {
       })
     }
     logger.error('List drivers error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -237,6 +240,7 @@ router.post(
         })
       }
       logger.error('Create driver error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -385,6 +389,7 @@ router.patch('/:id', requirePermission('FULFILLMENT_MANAGE'), async (req, res) =
       })
     }
     logger.error('Update driver error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -460,6 +465,7 @@ router.delete('/:id', requirePermission('FULFILLMENT_MANAGE'), async (req, res) 
     })
   } catch (error) {
     logger.error('Deactivate driver error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -528,6 +534,7 @@ router.get('/:id/assignments', requirePermission('FULFILLMENT_VIEW'), async (req
       })
     }
     logger.error('Driver assignments error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

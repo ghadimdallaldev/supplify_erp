@@ -13,7 +13,7 @@ import {
 } from '../lib/rbac.js'
 import { query, withTransaction } from '../lib/db.js'
 import { logger } from '../lib/logger.js'
-import { ValidationError, NotFoundError } from '../middlewares/errorHandler.js'
+import { ValidationError, NotFoundError, sendClientError } from '../middlewares/errorHandler.js'
 import {
   checkLimit,
   incrementUsage,
@@ -72,6 +72,7 @@ import {
   categorySuggestions,
   productQueryCategoryIds,
 } from '../lib/category-tree.js'
+import { partialPatch } from '../lib/zod-partial.js'
 
 const CATALOG_META_CACHE_TTL_SECONDS = 300
 
@@ -231,22 +232,22 @@ const productCreateSchema = z.object({
   brand: z.string().max(100).optional(),
   /** Ignored: the legacy text column is no longer written (category_id is the category). */
   category: z.string().max(100).optional(),
-  category_id: z.string().uuid().nullable().optional(),
+  category_id: z.string().guid().nullable().optional(),
   /** The caller branch's own, non-archived shelves; on update the list replaces the old one. */
-  shelfIds: z.array(z.string().uuid()).max(100).optional(),
+  shelfIds: z.array(z.string().guid()).max(100).optional(),
   image_url: z.string().url().optional(),
   image_thumb_url: z.string().url().optional(),
   unit: z.string().max(20).optional(),
 })
 
-const productUpdateSchema = productCreateSchema.partial()
+const productUpdateSchema = partialPatch(productCreateSchema)
 
 const productListSchema = z.object({
   q: z.string().optional(),
   /** A department id (all its categories) or a category id. */
-  categoryId: z.string().uuid().optional(),
+  categoryId: z.string().guid().optional(),
   tags: z.string().optional(), // Comma-separated tags
-  supplier: z.string().uuid().optional(),
+  supplier: z.string().guid().optional(),
   inStock: z
     .string()
     .transform((val) => val === 'true')
@@ -267,7 +268,7 @@ const productListSchema = z.object({
     .transform((val) => val === 'true' || val === '1')
     .optional(),
   /** Only products on this shelf. */
-  shelfId: z.string().uuid().optional(),
+  shelfId: z.string().guid().optional(),
   minPrice: z
     .string()
     .transform((val) => (val ? parseFloat(val) : undefined))
@@ -283,11 +284,11 @@ const productListSchema = z.object({
       const parsed = Number.isFinite(n) ? n : 20
       return Math.min(Math.max(parsed, 1), 100)
     })
-    .default('20'),
+    .prefault('20'),
   offset: z
     .string()
     .transform((val) => parseInt(val, 10))
-    .default('0'),
+    .prefault('0'),
   /** Keyset cursor (base64 or "created_at,id") for large catalogs */
   cursor: z.string().optional(),
 })
@@ -788,7 +789,7 @@ router.get('/', async (req, res) => {
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid query parameters',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
@@ -799,6 +800,7 @@ router.get('/', async (req, res) => {
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -813,7 +815,7 @@ router.get('/', async (req, res) => {
 })
 
 const favoriteProductSchema = z.object({
-  productId: z.string().uuid(),
+  productId: z.string().guid(),
 })
 
 const favoriteListSchema = z.object({
@@ -907,6 +909,7 @@ router.get('/favorites', requireRole(['RESTAURANT']), async (req, res) => {
       })
     }
     logger.error('List product favorites error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -962,7 +965,7 @@ router.post('/favorites', requireRole(['RESTAURANT']), async (req, res) => {
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid request body',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
@@ -976,6 +979,7 @@ router.post('/favorites', requireRole(['RESTAURANT']), async (req, res) => {
       })
     }
     logger.error('Favorite product error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -989,7 +993,7 @@ router.post('/favorites', requireRole(['RESTAURANT']), async (req, res) => {
 router.delete('/favorites/:productId', requireRole(['RESTAURANT']), async (req, res) => {
   try {
     const { productId } = req.params
-    z.string().uuid().parse(productId)
+    z.string().guid().parse(productId)
     const restaurantId = await getRestaurantIdForRequest(req)
     const userId = req.userData?.id
     if (!restaurantId || !userId) {
@@ -1025,6 +1029,7 @@ router.delete('/favorites/:productId', requireRole(['RESTAURANT']), async (req, 
       })
     }
     logger.error('Unfavorite product error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1150,6 +1155,7 @@ router.get('/:id', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get product error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1207,7 +1213,7 @@ router.post('/', requireAuth, requireRole(['SUPPLIER', 'ADMIN']), async (req, re
         ? req.body.warehouse_id.trim()
         : null
     if (requestedWarehouseId) {
-      const parsedWarehouseId = z.string().uuid().safeParse(requestedWarehouseId)
+      const parsedWarehouseId = z.string().guid().safeParse(requestedWarehouseId)
       if (!parsedWarehouseId.success) {
         return res.status(400).json({
           ok: false,
@@ -1347,13 +1353,14 @@ router.post('/', requireAuth, requireRole(['SUPPLIER', 'ADMIN']), async (req, re
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid product data',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
     }
 
     logger.error('Create product error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1544,13 +1551,14 @@ router.patch('/:id', requireAuth, requireRole(['SUPPLIER', 'ADMIN']), async (req
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid update data',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
     }
 
     logger.error('Update product error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

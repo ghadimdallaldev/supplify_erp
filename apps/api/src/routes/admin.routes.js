@@ -20,6 +20,7 @@ import {
   buildDashboardSummary,
   dashboardSummaryCacheKey,
 } from '../services/dashboard-summary.service.js'
+import { sendClientError } from '../middlewares/errorHandler.js'
 
 const router = express.Router()
 
@@ -37,11 +38,11 @@ const auditListSchema = z.object({
   limit: z
     .string()
     .transform((val) => parseInt(val, 10))
-    .default('50'),
+    .prefault('50'),
   offset: z
     .string()
     .transform((val) => parseInt(val, 10))
-    .default('0'),
+    .prefault('0'),
 })
 
 // Get audit logs (admin only)
@@ -132,13 +133,14 @@ router.get(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid query parameters',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
       }
 
       logger.error('Get audit logs error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -328,6 +330,7 @@ router.get(
         stack: error.stack,
         userRole,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -389,6 +392,7 @@ router.get(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

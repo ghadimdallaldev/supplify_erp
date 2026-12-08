@@ -90,7 +90,7 @@ const trackingLimiter = publicWriteLimiter({
 })
 
 const itemSchema = z.object({
-  productId: z.string().uuid(),
+  productId: z.string().guid(),
   quantity: z.coerce.number().positive().max(100000),
 })
 

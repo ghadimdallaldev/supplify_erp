@@ -20,11 +20,12 @@ import {
   getSupplierRatingSummary,
 } from '../services/reviews.service.js'
 import { tenantFeatureGate } from '../lib/tenant-feature-gate.js'
+import { partialPatch } from '../lib/zod-partial.js'
 
 const router = express.Router()
 
 const reviewBodySchema = z.object({
-  orderId: z.string().uuid(),
+  orderId: z.string().guid(),
   overallRating: z.number().int().min(1).max(5),
   qualityRating: z.number().int().min(1).max(5).optional().nullable(),
   deliveryRating: z.number().int().min(1).max(5).optional().nullable(),
@@ -32,10 +33,10 @@ const reviewBodySchema = z.object({
   comment: z.string().max(2000).optional().nullable(),
 })
 
-const reviewPatchSchema = reviewBodySchema
-  .omit({ orderId: true })
-  .partial()
-  .refine((d) => Object.keys(d).length > 0, { message: 'At least one field required' })
+const reviewPatchSchema = partialPatch(reviewBodySchema.omit({ orderId: true })).refine(
+  (d) => Object.keys(d).length > 0,
+  { message: 'At least one field required' }
+)
 
 const paginationSchema = z.object({
   limit: z

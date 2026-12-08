@@ -21,7 +21,12 @@ import { categoryFilterSql, leafCategoryJoinSql } from '../lib/category-sql.js'
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 import { startStage, mark } from '../middlewares/request-timing.js'
 import { logger } from '../lib/logger.js'
-import { ForbiddenError, NotFoundError, ValidationError } from '../middlewares/errorHandler.js'
+import {
+  ForbiddenError,
+  NotFoundError,
+  ValidationError,
+  sendClientError,
+} from '../middlewares/errorHandler.js'
 import { z } from 'zod'
 import { assertLegacyBranchOwnedByRestaurant } from '../lib/branch-scope.js'
 import {
@@ -330,6 +335,7 @@ router.get('/', requireRole(['RESTAURANT', 'ADMIN']), async (req, res) => {
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -379,6 +385,7 @@ router.get('/history', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), async 
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -430,6 +437,7 @@ router.get(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -604,6 +612,7 @@ router.post(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -711,6 +720,7 @@ router.patch(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       const status =
         error.name === 'VALIDATION_ERROR' || error.name === 'ValidationError'
           ? 400
@@ -721,8 +731,8 @@ router.patch(
         ok: false,
         data: null,
         error: {
-          name: error.name || 'INVENTORY_PATCH_ERROR',
-          message: error.message || 'Failed to update inventory',
+          name: status === 500 ? 'INVENTORY_PATCH_ERROR' : error.name,
+          message: status === 500 ? 'Failed to update inventory' : error.message,
         },
         requestId: req.requestId,
       })
@@ -825,6 +835,7 @@ router.post(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -864,14 +875,15 @@ router.post(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       const status =
         error.name === 'VALIDATION_ERROR' || error.name === 'ValidationError' ? 400 : 500
       res.status(status).json({
         ok: false,
         data: null,
         error: {
-          name: error.name || 'INVENTORY_IMPORT_PREVIEW_ERROR',
-          message: error.message || 'Failed to preview inventory import',
+          name: status === 400 ? 'VALIDATION_ERROR' : 'INVENTORY_IMPORT_PREVIEW_ERROR',
+          message: status === 400 ? error.message : 'Failed to preview inventory import',
         },
         requestId: req.requestId,
       })
@@ -913,14 +925,15 @@ router.post(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       const status =
         error.name === 'VALIDATION_ERROR' || error.name === 'ValidationError' ? 400 : 500
       res.status(status).json({
         ok: false,
         data: null,
         error: {
-          name: error.name || 'INVENTORY_IMPORT_ERROR',
-          message: error.message || 'Failed to import inventory',
+          name: status === 400 ? 'VALIDATION_ERROR' : 'INVENTORY_IMPORT_ERROR',
+          message: status === 400 ? error.message : 'Failed to import inventory',
         },
         requestId: req.requestId,
       })
@@ -1310,6 +1323,7 @@ router.get(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1326,11 +1340,11 @@ router.get(
 
 const expiryLotSchema = z.object({
   itemName: z.string().min(1),
-  productId: z.string().uuid().optional().nullable(),
-  supplierId: z.string().uuid().optional().nullable(),
-  branchId: z.string().uuid().optional().nullable(),
-  orderId: z.string().uuid().optional().nullable(),
-  orderItemId: z.string().uuid().optional().nullable(),
+  productId: z.string().guid().optional().nullable(),
+  supplierId: z.string().guid().optional().nullable(),
+  branchId: z.string().guid().optional().nullable(),
+  orderId: z.string().guid().optional().nullable(),
+  orderItemId: z.string().guid().optional().nullable(),
   productSku: z.string().optional().nullable(),
   quantity: z.number().min(0).optional(),
   unit: z.string().optional(),
@@ -1615,26 +1629,26 @@ router.post(
 )
 
 const reorderExplainSchema = z.object({
-  branchId: z.string().uuid().optional(),
+  branchId: z.string().guid().optional(),
 })
 
 const reorderAskSchema = z.object({
   query: z.string().min(1).max(500),
-  branchId: z.string().uuid().optional(),
+  branchId: z.string().guid().optional(),
 })
 
 const reorderApplySchema = z.object({
   items: z
     .array(
       z.object({
-        productId: z.string().uuid(),
+        productId: z.string().guid(),
         qty: z.number().positive(),
-        supplierId: z.string().uuid().optional(),
+        supplierId: z.string().guid().optional(),
       })
     )
     .min(1)
     .max(50),
-  branchId: z.string().uuid().optional(),
+  branchId: z.string().guid().optional(),
 })
 
 router.post(
@@ -1751,18 +1765,18 @@ router.post(
 )
 
 const reorderAiRecommendSchema = z.object({
-  branchId: z.string().uuid().optional(),
-  productIds: z.array(z.string().uuid()).max(15).optional(),
+  branchId: z.string().guid().optional(),
+  productIds: z.array(z.string().guid()).max(15).optional(),
   limit: z.number().int().min(1).max(15).optional(),
 })
 
 const reorderFeedbackSchema = z.object({
-  productId: z.string().uuid(),
+  productId: z.string().guid(),
   source: z.enum(['ai', 'forecast', 'rule_based']),
   actionTaken: z.enum(['accepted', 'adjusted', 'rejected', 'not_needed', 'incorrect', 'snoozed']),
   recommendedQuantity: z.number().nonnegative().nullable().optional(),
   finalQuantity: z.number().nonnegative().nullable().optional(),
-  selectedSupplierId: z.string().uuid().nullable().optional(),
+  selectedSupplierId: z.string().guid().nullable().optional(),
   feedbackReason: z.string().max(500).nullable().optional(),
 })
 

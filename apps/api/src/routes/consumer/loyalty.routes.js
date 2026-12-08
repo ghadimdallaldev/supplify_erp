@@ -1,7 +1,7 @@
 import express from 'express'
 import { z } from 'zod'
 import { logger } from '../../lib/logger.js'
-import { ValidationError } from '../../middlewares/errorHandler.js'
+import { ValidationError, sendClientError } from '../../middlewares/errorHandler.js'
 import { optionalAuthConsumer } from '../../middlewares/consumerAuth.js'
 import { resolveRestaurantBySlug } from '../../services/consumer-menu.service.js'
 import { getConsumerLoyaltyPreview } from '../../services/loyalty.service.js'
@@ -47,12 +47,13 @@ consumerLoyaltyPublicRoutes.get('/preview', optionalAuthConsumer, async (req, re
     jsonOk(res, { preview })
   } catch (error) {
     if (error.name === 'ZodError') {
-      return jsonError(res, 400, 'VALIDATION_ERROR', error.errors?.[0]?.message || 'Invalid input')
+      return jsonError(res, 400, 'VALIDATION_ERROR', error.issues?.[0]?.message || 'Invalid input')
     }
     if (error instanceof ValidationError) {
       return jsonError(res, 400, 'VALIDATION_ERROR', error.message)
     }
     logger.error('Consumer loyalty preview failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     jsonError(res, 500, 'LOYALTY_PREVIEW_ERROR', 'Unable to load rewards preview')
   }
 })

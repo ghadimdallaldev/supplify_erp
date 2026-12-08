@@ -75,6 +75,7 @@ import {
 } from '../../services/admin-user-password.service.js'
 import { adminDashboardPermissionGuard, requireAnyPermission } from '../../lib/route-permissions.js'
 import { PERMISSION_KEYS as P } from '../../lib/permission-keys.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 const router = Router()
 
@@ -92,6 +93,7 @@ router.get('/operational-summary', async (req, res) => {
     })
   } catch (error) {
     logger.error('Operational summary error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -112,6 +114,7 @@ router.get('/operational/email-logs', async (req, res) => {
     })
   } catch (error) {
     logger.error('Operational email logs error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -132,6 +135,7 @@ router.get('/operational/fulfillment-issues', async (req, res) => {
     })
   } catch (error) {
     logger.error('Operational fulfillment issues error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -153,6 +157,7 @@ router.get('/operational/active-deliveries', async (req, res) => {
     })
   } catch (error) {
     logger.error('Operational active deliveries error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -222,6 +227,7 @@ router.get('/health', async (req, res) => {
     })
   } catch (error) {
     logger.error('Health endpoint error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

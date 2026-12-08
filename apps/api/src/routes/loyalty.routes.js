@@ -11,7 +11,7 @@ import {
 } from '../lib/rbac.js'
 import { logger } from '../lib/logger.js'
 import { canSeeRestaurant, restaurantNotAvailable } from '../lib/relationship.js'
-import { ValidationError, NotFoundError } from '../middlewares/errorHandler.js'
+import { ValidationError, NotFoundError, sendClientError } from '../middlewares/errorHandler.js'
 import {
   getSupplierLoyaltyProgram,
   upsertSupplierLoyaltyProgram,
@@ -62,7 +62,7 @@ const consumerProgramSchema = z.object({
 })
 
 const redeemPreviewSchema = z.object({
-  supplierId: z.string().uuid(),
+  supplierId: z.string().guid(),
   pointsToRedeem: z.number().int().positive(),
   orderSubtotal: z.number().nonnegative(),
 })
@@ -109,6 +109,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get supplier loyalty program error', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -147,11 +148,12 @@ router.put(
         return res.status(400).json({
           ok: false,
           data: null,
-          error: { name: 'VALIDATION_ERROR', message: error.errors[0]?.message },
+          error: { name: 'VALIDATION_ERROR', message: error.issues[0]?.message },
           requestId: req.requestId,
         })
       }
       logger.error('Upsert supplier loyalty program error', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -188,6 +190,7 @@ router.get(
       })
     } catch (error) {
       logger.error('List supplier loyalty balances error', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -227,6 +230,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get supplier loyalty ledger error', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -265,6 +269,7 @@ router.get(
       })
     } catch (error) {
       logger.error('List restaurant loyalty balances error', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -301,6 +306,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get restaurant loyalty balance error', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -344,7 +350,7 @@ router.post(
         return res.status(400).json({
           ok: false,
           data: null,
-          error: { name: 'VALIDATION_ERROR', message: error.errors[0]?.message },
+          error: { name: 'VALIDATION_ERROR', message: error.issues[0]?.message },
           requestId: req.requestId,
         })
       }
@@ -357,6 +363,7 @@ router.post(
         })
       }
       logger.error('Loyalty redeem preview error', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -395,6 +402,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get consumer loyalty program error', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -433,11 +441,12 @@ router.put(
         return res.status(400).json({
           ok: false,
           data: null,
-          error: { name: 'VALIDATION_ERROR', message: error.errors[0]?.message },
+          error: { name: 'VALIDATION_ERROR', message: error.issues[0]?.message },
           requestId: req.requestId,
         })
       }
       logger.error('Upsert consumer loyalty program error', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -480,6 +489,7 @@ router.get(
         })
       }
       logger.error('Get consumer member balance error', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

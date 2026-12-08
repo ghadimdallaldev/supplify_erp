@@ -11,7 +11,7 @@ import {
 } from '../../lib/rbac.js'
 import { query, withTransaction } from '../../lib/db.js'
 import { logger } from '../../lib/logger.js'
-import { ValidationError, NotFoundError } from '../../middlewares/errorHandler.js'
+import { ValidationError, NotFoundError, sendClientError } from '../../middlewares/errorHandler.js'
 import {
   DailyUsageLimitExceededError,
   resolveDailyMeterEnforcementFromSubscription,
@@ -764,7 +764,7 @@ router.post(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid order data',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
@@ -803,6 +803,7 @@ router.post(
 
       logger.error('Create order error:', error)
       const exposeDetail = process.env.APP_ENV === 'dev' || process.env.NODE_ENV === 'development'
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1166,7 +1167,7 @@ router.post(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid order data',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
@@ -1203,6 +1204,7 @@ router.post(
       }
 
       logger.error('Create manual order error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

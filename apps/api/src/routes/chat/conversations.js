@@ -11,7 +11,7 @@ import {
 import { chatSendGuard } from '../../lib/route-permissions.js'
 import { query, withTransaction } from '../../lib/db.js'
 import { logger } from '../../lib/logger.js'
-import { ValidationError, NotFoundError } from '../../middlewares/errorHandler.js'
+import { ValidationError, NotFoundError, sendClientError } from '../../middlewares/errorHandler.js'
 import {
   checkAndIncrementUsage,
   checkUsageWithWarning,
@@ -195,6 +195,7 @@ router.get('/conversations', async (req, res) => {
     })
   } catch (error) {
     logger.error('List conversations error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -291,6 +292,7 @@ router.delete('/conversations/:conversationId', requireAuth, async (req, res) =>
     res.json({ ok: true, data: { archived: true }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('Delete conversation error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -421,13 +423,14 @@ router.post(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid conversation data',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
       }
 
       logger.error('Create conversation error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -539,6 +542,7 @@ router.get('/conversations/:conversationId/messages', requireAuth, async (req, r
       return next(error)
     }
     logger.error('Get messages error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -843,7 +847,7 @@ router.post(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid message data',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
@@ -870,6 +874,7 @@ router.post(
       }
 
       logger.error('Send message error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -952,6 +957,7 @@ router.patch('/conversations/:conversationId/read', requireAuth, async (req, res
     })
   } catch (error) {
     logger.error('Mark as read error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1064,6 +1070,7 @@ router.patch('/messages/:messageId/read', requireAuth, async (req, res) => {
     })
   } catch (error) {
     logger.error('Mark message as read error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1107,6 +1114,7 @@ router.get('/quick-replies', requireAuth, requireRole(['SUPPLIER']), async (req,
     })
   } catch (error) {
     logger.error('Get quick replies error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1152,13 +1160,14 @@ router.post('/quick-replies', requireAuth, requireRole(['SUPPLIER']), async (req
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid template data',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
     }
 
     logger.error('Create quick reply error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

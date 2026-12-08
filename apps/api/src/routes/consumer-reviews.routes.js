@@ -12,6 +12,7 @@ import {
   listRestaurantReviews,
   getRestaurantRatingSummary,
 } from '../services/consumer-reviews.service.js'
+import { partialPatch } from '../lib/zod-partial.js'
 
 const router = express.Router()
 
@@ -32,7 +33,7 @@ const consumerReviewsGate = publicTenantFeatureGate(
 )
 
 const reviewBodySchema = z.object({
-  consumerOrderId: z.string().uuid(),
+  consumerOrderId: z.string().guid(),
   overallRating: z.number().int().min(1).max(5),
   foodRating: z.number().int().min(1).max(5).optional().nullable(),
   serviceRating: z.number().int().min(1).max(5).optional().nullable(),
@@ -43,10 +44,9 @@ const reviewBodySchema = z.object({
   receiptToken: z.string().min(1).max(200).optional().nullable(),
 })
 
-const reviewPatchSchema = reviewBodySchema
-  .omit({ consumerOrderId: true, reviewerName: true })
-  .partial()
-  .refine((d) => Object.keys(d).length > 0, { message: 'At least one field required' })
+const reviewPatchSchema = partialPatch(
+  reviewBodySchema.omit({ consumerOrderId: true, reviewerName: true })
+).refine((d) => Object.keys(d).length > 0, { message: 'At least one field required' })
 
 const paginationSchema = z.object({
   limit: z

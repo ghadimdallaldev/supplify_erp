@@ -14,7 +14,7 @@ import { leafCategoryJoinSql } from '../lib/category-sql.js'
 import { foldInvoiceCurrencyTotals } from '../lib/money.js'
 import { getDefaultTenantTimezone, getRestaurantTimezone } from '../lib/tenant-timezone.js'
 import { logger } from '../lib/logger.js'
-import { NotFoundError, ValidationError } from '../middlewares/errorHandler.js'
+import { NotFoundError, ValidationError, sendClientError } from '../middlewares/errorHandler.js'
 import { z } from 'zod'
 import {
   getRestaurantPayables,
@@ -164,6 +164,7 @@ router.get(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -418,6 +419,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get invoices by order error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -468,6 +470,7 @@ router.get(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(error.statusCode || 500).json({
         ok: false,
         data: null,
@@ -502,7 +505,7 @@ const paymentSchemaEnhanced = z.object({
   notes: z.string().optional(),
   // Credit/Debit support
   creditAmount: z.number().nonnegative().optional().default(0), // Apply credit note to payment
-  creditNoteId: z.string().uuid().optional(), // Reference to credit note if applying
+  creditNoteId: z.string().guid().optional(), // Reference to credit note if applying
   // HQ Payment support
   paidByHQ: z.boolean().optional().default(false),
   hqNotes: z.string().optional(),
@@ -645,7 +648,7 @@ router.post(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid payment data',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
@@ -665,6 +668,7 @@ router.post(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -732,6 +736,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get credit notes error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -830,6 +835,7 @@ router.get(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -948,6 +954,7 @@ router.get(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1037,6 +1044,7 @@ router.get(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

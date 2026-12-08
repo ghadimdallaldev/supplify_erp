@@ -49,9 +49,9 @@ function requireDriverPermission(req, manage = false) {
     throw new ForbiddenError('Driver tracking permission required')
 }
 
-const startSchema = z.object({ routeId: z.string().uuid().nullable().optional() })
+const startSchema = z.object({ routeId: z.string().guid().nullable().optional() })
 const pointSchema = z.object({
-  id: z.string().uuid(),
+  id: z.string().guid(),
   sequence: z.number().int().positive(),
   recordedAt: z.string().datetime(),
   latitude: z.number(),

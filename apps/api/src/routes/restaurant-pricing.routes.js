@@ -21,7 +21,7 @@ import {
 } from '../lib/relationship.js'
 import { getRestaurantTimezone, getSupplierTimezone } from '../lib/tenant-timezone.js'
 import { logger } from '../lib/logger.js'
-import { NotFoundError, ValidationError } from '../middlewares/errorHandler.js'
+import { NotFoundError, ValidationError, sendClientError } from '../middlewares/errorHandler.js'
 import {
   resolveProductPricesBatch,
   getDefaultCatalogPricesBatch,
@@ -76,8 +76,8 @@ const requirePriceOrDiscount = (data, ctx) => {
 
 const createPricingSchema = z
   .object({
-    restaurantId: z.string().uuid(),
-    productId: z.string().uuid(),
+    restaurantId: z.string().guid(),
+    productId: z.string().guid(),
     ...pricingItemFields,
     currency: z.string().default('USD'),
     agreementType: z.enum(['VOLUME', 'RELATIONSHIP', 'CUSTOM', 'SPECIAL']).default('CUSTOM'),
@@ -99,8 +99,8 @@ const resolveSchema = z.object({
   items: z
     .array(
       z.object({
-        productId: z.string().uuid(),
-        supplierId: z.string().uuid(),
+        productId: z.string().guid(),
+        supplierId: z.string().guid(),
         quantity: z.number().positive().default(1),
       })
     )
@@ -109,12 +109,12 @@ const resolveSchema = z.object({
 })
 
 const bulkCreateSchema = z.object({
-  restaurantId: z.string().uuid(),
+  restaurantId: z.string().guid(),
   items: z
     .array(
       z
         .object({
-          productId: z.string().uuid(),
+          productId: z.string().guid(),
           ...pricingItemFields,
         })
         .superRefine(requirePriceOrDiscount)
@@ -267,12 +267,13 @@ router.post('/resolve', requireRole(['RESTAURANT', 'ADMIN']), restaurantRead, as
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid resolve payload',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
     }
     logger.error({ message: 'Resolve contract prices error', error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -376,6 +377,7 @@ router.get(
       })
     } catch (error) {
       logger.error({ message: 'Get my pricing error', error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -471,6 +473,7 @@ router.get('/', requireRole(['SUPPLIER', 'ADMIN']), supplierRead, async (req, re
     })
   } catch (error) {
     logger.error({ message: 'Get restaurant pricing error', error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -598,12 +601,13 @@ router.post('/', requireRole(['SUPPLIER', 'ADMIN']), supplierWrite, async (req, 
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid pricing data',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
     }
     logger.error({ message: 'Create restaurant pricing error', error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -748,12 +752,13 @@ router.post('/bulk', requireRole(['SUPPLIER', 'ADMIN']), supplierWrite, async (r
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid bulk pricing data',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
     }
     logger.error({ message: 'Bulk restaurant pricing error', error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -895,12 +900,13 @@ router.patch('/:id', requireRole(['SUPPLIER', 'ADMIN']), supplierWrite, async (r
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid pricing data',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
     }
     logger.error({ message: 'Update restaurant pricing error', error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -955,6 +961,7 @@ router.delete('/:id', requireRole(['SUPPLIER', 'ADMIN']), supplierWrite, async (
       })
     }
     logger.error({ message: 'Deactivate restaurant pricing error', error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

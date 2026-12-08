@@ -34,14 +34,14 @@ const createQuoteRequestSchema = z.object({
   items: z
     .array(
       z.object({
-        productId: z.string().uuid(),
+        productId: z.string().guid(),
         quantity: z.number().positive(),
         unit: z.string().optional(),
         notes: z.string().optional(),
       })
     )
     .min(1),
-  supplierIds: z.array(z.string().uuid()).min(1).max(25),
+  supplierIds: z.array(z.string().guid()).min(1).max(25),
   note: z.string().max(2000).optional(),
   // needed_by is a DATE column — an arbitrary string reached Postgres as a 500.
   neededBy: z
@@ -73,7 +73,7 @@ const declineSchema = z.object({
 
 const responseItemSchema = z
   .object({
-    quoteRequestItemId: z.string().uuid(),
+    quoteRequestItemId: z.string().guid(),
     isAvailable: z.boolean().optional(),
     unitPrice: z.number().finite().nonnegative().optional().nullable(),
     currency: z
@@ -87,7 +87,7 @@ const responseItemSchema = z
       .optional()
       .nullable(),
     note: z.string().optional().nullable(),
-    substituteProductId: z.string().uuid().optional().nullable(),
+    substituteProductId: z.string().guid().optional().nullable(),
   })
   .refine(
     (item) => item.isAvailable === false || item.unitPrice != null,

@@ -98,7 +98,7 @@ router.get(
 )
 
 const acceptSchema = z.object({
-  planId: z.string().uuid(),
+  planId: z.string().guid(),
 })
 
 router.post(

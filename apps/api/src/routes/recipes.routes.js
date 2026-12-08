@@ -23,6 +23,7 @@ import {
 import { recalculateRecipe } from '../services/recipe-recalc-queue.service.js'
 import { query } from '../lib/db.js'
 import { assertLegacyBranchOwnedByRestaurant } from '../lib/branch-scope.js'
+import { partialPatch } from '../lib/zod-partial.js'
 
 const recipeCostingFeatureGate = requireFeature(
   'recipe_costing',
@@ -34,8 +35,8 @@ const ingredientSchema = z.object({
   ingredientType: z
     .enum(['SUPPLIER_PRODUCT', 'INVENTORY_ITEM', 'MANUAL'])
     .default('SUPPLIER_PRODUCT'),
-  productId: z.string().uuid().optional().nullable(),
-  supplierId: z.string().uuid().optional().nullable(),
+  productId: z.string().guid().optional().nullable(),
+  supplierId: z.string().guid().optional().nullable(),
   displayName: z.string().min(1).max(255),
   quantity: z.number().nonnegative(),
   recipeUnit: z.string().max(50).default('unit'),
@@ -65,7 +66,7 @@ const recipeBodySchema = z.object({
   instructions: z.string().max(10000).optional().nullable(),
   imageFileKey: z.string().max(500).optional().nullable(),
   isActive: z.boolean().optional(),
-  branchIds: z.array(z.string().uuid()).optional(),
+  branchIds: z.array(z.string().guid()).optional(),
   ingredients: z.array(ingredientSchema).optional(),
 })
 
@@ -301,7 +302,7 @@ function createRecipesRouter() {
 
   router.patch('/:id', async (req, res, next) => {
     try {
-      const parsed = recipeBodySchema.partial().safeParse(req.body)
+      const parsed = partialPatch(recipeBodySchema).safeParse(req.body)
       if (!parsed.success) throw new ValidationError(parsed.error.message)
       const restaurantId = await requireRestaurantId(req)
       const recipe = await updateRecipe(restaurantId, req.params.id, parsed.data, req.userData?.id)
@@ -428,7 +429,7 @@ function createRecipeCostingRouter() {
 
   router.post('/recalculate-impacted', async (req, res, next) => {
     try {
-      const schema = z.object({ priceEventId: z.string().uuid() })
+      const schema = z.object({ priceEventId: z.string().guid() })
       const parsed = schema.safeParse(req.body)
       if (!parsed.success) throw new ValidationError(parsed.error.message)
       const restaurantId = await requireRestaurantId(req)
