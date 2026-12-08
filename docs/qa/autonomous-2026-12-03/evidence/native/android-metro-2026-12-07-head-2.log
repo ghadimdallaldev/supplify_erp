@@ -1,9 +1,0 @@
-Starting project at C:\myProjects\supplify_erp\tmp\native-qa-android
-Using src/app as the root directory for Expo Router.
-Metro is running in CI mode, reloads are disabled. Remove CI=true to enable watch mode.
-Starting Metro Bundler
-
-Waiting on http://localhost:8097
-Logs for your project will appear below.
-Android Bundled 209ms qa-entry.ts (1 module)
- WARN  [push] Device registration failed [PushSetupError: This session is Expo Go. Install the Supplify APK from EAS (not Expo Go) to enable remote push.]
