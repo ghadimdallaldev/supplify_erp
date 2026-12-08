@@ -70,6 +70,10 @@ JAVA_OPTS_APPEND=-Xms128m -Xmx512m -XX:MaxMetaspaceSize=192m -XX:+UseContainerSu
 
 **Remove from dashboard:** `KC_PROXY`, `KC_DB`, `DATABASE_URL`.
 
+## Theme file caching (2026-12-08)
+
+Keycloak serves theme resources with `Cache-Control: max-age=2592000` (30 days), under `/resources/<version>/login/email-otp/...`. The `<version>` segment did not change between deploys (dev kept `uvmw9` through several redeploys on 2026-12-08). A browser or phone that loaded the sign-in page before a theme change therefore kept the old CSS: prod still showed the cream card after the redesign shipped. `theme.properties` now lists every style and script with a `?v=YYYYMMDD` suffix. Keycloak ignores the query when serving the file, but it changes the URL. **Bump `?v=` in `deploy/keycloak/providers/email-otp/src/main/resources/theme/email-otp/login/theme.properties` whenever a theme CSS or JS file changes.**
+
 ## Apply
 
 ```bash
