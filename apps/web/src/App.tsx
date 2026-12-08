@@ -1,7 +1,9 @@
 import { Suspense, lazy, type ReactNode } from 'react'
 import { lazyNamedPage, lazyPage } from './i18n/lazyPage'
+import { installRoutePreloading } from './lib/routePreload'
 import {
   createBrowserRouter,
+  type RouteObject,
   RouterProvider,
   Outlet,
   useParams,
@@ -306,7 +308,7 @@ function LazyPage({ children }: { children: ReactNode }) {
 }
 
 // One pathless root route so every branch shares the branded 404/500 error pages.
-const router = createBrowserRouter([
+const routes: RouteObject[] = [
   {
     errorElement: <RouteErrorPage />,
     children: [
@@ -1256,7 +1258,10 @@ const router = createBrowserRouter([
       },
     ],
   },
-])
+]
+
+const router = createBrowserRouter(routes)
+installRoutePreloading(routes)
 
 export function App() {
   return (
