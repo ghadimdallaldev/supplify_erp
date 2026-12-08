@@ -7,7 +7,7 @@ import {
   userNeedsTenantSetup,
 } from '../lib/register-account.js'
 import { logger } from '../lib/logger.js'
-import { ValidationError } from '../middlewares/errorHandler.js'
+import { ValidationError, sendClientError } from '../middlewares/errorHandler.js'
 import { isUniqueViolation } from '../lib/identity-normalize.js'
 import { config } from '../config/env.js'
 import { platformFeatureGate } from '../lib/tenant-feature-gate.js'
@@ -47,6 +47,7 @@ router.get('/status', requireAuth, async (req, res) => {
     })
   } catch (error) {
     logger.error('Register status error', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -145,7 +146,7 @@ router.post(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid registration data',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
@@ -178,6 +179,7 @@ router.post(
         })
       }
       logger.error('Register complete error', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

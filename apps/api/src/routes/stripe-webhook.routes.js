@@ -10,6 +10,7 @@ import {
 } from '../lib/billing/stripe-webhook.js'
 import { handlePromotionAdDisputeByProviderPaymentId } from '../lib/billing/promotion-ad-billing.js'
 import { platformFeatureGate } from '../lib/tenant-feature-gate.js'
+import { sendClientError } from '../middlewares/errorHandler.js'
 
 const router = express.Router()
 // Admin kill switch: 503 makes Stripe retry later, so no event is lost while it is off.
@@ -47,6 +48,7 @@ router.post('/', async (req, res) => {
     return res.json({ ok: true, handled: false, type: event.type })
   } catch (err) {
     logger.error('Stripe webhook handler failed', { type: event.type, message: err.message })
+    if (sendClientError(req, res, err)) return
     return res.status(500).json({ ok: false, error: 'handler_failed' })
   }
 })

@@ -11,7 +11,12 @@ import {
 import { query, withTransaction, withSavepoint } from '../lib/db.js'
 import { startStage, mark } from '../middlewares/request-timing.js'
 import { logger } from '../lib/logger.js'
-import { ConflictError, NotFoundError, ValidationError } from '../middlewares/errorHandler.js'
+import {
+  ConflictError,
+  NotFoundError,
+  ValidationError,
+  sendClientError,
+} from '../middlewares/errorHandler.js'
 import {
   assertNoReceivingReport,
   createInvoiceFromReceiving,
@@ -49,7 +54,20 @@ const receivingQualityGate = requireFeature(
   (req) => req.tenantContext?.tenantType
 )
 
-router.use(requireAuth, resolveTenantContext, receivingQualityGate)
+// receiving_quality is a restaurant plan feature. The supplier counterpart view below is gated by
+// role and ORDERS_VIEW only; applying the restaurant feature to it blocked every supplier plan.
+function receivingFeatureGate(req, res, next) {
+  if (
+    req.tenantContext?.tenantType === 'SUPPLIER' &&
+    req.method === 'GET' &&
+    req.path === '/pending-orders/supplier'
+  ) {
+    return next()
+  }
+  return receivingQualityGate(req, res, next)
+}
+
+router.use(requireAuth, resolveTenantContext, receivingFeatureGate)
 
 /** Supplier fulfillment statuses that mean the restaurant can record receiving. */
 const RECEIVABLE_ORDER_STATUSES = ['DELIVERED', 'COMPLETED']
@@ -153,6 +171,7 @@ router.get(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -218,6 +237,7 @@ router.get(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -846,6 +866,7 @@ router.post(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -909,6 +930,7 @@ router.get(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

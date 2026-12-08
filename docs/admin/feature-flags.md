@@ -160,6 +160,8 @@ DELETE /api/admin-dashboard/tenants/RESTAURANT/{restaurantId}/feature-overrides/
 
 `recipe_costing` — menu profitability and supplier price impact at `/app/recipes` (Gold+).
 
+`receiving_quality` — restaurant receiving at `/api/receiving` (pending orders, history, receipts). It is a restaurant plan key: the supplier counterpart view `GET /api/receiving/pending-orders/supplier` is not gated by it and needs only the supplier role and `ORDERS_VIEW`.
+
 `fulfillment_tools` — dispatch board, pick lists, GPS tracking, driver management. Canonical key for `fulfillment` and `driver_management` aliases (see Feature aliases below).
 
 `supplier_deals_redeem` — restaurants redeeming supplier deals. Shown with the other restaurant keys. Redemption requires both `supplier_deals` and `supplier_deals_redeem`.

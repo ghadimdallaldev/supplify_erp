@@ -5,8 +5,8 @@ describe('quick list ordering list scoping', () => {
     const { z } = await import('zod')
     const schema = z.object({
       name: z.string().min(1),
-      supplierId: z.string().uuid().optional(),
-      branchId: z.string().uuid().optional(),
+      supplierId: z.string().guid().optional(),
+      branchId: z.string().guid().optional(),
     })
     const parsed = schema.parse({
       name: 'Weekly kitchen',

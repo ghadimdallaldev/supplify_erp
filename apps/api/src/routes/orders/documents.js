@@ -12,7 +12,7 @@ import {
 } from '../../lib/rbac.js'
 import { query, withTransaction } from '../../lib/db.js'
 import { logger } from '../../lib/logger.js'
-import { ValidationError, NotFoundError } from '../../middlewares/errorHandler.js'
+import { ValidationError, NotFoundError, sendClientError } from '../../middlewares/errorHandler.js'
 import {
   DailyUsageLimitExceededError,
   resolveDailyMeterEnforcementFromSubscription,
@@ -216,6 +216,7 @@ router.post(
       })
     } catch (error) {
       logger.error('Send reminder error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -307,6 +308,7 @@ router.get(
       res.send(buf)
     } catch (error) {
       logger.error('Get packing slip PDF error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({ ok: false, error: { message: 'Failed to get packing slip PDF' } })
     }
   }
@@ -401,6 +403,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get packing slip error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

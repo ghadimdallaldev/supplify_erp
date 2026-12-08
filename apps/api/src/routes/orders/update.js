@@ -11,7 +11,7 @@ import {
 } from '../../lib/rbac.js'
 import { query, withTransaction } from '../../lib/db.js'
 import { logger } from '../../lib/logger.js'
-import { ValidationError, NotFoundError } from '../../middlewares/errorHandler.js'
+import { ValidationError, NotFoundError, sendClientError } from '../../middlewares/errorHandler.js'
 import {
   DailyUsageLimitExceededError,
   resolveDailyMeterEnforcementFromSubscription,
@@ -137,7 +137,7 @@ router.patch('/:id', async (req, res) => {
     } catch (validationError) {
       logger.error('Validation error', {
         error: validationError.message,
-        errors: validationError.errors?.map((e) => ({ path: e.path, message: e.message })),
+        errors: validationError.issues?.map((e) => ({ path: e.path, message: e.message })),
       })
       throw validationError
     }
@@ -699,7 +699,7 @@ router.patch('/:id', async (req, res) => {
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid update data',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
@@ -757,6 +757,7 @@ router.patch('/:id', async (req, res) => {
     }
 
     logger.error('Update order error', { error: error.message, code: error.code })
+    if (sendClientError(req, res, error)) return
     const status = error.status || 500
     res.status(status).json({
       ok: false,

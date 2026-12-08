@@ -12,7 +12,7 @@ import { categoryFilterSql, leafCategoryJoinSql } from '../lib/category-sql.js'
 import { logger } from '../lib/logger.js'
 import { getCache, setCache } from '../lib/cache.js'
 import { assertLegacyBranchOwnedByRestaurant } from '../lib/branch-scope.js'
-import { ValidationError } from '../middlewares/errorHandler.js'
+import { ValidationError, sendClientError } from '../middlewares/errorHandler.js'
 
 const router = express.Router()
 
@@ -47,10 +47,10 @@ const calendarQuerySchema = z.object({
   start: z.string().optional(),
   end: z.string().optional(),
   status: z.string().optional(),
-  supplier: z.string().uuid().optional(),
-  branch: z.string().uuid().optional(),
+  supplier: z.string().guid().optional(),
+  branch: z.string().guid().optional(),
   /** Platform category filter: a department id (all its categories) or a category id. */
-  categoryId: z.string().uuid().optional(),
+  categoryId: z.string().guid().optional(),
   role: z.enum(['RESTAURANT', 'SUPPLIER']).optional(),
 })
 
@@ -611,7 +611,7 @@ router.get(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid calendar parameters',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
@@ -634,6 +634,7 @@ router.get(
         requestId: req.requestId,
       })
 
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

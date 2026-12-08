@@ -11,6 +11,7 @@ import { logger } from '../../lib/logger.js'
 import { resolveUploadKeyFromPublicUrl } from '../../lib/sanitize-upload.js'
 import { signObjectAccessParams } from '../../lib/object-download-auth.js'
 import { chatFeatureGateUnlessAdmin, userCanAccessConversation } from './chat.helpers.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 export const CHAT_ATTACHMENT_URL_TTL_SEC = 300
 
@@ -76,6 +77,7 @@ router.get(
       return res.redirect(302, target)
     } catch (error) {
       logger.error('Chat attachment error:', error)
+      if (sendClientError(req, res, error)) return
       return res.status(500).json({
         ok: false,
         data: null,

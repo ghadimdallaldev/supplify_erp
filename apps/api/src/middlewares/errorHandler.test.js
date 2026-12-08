@@ -133,3 +133,49 @@ describe('Error Handler Middleware', () => {
     })
   })
 })
+
+describe('client error mapping', () => {
+  const res = () => ({
+    headersSent: false,
+    status: vi.fn().mockReturnThis(),
+    json: vi.fn().mockReturnThis(),
+  })
+
+  it('maps PostgreSQL data exceptions (class 22) to 400', async () => {
+    const { resolveHttpError } = await import('./errorHandler.js')
+    for (const code of ['22P02', '22007', '22003', '22008']) {
+      expect(resolveHttpError(Object.assign(new Error('pg'), { code })).statusCode).toBe(400)
+    }
+    expect(resolveHttpError(Object.assign(new Error('pg'), { code: '23505' })).statusCode).toBe(409)
+    expect(resolveHttpError(Object.assign(new Error('pg'), { code: '57014' })).statusCode).toBe(500)
+  })
+
+  it('sendClientError answers known client errors and leaves real faults to the caller', async () => {
+    const { sendClientError, ValidationError, NotFoundError } = await import('./errorHandler.js')
+    const { z } = await import('zod')
+    const req = { requestId: 'r1' }
+
+    const zodRes = res()
+    const zodError = z.object({ name: z.string() }).safeParse({}).error
+    expect(sendClientError(req, zodRes, zodError)).toBe(true)
+    expect(zodRes.status).toHaveBeenCalledWith(400)
+    expect(zodRes.json.mock.calls[0][0].error.name).toBe('VALIDATION_ERROR')
+
+    const notFoundRes = res()
+    expect(sendClientError(req, notFoundRes, new NotFoundError('Quick list not found'))).toBe(true)
+    expect(notFoundRes.status).toHaveBeenCalledWith(404)
+
+    const validationRes = res()
+    expect(
+      sendClientError(req, validationRes, new ValidationError('Quantity must be positive'))
+    ).toBe(true)
+    expect(validationRes.json.mock.calls[0][0].error.message).toBe('Quantity must be positive')
+
+    const faultRes = res()
+    expect(sendClientError(req, faultRes, new Error('connection reset'))).toBe(false)
+    expect(faultRes.status).not.toHaveBeenCalled()
+
+    const sentRes = { ...res(), headersSent: true }
+    expect(sendClientError(req, sentRes, new ValidationError('late'))).toBe(false)
+  })
+})

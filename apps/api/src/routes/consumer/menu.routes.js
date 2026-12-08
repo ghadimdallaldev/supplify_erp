@@ -34,17 +34,19 @@ import {
   sanitizeMenuTagList,
   validateMenuTags,
 } from '../../lib/consumer-menu-tags.js'
+import { partialPatch } from '../../lib/zod-partial.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 const router = express.Router({ mergeParams: true })
 
 const branchQuerySchema = z.object({
-  branchId: z.string().uuid().optional(),
+  branchId: z.string().guid().optional(),
 })
 
 const categorySchema = z.object({
   name: z.string().min(1),
   description: z.string().optional(),
-  branchId: z.string().uuid().nullable().optional(),
+  branchId: z.string().guid().nullable().optional(),
   sortOrder: z.number().int().optional(),
   isActive: z.boolean().optional(),
 })
@@ -53,11 +55,11 @@ const menuTagSchema = z.array(z.enum(MENU_ALLERGENS)).optional()
 const dietaryTagSchema = z.array(z.enum(MENU_DIETARY_TAGS)).optional()
 
 const itemSchema = z.object({
-  categoryId: z.string().uuid(),
+  categoryId: z.string().guid(),
   name: z.string().min(1),
   description: z.string().optional(),
   basePrice: z.number().nonnegative(),
-  branchId: z.string().uuid().nullable().optional(),
+  branchId: z.string().guid().nullable().optional(),
   imageUrl: z.string().optional().nullable(),
   sortOrder: z.number().int().optional(),
   isAvailable: z.boolean().optional(),
@@ -66,7 +68,7 @@ const itemSchema = z.object({
 })
 
 const modifierGroupSchema = z.object({
-  menuItemId: z.string().uuid(),
+  menuItemId: z.string().guid(),
   name: z.string().min(1),
   minSelections: z.number().int().min(0).optional(),
   maxSelections: z.number().int().min(1).optional(),
@@ -74,21 +76,23 @@ const modifierGroupSchema = z.object({
   sortOrder: z.number().int().optional(),
 })
 
-const modifierGroupUpdateSchema = modifierGroupSchema.omit({ menuItemId: true }).partial()
+const modifierGroupUpdateSchema = partialPatch(modifierGroupSchema.omit({ menuItemId: true }))
 
 const modifierOptionSchema = z.object({
-  modifierGroupId: z.string().uuid(),
+  modifierGroupId: z.string().guid(),
   name: z.string().min(1),
   priceDelta: z.number().optional(),
   sortOrder: z.number().int().optional(),
   isAvailable: z.boolean().optional(),
 })
 
-const modifierOptionUpdateSchema = modifierOptionSchema.omit({ modifierGroupId: true }).partial()
+const modifierOptionUpdateSchema = partialPatch(
+  modifierOptionSchema.omit({ modifierGroupId: true })
+)
 
 const menuImportSchema = z.object({
   csv: z.string().min(1),
-  branchId: z.string().uuid().nullable().optional(),
+  branchId: z.string().guid().nullable().optional(),
   updateExisting: z.boolean().optional(),
 })
 
@@ -124,6 +128,7 @@ router.get('/', async (req, res) => {
       return jsonError(res, 400, 'VALIDATION_ERROR', error.message || 'Invalid request')
     }
     logger.error('Public consumer menu fetch failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     jsonError(res, 500, 'CONSUMER_MENU_ERROR', 'Unable to load menu')
   }
 })
@@ -153,6 +158,7 @@ consumerMenuAdminRoutes.get('/', async (req, res) => {
       return jsonError(res, 400, 'VALIDATION_ERROR', error.message || 'Invalid request')
     }
     logger.error('Admin consumer menu fetch failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     jsonError(res, 500, 'CONSUMER_MENU_ERROR', 'Unable to load menu')
   }
 })
@@ -190,7 +196,7 @@ consumerMenuAdminRoutes.patch(
   requirePermission('CATALOG_EDIT'),
   async (req, res) => {
     try {
-      const body = categorySchema.partial().parse(req.body)
+      const body = partialPatch(categorySchema).parse(req.body)
       const restaurantId = await requireRestaurantId(req)
       await assertLegacyBranchOwnedByRestaurant(body.branchId ?? null, restaurantId)
       const { rows } = await query(
@@ -245,6 +251,7 @@ consumerMenuAdminRoutes.delete(
       jsonOk(res, { deleted: true })
     } catch (error) {
       logger.error('Delete menu category failed', { error: error.message })
+      if (sendClientError(req, res, error)) return
       jsonError(res, 500, 'DELETE_CATEGORY_ERROR', 'Unable to delete category')
     }
   }
@@ -298,7 +305,7 @@ consumerMenuAdminRoutes.post('/items', requirePermission('CATALOG_EDIT'), async 
 
 consumerMenuAdminRoutes.patch('/items/:id', requirePermission('CATALOG_EDIT'), async (req, res) => {
   try {
-    const body = itemSchema.partial().parse(req.body)
+    const body = partialPatch(itemSchema).parse(req.body)
     const restaurantId = await requireRestaurantId(req)
     await assertLegacyBranchOwnedByRestaurant(body.branchId ?? null, restaurantId)
 
@@ -399,6 +406,7 @@ consumerMenuAdminRoutes.delete(
       jsonOk(res, { deleted: true })
     } catch (error) {
       logger.error('Delete menu item failed', { error: error.message })
+      if (sendClientError(req, res, error)) return
       jsonError(res, 500, 'DELETE_ITEM_ERROR', 'Unable to delete item')
     }
   }

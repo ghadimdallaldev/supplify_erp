@@ -7,6 +7,7 @@ import { withTransaction } from '../lib/db.js'
 import { config } from '../config/env.js'
 import { safeEqualStrings } from '../lib/safe-compare.js'
 import { platformFeatureGate } from '../lib/tenant-feature-gate.js'
+import { sendClientError } from '../middlewares/errorHandler.js'
 
 const router = express.Router()
 
@@ -252,6 +253,7 @@ router.post('/reset-seed', async (req, res) => {
 
     return res.json({ ok: true, scenario })
   } catch (err) {
+    if (sendClientError(req, res, err)) return
     return res.status(500).json({
       ok: false,
       error: { name: 'INTERNAL_ERROR', message: err.message },

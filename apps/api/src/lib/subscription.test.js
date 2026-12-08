@@ -214,7 +214,15 @@ describe('Subscription lib', () => {
         return Promise.resolve({ rows: [{ count: '50' }] })
       }
       if (text.includes('FROM subscription_plan') && text.includes("code != 'free'")) {
-        return Promise.resolve({ rows: [{ code: 'platinum', name: 'Supplier Scale' }] })
+        return Promise.resolve({
+          rows: [
+            {
+              code: 'platinum',
+              name: 'Supplier Scale',
+              limits: { active_customer_locations_monthly: 200 },
+            },
+          ],
+        })
       }
       return Promise.resolve({ rows: [] })
     })

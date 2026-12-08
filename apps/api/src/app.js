@@ -15,6 +15,7 @@ import { requestLogger } from './middlewares/requestLogger.js'
 import { impersonationContext } from './middlewares/impersonationContext.js'
 import { activeTenantContext } from './middlewares/activeTenantContext.js'
 import { errorHandler } from './middlewares/errorHandler.js'
+import { forwardAsyncErrors } from './lib/forward-async-errors.js'
 import { csrfProtection } from './middlewares/csrf.js'
 import { authRoutes } from './routes/auth.routes.js'
 import { registerRoutes } from './routes/register.routes.js'
@@ -483,6 +484,10 @@ export function createApp() {
 
   // Error handling middleware
   app.use(errorHandler)
+
+  // Express 4 ignores rejected promises from async handlers; route them to errorHandler so a
+  // throw in one request answers 500 instead of ending the process.
+  forwardAsyncErrors(app)
 
   return app
 }

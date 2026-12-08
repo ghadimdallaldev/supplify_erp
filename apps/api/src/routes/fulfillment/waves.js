@@ -10,6 +10,7 @@ import {
   updatePickListItem,
   completeWave,
 } from '../../services/pick-lists.service.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 const router = express.Router()
 
@@ -18,10 +19,10 @@ const generateBodySchema = z.object({
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .optional(),
-  warehouse_id: z.string().uuid().optional(),
-  warehouseId: z.string().uuid().optional(),
-  order_ids: z.array(z.string().uuid()).optional(),
-  orderIds: z.array(z.string().uuid()).optional(),
+  warehouse_id: z.string().guid().optional(),
+  warehouseId: z.string().guid().optional(),
+  order_ids: z.array(z.string().guid()).optional(),
+  orderIds: z.array(z.string().guid()).optional(),
 })
 
 const updateItemBodySchema = z.object({
@@ -73,6 +74,7 @@ router.post('/waves/generate', requirePermission('FULFILLMENT_MANAGE'), async (r
       })
     }
     logger.error('Generate pick wave error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -108,6 +110,7 @@ router.get('/waves', async (req, res) => {
     })
   } catch (error) {
     logger.error('List pick waves error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -147,6 +150,7 @@ router.get('/waves/:id', async (req, res) => {
       })
     }
     logger.error('Get pick wave error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -209,6 +213,7 @@ router.patch(
         })
       }
       logger.error('Update pick list item error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -260,6 +265,7 @@ router.post(
         })
       }
       logger.error('Complete pick wave error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

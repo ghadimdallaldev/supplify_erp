@@ -191,8 +191,8 @@ selfRouter.post('/swaps', async (req, res) => {
     const { staffId, restaurantId } = req.staffPortal
     const payload = z
       .object({
-        shiftId: z.string().uuid(),
-        proposedCoverId: z.string().uuid().optional(),
+        shiftId: z.string().guid(),
+        proposedCoverId: z.string().guid().optional(),
         reason: z.string().optional(),
       })
       .parse(req.body)

@@ -15,6 +15,7 @@ When the API blocks a request due to plan or limits, it returns a consistent sha
 ### LIMIT_EXCEEDED (403)
 
 - **details:** `limitKey`, `limitValue`, `currentUsage`, `currentPlan`, `recommendedPlans`, `upgradeUrl`; optionally `requested` for bulk operations.
+- `recommendedPlans` lists only active paid plans other than the current one whose limit for `limitKey` is unlimited or higher than `limitValue`. It is empty when no self-serve plan raises the cap (for example Supplier Scale at its driver limit), and the web banner then omits the "Upgrade to …" sentence.
 
 ### ACCOUNT_LOCKED (402) — billing / Free Trial expiry
 

@@ -7,11 +7,11 @@ import { requireFeature, checkLimit } from '../../lib/subscription.js'
 import { z } from 'zod'
 
 export const createConversationRestaurantSchema = z.object({
-  supplierId: z.string().uuid(),
+  supplierId: z.string().guid(),
 })
 
 export const createConversationSupplierSchema = z.object({
-  restaurantId: z.string().uuid(),
+  restaurantId: z.string().guid(),
 })
 
 export const sendMessageSchema = z.preprocess(
@@ -27,8 +27,8 @@ export const sendMessageSchema = z.preprocess(
   z.object({
     content: z.string().min(1),
     messageType: z.enum(['TEXT', 'SYSTEM', 'ORDER_REFERENCE']).default('TEXT'),
-    orderId: z.string().uuid().optional(),
-    replyTo: z.string().uuid().optional(),
+    orderId: z.string().guid().optional(),
+    replyTo: z.string().guid().optional(),
     attachments: z
       .array(
         z.object({

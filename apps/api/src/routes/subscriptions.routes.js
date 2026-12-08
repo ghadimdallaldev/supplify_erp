@@ -23,6 +23,7 @@ import {
   recordConversionEvent,
   ALLOWED_TYPES as CONVERSION_ALLOWED_TYPES,
 } from '../lib/conversion-events.js'
+import { sendClientError } from '../middlewares/errorHandler.js'
 
 const router = express.Router()
 
@@ -147,6 +148,7 @@ router.get('/entitlements', requireRole(['RESTAURANT', 'SUPPLIER', 'ADMIN']), as
     })
   } catch (error) {
     logger.error('Get entitlements error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -221,6 +223,7 @@ router.get('/current', requireRole(['RESTAURANT', 'SUPPLIER', 'ADMIN']), async (
     })
   } catch (error) {
     logger.error('Get current subscription error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -272,6 +275,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get usage error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -349,6 +353,7 @@ router.get('/plans', requireRole(['RESTAURANT', 'SUPPLIER', 'ADMIN']), async (re
     })
   } catch (error) {
     logger.error('Get subscription plans error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -414,6 +419,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get recommendation error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -471,6 +477,7 @@ router.post(
       })
     } catch (error) {
       logger.error('Record conversion event error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -520,6 +527,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Check feature error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

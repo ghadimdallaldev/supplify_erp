@@ -261,3 +261,11 @@ This is a build-time file path supplied by EAS, not an API or client-runtime var
 ## Mobile local versus EAS API configuration (2026-09-15)
 
 The preprod EAS profiles point at the hosted preprod API. Local mobile .env files intentionally default to localhost: Android emulators should use 10.0.2.2, iOS simulators can use localhost, and physical devices need a LAN-reachable API URL or the hosted preprod URL. Verify the resolved runtime API URL separately for local development and EAS builds; a successful EAS build does not validate a local device configuration.
+
+## QA harness (local only)
+
+Never set these in Railway or any deployed environment. See [Autonomous QA](autonomous-qa.md).
+
+| Variable             | Read by                                 | Effect                                                                                                                                                                                                                                                                                               |
+| -------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `QA_FIXTURE_STORAGE` | `scripts/qa/local-business-fixture.mjs` | `local` switches the isolated fixture API to local-disk storage under `tmp/qa-autonomous-backend/uploads` and clears the S3 endpoints, so upload journeys (proof of delivery, chat attachments) work against the fixture. Unset: storage points at an unreachable endpoint and `/health` reports 503 |

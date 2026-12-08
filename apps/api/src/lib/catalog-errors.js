@@ -50,7 +50,7 @@ export function sendCatalogError(req, res, error, logLabel = 'Catalog request fa
     status = 400
     payload = {
       ...localizedError(locale, 'VALIDATION_ERROR', 'errors.invalidInput', {}, 'catalog'),
-      details: error.errors,
+      details: error.issues,
     }
   } else {
     status = 500

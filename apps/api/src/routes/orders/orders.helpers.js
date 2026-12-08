@@ -11,7 +11,7 @@ import {
 } from '../../lib/rbac.js'
 import { query, withTransaction, withSavepoint } from '../../lib/db.js'
 import { logger } from '../../lib/logger.js'
-import { ValidationError, NotFoundError } from '../../middlewares/errorHandler.js'
+import { ValidationError, NotFoundError, sendClientError } from '../../middlewares/errorHandler.js'
 import {
   DailyUsageLimitExceededError,
   resolveDailyMeterEnforcementFromSubscription,
@@ -203,18 +203,18 @@ const orderCreateSchema = z
     items: z
       .array(
         z.object({
-          productId: z.string().uuid(),
+          productId: z.string().guid(),
           quantity: z.number().positive(),
           notes: z.string().optional(),
         })
       )
       .min(1),
-    promotionId: z.string().uuid().optional(),
+    promotionId: z.string().guid().optional(),
     couponCode: z.string().max(64).optional(),
     loyaltyRedeem: z
       .array(
         z.object({
-          supplierId: z.string().uuid(),
+          supplierId: z.string().guid(),
           points: z.number().int().positive(),
         })
       )
@@ -222,15 +222,15 @@ const orderCreateSchema = z
     quoteLocks: z
       .array(
         z.object({
-          productId: z.string().uuid(),
-          quoteRequestSupplierId: z.string().uuid(),
-          quoteResponseItemId: z.string().uuid(),
+          productId: z.string().guid(),
+          quoteRequestSupplierId: z.string().guid(),
+          quoteResponseItemId: z.string().guid(),
         })
       )
       .optional(),
     status: z.enum(['DRAFT', 'PLACED']).default('PLACED'),
-    branchId: z.string().uuid().optional(),
-    branch_id: z.string().uuid().optional(),
+    branchId: z.string().guid().optional(),
+    branch_id: z.string().guid().optional(),
     deliveryMethod: z.string().max(64).optional(),
     deliveryTime: z.string().max(64).optional(),
     idempotencyKey: z.string().min(8).max(200).optional(),
@@ -273,11 +273,11 @@ const orderCreateSchema = z
 
 const supplierOrderCreateSchema = z
   .object({
-    restaurant_id: z.string().uuid(),
+    restaurant_id: z.string().guid(),
     items: z
       .array(
         z.object({
-          productId: z.string().uuid(),
+          productId: z.string().guid(),
           quantity: z.number().positive(),
           notes: z.string().optional(),
         })
@@ -287,9 +287,9 @@ const supplierOrderCreateSchema = z
     quoteLocks: z
       .array(
         z.object({
-          productId: z.string().uuid(),
-          quoteRequestSupplierId: z.string().uuid(),
-          quoteResponseItemId: z.string().uuid(),
+          productId: z.string().guid(),
+          quoteRequestSupplierId: z.string().guid(),
+          quoteResponseItemId: z.string().guid(),
         })
       )
       .optional(),
@@ -298,8 +298,8 @@ const supplierOrderCreateSchema = z
       .regex(/^\d{4}-\d{2}-\d{2}$/)
       .refine(isQuoteCalendarDate, 'Delivery date must be a valid calendar day')
       .optional(),
-    branchId: z.string().uuid().optional(),
-    branch_id: z.string().uuid().optional(),
+    branchId: z.string().guid().optional(),
+    branch_id: z.string().guid().optional(),
     deliveryMethod: z.string().max(64).optional(),
     deliveryTime: z.string().max(64).optional(),
     idempotencyKey: z.string().min(8).max(200).optional(),
@@ -368,23 +368,23 @@ const orderUpdateSchema = z.object({
 
 const orderListSchema = z.object({
   status: z.string().optional(),
-  supplier: z.string().uuid().optional(),
-  restaurant: z.string().uuid().optional(),
+  supplier: z.string().guid().optional(),
+  restaurant: z.string().guid().optional(),
   q: z.string().max(200).optional(),
   from: z.string().optional(),
   to: z.string().optional(),
   limit: z
     .string()
     .transform((val) => Math.min(Math.max(parseInt(val, 10) || 20, 1), 100))
-    .default('20'),
+    .prefault('20'),
   offset: z
     .string()
     .transform((val) => Math.max(parseInt(val, 10) || 0, 0))
-    .default('0'),
+    .prefault('0'),
   includeItems: z
     .string()
     .transform((val) => val === 'true')
-    .default('false'),
+    .prefault('false'),
 })
 
 /**
@@ -782,6 +782,7 @@ async function handleOrderDelivery(orderId, userData, res, req, _previousStatus 
         requestId: res.locals.requestId,
       })
     }
+    if (sendClientError(req, res, error)) return
     return res.status(500).json({
       ok: false,
       data: null,

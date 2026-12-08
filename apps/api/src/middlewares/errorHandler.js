@@ -69,6 +69,12 @@ export function resolveHttpError(err) {
     statusCode = 503
     errorName = 'SCHEMA_NOT_READY'
     message = 'Database schema is not up to date. Retry after the API finishes migrating.'
+  } else if (typeof err.code === 'string' && /^22[0-9A-Z]{3}$/.test(err.code)) {
+    // PostgreSQL class 22 (data exception): malformed UUID, bad date, number out of range.
+    // These come from client-supplied values, so they are a bad request, not a server fault.
+    statusCode = 400
+    errorName = 'VALIDATION_ERROR'
+    message = 'Invalid identifier or value format'
   } else if (err.code === '23503') {
     statusCode = 400
     errorName = 'VALIDATION_ERROR'
@@ -76,10 +82,37 @@ export function resolveHttpError(err) {
   } else if (err.name === 'ZodError') {
     statusCode = 400
     errorName = 'VALIDATION_ERROR'
-    message = err.errors?.map((e) => e.message).join('; ') || 'Validation failed'
+    message = err.issues?.map((e) => e.message).join('; ') || 'Validation failed'
   }
 
   return { statusCode, errorName, message }
+}
+
+/**
+ * For route-local catch blocks: when `err` is a known client error (validation, Zod, not found,
+ * forbidden, conflict, malformed id), send the same 4xx envelope errorHandler would and return
+ * true. Return false for real faults so the caller keeps its own 500 handling and logging.
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
+ * @param {unknown} err
+ * @returns {boolean}
+ */
+export function sendClientError(req, res, err) {
+  if (!err || typeof err !== 'object' || res.headersSent) return false
+  const { statusCode, errorName, message } = resolveHttpError(err)
+  if (statusCode >= 500) return false
+  res.status(statusCode).json({
+    ok: false,
+    data: null,
+    error: {
+      name: errorName,
+      ...(err.isCatalogError && { code: err.code }),
+      message,
+      ...(err.details && { details: err.details }),
+    },
+    requestId: req.requestId,
+  })
+  return true
 }
 
 // Error handling middleware

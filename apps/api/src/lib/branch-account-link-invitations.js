@@ -14,6 +14,7 @@ import { linkRestaurantToOrganization } from './restaurant-org.js'
 import { linkSupplierToOrganization } from './supplier-org.js'
 import { applyOrgBillingOnLink, recordBranchAccountLinkHistory } from './branch-account-billing.js'
 import { logger } from './logger.js'
+import { ValidationError } from '../middlewares/errorHandler.js'
 import { userIsVerifiedTenantOwner } from './tenant-roles.js'
 
 const INVITE_TYPE = 'branch_account_link'
@@ -139,10 +140,10 @@ export async function createBranchAccountLinkInvitation({
   intendedOrgRole = 'Branch Manager',
 }) {
   if (!['RESTAURANT', 'SUPPLIER'].includes(orgType)) {
-    throw new Error('Invalid org type')
+    throw new ValidationError('Invalid org type')
   }
   if (!targetTenantId && !targetOwnerEmail) {
-    throw new Error('targetTenantId or targetOwnerEmail is required')
+    throw new ValidationError('targetTenantId or targetOwnerEmail is required')
   }
 
   const target = await resolveTargetTenant({

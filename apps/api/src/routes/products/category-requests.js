@@ -18,8 +18,8 @@ export const CATEGORY_REQUEST_STATUSES = ['pending', 'approved', 'merged', 'reje
 export const categoryRequestCreateSchema = z.object({
   proposedName: z.string().trim().min(1).max(80),
   proposedNameAr: z.string().trim().max(80).nullable().optional(),
-  proposedParentId: z.string().uuid().nullable().optional(),
-  productIds: z.array(z.string().uuid()).max(500).default([]),
+  proposedParentId: z.string().guid().nullable().optional(),
+  productIds: z.array(z.string().guid()).max(500).default([]),
 })
 const listSchema = z.object({ status: z.enum(CATEGORY_REQUEST_STATUSES).optional() })
 

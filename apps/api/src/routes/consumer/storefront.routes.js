@@ -1,6 +1,7 @@
 import express from 'express'
 import { logger } from '../../lib/logger.js'
 import { getPublicConsumerStorefront } from '../../services/consumer-menu.service.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 function jsonOk(res, data) {
   res.json({ ok: true, data, error: null, requestId: res.req.requestId })
@@ -27,6 +28,7 @@ consumerStorefrontPublicRoutes.get('/', async (req, res) => {
     jsonOk(res, storefront)
   } catch (error) {
     logger.error('Public consumer storefront fetch failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     jsonError(res, 500, 'STOREFRONT_ERROR', 'Unable to load storefront')
   }
 })

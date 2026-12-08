@@ -73,6 +73,7 @@ import {
   BOOST_PRICING_WHERE,
   promotionsAccessGuard,
 } from './promotions.helpers.js'
+import { partialPatch } from '../../lib/zod-partial.js'
 
 const router = express.Router()
 
@@ -103,7 +104,7 @@ const listQuerySchema = z.object({
 })
 
 const payActivationBodySchema = z.object({
-  paymentMethodId: z.string().uuid().optional(),
+  paymentMethodId: z.string().guid().optional(),
   idempotencyKey: z.string().min(8).max(120).optional(),
 })
 
@@ -265,7 +266,7 @@ router.patch('/:id', async (req, res, next) => {
   try {
     const supplierId = await getSupplierId(req)
     const existing = await loadPromotionForSupplier(req.params.id, supplierId)
-    const body = promotionBodySchema.partial().parse(req.body)
+    const body = partialPatch(promotionBodySchema).parse(req.body)
 
     if (existing.status === 'active' && body.discountValue !== undefined) {
       throw new ValidationError('Cannot change discount value on an active deal')

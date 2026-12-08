@@ -56,6 +56,8 @@ Role identifiers are name strings (not uppercase codes) as defined in `role-matr
 | Accountant              | Invoices, payments, reports; read-only orders                                                  |
 | Viewer                  | Read-only across all supplier areas                                                            |
 
+The supplier Viewer is every `*_VIEW` key except the restaurant-only `RESERVATIONS_VIEW` and `RECIPES_VIEW` (`lib/viewer-permissions.js`). Every system role must stay a subset of its Owner, otherwise the Owner cannot assign it ("You cannot assign a role with permissions you do not have"); `system-roles-within-owner.test.js` enforces this (fixed 2026-12-08, QA-API-BUG-016).
+
 ### Admin roles
 
 | Code          | Name          | Description               |
