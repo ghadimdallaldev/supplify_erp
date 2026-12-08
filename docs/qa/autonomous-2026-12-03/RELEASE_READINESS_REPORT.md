@@ -9,6 +9,8 @@
 - **Web.** The browser contract suite passed 45/45 on three profiles. Real business passed 4/4: purchase, dispatch, receiving, invoice and USD and EUR warehouse stock. Web units passed 703/703. `pnpm typecheck` is clean and the production build passes.
 - **Android, on the emulator.** A Maestro purchase went through web supplier dispatch to Maestro receiving, and PostgreSQL reconciled it. A driver confirmed a delivery with a camera photo, a restaurant sent a chat PDF, and a supplier took an order from placed to delivered. The suite passed 80 suites and 323/323 tests. [Native](NATIVE_EXECUTION.md)
 
+- **Sign-in and speed follow-up (later on 2026-12-08).** Keycloak no longer sleeps on Railway: its cold start caused the "bootstrap … will retry" page and slow sign-ins. The mobile Sign in button no longer flashes a full-screen loader before the hosted page; the app opens it in a tinted in-app tab. Create an organization now opens Keycloak's registration page (`prompt=create`). The entry screen and the Keycloak sign-in and register pages were redesigned. Web pages load their translations and code in parallel and preload routes on hover and when the browser is idle. Web units 708/708, Android and iOS 331/331. [Parity log](../../mobile/MOBILE_FEATURE_PARITY.md)
+
 ## Defects fixed in this cycle
 
 - **Critical.** Any authenticated user could crash the API process through the upload endpoint (QA-API-BUG-013).
@@ -21,6 +23,7 @@
 2. **iOS.** The four Android client fixes were copied to `supplify-mobile-ios` on 2026-12-08 (`src/` stays identical); iOS `tsc` is clean and Jest passes 80 suites, 323 tests. A simulator or device pass is still needed before the next iOS store build. [Parity log](../../mobile/MOBILE_FEATURE_PARITY.md)
 3. **Not exercised by this local QA.** Real Keycloak login on a device, push delivery, S3 storage with the malware scanner, and sustained load in hosted preprod. See the integration gaps below.
 4. **Product decisions.** Should mobile capture a drawn signature (the API accepts one; mobile sends a note)? Upgrade to Expo SDK 58 to clear the Android tooling advisories.
+5. **Rotate the S3 storage access keys in preprod and production.** Their values were printed into a working session log on 2026-12-08. Issue new keys with the storage provider, update `STORAGE_*` on Railway, redeploy the API, then revoke the old keys.
 
 ## Integration gaps found in the production configuration
 

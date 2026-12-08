@@ -30,6 +30,18 @@ Not caused by: API crons, Postgres keepalive, or idle web tabs.
 
 Dockerfile (all envs): `kc.sh build --db=postgres --health-enabled=true`.
 
+## Never sleep Keycloak (2026-12-08)
+
+Railway "App Sleeping" (serverless) was on for the Keycloak services. After a few idle minutes Railway stopped the container, and the next sign-in had to wait for a full JVM cold start: the Android Custom Tab showed Keycloak's "bootstrap … will retry in 1 second" page, and sign-in took 20–60 s.
+
+- `sleepApplication` was set to `false` on the Keycloak service in development, preprod and production through the Railway API (`serviceInstanceUpdate`), and redeployed.
+- It is pinned in `deploy/railway/{development,preprod,production}/keycloak/railway.json` (`deploy.sleepApplication: false`), so a config-as-code sync cannot turn it back on.
+- Cost: the 512 MB heap now runs all the time. That is the price of a sign-in page that answers immediately; do not re-enable sleeping on Keycloak.
+
+## Hosted page theme
+
+The `email-otp` login theme (`deploy/keycloak/providers/email-otp/src/main/resources/theme/email-otp/login/resources/css/supplify-mobile.css`) is built into the Keycloak image by the Dockerfile's Maven stage, so a theme change ships with the next Keycloak deploy. Since 2026-12-08 it uses the app palette (paper `#F3F1F9`, ink `#172F31`, brand `#6549CE`), shows the Supplify mark and wordmark instead of the realm name (which read "supplify-prod" in production), lays out as a full-width form on phones and as a card beside the brand panel on desktop, and styles the register page. Preview locally against a running realm with Playwright by routing the CSS request to the working copy.
+
 ## Key env vars (Keycloak service)
 
 ```env

@@ -16,140 +16,411 @@
   font-display: swap;
 }
 
-/* Shared entry presentation for the realms that select this theme. */
+/*
+ * Shared entry presentation for the realms that select this theme (web and the mobile
+ * Custom Tab / ASWebAuthenticationSession). Tokens match the Supplify app palette so the
+ * hosted page reads as part of the app: lilac paper, violet brand, ink text.
+ */
 html {
-  --supplify-paper: #f7f4ed;
-  --supplify-ink: #282039;
-  --supplify-muted: #63596b;
-  --supplify-purple: #4f3575;
-  background: var(--supplify-paper);
+  --s-paper: #f3f1f9;
+  --s-surface: #ffffff;
+  --s-ink: #172f31;
+  --s-muted: #5b6b6e;
+  --s-faint: #6b6879;
+  --s-brand: #6549ce;
+  --s-brand-dark: #49329d;
+  --s-brand-deep: #2f2170;
+  --s-brand-tint: rgba(101, 73, 206, 0.16);
+  --s-line: #dcd8e6;
+  --s-line-soft: #e6e3ee;
+  --s-danger: #a62f3a;
+  --s-danger-bg: #fbe9e9;
+  --s-success: #26704d;
+  --s-success-bg: #e9f8f0;
+  --s-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--s-paper);
   min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  accent-color: var(--s-brand);
+  caret-color: var(--s-brand);
+}
+
+::selection {
+  background: var(--s-brand-tint);
+  color: var(--s-ink);
 }
 
 html body,
 body.login-pf {
   margin: 0;
-  color: var(--supplify-ink);
-  background: var(--supplify-paper);
+  color: var(--s-ink);
+  background: var(--s-paper);
   font:
-    16px/1.55 'Supplify Inter',
+    16px/1.5 'Supplify Inter',
     system-ui,
+    -apple-system,
     sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 .login-pf-page {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
-  padding: clamp(20px, 4vw, 64px);
+  padding: max(16px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom));
   margin: 0;
-  background: var(--supplify-paper);
+  background: var(--s-paper);
+  box-sizing: border-box;
 }
 
+/* Brand mark + wordmark instead of the realm's raw display name. */
 #kc-header {
   width: 100%;
-  max-width: 520px;
-  margin: 0 auto 20px;
-  text-align: start;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 0;
 }
 
 #kc-header-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
   padding: 0;
-  color: var(--supplify-ink);
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
   text-transform: none;
-  letter-spacing: -0.035em;
+}
+
+#kc-header-wrapper::before {
+  content: '';
+  width: 21px;
+  height: 23.4px;
+  background: url('../img/supplify-mark.svg') center / contain no-repeat;
+}
+
+#kc-header-wrapper::after {
+  content: 'supplify';
+  color: var(--s-ink);
   font:
-    700 1.25rem/1.4 'Supplify Inter',
+    700 22px/1 'Supplify Inter',
     system-ui,
     sans-serif;
+  letter-spacing: -0.03em;
 }
 
+/* Phones: the form is the page. No card chrome eating the width. */
 .login-pf-page .card-pf {
   width: 100%;
-  max-width: 520px;
+  max-width: 440px;
   min-width: 0;
-  margin: auto;
-  padding: clamp(18px, 4vw, 40px);
-  border: 1px solid #ded5df;
-  border-radius: 20px;
-  color: var(--supplify-ink);
-  background: #fffdf8;
-  box-shadow: 0 16px 36px rgba(55, 35, 64, 0.07);
-}
-
-#kc-page-title {
-  margin: 0 0 16px;
-  color: var(--supplify-ink);
-  font:
-    400 clamp(2.2rem, 6vw, 3.4rem) / 1.05 'Supplify Instrument',
-    Georgia,
-    serif;
-  text-align: start;
+  margin: 28px auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--s-ink);
+  background: transparent;
+  box-shadow: none;
+  box-sizing: border-box;
 }
 
 .login-pf-header {
-  margin-bottom: 20px;
+  margin: 0 0 24px;
+  padding: 0;
 }
-.login-pf-page form label {
-  color: var(--supplify-muted);
+
+#kc-page-title {
+  margin: 0;
+  color: var(--s-ink);
+  font:
+    400 clamp(2.4rem, 9vw, 3rem) / 1.02 'Supplify Instrument',
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+  text-align: start;
+  text-wrap: balance;
+}
+
+.login-pf-page .subtitle,
+.login-pf-page .required {
+  color: var(--s-faint);
+  font-size: 13px;
+}
+
+.login-pf-page .subtitle {
+  display: block;
+  margin-top: 8px;
+  text-align: start;
+}
+
+/* Form rhythm: label tight to its field, fields well apart. */
+.login-pf-page form .form-group {
+  margin: 0 0 18px;
+}
+
+.login-pf-page form [class*='col-'] {
+  float: none;
+  width: 100%;
+  padding: 0;
+}
+
+.login-pf-page form .form-group.row,
+.login-pf-page .form-horizontal .form-group {
+  margin-inline: 0;
+}
+
+.login-pf-page form label,
+.login-pf-page .pf-c-form__label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--s-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .login-pf-page
   form
   input:not([type='hidden']):not([type='submit']):not([type='checkbox']):not([type='radio']) {
   width: 100%;
-  min-height: 50px;
-  padding: 11px 13px;
-  border: 1px solid #cabdce;
-  border-radius: 10px;
-  background: #fff;
-  color: var(--supplify-ink);
+  height: 52px;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--s-line);
+  border-radius: 14px;
+  background: var(--s-surface);
+  color: var(--s-ink);
   font: inherit;
+  font-size: 16px; /* 16px keeps iOS from zooming the page on focus */
+  box-shadow: none;
+  box-sizing: border-box;
+  transition:
+    border-color 160ms var(--s-ease),
+    box-shadow 160ms var(--s-ease);
+}
+
+.login-pf-page form input::placeholder {
+  color: var(--s-faint);
+}
+
+.login-pf-page
+  form
+  input:not([type='hidden']):not([type='submit']):not([type='checkbox']):not([type='radio']):focus {
+  border-color: var(--s-brand);
+  outline: none;
+  box-shadow: 0 0 0 4px var(--s-brand-tint);
+}
+
+/* Password + reveal button read as one field. */
+.login-pf-page .pf-c-input-group {
+  display: flex;
+  align-items: stretch;
+  border-radius: 14px;
+  transition: box-shadow 160ms var(--s-ease);
+}
+
+.login-pf-page .pf-c-input-group:focus-within {
+  box-shadow: 0 0 0 4px var(--s-brand-tint);
+}
+
+.login-pf-page .pf-c-input-group > input.pf-c-form-control {
+  flex: 1;
+  min-width: 0;
+  border-inline-end: 0 !important;
+  border-start-end-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+
+.login-pf-page .pf-c-input-group > input.pf-c-form-control:focus {
+  box-shadow: none !important;
+}
+
+.login-pf-page .pf-c-input-group:focus-within > * {
+  border-color: var(--s-brand) !important;
 }
 
 .login-pf-page .pf-c-input-group > .pf-c-button,
 .login-pf-page .pf-v5-c-input-group button {
-  min-width: 46px;
-  min-height: 50px;
-  color: var(--supplify-ink);
+  display: grid;
+  place-items: center;
+  min-width: 52px;
+  height: 52px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--s-line);
+  border-inline-start: 0;
+  border-start-end-radius: 14px;
+  border-end-end-radius: 14px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  background: var(--s-surface);
+  color: var(--s-muted);
+  box-shadow: none;
+  transition: border-color 160ms var(--s-ease);
 }
 
+.login-pf-page .pf-c-input-group > .pf-c-button::after {
+  display: none;
+}
+
+.login-pf-page .pf-c-input-group > .pf-c-button:active {
+  color: var(--s-brand);
+}
+
+/* Remember me / forgot password row. */
+.login-pf-page .login-pf-settings {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: -4px 0 24px;
+}
+
+.login-pf-page #kc-form-options .checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 400;
+  color: var(--s-muted);
+}
+
+.login-pf-page .login-pf-settings > div:last-child {
+  margin-inline-start: auto;
+}
+
+.login-pf-page a {
+  color: var(--s-brand);
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.login-pf-page a:active {
+  color: var(--s-brand-dark);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .login-pf-page a:hover {
+    text-decoration: underline;
+  }
+}
+
+/* Primary action: full width, thumb height, presses down. */
 .login-pf-page :is(input, button)[type='submit'] {
   width: 100%;
-  min-height: 50px;
-  padding: 12px 15px;
+  min-height: 56px;
+  padding: 14px 16px;
   white-space: normal;
   border: 0;
-  border-radius: 10px;
-  background: var(--supplify-purple);
+  border-radius: 16px;
+  background: var(--s-brand);
   color: #fff;
   font:
-    650 1rem/1.3 'Supplify Inter',
+    600 17px/1.25 'Supplify Inter',
     system-ui,
     sans-serif;
+  letter-spacing: -0.01em;
+  box-shadow: 0 1px 2px rgba(47, 33, 112, 0.18);
+  cursor: pointer;
+  transition:
+    transform 140ms var(--s-ease),
+    background-color 160ms ease;
+}
+
+.login-pf-page :is(input, button)[type='submit']:active {
+  transform: scale(0.98);
+  background: var(--s-brand-dark);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .login-pf-page :is(input, button)[type='submit']:hover {
+    background: var(--s-brand-dark);
+  }
+}
+
+.login-pf-page #kc-form-buttons {
+  margin: 8px 0 0;
 }
 
 .login-pf-page button[name='resend'] {
   margin-block-start: 12px;
-  border: 1px solid #cabdce;
-  color: var(--supplify-purple);
-  background: #fffdf8;
+  border: 1px solid var(--s-line);
+  color: var(--s-brand);
+  background: var(--s-surface);
+  box-shadow: none;
 }
 
-.login-pf-page a {
-  color: var(--supplify-purple);
-  text-underline-offset: 3px;
-}
 .login-pf-page :is(a, button, input, select):focus-visible {
-  outline: 2px solid var(--supplify-purple);
+  outline: 2px solid var(--s-brand);
   outline-offset: 3px;
 }
 
+/* "New user? Register" and "Back to login": a quiet footer under the form. */
+#kc-info {
+  margin: 28px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--s-line-soft);
+}
+
 #kc-info-wrapper {
-  padding: 16px 0 0;
+  padding: 0;
   background: transparent;
-  color: var(--supplify-muted);
+  color: var(--s-muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+#kc-registration span {
+  display: inline-flex;
+  gap: 6px;
+}
+
+#kc-register-form #kc-form-options {
+  margin-top: 4px;
+  text-align: center;
+}
+
+/* Messages. */
+.login-pf-page .alert,
+.login-pf-page .pf-c-alert {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--s-danger-bg);
+  color: var(--s-danger);
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.login-pf-page .alert-success,
+.login-pf-page .pf-m-success {
+  background: var(--s-success-bg);
+  color: var(--s-success);
+}
+
+.login-pf-page .alert .pficon,
+.login-pf-page .pf-c-alert__icon {
+  position: static;
+}
+
+.login-pf-page .pf-c-form__helper-text,
+.login-pf-page #input-error,
+.login-pf-page [id^='input-error'] {
+  display: block;
+  margin-top: 6px;
+  color: var(--s-danger);
+  font-size: 13px;
+}
+
+.login-pf-page input[aria-invalid='true'] {
+  border-color: var(--s-danger) !important;
 }
 
 #kc-otp-form,
@@ -161,9 +432,10 @@ body.login-pf {
 
 .supplify-reset-security {
   padding: 16px;
-  border-radius: 10px;
-  background: #f4eef6;
+  border-radius: 12px;
+  background: #eeeaf9;
 }
+
 .supplify-reset-back {
   margin-block: 10px;
   text-align: center;
@@ -171,10 +443,42 @@ body.login-pf {
 
 html:lang(ar) body,
 html:lang(ar) #kc-page-title,
-html:lang(ar) #kc-header-wrapper,
+html:lang(ar) #kc-header-wrapper::after,
 html:lang(ar) .login-pf-page :is(input, button)[type='submit'] {
   direction: rtl;
   font-family: 'Supplify Plex Arabic', system-ui, sans-serif;
+}
+
+html:lang(ar) #kc-header-wrapper::after {
+  font-family: 'Supplify Inter', system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-pf-page * {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* Tablet and desktop: the form sits on a card beside the brand panel. */
+@media (min-width: 600px) {
+  .login-pf-page {
+    padding: 32px;
+    justify-content: center;
+  }
+  #kc-header {
+    max-width: 480px;
+  }
+  .login-pf-page .card-pf {
+    max-width: 480px;
+    margin-top: 20px;
+    padding: 36px 36px 32px;
+    border: 1px solid var(--s-line-soft);
+    border-radius: 24px;
+    background: var(--s-surface);
+    box-shadow:
+      0 1px 2px rgba(23, 47, 49, 0.04),
+      0 18px 40px -12px rgba(47, 33, 112, 0.14);
+  }
 }
 
 @media (min-width: 900px) {
@@ -188,18 +492,79 @@ html:lang(ar) .login-pf-page :is(input, button)[type='submit'] {
     inset-block: 14px;
     inset-inline-start: 14px;
     width: calc(46% - 14px);
-    border-radius: 24px;
+    border-radius: 28px;
     background:
-      url('../img/supply-line.svg') center / 86% auto no-repeat,
-      radial-gradient(ellipse at 80% 40%, #473a59, transparent 70%),
-      #2a2038;
+      url('../img/supply-line.svg') center / 82% auto no-repeat,
+      radial-gradient(ellipse at 80% 35%, #3d2c86, transparent 70%),
+      var(--s-brand-deep);
   }
   html.supplify-mobile-auth .login-pf-page {
-    max-width: 600px;
-    padding-inline: 28px;
+    max-width: 640px;
+    padding-inline: 32px;
     margin-inline: auto;
   }
   html.supplify-mobile-auth .login-pf-page::before {
     display: none;
   }
+}
+
+/* Register and other multi-field pages: title first, the required-fields note under it. */
+.login-pf-header > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+}
+
+.login-pf-header [class*='col-'] {
+  float: none;
+  width: 100%;
+  padding: 0;
+}
+
+.login-pf-header .subtitle {
+  margin: 0;
+}
+
+/* Label and its required mark share one line. */
+.login-pf-page form .form-group > [class*='col-']:has(> label) {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+
+.login-pf-page form .form-group > [class*='col-']:has(> label) > label {
+  margin: 0;
+}
+
+.login-pf-page form .required {
+  color: var(--s-danger);
+}
+
+/* The primary action comes before "Back to login". */
+.login-pf-page form .form-group:has(> #kc-form-buttons) {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.login-pf-page form #kc-form-options {
+  text-align: center;
+}
+
+.login-pf-page .pf-c-input-group:has(input[aria-invalid='true']) > .pf-c-button {
+  border-color: var(--s-danger) !important;
+}
+
+#kc-header-wrapper {
+  justify-content: flex-start;
+  letter-spacing: 0; /* the hidden realm name would otherwise keep the base theme's 3px per glyph */
+  white-space: nowrap;
+}
+
+#kc-header-wrapper::before,
+#kc-header-wrapper::after {
+  flex: 0 0 auto;
+  margin: 0;
 }

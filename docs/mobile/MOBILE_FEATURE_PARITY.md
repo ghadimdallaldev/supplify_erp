@@ -1,5 +1,18 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-12-08 — Sign-in hand-off, entry screen redesign, Keycloak hosted pages, and web route preloading
+
+**Android (`supplify-mobile`) and iOS (`supplify-mobile-ios`) updated, identical files:**
+
+- `src/features/auth/AuthContext.tsx`: `login` and `register` set a new `signingIn: "login" | "register" | null` state instead of the global `isLoading`, so the navigator no longer swaps to the full-screen "Loading Supplify…" view while the hosted page opens. Closing the browser tab is a quiet cancel (no alert).
+- `src/features/auth/keycloakAuth.ts`: cached Keycloak discovery (`getKeycloakDiscovery`), `prepareHostedSignIn()` prefetches discovery and warms the Android Custom Tab, the tab opens in the app task tinted with the app paper colour (`createTask: false`, `showInRecents: false`), `cancel`/`dismiss` throw `Login cancelled`. Create an organization now sends OIDC `prompt=create`; the old `kc_action=register` was ignored by Keycloak and opened the sign-in page.
+- `src/screens/SignInExperience.tsx`: redesigned entry screen (brand mark, deep-violet supply-line panel sized to the screen height and text scale, serif headline, 56 pt Sign in, outlined Create an organization, Use an invitation link, legal links). Staggered ease-out entrance, opacity-only under Reduce Motion. The truncated "Secure sign-in" caption is removed. Verified on the Android emulator in English, Arabic (RTL) and at 1.3× font scale.
+- Tests: new `keycloakAuth.test.ts` (prompt=create, dismiss is a cancel, tinted in-task tab, discovery cache) and `screens/__tests__/SignInExperience.test.tsx`; 82 suites, 331/331 and `tsc --noEmit` clean in both repos. iOS was not run on a simulator.
+
+**Keycloak hosted pages (shared by web and both apps):** the `email-otp` theme CSS was rewritten to the app palette, with the Supplify mark instead of the realm name, no empty band above the form, a single-field password reveal, a footer for "New user? Register", and a styled register page. Keycloak services no longer sleep on Railway (see `docs/operations/keycloak-railway-memory-fix.md`).
+
+**Web only (no mobile change):** `lazyPage` loads a page's i18n namespaces and its chunk in parallel instead of one after the other, and `src/lib/routePreload.ts` starts loading a route on link hover, focus or touch and preloads the sidebar's routes when the browser is idle. Mobile bundles its screens, so there is nothing to port.
+
 ## 2026-12-08 — Dependency upgrades, zod 4, API error contract, and Android client fixes (QA)
 
 **API (no client contract change):** dependency upgrades (express, axios, compression, sharp, socket.io, nodemailer) and the zod 4 migration keep request and response shapes. Routes that used to answer 500 to malformed input now answer 400 `VALIDATION_ERROR` or 404 with the normal error envelope (`errorHandler.sendClientError`, PostgreSQL class 22 mapped to 400), and a rejected async handler now reaches the error handler instead of crashing the process. The upload endpoint refuses a non-binary body with 400 `UPLOAD_INVALID_FILE`. Both apps already treat 4xx as user-facing errors, so no mobile change is required for these. The supplier Viewer system role no longer includes restaurant-only `RESERVATIONS_VIEW` and `RECIPES_VIEW`; permission keys are unchanged, and mobile reads the effective permissions from the API.
