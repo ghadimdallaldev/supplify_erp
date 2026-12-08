@@ -22,7 +22,7 @@ ARG REALM_IMPORT_FILENAME=Supplify-realm.json
 # Build-time only; override per env via railway.json buildArgs.
 ARG KC_METRICS_ENABLED=false
 # Bump to invalidate Railway Docker layer cache when build logic changes.
-ARG KEYCLOAK_BUILD_ID=postgres-v11-skip-test-compile
+ARG KEYCLOAK_BUILD_ID=postgres-v12-local-cache
 
 COPY ${REALM_EXPORT_FILE} /opt/keycloak/data/import/${REALM_IMPORT_FILENAME}
 COPY --from=email-otp-build /workspace/target/email-otp-1.0.0.jar /opt/keycloak/providers/email-otp.jar
@@ -37,9 +37,14 @@ USER 1000
 
 # kc.db is fixed at build time. Without --db=postgres the optimized image defaults to H2.
 # The build persists options separately from keycloak.conf.
+# --cache=local: Railway runs a single Keycloak replica. The default clustered cache
+# (JGroups discovery through the database) made a new deployment try to join the previous,
+# still-registered container; when that one was asleep the new node declared split-brain,
+# stayed unready and the deploy failed its health check (preprod, 2026-12-08).
 RUN echo "Keycloak build id: ${KEYCLOAK_BUILD_ID}" \
   && /opt/keycloak/bin/kc.sh build \
        --db=postgres \
+       --cache=local \
        --health-enabled=true \
        --http-management-health-enabled=false \
        --metrics-enabled="${KC_METRICS_ENABLED}" \
