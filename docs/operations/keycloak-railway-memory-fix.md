@@ -35,7 +35,7 @@ Dockerfile (all envs): `kc.sh build --db=postgres --health-enabled=true`.
 Railway "App Sleeping" (serverless) was on for the Keycloak services. After a few idle minutes Railway stopped the container, and the next sign-in had to wait for a full JVM cold start: the Android Custom Tab showed Keycloak's "bootstrap … will retry in 1 second" page, and sign-in took 20–60 s.
 
 - `sleepApplication` was set to `false` on the Keycloak service in development, preprod and production through the Railway API (`serviceInstanceUpdate`). The setting reads `false` in all three, but it only applies to a new deployment: the deployments already running in preprod and production kept sleeping. Each environment needs a successful fresh Keycloak deploy, and then 15+ idle minutes without the deployment showing `SLEEPING`, before it counts as fixed.
-- It is pinned in `deploy/railway/{development,preprod,production}/keycloak/railway.json` (`deploy.sleepApplication: false`), so a config-as-code sync cannot turn it back on.
+- It is also written in `deploy/railway/{development,preprod,production}/keycloak/railway.json` (`deploy.sleepApplication: false`), but those files are documentation only today: none of the three Keycloak services has a Railway config file path set (`railwayConfigFile` is empty), so Railway uses the service settings, the Dockerfile's default `KEYCLOAK_BUILD_ID` and a 5-minute health window, not the values in `railway.json`. Change the service settings in Railway, or point the service at its `railway.json`, if they must differ.
 - Cost: the 512 MB heap now runs all the time. That is the price of a sign-in page that answers immediately; do not re-enable sleeping on Keycloak.
 
 ## Local cache, no cluster (2026-12-08)
