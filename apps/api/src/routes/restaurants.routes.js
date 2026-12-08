@@ -12,7 +12,12 @@ import {
 import { requireFeature } from '../lib/subscription.js'
 import { query } from '../lib/db.js'
 import { logger } from '../lib/logger.js'
-import { ValidationError, NotFoundError, ForbiddenError } from '../middlewares/errorHandler.js'
+import {
+  ValidationError,
+  NotFoundError,
+  ForbiddenError,
+  sendClientError,
+} from '../middlewares/errorHandler.js'
 import { createPendingActivationSubscription } from '../lib/billing/subscription-activation.js'
 import { ensureTenantSystemRoles } from '../lib/tenant-roles.js'
 import { z } from 'zod'
@@ -29,6 +34,7 @@ import { normalizeBusinessType } from '../lib/restaurant-targeting.js'
 import { presentRestaurant, canChangeTenantContactEmail } from '../lib/tenant-profile-redaction.js'
 import { tenantFeatureGate } from '../lib/tenant-feature-gate.js'
 import { canSeeRestaurant, restaurantNotAvailable } from '../lib/relationship.js'
+import { partialPatch } from '../lib/zod-partial.js'
 
 const router = express.Router()
 
@@ -77,7 +83,7 @@ const restaurantCreateSchema = z.object({
     .optional(),
 })
 
-const restaurantUpdateSchema = restaurantCreateSchema.partial().extend({
+const restaurantUpdateSchema = partialPatch(restaurantCreateSchema).extend({
   taxId: z.string().max(50).optional(),
   vatNumber: z.string().max(50).optional(),
   deliveryInstructions: z.string().max(2000).optional(),
@@ -89,11 +95,11 @@ const restaurantListSchema = z.object({
   limit: z
     .string()
     .transform((val) => parseInt(val, 10))
-    .default('20'),
+    .prefault('20'),
   offset: z
     .string()
     .transform((val) => parseInt(val, 10))
-    .default('0'),
+    .prefault('0'),
 })
 
 // List restaurants for a supplier: followers of its organisation that have not blocked it
@@ -267,13 +273,14 @@ router.get(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid query parameters',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
       }
 
       logger.error('List restaurants error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -331,6 +338,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get restaurant error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -426,6 +434,7 @@ router.get(
         })
       }
       logger.error('GET /api/restaurants/me/delivery-locations error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -477,6 +486,7 @@ router.patch(
         })
       }
       logger.error('PATCH /api/restaurants/me/delivery-location error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -532,6 +542,7 @@ router.patch(
         })
       }
       logger.error('PATCH /api/restaurants/branches/:branchId/delivery-location error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -624,6 +635,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get restaurant error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -692,13 +704,14 @@ router.post(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid restaurant data',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
       }
 
       logger.error('Create restaurant error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -887,13 +900,14 @@ router.patch(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid update data',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
       }
 
       logger.error('Update restaurant error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

@@ -9,7 +9,7 @@ import {
 } from '../lib/rbac.js'
 import { query, withTransaction } from '../lib/db.js'
 import { logger } from '../lib/logger.js'
-import { ValidationError, NotFoundError } from '../middlewares/errorHandler.js'
+import { ValidationError, NotFoundError, sendClientError } from '../middlewares/errorHandler.js'
 import { z } from 'zod'
 import { notifySupplierLowStock, notifyOutOfStock } from '../services/notification.service.js'
 import { requireFeature } from '../lib/subscription.js'
@@ -239,6 +239,7 @@ router.get('/', requireRole(['SUPPLIER', 'ADMIN']), async (req, res) => {
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -262,7 +263,7 @@ const adjustmentSchema = z.object({
   quantity: z.number().positive(),
   reason: z.string().min(1),
   notes: z.string().optional(),
-  warehouseId: z.string().uuid().optional(),
+  warehouseId: z.string().guid().optional(),
 })
 
 const warehouseSchema = z.object({
@@ -450,6 +451,7 @@ router.get('/product/:productId', requireAuth, async (req, res) => {
     })
   } catch (error) {
     logger.error('Get inventory error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -548,13 +550,14 @@ router.patch(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid inventory data',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
       }
 
       logger.error('Update inventory error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -738,7 +741,7 @@ router.post(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid adjustment data',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
@@ -756,6 +759,7 @@ router.post(
       }
 
       logger.error('Create adjustment error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -861,6 +865,7 @@ router.get('/product/:productId/adjustments', requireAuth, async (req, res) => {
     })
   } catch (error) {
     logger.error('Get adjustments error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -949,13 +954,14 @@ router.patch(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid settings data',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
       }
 
       logger.error('Update settings error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1028,6 +1034,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get alerts error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1115,6 +1122,7 @@ router.patch(
       })
     } catch (error) {
       logger.error('Acknowledge alert error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

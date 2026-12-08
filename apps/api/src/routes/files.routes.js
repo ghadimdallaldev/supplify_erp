@@ -14,6 +14,7 @@ import { filesUploadGuard, filesPresignGuard } from '../lib/route-permissions.js
 import { query } from '../lib/db.js'
 import { logger } from '../lib/logger.js'
 import { config } from '../config/env.js'
+import { sendClientError } from '../middlewares/errorHandler.js'
 
 function setObjectCorsHeaders(req, res) {
   const origin = req.headers.origin
@@ -163,6 +164,16 @@ router.get('/object', optionalAuth, async (req, res) => {
 async function handleTokenUpload(req, res) {
   setObjectCorsHeaders(req, res)
   const contentType = req.headers['content-type'] || 'application/octet-stream'
+  // The global JSON and form parsers run first, so a JSON or form body arrives here as an
+  // object. The upload must be the raw file bytes.
+  if (req.body !== undefined && !Buffer.isBuffer(req.body) && typeof req.body !== 'string') {
+    return res.status(400).json({
+      ok: false,
+      data: null,
+      error: { name: 'UPLOAD_INVALID_FILE', message: 'Send the file bytes as the request body' },
+      requestId: req.requestId,
+    })
+  }
   const body = Buffer.isBuffer(req.body) ? req.body : Buffer.from(req.body || '')
   try {
     const tenant = await getRequestTenant(req)
@@ -501,6 +512,7 @@ router.post(
       })
     } catch (error) {
       logger.error('Attach file error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

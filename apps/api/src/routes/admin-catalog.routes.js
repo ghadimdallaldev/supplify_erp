@@ -38,7 +38,7 @@ const iconKey = z
   .regex(/^[a-z0-9-]{1,40}$/)
   .nullable()
   .optional()
-const uuid = z.string().uuid()
+const uuid = z.string().guid()
 
 export const approveSchema = z.object({
   parentId: uuid.optional(),

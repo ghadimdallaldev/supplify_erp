@@ -11,7 +11,12 @@ import { assertTenantUserSeatAvailable, requireFeature } from '../lib/subscripti
 import { query, withTransaction } from '../lib/db.js'
 import { getWarehouseAccess, replaceWarehouseAccess } from '../lib/warehouse-access.js'
 import { logger } from '../lib/logger.js'
-import { ValidationError, NotFoundError, ForbiddenError } from '../middlewares/errorHandler.js'
+import {
+  ValidationError,
+  NotFoundError,
+  ForbiddenError,
+  sendClientError,
+} from '../middlewares/errorHandler.js'
 import {
   ensureTenantSystemRoles,
   isReservedRoleName,
@@ -83,12 +88,12 @@ const updateRoleSchema = z.object({
 
 const warehouseAccessSchema = z.object({
   mode: z.enum(['all', 'assigned']),
-  warehouseIds: z.array(z.string().uuid()).max(500).default([]),
+  warehouseIds: z.array(z.string().guid()).max(500).default([]),
 })
 
 const assignRoleSchema = z.object({
-  role_id: z.string().uuid(),
-  driver_id: z.string().uuid().optional().nullable(),
+  role_id: z.string().guid(),
+  driver_id: z.string().guid().optional().nullable(),
   create_driver_profile: z.boolean().optional(),
   warehouseAccess: warehouseAccessSchema.optional(),
 })
@@ -101,7 +106,7 @@ router.put(
       const { tenantId, tenantType } = assertTenantAccess(req)
       if (tenantType !== 'SUPPLIER')
         throw new ValidationError('Warehouse access applies to supplier workspaces')
-      const userId = z.string().uuid().parse(req.params.userId)
+      const userId = z.string().guid().parse(req.params.userId)
       const access = warehouseAccessSchema.parse(req.body)
       const warehouseAccess = await withTransaction(async (client) => {
         const { rows } = await client.query(
@@ -161,6 +166,7 @@ router.get('/', requirePermission('SETTINGS_VIEW'), async (req, res) => {
       })
     }
     logger.error('List tenant roles error', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -225,6 +231,7 @@ router.post('/', requirePermission('SETTINGS_MANAGE'), async (req, res) => {
       })
     }
     logger.error('Create tenant role error', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -337,6 +344,7 @@ router.patch('/:id', requirePermission('SETTINGS_MANAGE'), async (req, res) => {
       })
     }
     logger.error('Update tenant role error', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -400,6 +408,7 @@ router.delete('/:id', requirePermission('SETTINGS_MANAGE'), async (req, res) => 
       })
     }
     logger.error('Delete tenant role error', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -454,6 +463,7 @@ router.get('/users', requirePermission('SETTINGS_VIEW'), async (req, res) => {
     res.json({ ok: true, data: { users }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('List tenant role users error', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -626,6 +636,7 @@ router.post(
         })
       }
       logger.error('Assign tenant role error', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -676,6 +687,7 @@ router.get('/:id/permissions', requirePermission('SETTINGS_VIEW'), async (req, r
       })
     }
     logger.error('Get role permissions error', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

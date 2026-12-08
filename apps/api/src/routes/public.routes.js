@@ -59,20 +59,21 @@ import { resolveTenantByCustomHostname } from '../services/custom-domain.service
 import { requireAuth, getRestaurantIdForRequest } from '../lib/rbac.js'
 import { isFeatureEnabledForTenant } from '../lib/feature-flags.js'
 import { resolveRestaurantBySlug } from '../services/consumer-menu.service.js'
+import { sendClientError } from '../middlewares/errorHandler.js'
 
 const router = express.Router()
 
 const availabilitySchema = z.object({
-  restaurantId: z.string().uuid(),
+  restaurantId: z.string().guid(),
   partySize: z.coerce.number().min(1).max(50),
   date: z.string(),
   /** When rescheduling, exclude this booking from capacity so its slots stay selectable. */
-  manageToken: z.string().uuid().optional(),
-  excludeReservationId: z.string().uuid().optional(),
+  manageToken: z.string().guid().optional(),
+  excludeReservationId: z.string().guid().optional(),
 })
 
 const createPublicReservationSchema = z.object({
-  restaurantId: z.string().uuid(),
+  restaurantId: z.string().guid(),
   partySize: z.number().min(1),
   scheduledAt: z.string(),
   durationMinutes: z.number().min(30).max(240).default(90),
@@ -86,7 +87,7 @@ const createPublicReservationSchema = z.object({
 })
 
 const publicReservationReviewSchema = z.object({
-  token: z.string().uuid(),
+  token: z.string().guid(),
   overallRating: z.number().int().min(1).max(5),
   foodRating: z.number().int().min(1).max(5).optional(),
   serviceRating: z.number().int().min(1).max(5).optional(),
@@ -100,15 +101,15 @@ const staffLinkRequestSchema = z.object({
 })
 
 const staffSessionSchema = z.object({
-  token: z.string().uuid(),
+  token: z.string().guid(),
 })
 
 const staffDashboardSchema = z.object({
-  token: z.string().uuid(),
+  token: z.string().guid(),
 })
 
 const staffSelfPtoSchema = z.object({
-  token: z.string().uuid(),
+  token: z.string().guid(),
   type: z.enum(['VACATION', 'SICK', 'PERSONAL', 'UNPAID', 'OTHER']).default('VACATION'),
   startDate: z.string(),
   endDate: z.string(),
@@ -117,9 +118,9 @@ const staffSelfPtoSchema = z.object({
 })
 
 const staffSelfSwapSchema = z.object({
-  token: z.string().uuid(),
-  shiftId: z.string().uuid(),
-  proposedCoverId: z.string().uuid().optional(),
+  token: z.string().guid(),
+  shiftId: z.string().guid(),
+  proposedCoverId: z.string().guid().optional(),
   reason: z.string().optional(),
 })
 
@@ -205,7 +206,7 @@ function resolveStaffPortalToken(req) {
 }
 
 const publicWaitlistSchema = z.object({
-  restaurantId: z.string().uuid(),
+  restaurantId: z.string().guid(),
   partySize: z.number().min(1).max(50),
   desiredAt: z.string().optional(),
   customerName: z.string().min(1),
@@ -278,6 +279,7 @@ router.get('/restaurants/:idOrSlug', publicRestaurantProfileGate, async (req, re
     })
   } catch (error) {
     logger.error('Public restaurant fetch failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -292,8 +294,8 @@ const publicSupplierProductsSchema = z.object({
   limit: z.coerce.number().int().positive().optional(),
   q: z.string().optional(),
   /** A platform department id (all its categories) or a category id. */
-  categoryId: z.string().uuid().optional(),
-  shelfId: z.string().uuid().optional(),
+  categoryId: z.string().guid().optional(),
+  shelfId: z.string().guid().optional(),
 })
 
 router.get('/resolve-host', async (req, res) => {
@@ -330,6 +332,7 @@ router.get('/resolve-host', async (req, res) => {
     res.json({ ok: true, data: resolved, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('resolve-host failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -354,6 +357,7 @@ router.get('/suppliers/:idOrSlug', publicSupplierProfileGate, async (req, res) =
       })
     }
     logger.error('Public supplier fetch failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -380,6 +384,7 @@ router.get('/suppliers/:idOrSlug/products', publicSupplierProfileGate, async (re
       })
     }
     logger.error('Public supplier products fetch failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -426,6 +431,7 @@ router.get(
         })
       }
       logger.error('Public supplier priced products fetch failed', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1023,7 +1029,7 @@ router.get('/staff/time-entries', async (req, res) => {
 router.post('/staff/check-in', async (req, res) => {
   try {
     const payload = z
-      .object({ token: z.string().uuid(), note: z.string().optional() })
+      .object({ token: z.string().guid(), note: z.string().optional() })
       .parse(req.body)
     const session = await ensureStaffSession(payload.token)
     if (!session) {
@@ -1055,7 +1061,7 @@ router.post('/staff/check-in', async (req, res) => {
 
 router.post('/staff/time-entries/:id/check-out', async (req, res) => {
   try {
-    const payload = z.object({ token: z.string().uuid() }).parse(req.body)
+    const payload = z.object({ token: z.string().guid() }).parse(req.body)
     const session = await ensureStaffSession(payload.token)
     if (!session) {
       return res.status(401).json({

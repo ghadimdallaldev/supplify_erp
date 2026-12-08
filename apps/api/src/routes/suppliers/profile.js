@@ -16,7 +16,7 @@ import { query } from '../../lib/db.js'
 import { createModuleLogger, logEvent, logQueryDebug, logger } from '../../lib/logger.js'
 import { patchRequestLogTenant } from '../../lib/request-log-context.js'
 import { invalidateTenantProfileCache } from '../../lib/tenant-profile-cache.js'
-import { ValidationError, NotFoundError } from '../../middlewares/errorHandler.js'
+import { ValidationError, NotFoundError, sendClientError } from '../../middlewares/errorHandler.js'
 import { createPendingActivationSubscription } from '../../lib/billing/subscription-activation.js'
 import { ensureTenantSystemRoles } from '../../lib/tenant-roles.js'
 import { presentSupplier } from '../../lib/tenant-profile-redaction.js'
@@ -95,6 +95,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get fulfillment settings error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -168,6 +169,7 @@ router.patch(
       })
     } catch (error) {
       logger.error('Update fulfillment settings error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -222,6 +224,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get supplier error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -737,6 +740,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get supplier statistics error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -924,6 +928,7 @@ async function handleGetSupplierById(req, res) {
     })
   } catch (error) {
     logger.error('Get supplier error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

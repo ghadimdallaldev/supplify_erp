@@ -16,7 +16,7 @@ import {
 const router = express.Router()
 
 const listSchema = z.object({
-  userId: z.string().uuid().optional(),
+  userId: z.string().guid().optional(),
   action: z.string().optional(),
   resourceType: z.string().optional(),
   from: z.string().optional(),
@@ -24,11 +24,11 @@ const listSchema = z.object({
   limit: z
     .string()
     .transform((v) => parseInt(v, 10))
-    .default('50'),
+    .prefault('50'),
   offset: z
     .string()
     .transform((v) => parseInt(v, 10))
-    .default('0'),
+    .prefault('0'),
 })
 
 function resolveTenant(req) {

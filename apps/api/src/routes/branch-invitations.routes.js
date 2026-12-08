@@ -2,6 +2,7 @@ import express from 'express'
 import { assertRequesterCanGrantRole, userIsOwnerInOrganization } from '../lib/rbac-guards.js'
 import { getPermissionsForUser, hasPermission } from '../lib/permissions.js'
 import { query as dbQuery } from '../lib/db.js'
+import { sendClientError } from '../middlewares/errorHandler.js'
 
 const INVITE_PERMISSIONS = ['STAFF_MANAGE', 'STAFF_INVITE', 'SETTINGS_MANAGE']
 
@@ -312,6 +313,7 @@ router.get('/roles', async (req, res) => {
     res.json({ ok: true, data: { roles: rows }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('GET /api/org/invitations/roles error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -346,6 +348,7 @@ router.get('/', async (req, res) => {
     })
   } catch (error) {
     logger.error('GET /api/org/invitations error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -376,6 +379,7 @@ router.delete('/:id', async (req, res) => {
     res.json({ ok: true, data: { revoked: true }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('DELETE /api/org/invitations error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -415,6 +419,7 @@ router.post('/:id/regenerate', async (req, res) => {
     })
   } catch (error) {
     logger.error('POST /api/org/invitations regenerate error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

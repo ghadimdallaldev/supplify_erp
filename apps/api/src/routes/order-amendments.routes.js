@@ -35,9 +35,9 @@ export const createAmendmentSchema = z.object({
   items: z
     .array(
       z.object({
-        orderItemId: z.string().uuid().optional(),
-        originalProductId: z.string().uuid().optional(),
-        substituteProductId: z.string().uuid().optional(),
+        orderItemId: z.string().guid().optional(),
+        originalProductId: z.string().guid().optional(),
+        substituteProductId: z.string().guid().optional(),
         originalQuantity: z.number().positive().optional(),
         requestedQuantity: z.number().positive().optional(),
         notes: z.string().optional(),

@@ -31,15 +31,15 @@ export const shelfUpdateSchema = z
     display_order: z.number().int().min(0).max(100_000).optional(),
   })
   .strict()
-export const shelfProductsSchema = z.object({ productIds: z.array(z.string().uuid()).max(5000) })
+export const shelfProductsSchema = z.object({ productIds: z.array(z.string().guid()).max(5000) })
 export const shelfProductsChangeSchema = z
   .object({
-    add: z.array(z.string().uuid()).max(5000).default([]),
-    remove: z.array(z.string().uuid()).max(5000).default([]),
+    add: z.array(z.string().guid()).max(5000).default([]),
+    remove: z.array(z.string().guid()).max(5000).default([]),
   })
   .strict()
-export const shelfOrderSchema = z.object({ shelfIds: z.array(z.string().uuid()).min(1).max(500) })
-const shelfIdParam = z.string().uuid()
+export const shelfOrderSchema = z.object({ shelfIds: z.array(z.string().guid()).min(1).max(500) })
+const shelfIdParam = z.string().guid()
 
 router.use(requireRole(['SUPPLIER', 'ADMIN']))
 

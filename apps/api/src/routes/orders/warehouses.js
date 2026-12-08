@@ -10,7 +10,7 @@ import {
 } from '../../lib/rbac.js'
 import { query, withTransaction } from '../../lib/db.js'
 import { logger } from '../../lib/logger.js'
-import { ValidationError, NotFoundError } from '../../middlewares/errorHandler.js'
+import { ValidationError, NotFoundError, sendClientError } from '../../middlewares/errorHandler.js'
 import {
   DailyUsageLimitExceededError,
   resolveDailyMeterEnforcementFromSubscription,
@@ -92,6 +92,7 @@ router.get('/:id/warehouses', async (req, res, next) => {
   } catch (error) {
     if (error instanceof NotFoundError) return next(error)
     logger.error('Get order warehouses error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -249,6 +250,7 @@ router.patch(
         })
       }
       logger.error('Reassign warehouse assignment error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -310,6 +312,7 @@ router.post(
       })
     } catch (error) {
       logger.error('Dispatch warehouse assignment error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

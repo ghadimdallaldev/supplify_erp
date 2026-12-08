@@ -8,6 +8,7 @@ import {
   listConsumerPublicOrders,
 } from '../services/public-sales.service.js'
 import { platformFeatureGate } from '../lib/tenant-feature-gate.js'
+import { partialPatch } from '../lib/zod-partial.js'
 
 export const consumerAccountRoutes = express.Router()
 
@@ -141,7 +142,7 @@ consumerAccountRoutes.post('/addresses', async (req, res) => {
 
 consumerAccountRoutes.patch('/addresses/:id', async (req, res) => {
   try {
-    const body = addressSchema.partial().parse(req.body)
+    const body = partialPatch(addressSchema).parse(req.body)
     const address = await withTransaction(async (client) => {
       if (body.isDefault)
         await client.query(

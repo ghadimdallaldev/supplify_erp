@@ -22,7 +22,7 @@ import { evaluateInvitationState, normalizeInviteType } from '../services/invita
 import { createActiveTenantToken, getActiveTenantCookieName } from '../lib/tenant-switch.js'
 import { config } from '../config/env.js'
 import { query } from '../lib/db.js'
-import { ValidationError } from '../middlewares/errorHandler.js'
+import { ValidationError, sendClientError } from '../middlewares/errorHandler.js'
 import { WorkspaceMembershipError } from '../lib/workspace-membership.js'
 import { resolveInvitationAcceptIdentity } from '../lib/invitation-accept.js'
 import { recordInviteLegalAcceptances } from '../lib/legal-acceptance.js'
@@ -112,6 +112,7 @@ router.get('/', async (req, res) => {
     return res.json({ ok: true, data: state, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('GET public invitation error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -345,6 +346,7 @@ router.post('/accept', optionalAuth, async (req, res) => {
     })
   } catch (error) {
     logger.error('POST public invitation accept error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -460,6 +462,7 @@ router.get('/branch', async (req, res) => {
     })
   } catch (error) {
     logger.error('GET public branch invitation error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -524,6 +527,7 @@ router.post('/reject', optionalAuth, async (req, res) => {
     })
   } catch (error) {
     logger.error('POST public invitation reject error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -641,6 +645,7 @@ router.post('/branch/accept', optionalAuth, async (req, res) => {
     })
   } catch (error) {
     logger.error('POST public branch invitation accept error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

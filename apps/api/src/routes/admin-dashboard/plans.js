@@ -77,6 +77,7 @@ import { adminDashboardPermissionGuard, requireAnyPermission } from '../../lib/r
 import { PERMISSION_KEYS as P } from '../../lib/permission-keys.js'
 
 import { logAudit } from './audit.helpers.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 const router = Router()
 
@@ -149,6 +150,7 @@ router.get('/plans', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get plans error:', { error: error.message, code: error.code })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -290,7 +292,7 @@ router.post('/plans', async (req, res) => {
       res.status(400).json({
         ok: false,
         data: null,
-        error: { name: 'VALIDATION_ERROR', message: 'Invalid plan data', details: error.errors },
+        error: { name: 'VALIDATION_ERROR', message: 'Invalid plan data', details: error.issues },
         requestId: req.requestId,
       })
     } else {
@@ -482,7 +484,7 @@ router.patch('/plans/:id', async (req, res) => {
       res.status(400).json({
         ok: false,
         data: null,
-        error: { name: 'VALIDATION_ERROR', message: 'Invalid plan data', details: error.errors },
+        error: { name: 'VALIDATION_ERROR', message: 'Invalid plan data', details: error.issues },
         requestId: req.requestId,
       })
     } else {

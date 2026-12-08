@@ -76,6 +76,7 @@ import {
 } from '../../services/admin-user-password.service.js'
 import { adminDashboardPermissionGuard, requireAnyPermission } from '../../lib/route-permissions.js'
 import { PERMISSION_KEYS as P } from '../../lib/permission-keys.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 const router = Router()
 
@@ -113,6 +114,7 @@ router.get('/overview', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get admin overview error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -235,6 +237,7 @@ router.get('/conversion-stats', async (req, res) => {
     })
   } catch (error) {
     logger.error('Conversion stats error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -282,6 +285,7 @@ router.get('/activity', async (req, res) => {
     })
   } catch (error) {
     logger.error('Activity feed error:', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -307,6 +311,7 @@ router.get('/platform-settings', requirePermission('ADMIN_ACCESS'), async (req, 
     })
   } catch (error) {
     logger.error('GET platform-settings error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -340,6 +345,7 @@ router.patch('/platform-settings', requirePermission('ADMIN_ACCESS'), async (req
     })
   } catch (error) {
     logger.error('PATCH platform-settings error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -356,6 +362,7 @@ router.get('/growth-settings', requirePermission('ADMIN_GROWTH'), async (req, re
     res.json({ ok: true, data: config, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('GET growth-settings error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -412,6 +419,7 @@ router.patch('/growth-settings', requirePermission('ADMIN_GROWTH'), async (req, 
     res.json({ ok: true, data: config, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('PATCH growth-settings error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

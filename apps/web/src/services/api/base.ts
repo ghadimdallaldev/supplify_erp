@@ -42,21 +42,58 @@ function redirectToLoginForAuthError(error: ApiErrorBody['error'], requestUrl: s
   window.location.href = `/login${suffix}`
 }
 
+// Long enough for imports and AI answers; without it a dead connection spins forever.
+const REQUEST_TIMEOUT_MS = 120_000
+
+/**
+ * Run one fetchBaseQuery call with a request timeout. RTK Query's own `timeout` option
+ * (2.9.x) registers an unbound `AbortController#abort` as the abort listener, so aborting
+ * a running query threw "Illegal invocation" and left the fetch running (QA-WEB-BUG-006).
+ */
+async function runWithTimeout(
+  rawBaseQuery: (args: any, api: any, extraOptions: any) => any,
+  args: any,
+  api: any,
+  extraOptions: any
+) {
+  const controller = new AbortController()
+  const parent: AbortSignal = api.signal
+  const abortFromParent = () => controller.abort(parent.reason)
+  if (parent.aborted) abortFromParent()
+  else parent.addEventListener('abort', abortFromParent, { once: true })
+  let timedOut = false
+  const timer = setTimeout(() => {
+    timedOut = true
+    controller.abort()
+  }, REQUEST_TIMEOUT_MS)
+  try {
+    const result = await rawBaseQuery(args, { ...api, signal: controller.signal }, extraOptions)
+    if (timedOut && result?.error?.status === 'FETCH_ERROR') {
+      return {
+        ...result,
+        error: { status: 'TIMEOUT_ERROR', error: 'AbortError: The operation timed out.' },
+      }
+    }
+    return result
+  } finally {
+    clearTimeout(timer)
+    parent.removeEventListener('abort', abortFromParent)
+  }
+}
+
 // Custom baseQuery to unwrap API response envelope
 const baseQueryWithUnwrap = async (args: any, api: any, extraOptions: any) => {
   const contextVersion = api.getState()?.auth?.contextVersion
   const rawBaseQuery = fetchBaseQuery({
     baseUrl: API_URL,
     credentials: 'include',
-    // Long enough for imports and AI answers; without it a dead connection spins forever.
-    timeout: 120_000,
     prepareHeaders: (headers) => {
       headers.set('X-Requested-With', 'Supplify')
       return headers
     },
   })
 
-  let result = await rawBaseQuery(args, api, extraOptions)
+  let result = await runWithTimeout(rawBaseQuery, args, api, extraOptions)
   if (contextVersion !== api.getState()?.auth?.contextVersion) {
     return {
       error: {
@@ -97,7 +134,7 @@ const baseQueryWithUnwrap = async (args: any, api: any, extraOptions: any) => {
     if (apiError?.name === 'UNAUTHORIZED' || apiError?.name === 'JWT_EXPIRED') {
       const refreshed = await refreshAuthSession('fallback')
       if (refreshed.ok) {
-        result = await rawBaseQuery(args, api, extraOptions)
+        result = await runWithTimeout(rawBaseQuery, args, api, extraOptions)
         if (contextVersion !== api.getState()?.auth?.contextVersion) {
           return {
             error: {

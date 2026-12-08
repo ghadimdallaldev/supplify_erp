@@ -43,10 +43,12 @@ export async function meterStorageFromRequest(req, sizeBytes) {
     return { ok: true }
   }
 
-  const [subscription, recommendedPlans] = await Promise.all([
-    getTenantSubscription(tenant.tenantId, tenant.tenantType),
-    getRecommendedPlanNames(tenant.tenantType),
-  ])
+  const subscription = await getTenantSubscription(tenant.tenantId, tenant.tenantType)
+  const recommendedPlans = await getRecommendedPlanNames(tenant.tenantType, {
+    limitKey: 'storage_mb',
+    currentLimit: result.limit,
+    currentPlanCode: subscription?.plan_code,
+  })
 
   const limitCheck = {
     current: result.current,

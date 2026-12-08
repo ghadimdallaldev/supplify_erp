@@ -76,6 +76,7 @@ import {
 } from '../../services/admin-user-password.service.js'
 import { adminDashboardPermissionGuard, requireAnyPermission } from '../../lib/route-permissions.js'
 import { PERMISSION_KEYS as P } from '../../lib/permission-keys.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 const router = Router()
 
@@ -230,6 +231,7 @@ router.get('/tenants/suppliers', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get suppliers error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -339,6 +341,7 @@ router.get('/tenants/restaurants', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get restaurants error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -494,6 +497,7 @@ router.get('/tenants/search', async (req, res) => {
     })
   } catch (error) {
     logger.error('Tenant search error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
