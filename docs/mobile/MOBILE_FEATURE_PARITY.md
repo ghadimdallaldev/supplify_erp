@@ -1,5 +1,9 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-12-08 — Web entry page footer on phones
+
+**Mobile skipped, web-only CSS.** `apps/web/src/components/auth/entry.css`: at ≤860 px the `/login` footer is one column. "Explore the interactive demo" and "End an existing session" are stacked 44 px tap targets, under a hairline divider. The legal agreement line gets 13 px type at 1.6 line-height, overriding Tailwind `text-xs` with its 1rem leading, plus balanced wrapping. Before this, the two links sat side by side and wrapped into each other at 384 px CSS width (Galaxy S24 Ultra default), and the legal line was jammed. The native apps have their own entry screen (`SignInExperience.tsx`), so they are not affected.
+
 ## 2026-12-08 — Sign-in hand-off, entry screen redesign, Keycloak hosted pages, and web route preloading
 
 **Android (`supplify-mobile`) and iOS (`supplify-mobile-ios`) updated, identical files:**

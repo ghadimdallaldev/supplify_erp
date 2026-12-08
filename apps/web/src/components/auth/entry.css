@@ -212,6 +212,15 @@
   min-height: 36px;
 }
 
+/* LegalFooterLinks carries Tailwind's text-xs (1rem leading), which jams its wrapped
+   lines and inline links together; give it readable size and leading here. */
+.entry-footer > p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
 .entry-layout :is(a, button):focus-visible {
   outline: 2px solid var(--entry-primary);
   outline-offset: 4px;
@@ -348,6 +357,37 @@
 
   .entry-layout--welcome .entry-actions {
     margin-block-start: clamp(14px, 2.5svh, 22px);
+  }
+
+  /* Phones: one column so the demo / end-session links never wrap beside each other,
+     each a full 44px tap target, then the legal line with room to breathe. */
+  .entry-layout--welcome .entry-footer {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    row-gap: 0;
+    padding-block-start: 14px;
+    border-block-start: 1px solid #e4dce3;
+  }
+
+  .entry-layout--welcome .entry-footer > :is(a, button) {
+    min-height: 44px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .entry-layout--welcome .entry-footer > :is(a, button):active {
+    opacity: 0.6;
+  }
+
+  .entry-layout--welcome .entry-footer > p {
+    justify-self: center;
+    max-inline-size: 36ch;
+    margin-block-start: 10px;
+  }
+
+  .entry-layout--welcome .entry-story {
+    margin-block-start: 8px;
   }
 }
 
