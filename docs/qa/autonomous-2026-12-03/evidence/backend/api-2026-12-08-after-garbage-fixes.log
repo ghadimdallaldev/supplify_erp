@@ -1,0 +1,758 @@
+# database=rbac_audit port=55463 PostgreSQL 16.16
+# filters=(full suite)
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mC:/myProjects/supplify_erp/apps/api[39m
+
+ [32m✓[39m src/services/quote-requests.service.test.js [2m ([22m[2m23 tests[22m[2m)[22m[90m 49[2mms[22m[39m
+ [32m✓[39m src/services/resolve-product-price.service.test.js [2m ([22m[2m16 tests[22m[2m)[22m[33m 3237[2mms[22m[39m
+ [32m✓[39m src/services/driver-fulfillment.service.test.js [2m ([22m[2m25 tests[22m[2m)[22m[90m 69[2mms[22m[39m
+ [32m✓[39m src/services/delivery-routes.service.test.js [2m ([22m[2m26 tests[22m[2m)[22m[33m 2217[2mms[22m[39m
+ [32m✓[39m src/services/scheduled-orders.service.test.js [2m ([22m[2m16 tests[22m[2m)[22m[90m 80[2mms[22m[39m
+ [32m✓[39m src/lib/billing/billing-service.test.js [2m ([22m[2m24 tests[22m[2m)[22m[33m 470[2mms[22m[39m
+ [32m✓[39m src/lib/subscription.test.js [2m ([22m[2m25 tests[22m[2m)[22m[33m 3397[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/services/warehouseInventory.test.js [2m ([22m[2m15 tests[22m[2m)[22m[33m 3523[2mms[22m[39m
+ [32m✓[39m src/services/notification.service.test.js [2m ([22m[2m22 tests[22m[2m)[22m[90m 95[2mms[22m[39m
+ [32m✓[39m src/services/warehouseRouting.test.js [2m ([22m[2m22 tests[22m[2m)[22m[33m 334[2mms[22m[39m
+[2026-12-08 00:09:24.006 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+[2026-12-08 00:09:25.391 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/disputes.service.test.js [2m ([22m[2m25 tests[22m[2m)[22m[90m 58[2mms[22m[39m
+ [32m✓[39m src/services/driver-location.service.test.js [2m ([22m[2m19 tests[22m[2m)[22m[90m 49[2mms[22m[39m
+ [32m✓[39m src/routes/restaurant-org.routes.test.js [2m ([22m[2m24 tests[22m[2m)[22m[33m 840[2mms[22m[39m
+ [32m✓[39m src/routes/restaurant-intelligence.routes.test.js [2m ([22m[2m27 tests[22m[2m)[22m[33m 745[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/subscriptions.routes.test.js [2m ([22m[2m16 tests[22m[2m)[22m[33m 4189[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/assistant-tools/index.test.js [2m ([22m[2m31 tests[22m[2m)[22m[90m 192[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/lib/route-permissions.test.js [2m ([22m[2m43 tests[22m[2m)[22m[90m 70[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/routes/auth.routes.test.js [2m ([22m[2m21 tests[22m[2m)[22m[33m 644[2mms[22m[39m
+ [32m✓[39m src/routes/products.routes.test.js [2m ([22m[2m24 tests[22m[2m)[22m[33m 753[2mms[22m[39m
+ [32m✓[39m src/routes/admin-dashboard.routes.test.js [2m ([22m[2m42 tests[22m[2m)[22m[33m 1006[2mms[22m[39m
+ [32m✓[39m src/jobs/subscription-billing.job.test.js [2m ([22m[2m10 tests[22m[2m)[22m[90m 166[2mms[22m[39m
+[2026-12-08 00:09:32.245 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/promotions.service.test.js [2m ([22m[2m22 tests[22m[2m)[22m[90m 41[2mms[22m[39m
+[2026-12-08 00:09:32.205 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/tenant-roles.routes.test.js [2m ([22m[2m21 tests[22m[2m)[22m[33m 429[2mms[22m[39m
+ [32m✓[39m src/routes/restaurant-pricing.routes.test.js [2m ([22m[2m13 tests[22m[2m)[22m[90m 282[2mms[22m[39m
+ [32m✓[39m src/lib/rbac.test.js [2m ([22m[2m27 tests[22m[2m)[22m[90m 172[2mms[22m[39m
+ [32m✓[39m src/services/delivery-eta.service.test.js [2m ([22m[2m19 tests[22m[2m)[22m[90m 24[2mms[22m[39m
+[2026-12-08 00:09:34.373 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/routes/orders.routes.test.js [2m ([22m[2m32 tests[22m[2m)[22m[33m 941[2mms[22m[39m
+ [32m✓[39m src/routes/inventory.routes.test.js [2m ([22m[2m15 tests[22m[2m)[22m[33m 411[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ [32m✓[39m src/lib/feature-flags.test.js [2m ([22m[2m16 tests[22m[2m)[22m[90m 124[2mms[22m[39m
+ [32m✓[39m src/routes/receiving.routes.test.js [2m ([22m[2m7 tests[22m[2m)[22m[33m 494[2mms[22m[39m
+ [32m✓[39m src/services/supplier-order-stock.service.test.js [2m ([22m[2m13 tests[22m[2m)[22m[90m 76[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/fulfillment.routes.test.js [2m ([22m[2m18 tests[22m[2m)[22m[33m 559[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/services/storage/upload-security.service.test.js [2m ([22m[2m9 tests[22m[2m)[22m[90m 42[2mms[22m[39m
+ [32m✓[39m src/lib/invitation-role-assignment.test.js [2m ([22m[2m12 tests[22m[2m)[22m[90m 35[2mms[22m[39m
+ [32m✓[39m src/lib/validate-config.test.js [2m ([22m[2m23 tests[22m[2m)[22m[90m 271[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/waitlistPromotion.test.js [2m ([22m[2m12 tests[22m[2m)[22m[90m 33[2mms[22m[39m
+ [32m✓[39m src/routes/feature-gates.routes.test.js [2m ([22m[2m17 tests[22m[2m)[22m[33m 5864[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/reservation-availability.test.js [2m ([22m[2m21 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+ [32m✓[39m src/routes/branch-invitations.routes.test.js [2m ([22m[2m13 tests[22m[2m)[22m[33m 523[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/tenant-ownership.test.js [2m ([22m[2m14 tests[22m[2m)[22m[33m 413[2mms[22m[39m
+ [32m✓[39m src/services/reorder-ai.service.llm.test.js [2m ([22m[2m10 tests[22m[2m)[22m[33m 669[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/restaurants.routes.test.js [2m ([22m[2m13 tests[22m[2m)[22m[33m 552[2mms[22m[39m
+ [32m✓[39m src/routes/warehouses.routes.test.js [2m ([22m[2m11 tests[22m[2m)[22m[33m 487[2mms[22m[39m
+ [32m✓[39m src/lib/billing/promotion-ad-billing.test.js [2m ([22m[2m8 tests[22m[2m)[22m[33m 2227[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ [32m✓[39m src/routes/org.routes.test.js [2m ([22m[2m17 tests[22m[2m)[22m[33m 998[2mms[22m[39m
+[2026-12-08 00:09:41.501 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/push.service.test.js [2m ([22m[2m14 tests[22m[2m)[22m[33m 2579[2mms[22m[39m
+ [32m✓[39m src/lib/plan-enforcement.test.js [2m ([22m[2m14 tests[22m[2m)[22m[90m 24[2mms[22m[39m
+ [32m✓[39m src/lib/permissions.test.js [2m ([22m[2m15 tests[22m[2m)[22m[90m 73[2mms[22m[39m
+ [32m✓[39m src/services/deal-promotions.service.test.js [2m ([22m[2m10 tests[22m[2m)[22m[90m 46[2mms[22m[39m
+[2026-12-08 00:09:42.780 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/middlewares/billingAccess.test.js [2m ([22m[2m15 tests[22m[2m)[22m[33m 3301[2mms[22m[39m
+ [32m✓[39m src/lib/mobile-auth.integration.test.js [2m ([22m[2m10 tests[22m[2m)[22m[33m 531[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/orders.calendar.routes.test.js [2m ([22m[2m7 tests[22m[2m)[22m[33m 308[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+[2026-12-08 00:09:45.820 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/rbac-guards.test.js [2m ([22m[2m18 tests[22m[2m)[22m[90m 43[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[2026-12-08 00:09:46.582 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/rbac-full-app.test.js [2m ([22m[2m27 tests[22m[2m)[22m[90m 61[2mms[22m[39m
+ [32m✓[39m src/routes/chat.routes.test.js [2m ([22m[2m8 tests[22m[2m)[22m[33m 382[2mms[22m[39m
+ [32m✓[39m src/services/order-amendments.service.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+ [32m✓[39m src/routes/reservations.routes.test.js [2m ([22m[2m12 tests[22m[2m)[22m[33m 397[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/register-account.test.js [2m ([22m[2m7 tests[22m[2m)[22m[33m 6743[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/delivery-retry.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m src/services/pick-lists.service.test.js [2m ([22m[2m7 tests[22m[2m)[22m[33m 399[2mms[22m[39m
+ [32m✓[39m src/routes/restaurant-inventory.routes.test.js [2m ([22m[2m9 tests[22m[2m)[22m[90m 295[2mms[22m[39m
+ [32m✓[39m src/services/branding.service.test.js [2m ([22m[2m18 tests[22m[2m)[22m[90m 46[2mms[22m[39m
+ [32m✓[39m src/routes/public.routes.test.js [2m ([22m[2m14 tests[22m[2m)[22m[33m 1344[2mms[22m[39m
+ [32m✓[39m src/middlewares/csrf.test.js [2m ([22m[2m19 tests[22m[2m)[22m[33m 639[2mms[22m[39m
+[2026-12-08 00:09:50.746 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/delivery-rollover.service.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 52[2mms[22m[39m
+ [32m✓[39m src/services/order-amendments.integrity.test.js [2m ([22m[2m11 tests[22m[2m)[22m[90m 41[2mms[22m[39m
+ [32m✓[39m src/routes/promotions.boost-money-flow.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 227[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/services/restaurant-price-intelligence.service.test.js [2m ([22m[2m17 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+ [32m✓[39m src/routes/promotions.routes.test.js [2m ([22m[2m11 tests[22m[2m)[22m[33m 373[2mms[22m[39m
+ [32m✓[39m src/lib/feature-route-coverage.test.js [2m ([22m[2m67 tests[22m[2m)[22m[33m 931[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/services/invoice.service.receiving.test.js [2m ([22m[2m14 tests[22m[2m)[22m[90m 32[2mms[22m[39m
+ [32m✓[39m src/lib/relationship.test.js [2m ([22m[2m15 tests[22m[2m)[22m[90m 45[2mms[22m[39m
+ [32m✓[39m src/services/public-supplier-catalog.service.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 23[2mms[22m[39m
+ [32m✓[39m src/lib/admin-operational-metrics.test.js [2m ([22m[2m12 tests[22m[2m)[22m[90m 61[2mms[22m[39m
+ [32m✓[39m src/routes/billing.routes.test.js [2m ([22m[2m9 tests[22m[2m)[22m[33m 2093[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/chat-access.test.js [2m ([22m[2m17 tests[22m[2m)[22m[90m 38[2mms[22m[39m
+[2026-12-08 00:09:55.220 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/routes/orders-chat-permissions.routes.test.js [2m ([22m[2m8 tests[22m[2m)[22m[33m 340[2mms[22m[39m
+ [32m✓[39m src/services/restaurant-reorder-ai-recommend.test.js [2m ([22m[2m4 tests[22m[2m)[22m[33m 11978[2mms[22m[39m
+ [32m✓[39m src/lib/reorder-ai-normalize.test.js [2m ([22m[2m18 tests[22m[2m)[22m[90m 37[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/services/public-sales.service.test.js [2m ([22m[2m9 tests[22m[2m)[22m[90m 33[2mms[22m[39m
+ [32m✓[39m src/services/restaurant-delivery-location.service.test.js [2m ([22m[2m13 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+ [32m✓[39m src/lib/limit-resolution.test.js [2m ([22m[2m13 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+ [32m✓[39m src/services/org-reports.service.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/services/loyalty.service.test.js [2m ([22m[2m9 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m src/lib/legal-acceptance.test.js [2m ([22m[2m10 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+[2026-12-08 00:09:58.171 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/rbac-suspended-access.test.js [2m ([22m[2m3 tests[22m[2m)[22m[33m 1501[2mms[22m[39m
+ [32m✓[39m src/lib/tenant-switch.test.js [2m ([22m[2m9 tests[22m[2m)[22m[33m 477[2mms[22m[39m
+[2026-12-08 00:09:59.342 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+[2026-12-08 00:09:59.484 +0000] [33mWARN[39m: [36mcatalog version bump failed[39m
+    error: "[vitest] No \"getRedisClient\" export is defined on the \"../lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-08 00:09:59.487 +0000] [33mWARN[39m:
+    event: "recipe_costing.catalog_hook_failed"
+    productId: "prod-1"
+    error: "Cannot destructure property 'rows' of '(intermediate value)' as it is undefined."
+[2026-12-08 00:09:59.487 +0000] [33mWARN[39m:
+    event: "recipe_costing.catalog_hook_failed"
+    productId: "prod-2"
+    error: "Cannot destructure property 'rows' of '(intermediate value)' as it is undefined."
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/supplier-run-sheet.service.test.js [2m ([22m[2m3 tests[22m[2m)[22m[33m 9541[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/services/supplier-deliveries.service.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+[2026-12-08 00:10:01.761 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/routes/suppliers/profile.routes.test.js [2m ([22m[2m6 tests[22m[2m)[22m[33m 336[2mms[22m[39m
+ [32m✓[39m src/routes/register.routes.test.js [2m ([22m[2m7 tests[22m[2m)[22m[33m 1510[2mms[22m[39m
+ [32m✓[39m src/services/account-deletion.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 294[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/tenant-role-matrix.test.js [2m ([22m[2m14 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/routes/staff.routes.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 295[2mms[22m[39m
+ [32m✓[39m src/services/product-import.service.test.js [2m ([22m[2m13 tests[22m[2m)[22m[33m 831[2mms[22m[39m
+ [32m✓[39m src/routes/public-sales.routes.test.js [2m ([22m[2m8 tests[22m[2m)[22m[33m 1851[2mms[22m[39m
+[2026-12-08 00:10:04.524 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/restaurant-reorder-assistance.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[33m 13271[2mms[22m[39m
+ [32m✓[39m src/routes/search.routes.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 281[2mms[22m[39m
+ [32m✓[39m src/services/collections-reminders.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[33m 1038[2mms[22m[39m
+ [32m✓[39m src/routes/supplier-intelligence.routes.test.js [2m ([22m[2m16 tests[22m[2m)[22m[33m 1032[2mms[22m[39m
+ [32m✓[39m src/routes/prices.routes.test.js [2m ([22m[2m4 tests[22m[2m)[22m[33m 3538[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [33m❯[39m src/services/supplier-pain-killer.test.js [2m ([22m[2m8 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[33m 41581[2mms[22m[39m
+[31m   [33m❯[31m src/services/supplier-pain-killer.test.js[2m > [22msupplier pain-killer services[2m > [22mpreviewProductImport[2m > [22mvalidates rows and previews errors[39m
+[31m     → Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+ [32m✓[39m src/services/restaurant-margin-intelligence.service.test.js [2m ([22m[2m14 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/cron-runner.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 51[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ [32m✓[39m src/lib/category-matcher.test.js [2m ([22m[2m14 tests[22m[2m)[22m[33m 325[2mms[22m[39m
+[2026-12-08 00:10:09.561 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/plan-admin-validation.test.js [2m ([22m[2m20 tests[22m[2m)[22m[90m 29[2mms[22m[39m
+[2026-12-08 00:10:09.143 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/routes/admin-dashboard/tenants.routes.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 139[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/quote-requests.routes.test.js [2m ([22m[2m16 tests[22m[2m)[22m[33m 1179[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/register-cron-jobs.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 130[2mms[22m[39m
+ [32m✓[39m src/routes/promotions.supplier-security.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 200[2mms[22m[39m
+ [32m✓[39m src/routes/orders-driver-tracking.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 168[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/rbac-role-access.test.js [2m ([22m[2m13 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/services/reorder-cadence.service.test.js [2m ([22m[2m5 tests[22m[2m)[22m[33m 8980[2mms[22m[39m
+ [32m✓[39m src/services/public-sales-notification.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+ [32m✓[39m src/services/resend-transport.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 101[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/middlewares/errorHandler.test.js [2m ([22m[2m8 tests[22m[2m)[22m[33m 328[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ [32m✓[39m src/services/reorder-forecast-model.test.js [2m ([22m[2m14 tests[22m[2m)[22m[90m 34[2mms[22m[39m
+ [32m✓[39m src/jobs/free-sandbox-expiry.job.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 114[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/services/restaurant-order-create.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[33m 5673[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ [32m✓[39m src/services/product-image-import.service.test.js [2m ([22m[2m10 tests[22m[2m)[22m[90m 34[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/recipe-recalc-queue.service.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 92[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/restaurant-payables.service.test.js [2m ([22m[2m7 tests[22m[2m)[22m[33m 13915[2mms[22m[39m
+ [32m✓[39m src/routes/demo-campaign.routes.test.js [2m ([22m[2m10 tests[22m[2m)[22m[33m 553[2mms[22m[39m
+ [32m✓[39m src/lib/admin-overview-metrics.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 13[2mms[22m[39m
+ [32m✓[39m src/routes/promotions.rbac.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 228[2mms[22m[39m
+ [32m✓[39m src/services/order-fulfillment-issues.service.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/services/relationship-writes.service.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/services/invoice.service.test.js [2m ([22m[2m12 tests[22m[2m)[22m[90m 24[2mms[22m[39m
+ [32m✓[39m src/services/deal-lifecycle.service.test.js [2m ([22m[2m12 tests[22m[2m)[22m[90m 24[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/restaurant-inventory.pagination.test.js [2m ([22m[2m3 tests[22m[2m)[22m[33m 1060[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/payments.routes.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 264[2mms[22m[39m
+ [32m✓[39m src/routes/restaurant-invitations.routes.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 237[2mms[22m[39m
+ [32m✓[39m src/lib/db.test.js [2m ([22m[2m9 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/ssrf-guard.test.js [2m ([22m[2m16 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+ [32m✓[39m src/services/supplier-accounting-export.service.test.js [2m ([22m[2m14 tests[22m[2m)[22m[33m 26242[2mms[22m[39m
+ [32m✓[39m src/routes/branches.routes.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 227[2mms[22m[39m
+ [32m✓[39m src/lib/supplier-last-order.test.js [2m ([22m[2m13 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+ [32m✓[39m src/lib/restaurant-org.test.js [2m ([22m[2m5 tests[22m[2m)[22m[33m 3237[2mms[22m[39m
+ [32m✓[39m src/routes/suppliers.routes.test.js [2m ([22m[2m5 tests[22m[2m)[22m[33m 435[2mms[22m[39m
+ [32m✓[39m src/routes/supplier-summary-security.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 252[2mms[22m[39m
+ [32m✓[39m src/routes/orders-driver-access.routes.test.js [2m ([22m[2m11 tests[22m[2m)[22m[33m 766[2mms[22m[39m
+ [32m✓[39m src/services/reorder-forecast-cache.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/assistant-chat.enhancements.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 32[2mms[22m[39m
+ [32m✓[39m src/lib/tenant-feature-gate.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 97[2mms[22m[39m
+ [32m✓[39m src/services/staff-labour-summary.service.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 18[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/auth.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 45[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ [32m✓[39m src/lib/supplier-org.test.js [2m ([22m[2m5 tests[22m[2m)[22m[33m 2820[2mms[22m[39m
+ [32m✓[39m src/routes/restaurants.delivery-location.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 231[2mms[22m[39m
+ [32m✓[39m src/routes/internal-auth.routes.test.js [2m ([22m[2m6 tests[22m[2m)[22m[33m 818[2mms[22m[39m
+ [32m✓[39m src/routes/products.categories.test.js [2m ([22m[2m9 tests[22m[2m)[22m[33m 325[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/services/email/email.service.test.js [2m ([22m[2m10 tests[22m[2m)[22m[33m 1153[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/feature-flags.default-on.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 80[2mms[22m[39m
+ [32m✓[39m src/jobs/email-retry.job.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 62[2mms[22m[39m
+ [32m✓[39m src/routes/staff-portal-access.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 238[2mms[22m[39m
+ [32m✓[39m src/routes/admin.routes.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 181[2mms[22m[39m
+ [32m✓[39m src/lib/admin-activity-feed.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+[2026-12-08 00:10:29.554 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/routes/consumer/consumer-auth.routes.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 207[2mms[22m[39m
+ [32m✓[39m src/services/supplier-stock.service.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/billing/billing-paid-checkout.test.js [2m ([22m[2m1 test[22m[2m)[22m[33m 6082[2mms[22m[39m
+[2026-12-08 00:10:30.961 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/notification/webhook.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 80[2mms[22m[39m
+ [32m✓[39m src/lib/billing/sponsorship-billing.test.js [2m ([22m[2m2 tests[22m[2m)[22m[33m 756[2mms[22m[39m
+ [32m✓[39m src/services/whatsapp.service.test.js [2m ([22m[2m8 tests[22m[2m)[22m[33m 19469[2mms[22m[39m
+[2026-12-08 00:10:32.328 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/inventory-expiry.service.test.js [2m ([22m[2m7 tests[22m[2m)[22m[33m 1720[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/delivery-routes-planned.test.js [2m ([22m[2m2 tests[22m[2m)[22m[33m 6328[2mms[22m[39m
+ [32m✓[39m src/services/supplier-growth-audit.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+ [32m✓[39m src/lib/billing/billing-manual-checkout.test.js [2m ([22m[2m3 tests[22m[2m)[22m[33m 7558[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-12-08 00:10:33.568 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/routes/orders-driver-location.test.js [2m ([22m[2m5 tests[22m[2m)[22m[33m 350[2mms[22m[39m
+ [32m✓[39m src/routes/products.shelves.test.js [2m ([22m[2m9 tests[22m[2m)[22m[90m 80[2mms[22m[39m
+ [32m✓[39m src/lib/tenant-feature-gate.resolution.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 82[2mms[22m[39m
+ [32m✓[39m src/routes/orders/create.follow.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 23[2mms[22m[39m
+ [32m✓[39m src/lib/final-intelligence-migrations.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/jobs/invoice-overdue.job.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+ [32m✓[39m src/lib/intelligence-tier.guard.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+ [32m✓[39m src/routes/quick-lists.routes.test.js [2m ([22m[2m4 tests[22m[2m)[22m[33m 339[2mms[22m[39m
+ [32m✓[39m src/services/supplier-sponsorship.service.test.js [2m ([22m[2m5 tests[22m[2m)[22m[33m 1984[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/delivery-coordinates.test.js [2m ([22m[2m11 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m src/services/restaurant-weekly-intelligence-summary.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 28[2mms[22m[39m
+ [32m✓[39m src/lib/tier-matrix-verify.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+[2026-12-08 00:10:39.156 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/plan-catalog-audit.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/routes/notifications.routes.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 268[2mms[22m[39m
+ [32m✓[39m src/lib/auth-session.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 116[2mms[22m[39m
+ [32m✓[39m src/lib/receiving-line-validation.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 49[2mms[22m[39m
+ [32m✓[39m src/lib/pod-requirement.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 35[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/invoices.routes.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 145[2mms[22m[39m
+ [32m✓[39m src/lib/branch-account-billing.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+ [32m✓[39m src/services/assistant-tools/read-tools.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 20[2mms[22m[39m
+ [32m✓[39m src/routes/branch-invitations-public.routes.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 247[2mms[22m[39m
+[2026-12-08 00:10:40.902 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+[2026-12-08 00:10:40.910 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/impersonation-guards.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 18[2mms[22m[39m
+ [32m✓[39m src/services/order-amendments.currency.test.js [2m ([22m[2m2 tests[22m[2m)[22m[33m 613[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/supplier-ops-feature-gates.routes.test.js [2m ([22m[2m13 tests[22m[2m)[22m[33m 14583[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/routes/invoice-flow.integration.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 43[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/lib/driver-user-link.test.js [2m ([22m[2m5 tests[22m[2m)[22m[33m 446[2mms[22m[39m
+ [32m✓[39m src/routes/restaurants-delivery-location.routes.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 179[2mms[22m[39m
+ [32m✓[39m src/services/quick-list-ai.service.test.js [2m ([22m[2m3 tests[22m[2m)[22m[33m 3403[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/files.routes.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 215[2mms[22m[39m
+ [32m✓[39m src/lib/socket-auth.tenant.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+ [32m✓[39m src/routes/restaurant-onboarding.routes.test.js [2m ([22m[2m5 tests[22m[2m)[22m[33m 828[2mms[22m[39m
+ [32m✓[39m src/config/resolve-env.test.js [2m ([22m[2m8 tests[22m[2m)[22m[33m 3792[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/public-sales.limits.test.js [2m ([22m[2m2 tests[22m[2m)[22m[33m 2584[2mms[22m[39m
+ [32m✓[39m src/routes/consumer-reviews.routes.test.js [2m ([22m[2m5 tests[22m[2m)[22m[33m 350[2mms[22m[39m
+ [32m✓[39m src/lib/auth-security.test.js [2m ([22m[2m5 tests[22m[2m)[22m[33m 1035[2mms[22m[39m
+ [32m✓[39m src/routes/account.routes.test.js [2m ([22m[2m4 tests[22m[2m)[22m[33m 654[2mms[22m[39m
+ [32m✓[39m src/services/warehouse-inventory-heal.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+[2026-12-08 00:10:48.052 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/dispute-replacement-order.test.js [2m ([22m[2m9 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/reorder-quantity.test.js [2m ([22m[2m9 tests[22m[2m)[22m[90m 13[2mms[22m[39m
+[2026-12-08 00:10:49.663 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/order-status-transitions.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+ [32m✓[39m src/middlewares/sanitizeServerErrors.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 241[2mms[22m[39m
+ [32m✓[39m src/routes/disputes.resolve-permission.test.js [2m ([22m[2m6 tests[22m[2m)[22m[33m 359[2mms[22m[39m
+[2026-12-08 00:10:47.180 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+[2026-12-08 00:10:50.301 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/org-billing-entitlements.test.js [2m ([22m[2m1 test[22m[2m)[22m[33m 5303[2mms[22m[39m
+ [32m✓[39m src/services/supplier-reorder-assistance.service.test.js [2m ([22m[2m3 tests[22m[2m)[22m[33m 16550[2mms[22m[39m
+ [32m✓[39m src/lib/subscription-addons.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 38[2mms[22m[39m
+ [32m✓[39m src/services/restaurant-supplier-reliability.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 38[2mms[22m[39m
+ [32m✓[39m src/services/reports.service.test.js [2m ([22m[2m11 tests[22m[2m)[22m[90m 52[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/order-placement-idempotency.service.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 23[2mms[22m[39m
+ [32m✓[39m src/routes/drivers.routes.test.js [2m ([22m[2m3 tests[22m[2m)[22m[33m 6324[2mms[22m[39m
+ [32m✓[39m src/services/driver-delivery-detail.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+ [32m✓[39m src/routes/push.routes.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 160[2mms[22m[39m
+ [32m✓[39m src/lib/restaurant-tracking-payload.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/lib/object-download-auth.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 18[2mms[22m[39m
+[2026-12-08 00:10:53.192 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/restaurant-waste-intelligence.service.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+ [32m✓[39m src/services/featured-supplier-placement.service.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/storage/s3CompatibleProvider.privateAccess.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ [32m✓[39m src/lib/relationship-cache.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 53[2mms[22m[39m
+ [32m✓[39m src/routes/orders/orders.helpers.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 39[2mms[22m[39m
+ [32m✓[39m src/lib/tenant-roles.test.js [2m ([22m[2m9 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/restaurant-over-ordering-intelligence.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+ [32m✓[39m src/services/email/templates/registry.test.js [2m ([22m[2m7 tests[22m[2m)[22m[33m 611[2mms[22m[39m
+ [32m✓[39m src/services/deal-promotions.boost.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/lib/whatsapp-webhook.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/suppliers/manage.routes.test.js [2m ([22m[2m2 tests[22m[2m)[22m[33m 470[2mms[22m[39m
+ [32m✓[39m src/routes/consumer/menu.routes.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 237[2mms[22m[39m
+ [32m✓[39m src/lib/billing/subscription-activation.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 136[2mms[22m[39m
+ [32m✓[39m src/services/reorder-forecast-data.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/services/assistant-chat.service.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 44[2mms[22m[39m
+ [32m✓[39m src/services/supplier-slow-moving-intelligence.service.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+[2026-12-08 00:10:59.757 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/reorder-ai.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[33m 621[2mms[22m[39m
+ [32m✓[39m src/lib/branch-lifecycle-guards.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 18[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ [32m✓[39m src/lib/socket-delivery.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+ [32m✓[39m src/routes/staff/staff.shared.test.js [2m ([22m[2m10 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/routes/orders-feature-gates.routes.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 292[2mms[22m[39m
+ [32m✓[39m src/services/restaurant-inventory-import.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+ [32m✓[39m src/lib/intelligence-tier.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/services/image-optimization.service.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 110[2mms[22m[39m
+ [32m✓[39m src/lib/owner-bootstrap.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+[2026-12-08 00:11:03.003 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/rate-limit-store.test.js [2m ([22m[2m4 tests[22m[2m)[22m[33m 640[2mms[22m[39m
+ [32m✓[39m src/lib/access-cache.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 38[2mms[22m[39m
+ [32m✓[39m src/services/supplier-stockout-intelligence.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+ [32m✓[39m src/jobs/email-digest.job.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 174[2mms[22m[39m
+ [32m✓[39m src/lib/impersonation.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 36[2mms[22m[39m
+ [32m✓[39m src/lib/subscription-plan-display.test.js [2m ([22m[2m1 test[22m[2m)[22m[33m 4473[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-12-08 00:11:06.277 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/recipe-cost-engine.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 20[2mms[22m[39m
+ [32m✓[39m src/routes/disputes.routes.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 148[2mms[22m[39m
+ [32m✓[39m src/services/supplier-inventory.service.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/lib/workspace-membership.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+[2026-12-08 00:11:06.662 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/deal-publish.service.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/middlewares/request-timing.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+[2026-12-08 00:11:07.826 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+[2026-12-08 00:11:07.531 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+[2026-12-08 00:11:07.255 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/routes/fulfillment/board.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 112[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-12-08 00:11:08.550 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ [32m✓[39m src/routes/whatsapp-webhook.routes.test.js [2m ([22m[2m4 tests[22m[2m)[22m[33m 320[2mms[22m[39m
+ [32m✓[39m src/lib/org-role-permissions.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/services/staff-portal-mail.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 48[2mms[22m[39m
+ [32m✓[39m src/lib/billing/providers/stripe.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 101[2mms[22m[39m
+ [32m✓[39m src/routes/recipes.routes.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 125[2mms[22m[39m
+[2026-12-08 00:11:09.591 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/reorder-forecast.service.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/driver-tracking-session.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/lib/delivery-tracking-payload.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m src/services/supplier-warehouse-performance-intelligence.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/routes/reports.routes.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 125[2mms[22m[39m
+ [32m✓[39m src/jobs/promotions-expiry.job.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 139[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+ [32m✓[39m src/services/mailer.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 152[2mms[22m[39m
+ [32m✓[39m src/routes/receiving.feature-gate.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 96[2mms[22m[39m
+ [32m✓[39m src/services/supplier-demand-forecast.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/jobs/fulfillment-exceptions.job.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 52[2mms[22m[39m
+ [32m✓[39m src/jobs/stale-gps-alerts.job.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 79[2mms[22m[39m
+ [32m✓[39m src/lib/money.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 41[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/warehouse-access.driver.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 32[2mms[22m[39m
+ [32m✓[39m src/lib/auth-refresh-client.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+ [32m✓[39m src/routes/assistant.routes.test.js [2m ([22m[2m5 tests[22m[2m)[22m[33m 925[2mms[22m[39m
+ [32m✓[39m src/services/reorder-ai-context.service.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+ [32m✓[39m src/lib/ai-platform.test.js [2m ([22m[2m5 tests[22m[2m)[22m[33m 1086[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/supplier-warehouse-demand-forecast.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+ [32m✓[39m src/lib/invitation-accept.test.js [2m ([22m[2m10 tests[22m[2m)[22m[90m 45[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/warehouse-helpers.test.js [2m ([22m[2m3 tests[22m[2m)[22m[33m 606[2mms[22m[39m
+[2026-12-08 00:11:13.524 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+[2026-12-08 00:11:13.723 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/reviews.service.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+ [32m✓[39m src/services/supplier-suggested-deals-intelligence.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/category-requests.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 42[2mms[22m[39m
+ [32m✓[39m src/lib/tenant-profile-redaction.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+ [32m✓[39m src/lib/tenant-context-cache.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 154[2mms[22m[39m
+ [32m✓[39m src/lib/billing/billing-recovery-paths.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/lib/consumer-ordering-hours.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 18[2mms[22m[39m
+ [32m✓[39m src/lib/recipient-rate-limit.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+ [32m✓[39m src/lib/ai/openai-provider.tools.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 21[2mms[22m[39m
+ [32m✓[39m src/routes/e2e.routes.test.js [2m ([22m[2m4 tests[22m[2m)[22m[33m 317[2mms[22m[39m
+ [32m✓[39m src/routes/reviews.routes.test.js [2m ([22m[2m4 tests[22m[2m)[22m[33m 723[2mms[22m[39m
+ [32m✓[39m src/services/store-deals.service.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+ [32m✓[39m src/lib/oauth-callback-origin.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/lib/conversion-events.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 43[2mms[22m[39m
+ [32m✓[39m src/services/supplier-customer-matching.service.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 13[2mms[22m[39m
+ [32m✓[39m src/lib/subscription/recommended-plans.test.js [2m ([22m[2m4 tests[22m[2m)[22m[33m 4895[2mms[22m[39m
+ [32m✓[39m src/lib/supplier-business-settings.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 33[2mms[22m[39m
+ [32m✓[39m src/services/supplier-reorder-intelligence.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[33m 368[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-12-08 00:11:19.155 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/billing/gateway-registry.test.js [2m ([22m[2m6 tests[22m[2m)[22m[33m 5838[2mms[22m[39m
+ [32m✓[39m src/middlewares/activeTenantContext.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/lib/admin-user-preferences.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m✓[39m src/services/staff-payroll.service.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/lib/request-log-context.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/routes/restaurant-connection-requests.routes.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 110[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/notification/quote-notification-dedup.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+ [32m✓[39m src/routes/restaurant-inventory.count.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 263[2mms[22m[39m
+[2026-12-08 00:11:20.386 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/supplier-cross-sell-intelligence.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/services/admin-user-password.service.test.js [2m ([22m[2m3 tests[22m[2m)[22m[33m 3447[2mms[22m[39m
+ [32m✓[39m src/lib/mobile-auth.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m src/lib/category-backfill.test.js [2m ([22m[2m4 tests[22m[2m)[22m[33m 607[2mms[22m[39m
+ [32m✓[39m src/lib/sanitize-upload.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/services/supplier-price-comparison.service.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 22[2mms[22m[39m
+[2026-12-08 00:11:22.488 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/restaurant-invoice-anomaly-intelligence.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+ [32m✓[39m src/lib/invoice-access.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m✓[39m src/services/consumer-auth.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/dashboard-summary.public-orders.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/routes/receiving.order-item-columns.test.js [2m ([22m[2m1 test[22m[2m)[22m[33m 626[2mms[22m[39m
+ [32m✓[39m src/routes/consumer/orders.routes.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 144[2mms[22m[39m
+ [32m✓[39m src/lib/forward-async-errors.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 160[2mms[22m[39m
+ [32m✓[39m src/lib/org-billing-tenant.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 22[2mms[22m[39m
+ [32m✓[39m src/services/supplier-customer-import.service.test.js [2m ([22m[2m6 tests[22m[2m)[22m[33m 15066[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/branch-invitations.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+ [32m✓[39m src/lib/reservation-status.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m✓[39m src/lib/restaurant-targeting.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/services/deal-boost.helpers.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m✓[39m src/lib/order-quantity-rules.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+ [32m✓[39m src/lib/viewer-permissions.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m✓[39m src/lib/smart-reorder-tier.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/services/invitation-mail.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 109[2mms[22m[39m
+ [32m✓[39m src/services/recipe-price-impact.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[33m 1917[2mms[22m[39m
+[2026-12-08 00:11:24.808 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/config/load-railway-env.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 35[2mms[22m[39m
+ [32m✓[39m src/lib/tier-binding.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 30[2mms[22m[39m
+[2026-12-08 00:11:26.246 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/jobs/trial-ending-soon.job.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 80[2mms[22m[39m
+ [32m✓[39m src/services/deal-banner.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 36[2mms[22m[39m
+ [32m✓[39m src/lib/plan-codes.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+ [32m✓[39m src/lib/four-plan-migration-sql.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/maintenance-mode.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 21[2mms[22m[39m
+ [32m✓[39m src/jobs/operational-reminders.job.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 63[2mms[22m[39m
+ [32m✓[39m src/routes/order-amendments.schema.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32m✓[39m src/services/notification/email.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/jobs/reservation-guest-comms.job.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 65[2mms[22m[39m
+[2026-12-08 00:11:28.284 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/public-sales-migration.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/socket-auth.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/services/email/templates/layout.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 26[2mms[22m[39m
+ [32m✓[39m src/lib/staff-portal-auth.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+ [32m✓[39m src/lib/billing/providers/stub.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 35[2mms[22m[39m
+ [32m✓[39m src/lib/identity-normalize.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 25[2mms[22m[39m
+[2026-12-08 00:11:30.330 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/supplier-stock-status.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/lib/quick-list-tier.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/services/consumer-order.service.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m✓[39m src/lib/rbac.impersonation.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/product-import-worker.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 48[2mms[22m[39m
+ [32m✓[39m src/services/image-import-worker.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 32[2mms[22m[39m
+[2026-12-08 00:11:31.739 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/supplier-weekly-intelligence-summary.service.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 19[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-12-08 00:11:31.256 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/orders-calendar-cache.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m✓[39m src/lib/staff-list-cache.test.js [2m ([22m[2m2 tests[22m[2m)[22m[33m 3469[2mms[22m[39m
+ [32m✓[39m src/services/whatsapp/webhook.service.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 24[2mms[22m[39m
+ [32m✓[39m src/routes/suppliers/admin.routes.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 161[2mms[22m[39m
+ [32m✓[39m src/lib/tenant-resolve.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/lib/fulfillment-exceptions.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 46[2mms[22m[39m
+[2026-12-08 00:11:33.434 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/delivery-zone-input.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 43[2mms[22m[39m
+ [32m✓[39m src/lib/consumer-checkout-idempotency.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m✓[39m src/lib/subscription/free-trial-plan-features.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 46[2mms[22m[39m
+ [32m✓[39m src/lib/rbac-guards.membership.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/lib/app-url.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 76[2mms[22m[39m
+ [32m✓[39m src/lib/branch-scope.test.js [2m ([22m[2m3 tests[22m[2m)[22m[33m 498[2mms[22m[39m
+ [32m✓[39m src/lib/assign-owner-role.test.js [2m ([22m[2m1 test[22m[2m)[22m[33m 881[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/tenant-timezone.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 58[2mms[22m[39m
+ [32m✓[39m src/lib/dispatch-cache.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+ [32m✓[39m src/services/storage/s3CompatibleProvider.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/lib/tenant-timezone.validation.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/lib/concurrency.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 43[2mms[22m[39m
+ [32m✓[39m src/services/reports-fulfillment.test.js [2m ([22m[2m2 tests[22m[2m)[22m[33m 3386[2mms[22m[39m
+ [32m✓[39m src/routes/products.visibility.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 20[2mms[22m[39m
+ [32m✓[39m src/lib/billing/providers/manual.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/driver-location-validation.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/lib/start-crons-after-migrations.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 54[2mms[22m[39m
+ [32m✓[39m src/lib/search-query.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 31[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ [32m✓[39m src/config/resolve-redis-url.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/lib/zod-partial.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 23[2mms[22m[39m
+ [32m✓[39m src/lib/db.keepalive.test.js [2m ([22m[2m1 test[22m[2m)[22m[33m 350[2mms[22m[39m
+ [32m✓[39m src/routes/fulfillment/warehouse-filter.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/lib/billing/stripe-webhook.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+[2026-12-08 00:11:38.054 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/reservation-policy.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 18[2mms[22m[39m
+ [32m✓[39m src/lib/delivery-rollover-time.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/lib/delivery-route-order-statuses.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m✓[39m src/lib/driver-location-path.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m✓[39m src/lib/delivery-zone-join.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+ [32m✓[39m src/lib/workspace-tenant.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ [32m✓[39m src/lib/reservation-board-date.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m✓[39m src/lib/admin-tenant-usage-metrics.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 13[2mms[22m[39m
+ [32m✓[39m src/services/invitationTokens.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m✓[39m src/services/recipe-unit-conversion.service.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m✓[39m src/lib/active-gps-deliveries.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 39[2mms[22m[39m
+ [32m✓[39m src/lib/postal-code-match.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+ [32m✓[39m src/services/route-optimization.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 13[2mms[22m[39m
+ [32m✓[39m src/lib/singleflight.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 53[2mms[22m[39m
+[2026-12-08 00:11:40.023 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+[2026-12-08 00:11:40.566 +0000] [33mWARN[39m: [36mREDIS_URL is not set — API caches use in-process memory only (no cross-replica sharing)[39m
+ [32m✓[39m src/lib/log-helpers.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m✓[39m src/jobs/driver-location-retention.job.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 6[2mms[22m[39m
+ [32m✓[39m src/lib/pinned-fetch.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 35[2mms[22m[39m
+ [32m✓[39m src/services/email/template-resolver.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/lib/socket-redis-adapter.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 39[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/notification/channels.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+ [32m✓[39m src/lib/order-statuses.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/lib/file-security-migration.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m✓[39m src/lib/email-verification-gate.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+ [32m✓[39m src/services/consumer-menu-import.service.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/orders.calendar.routes.feature.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 139[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/quantity-unit.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 10[2mms[22m[39m
+ [32m✓[39m src/lib/keycloak-realm-required-actions.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 18[2mms[22m[39m
+ [32m✓[39m src/lib/safe-compare.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 19[2mms[22m[39m
+ [32m✓[39m src/lib/whatsapp.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/routes/quick-lists-ordering.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 291[2mms[22m[39m
+[2026-12-08 00:11:43.578 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/legal-pack-version-sync.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/services/reservation-guest-reviews.service.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/lib/sql-migrator.split.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/lib/system-roles-within-owner.test.js [2m ([22m[2m14 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/lib/memory-monitor.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 6[2mms[22m[39m
+ [32m✓[39m src/i18n/index.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/lib/branding-tier.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 8[2mms[22m[39m
+ [32m✓[39m src/lib/platform-settings.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 16[2mms[22m[39m
+ [32m✓[39m src/lib/quick-list-schedule.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+[2026-12-08 00:11:46.928 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+[2026-12-08 00:11:46.875 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/restaurant-invitations.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 8[2mms[22m[39m
+[2026-12-08 00:11:47.485 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/services/consumer-menu.service.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 14[2mms[22m[39m
+[2026-12-08 00:11:47.498 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/keycloak-admin.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 15[2mms[22m[39m
+(node:41596) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ [32m✓[39m src/services/supplier-growth-program.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 6[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/storage-upload.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/services/notification/templates.order-short-id.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 9[2mms[22m[39m
+(node:41596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/socket.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 13[2mms[22m[39m
+ [32m✓[39m src/app.rate-limits.test.js [2m ([22m[2m1 test[22m[2m)[22m[33m 22763[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/services/supplier-pain-killer.test.js[2m > [22msupplier pain-killer services[2m > [22mpreviewProductImport[2m > [22mvalidates rows and previews errors
+[31m[1mError[22m: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m431 passed[39m[22m[90m (432)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2989 passed[39m[22m[90m (2990)[39m
+[2m   Start at [22m 00:09:16
+[2m   Duration [22m 158.50s[2m (transform 44.98s, setup 7.97s, collect 1805.67s, tests 406.53s, environment 324ms, prepare 542.69s)[22m
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/api-2026-12-08-after-garbage-fixes.json

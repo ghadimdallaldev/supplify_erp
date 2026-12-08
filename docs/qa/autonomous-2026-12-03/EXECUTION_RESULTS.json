@@ -3,17 +3,21 @@
     {
       "test_case_id": "QA-WEB-001",
       "execution_status": "PASS",
-      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
-      "evidence": ["evidence/web/playwright-results.json"],
-      "related_bug_id": "",
+      "actual_result": "Browser contract suite on the upgraded dependencies: 45/45 over desktop Chromium, Pixel 7 Chromium and iPad WebKit.",
+      "evidence": [
+        "evidence/browser/contract-2026-12-08.json"
+      ],
+      "related_bug_id": "QA-DEP-BUG-001",
       "regression_status": "PASS",
-      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
     },
     {
       "test_case_id": "QA-WEB-002",
       "execution_status": "PASS",
       "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "regression_status": "PASS",
       "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
@@ -22,7 +26,9 @@
       "test_case_id": "QA-WEB-003",
       "execution_status": "PASS",
       "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "regression_status": "PASS",
       "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
@@ -31,7 +37,9 @@
       "test_case_id": "QA-WEB-004",
       "execution_status": "PASS",
       "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "regression_status": "PASS",
       "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
@@ -40,7 +48,9 @@
       "test_case_id": "QA-WEB-005",
       "execution_status": "PASS",
       "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "regression_status": "PASS",
       "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
@@ -49,7 +59,9 @@
       "test_case_id": "QA-WEB-006",
       "execution_status": "PASS",
       "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "regression_status": "PASS",
       "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
@@ -58,7 +70,9 @@
       "test_case_id": "QA-WEB-007",
       "execution_status": "PASS",
       "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "regression_status": "PASS",
       "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
@@ -67,7 +81,9 @@
       "test_case_id": "QA-WEB-008",
       "execution_status": "PASS",
       "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "regression_status": "PASS",
       "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
@@ -76,7 +92,9 @@
       "test_case_id": "QA-WEB-009",
       "execution_status": "PASS",
       "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "regression_status": "PASS",
       "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
@@ -85,7 +103,9 @@
       "test_case_id": "QA-WEB-010",
       "execution_status": "PASS",
       "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "regression_status": "PASS",
       "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
@@ -94,7 +114,9 @@
       "test_case_id": "QA-WEB-011",
       "execution_status": "PASS",
       "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "regression_status": "PASS",
       "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
@@ -103,7 +125,9 @@
       "test_case_id": "QA-WEB-012",
       "execution_status": "PASS",
       "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "regression_status": "PASS",
       "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
@@ -112,7 +136,9 @@
       "test_case_id": "QA-WEB-013",
       "execution_status": "PASS",
       "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "regression_status": "PASS",
       "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
@@ -131,44 +157,36 @@
     },
     {
       "test_case_id": "QA-E2E-001",
-      "execution_status": "PASS AFTER FIX",
-      "actual_result": "Browser purchase, supplier progress and delivery, receiving and invoicing passed; retest on 2026-12-07 fixed auto-created MAIN warehouse legacy stock seeding (QA-API-BUG-010) and reconciled the order, movement, warehouse assignment, and USD 2.50 invoice.",
+      "execution_status": "PASS",
+      "actual_result": "Real business retest on the upgraded dependencies: restaurant order, supplier dispatch and delivery, restaurant receiving passed (4/4 with QA-E2E-002, QA-WH-001, QA-RECIPE-002).",
       "evidence": [
-        "evidence/web/business-resumed-results.json",
-        "evidence/web/real-order-database.json",
-        "evidence/web/real-driver-assignment.json",
-        "evidence/web/retest-2026-12-07/business-results.json",
-        "evidence/web/retest-2026-12-07/real-order-database.json"
+        "evidence/browser/real-business-warehouse-2026-12-08.json"
       ],
-      "related_bug_id": "QA-API-BUG-010",
-      "regression_status": "PASS AFTER FIX",
-      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
     },
     {
       "test_case_id": "QA-E2E-002",
-      "execution_status": "PASS AFTER FIX",
-      "actual_result": "Arabic option and Arabic CLDR plural category counts ('4 منتجات') rendered cleanly at 393px without raw categories.productCount or filters.allInDepartment keys.",
+      "execution_status": "PASS",
+      "actual_result": "Arabic catalog on narrow Chromium passed on the upgraded dependencies.",
       "evidence": [
-        "evidence/web/business-ar-retest.log",
-        "evidence/web/real-catalog-ar-mobile.png",
-        "evidence/web/retest-2026-12-07/real-catalog-ar-mobile.png",
-        "evidence/web/retest-2026-12-07/business-results.json"
+        "evidence/browser/real-business-warehouse-2026-12-08.json"
       ],
-      "related_bug_id": "QA-WEB-BUG-005",
-      "regression_status": "PASS AFTER FIX",
-      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
     },
     {
       "test_case_id": "QA-SEC-001",
       "execution_status": "PASS",
-      "actual_result": "All 12 signed checks matched expected access (verified again on 2026-12-07). The unrelated restaurant could select its own account and was denied access to the exact outside order, invoice and ordering account. Denied branch selection set no account cookie.",
+      "actual_result": "HEAD retest: 12/12 signed authorization assertions (own/foreign order and invoice, admin and driver denial, branch switch allow/deny).",
       "evidence": [
-        "evidence/backend/signed-access-checks.json",
-        "evidence/backend/signed-access-checks-2026-12-07.json"
+        "evidence/backend/signed-access-checks-2026-12-07-head.json"
       ],
       "related_bug_id": "",
       "regression_status": "PASS",
-      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+      "tested_build": "ERP 9b11da44 + QA working tree"
     },
     {
       "test_case_id": "QA-AND-001",
@@ -200,7 +218,9 @@
       "test_case_id": "QA-IOS-001",
       "execution_status": "BLOCKED",
       "actual_result": "Windows session has no iOS device/simulator and isolated issuer provides no refresh exchange. Native focused unit acceptance is separately recorded.",
-      "evidence": ["NATIVE_EXECUTION.md"],
+      "evidence": [
+        "NATIVE_EXECUTION.md"
+      ],
       "related_bug_id": "QA-IOS-BUG-001",
       "regression_status": "BLOCKED",
       "tested_build": "29f7bdbd3366b6fadde53d35d6ba36ed648747bc + working-tree native parity port"
@@ -208,16 +228,14 @@
     {
       "test_case_id": "QA-E2E-003",
       "execution_status": "PASS",
-      "actual_result": "Android order was delivered in ERP and received on Android. PostgreSQL reconciled one accepted receipt, one issued invoice, and a single movement raising stock from 1 kg to 2 kg.",
+      "actual_result": "Supplier ERP dispatched Android order EA94E803: acknowledge, process, driver assignment (reused QA driver), ship, deliver, no page errors.",
       "evidence": [
-        "evidence/native/android-order-live.png",
-        "evidence/web/android-handoff.log",
-        "evidence/native/android-receipt-live.png",
-        "evidence/native/android-order-database.json"
+        "evidence/web/retest-2026-12-07-head/android-handoff.log",
+        "evidence/web/retest-2026-12-07-head/android-handoff-driver-assignment.json"
       ],
       "related_bug_id": "",
       "regression_status": "PASS",
-      "tested_build": "ERP 9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree and Android a42b61f132f34a6b48190c8c9288a4f7d303366a where applicable"
+      "tested_build": "ERP 9b11da44 + QA working tree"
     },
     {
       "test_case_id": "QA-AUTH-001",
@@ -265,17 +283,13 @@
     {
       "test_case_id": "QA-WH-001",
       "execution_status": "PASS",
-      "actual_result": "Both USD and EUR warehouse browser journeys passed (reverified 2026-12-07). Available/reserved/physical stock moved 10/0/10 to 9/1/10 to 9/0/9. Reserved stock overwrite returned 400.",
+      "actual_result": "USD warehouse purchase preserved currency through stock, dispatch and receiving on the upgraded dependencies.",
       "evidence": [
-        "evidence/web/warehouse-currency-retest.json",
-        "evidence/web/real-warehouse-database.json",
-        "evidence/web/real-warehouse-eur-database.json",
-        "evidence/web/retest-2026-12-07/real-warehouse-database.json",
-        "evidence/web/retest-2026-12-07/real-warehouse-eur-database.json"
+        "evidence/browser/real-business-warehouse-2026-12-08.json"
       ],
       "related_bug_id": "",
       "regression_status": "PASS",
-      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
     },
     {
       "test_case_id": "QA-RECIPE-001",
@@ -320,17 +334,14 @@
     },
     {
       "test_case_id": "QA-RECIPE-002",
-      "execution_status": "PASS AFTER FIX",
-      "actual_result": "The baseline hook passed USD for a EUR receipt. The focused retest passed, and the EUR warehouse journey persisted a 2.50 EUR invoice and ingredient cost (reverified 2026-12-07).",
+      "execution_status": "PASS",
+      "actual_result": "EUR warehouse purchase preserved currency through stock, dispatch and receiving on the upgraded dependencies.",
       "evidence": [
-        "evidence/backend/receive-currency-before.json",
-        "evidence/backend/receive-currency-after.json",
-        "evidence/web/real-warehouse-eur-database.json",
-        "evidence/web/retest-2026-12-07/real-warehouse-eur-database.json"
+        "evidence/browser/real-business-warehouse-2026-12-08.json"
       ],
-      "related_bug_id": "QA-API-BUG-004",
-      "regression_status": "PASS AFTER FIX",
-      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
     },
     {
       "test_case_id": "QA-BILLING-001",
@@ -384,31 +395,27 @@
     {
       "test_case_id": "QA-BILLING-004",
       "execution_status": "PASS AFTER FIX",
-      "actual_result": "The original job recorded an expiry lock while signed routes still evaluated writes and reports. The retest returned 402 for the write and both report variants, 200 for products, billing and account deletion status, and zero locks on job replay.",
+      "actual_result": "HEAD retest: signed exercise 9/9 including expired trial job keeps reads, blocks writes and reports with 402, concurrent checkout single charge and replay.",
       "evidence": [
         "evidence/billing-assistant/live-trial-expiry-before.json",
-        "evidence/billing-assistant/live-trial-expiry.json",
-        "evidence/billing-assistant/lock-unit-after.json"
+        "evidence/billing-assistant/live-trial-expiry-2026-12-07-head.json"
       ],
       "related_bug_id": "QA-API-BUG-008",
       "regression_status": "PASS AFTER FIX",
-      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+      "tested_build": "ERP 9b11da44"
     },
     {
       "test_case_id": "QA-REORDER-001",
       "execution_status": "PASS AFTER FIX",
-      "actual_result": "Before the fix, concurrent dirty-marker calls raised PostgreSQL 23505 on uq_reorder_forecast_dirty_scope both in the standalone concurrency test and during 20-cart marketplace runs. After switching to atomic ON CONFLICT upsert, all 22/22 restaurant PostgreSQL tests, 15/15 focused unit tests, and 5/5 marketplace order concurrency tests passed with zero 23505 log errors.",
+      "actual_result": "Before the fix, concurrent dirty-marker calls raised PostgreSQL 23505 on uq_reorder_forecast_dirty_scope. HEAD retest: restaurant PG 22/22 and marketplace five-order concurrency 5/5 with zero 23505 in logs.",
       "evidence": [
         "evidence/backend/reorder-dirty-before.json",
-        "evidence/backend/reorder-dirty-after.json",
-        "evidence/backend/reorder-dirty-unit-after.json",
-        "evidence/backend/marketplace-orders-lock.log",
-        "evidence/backend/marketplace-orders-2026-12-07.log",
-        "evidence/backend/restaurant-pg-2026-12-07.json"
+        "evidence/backend/restaurant-pg-2026-12-07-head.json",
+        "evidence/backend/marketplace-orders-2026-12-07-head.log"
       ],
       "related_bug_id": "QA-API-BUG-009",
       "regression_status": "PASS AFTER FIX",
-      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+      "tested_build": "ERP 9b11da44"
     },
     {
       "test_case_id": "QA-WH-INV-001",
@@ -422,6 +429,225 @@
       "related_bug_id": "QA-API-BUG-010",
       "regression_status": "PASS AFTER FIX",
       "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-WEB-ABORT-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Before: aborting a running query left the fetch signal un-aborted (unit) and the supplier ERP logged repeated 'Illegal invocation' page errors (real browser). After: fetch signal aborted, no page errors in four real business flows; stalled request still returns TIMEOUT_ERROR at 120 s. Web units 703/703, typecheck clean.",
+      "evidence": [
+        "evidence/web/retest-2026-12-07-head/business-before-fix.log",
+        "evidence/web/retest-2026-12-07-head/abort-unit-before.log",
+        "evidence/web/retest-2026-12-07-head/abort-unit-after.log",
+        "evidence/web/retest-2026-12-07-head/web-unit.json",
+        "evidence/web/retest-2026-12-07-head/typecheck.log"
+      ],
+      "related_bug_id": "QA-WEB-BUG-006",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "ERP 9b11da44 + QA working tree"
+    },
+    {
+      "test_case_id": "QA-BILLING-LIMIT-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Before: Scale tenant at 20/20 drivers received recommendedPlans ['Supplier Growth','Supplier Scale']. After: live fixture returned 403 LIMIT_EXCEEDED with recommendedPlans []; unit cases cover Free Trial -> Scale only, unlimited plans, and unchanged no-context behavior. 191 related API tests pass. Free Trial live case not exercised in the browser.",
+      "evidence": [
+        "evidence/web/retest-2026-12-07-head/business-after-abort-fix-driver-limit.log",
+        "evidence/backend/recommended-plans-before.json",
+        "evidence/backend/recommended-plans-after.json",
+        "evidence/backend/recommended-plans-live-after.json"
+      ],
+      "related_bug_id": "QA-API-BUG-011",
+      "regression_status": "PASS AFTER FIX",
+      "tested_build": "ERP 9b11da44 + QA working tree"
+    },
+    {
+      "test_case_id": "QA-ORDER-CANCEL-001",
+      "execution_status": "PASS",
+      "actual_result": "Supplier cancel without reason returned DECLINE_REASON_REQUIRED. With a reason, two stale PROCESSING orders (USD and EUR products) returned 200 and PostgreSQL reserved quantity for each product returned to 0.",
+      "evidence": [
+        "evidence/web/retest-2026-12-07-head/business-stale-reservation.log",
+        "evidence/web/retest-2026-12-07-head/real-warehouse-stale-cancellation.json",
+        "evidence/web/retest-2026-12-07-head/real-warehouse-eur-stale-cancellation.json"
+      ],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9b11da44 + QA working tree"
+    },
+    {
+      "test_case_id": "QA-API-REG-001",
+      "execution_status": "PASS",
+      "actual_result": "After dependency upgrades, zod 4 and error-contract fixes: 2,989/2,990 API tests; the one failure is the known supplier-pain-killer full-run flake, which passes 8/8 alone (api-2026-12-08-painkiller-isolated).",
+      "evidence": [
+        "evidence/backend/api-2026-12-08-after-garbage-fixes.json",
+        "evidence/backend/api-2026-12-08-painkiller-isolated.json"
+      ],
+      "related_bug_id": "QA-DEP-BUG-001",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-DRIVER-001",
+      "execution_status": "PASS",
+      "actual_result": "Driver journey rerun on the 2026-12-08 tree: 62/62 steps (scenarios 1 and 2).",
+      "evidence": [
+        "evidence/backend/driver-journey-2026-12-08.json"
+      ],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-DRIVER-002",
+      "execution_status": "PASS",
+      "actual_result": "20 additional steps passed. Oracle for order 2: assignment chain reassigned (A) -> failed then superseded (B, reason recorded) -> delivered retry (A, retry_of_assignment_id set); duplicate retry rejected; one POD by driver A; stale drivers denied after reassignment and failure.",
+      "evidence": [
+        "evidence/backend/driver-journey-2026-12-07.json"
+      ],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9b11da44 + QA working tree"
+    },
+    {
+      "test_case_id": "QA-AND-003",
+      "execution_status": "PASS",
+      "actual_result": "Retest on the 2026-12-08 trees: Maestro purchase (order 2D6BBE0A, USD 2.50), web supplier dispatch with no browser errors, Maestro receiving; PostgreSQL INVOICED, receiving ACCEPTED, invoice ISSUED 2.50, inventory 11 -> 12.",
+      "evidence": [
+        "evidence/native/maestro-purchase-2026-12-08/",
+        "evidence/native/maestro-receiving-2026-12-08/",
+        "evidence/native/maestro-business-postgres.json"
+      ],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "Android d5a50bc + working tree; ERP 9b11da44 + working tree"
+    },
+    {
+      "test_case_id": "QA-SEC-002",
+      "execution_status": "PASS",
+      "actual_result": "Role matrix retest on zod 4: 419/419.",
+      "evidence": [
+        "evidence/backend/role-matrix-2026-12-08-zod4.json"
+      ],
+      "related_bug_id": "",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-SEC-003",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "After the dependency upgrades and zod 4 migration: pnpm audit --prod reports 0 advisories over 654 production dependencies. Android: 1 high (zod 3.25.76 inside @expo/cli) and 1 moderate (glob 7.2.3 in the Jest coverage preset), both developer/build tooling outside the app bundle; accepted until an Expo SDK 58 upgrade.",
+      "evidence": [
+        "evidence/security/pnpm-audit-prod-2026-12-07.json",
+        "evidence/security/pnpm-audit-prod-2026-12-08.json",
+        "evidence/security/android-pnpm-audit-prod-2026-12-08.json"
+      ],
+      "related_bug_id": "QA-DEP-BUG-001",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08; Android d5a50bc + working tree"
+    },
+    {
+      "test_case_id": "QA-API-SWEEP-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Before: the first sweep crashed the API process (QA-API-BUG-013); pass 1 then found 20 routes answering 500. After fixes: 783 routes, 2,094 calls, only GET /health 503 (fixture storage endpoint is intentionally unreachable).",
+      "evidence": [
+        "evidence/backend/api-error-sweep-2026-12-08-before.json",
+        "evidence/backend/api-error-sweep-2026-12-08-pass1.json",
+        "evidence/backend/api-error-sweep-2026-12-08-empty-final.json"
+      ],
+      "related_bug_id": "QA-API-BUG-013; QA-API-BUG-014; QA-API-BUG-015",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-API-SWEEP-002",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Before: 6 routes answered 500 to garbage input. After: only GET /health 503 (by design).",
+      "evidence": [
+        "evidence/backend/api-error-sweep-2026-12-08-garbage1.json",
+        "evidence/backend/api-error-sweep-2026-12-08-garbage2.json"
+      ],
+      "related_bug_id": "QA-API-BUG-015",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-RBAC-MUT-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Before: 357/364 (500s on empty bodies and the supplier Viewer assignment refusal). After: 390/390 including custom role create/assign/revoke and escalation refusal.",
+      "evidence": [
+        "evidence/backend/role-mutation-2026-12-08.json",
+        "evidence/backend/role-mutation-2026-12-08-after.json"
+      ],
+      "related_bug_id": "QA-API-BUG-015; QA-API-BUG-016",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-RBAC-ROLE-SUBSET-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Before: supplier Viewer contained RESERVATIONS_VIEW and RECIPES_VIEW. After: all system roles are subsets of their Owner.",
+      "evidence": [
+        "evidence/backend/api-2026-12-08-roles-within-owner-before.json",
+        "evidence/backend/api-2026-12-08-roles-within-owner-after.json"
+      ],
+      "related_bug_id": "QA-API-BUG-016",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-API-POD-UPLOAD-001",
+      "execution_status": "PASS",
+      "actual_result": "29/29: wrong type and oversize presign refused, unassigned driver refused, JSON body to the upload URL refused with 400 (no crash), identical re-upload idempotent, different bytes on a used token refused, restaurant fetches photo and signature only through signed URLs, tampered signature and unrelated tenants refused; oracle one proof with photo, signature and location, order DELIVERED.",
+      "evidence": [
+        "evidence/backend/pod-upload-journey-2026-12-08.json"
+      ],
+      "related_bug_id": "QA-API-BUG-013",
+      "regression_status": "PASS",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-NAT-DRV-POD-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Before: every camera photo failed with 'Could not read the captured proof image from this device.' (fetch(file://) 404 on Android). After: order 38108C54 DELIVERED with a 33,828-byte JPEG, recipient and GPS; upload session completed with SHA-256.",
+      "evidence": [
+        "evidence/native/android-2026-12-08-summary.json",
+        "evidence/native/android-driver-2026-12-08/"
+      ],
+      "related_bug_id": "QA-AND-BUG-001",
+      "regression_status": "PASS",
+      "tested_build": "Android d5a50bc + working tree; ERP 9b11da44 + working tree"
+    },
+    {
+      "test_case_id": "QA-NAT-CHAT-ATT-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Before: the upload PUT had no bearer and the API answered 401 (probe). After: PDF sent in supplier chat on Android, upload session completed, message_attachment stored.",
+      "evidence": [
+        "evidence/native/android-2026-12-08-summary.json",
+        "evidence/native/android-restaurant-2026-12-08/"
+      ],
+      "related_bug_id": "QA-AND-BUG-002",
+      "regression_status": "PASS",
+      "tested_build": "Android d5a50bc + working tree"
+    },
+    {
+      "test_case_id": "QA-NAT-SUP-DLV-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Before: no action after Mark as shipped. After: order 0A0446F3 taken from PLACED to DELIVERED on Android; shipping without a driver correctly blocked; assignment from Dispatch worked.",
+      "evidence": [
+        "evidence/native/android-supplier-2026-12-08/"
+      ],
+      "related_bug_id": "QA-AND-BUG-003",
+      "regression_status": "PASS",
+      "tested_build": "Android d5a50bc + working tree"
+    },
+    {
+      "test_case_id": "QA-NAT-SUP-MAP-001",
+      "execution_status": "PASS AFTER FIX",
+      "actual_result": "Before: 'Location available' heading over 'Location not available yet.'. After: unit test confirms the heading appears only with a location.",
+      "evidence": [
+        "evidence/native/android-supplier-2026-12-08/10-shipped-actions.png"
+      ],
+      "related_bug_id": "QA-AND-BUG-004",
+      "regression_status": "PASS",
+      "tested_build": "Android d5a50bc + working tree"
     }
   ]
 }

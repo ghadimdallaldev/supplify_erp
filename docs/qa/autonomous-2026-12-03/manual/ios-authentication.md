@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Any supported plan
 
-**preconditions:** [ "Current macOS simulator or connected iOS device and isolated issuer with refresh exchange" ]
+**preconditions:** [   "Current macOS simulator or connected iOS device and isolated issuer with refresh exchange" ]
 
-**test data:** { "failure": "temporary local service outage" }
+**test data:** {   "failure": "temporary local service outage" }
 
 **expected result:** Retry is available and session resumes without credential loss
 
@@ -36,7 +36,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** BLOCKED
 
-**evidence:** [ "NATIVE_EXECUTION.md" ]
+**evidence:** [   "NATIVE_EXECUTION.md" ]
 
 **related bug id:** QA-IOS-BUG-001
 

@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** None
 
-**preconditions:** [ "Android Expo Go current-source runtime" ]
+**preconditions:** [   "Android Expo Go current-source runtime" ]
 
-**test data:** { "api_level": 35 }
+**test data:** {   "api_level": 35 }
 
 **expected result:** Validation displayed and Back restores entry page
 
@@ -36,9 +36,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/native/android-login-en.png", "evidence/native/android-login-ar-actual.png", "evidence/native/android-invitation-invalid-window.xml", "evidence/native/maestro-welcome-retest.xml" ]
+**evidence:** [   "evidence/native/android-login-en.png",   "evidence/native/android-login-ar-actual.png",   "evidence/native/android-invitation-invalid-window.xml",   "evidence/native/maestro-welcome-retest.xml" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes, with isolated fixture
 

@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Use a local plan with monthly price10 and annual price100; create a separate otherwise identical plan with no annual price." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Use a local plan with monthly price10 and annual price100; create a separate otherwise identical plan with no annual price." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "monthly": 10, "annual_explicit": 100, "annual_fallback": 120 }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "monthly": 10,   "annual_explicit": 100,   "annual_fallback": 120 }
 
 **expected result:** Monthly base is10; configured annual base is100; missing annual base falls back to120. Add-ons/credits are separately itemized rather than mistaken for base price. No unrelated tenant records or real external recipients are affected.
 
@@ -38,7 +38,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -52,7 +52,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Monthly base is10; configured annual base is100; missing annual base falls back to120. Add-ons/credits are separately itemized rather than mistaken for base price.
 
@@ -81,9 +81,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Seed an add-on with explicit unit_price_monthly and quantity2, another with a default price, and zero/negative quantity controls." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Seed an add-on with explicit unit_price_monthly and quantity2, another with a default price, and zero/negative quantity controls." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Only positive eligible quantities/prices contribute; explicit stored unit price wins and each annualized unit is multiplied by quantity once. Base, add-on and total amounts reconcile. No unrelated tenant records or real external recipients are affected.
 
@@ -99,7 +99,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -113,7 +113,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Only positive eligible quantities/prices contribute; explicit stored unit price wins and each annualized unit is multiplied by quantity once. Base, add-on and total amounts reconcile.
 

@@ -1,0 +1,16 @@
+# database=rbac_audit port=55463 PostgreSQL 16.16
+# filters=src/lib/mobile-auth.integration.test.js src/middlewares/billingAccess
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mC:/myProjects/supplify_erp/apps/api[39m
+
+ [32m✓[39m src/middlewares/billingAccess.test.js [2m ([22m[2m15 tests[22m[2m)[22m[33m 875[2mms[22m[39m
+(node:30500) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/mobile-auth.integration.test.js [2m ([22m[2m10 tests[22m[2m)[22m[90m 114[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m25 passed[39m[22m[90m (25)[39m
+[2m   Start at [22m 18:01:26
+[2m   Duration [22m 3.56s[2m (transform 648ms, setup 18ms, collect 2.75s, tests 989ms, environment 0ms, prepare 782ms)[22m
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/mobile-auth-focused-2026-12-07.json

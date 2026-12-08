@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Configure free tables capacities4,2,2 at one future slot and restaurant seating duration90minutes." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Configure free tables capacities4,2,2 at one future slot and restaurant seating duration90minutes." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Party4 takes one fitting capacity4 table before combining2+2; larger party uses a valid available combination rather than confirming without seating. No unrelated tenant records or real external recipients are affected.
 
@@ -38,7 +38,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -52,7 +52,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Party4 takes one fitting capacity4 table before combining2+2; larger party uses a valid available combination rather than confirming without seating.
 
@@ -81,9 +81,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Set durationMinutes90 and one capacity4 table free at18:00." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Set durationMinutes90 and one capacity4 table free at18:00." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "configured_minutes": 90, "guest_minutes": 10 }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "configured_minutes": 90,   "guest_minutes": 10 }
 
 **expected result:** Server uses configured90minute seating window, assigns a free table and rejects overlapping18:30 capacity; guest duration cannot bypass occupancy. No unrelated tenant records or real external recipients are affected.
 
@@ -99,7 +99,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -113,7 +113,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Server uses configured90minute seating window, assigns a free table and rejects overlapping18:30 capacity; guest duration cannot bypass occupancy.
 
@@ -142,9 +142,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Configure total restaurant capacity20 and fixtures whose post-booking occupancy is respectively17 and18 with a free fitting table." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Configure total restaurant capacity20 and fixtures whose post-booking occupancy is respectively17 and18 with a free fitting table." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "total_capacity": 20, "below_covers": 17, "threshold_covers": 18 }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "total_capacity": 20,   "below_covers": 17,   "threshold_covers": 18 }
 
 **expected result:** Below90percent table-backed occupancy is CONFIRMED; at/above90percent is held PENDING; WAITLIST is reserved for no fitting free table rather than high occupancy alone. No unrelated tenant records or real external recipients are affected.
 
@@ -160,7 +160,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -174,7 +174,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Below90percent table-backed occupancy is CONFIRMED; at/above90percent is held PENDING; WAITLIST is reserved for no fitting free table rather than high occupancy alone.
 
@@ -203,9 +203,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create equal-party fixtures across PENDING,CONFIRMED,SEATED,COMPLETED,CANCELLED,NO_SHOW and WAITLIST at the same slot." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create equal-party fixtures across PENDING,CONFIRMED,SEATED,COMPLETED,CANCELLED,NO_SHOW and WAITLIST at the same slot." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Only PENDING/CONFIRMED/SEATED contribute capacity usage; completed/cancelled/no-show/waitlist records do not prevent free seating. No unrelated tenant records or real external recipients are affected.
 
@@ -221,7 +221,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -235,7 +235,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Only PENDING/CONFIRMED/SEATED contribute capacity usage; completed/cancelled/no-show/waitlist records do not prevent free seating.
 
@@ -264,9 +264,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Assign one table to18:00→19:30 reservation with default90minute duration." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Assign one table to18:00→19:30 reservation with default90minute duration." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "first_start": "18:00", "first_end": "19:30", "overlap_start": "19:29", "adjacent_start": "19:30" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "first_start": "18:00",   "first_end": "19:30",   "overlap_start": "19:29",   "adjacent_start": "19:30" }
 
 **expected result:** 19:29 overlaps and is refused/no available table;19:30 may use the released table with no false conflict. No unrelated tenant records or real external recipients are affected.
 
@@ -282,7 +282,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -296,7 +296,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** 19:29 overlaps and is refused/no available table;19:30 may use the released table with no false conflict.
 
@@ -325,9 +325,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Give one guest a live18:00→19:30 booking and keep another table otherwise free; prepare a manage token and waitlist offer for an overlapping slot." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Give one guest a live18:00→19:30 booking and keep another table otherwise free; prepare a manage token and waitlist offer for an overlapping slot." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Every path rejects overlapping reservations for the same guest despite spare tables; no alternate public entry bypasses the guest conflict check. No unrelated tenant records or real external recipients are affected.
 
@@ -343,7 +343,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -357,7 +357,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Every path rejects overlapping reservations for the same guest despite spare tables; no alternate public entry bypasses the guest conflict check.
 
@@ -386,9 +386,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create restaurant-wide blackout onDec5 and branchA1-only blackout onDec6; retain branchA2." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create restaurant-wide blackout onDec5 and branchA1-only blackout onDec6; retain branchA2." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Restaurant blackout blocks both entry paths for all branches; branch blackout blocks A1 only; no closed-day waitlist action is offered. No unrelated tenant records or real external recipients are affected.
 
@@ -404,7 +404,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -418,7 +418,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Restaurant blackout blocks both entry paths for all branches; branch blackout blocks A1 only; no closed-day waitlist action is offered.
 
@@ -447,9 +447,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Configure a fixed20 deposit and separate10percent policy; use a local gateway-call counter expected to remain zero." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Configure a fixed20 deposit and separate10percent policy; use a local gateway-call counter expected to remain zero." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "fixed_deposit": 20, "percent_deposit": 10 }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "fixed_deposit": 20,   "percent_deposit": 10 }
 
 **expected result:** Availability says depositRequired=true and shows actual policy; missing acknowledgment returns400 DEPOSIT_ACK_REQUIRED; acknowledgment allows eligible booking but is not a payment or charge. No unrelated tenant records or real external recipients are affected.
 
@@ -465,7 +465,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -479,7 +479,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Availability says depositRequired=true and shows actual policy; missing acknowledgment returns400 DEPOSIT_ACK_REQUIRED; acknowledgment allows eligible booking but is not a payment or charge.
 
@@ -508,9 +508,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Configure fixed0,percent0 and mode none in separate fixtures." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Configure fixed0,percent0 and mode none in separate fixtures." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "deposit_values": [ 0, 0 ] }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "deposit_values": [     0,     0   ] }
 
 **expected result:** depositRequired=false, no misleading amount/mandatory checkbox appears and eligible booking succeeds without any charge. No unrelated tenant records or real external recipients are affected.
 
@@ -526,7 +526,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -540,7 +540,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** depositRequired=false, no misleading amount/mandatory checkbox appears and eligible booking succeeds without any charge.
 
@@ -569,9 +569,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Set cancelWindowHours2 and a pending future booking; fix clock to exactly120minutes, then119minutes59seconds before start." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Set cancelWindowHours2 and a pending future booking; fix clock to exactly120minutes, then119minutes59seconds before start." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "cancel_window_hours": 2 }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "cancel_window_hours": 2 }
 
 **expected result:** Exact2hour boundary is permitted; inside2hours/past/invalid date is denied without releasing seating. Record actual response and state for each boundary. No unrelated tenant records or real external recipients are affected.
 
@@ -587,7 +587,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -601,7 +601,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Exact2hour boundary is permitted; inside2hours/past/invalid date is denied without releasing seating. Record actual response and state for each boundary.
 
@@ -630,9 +630,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Use a valid guest manage token for PENDING,CONFIRMED,WAITLIST and a separately SEATED booking; synchronize a status change with cancel." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Use a valid guest manage token for PENDING,CONFIRMED,WAITLIST and a separately SEATED booking; synchronize a status change with cancel." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Only still-PENDING/CONFIRMED/WAITLIST states may self-cancel; a stale read cannot cancel SEATED/COMPLETED records and release occupied seating. No unrelated tenant records or real external recipients are affected.
 
@@ -648,7 +648,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -662,7 +662,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Only still-PENDING/CONFIRMED/WAITLIST states may self-cancel; a stale read cannot cancel SEATED/COMPLETED records and release occupied seating.
 
@@ -691,9 +691,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Book guest on T1 at18:00; T1 is occupied by another live reservation at20:00 while fitting T2 is free." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Book guest on T1 at18:00; T1 is occupied by another live reservation at20:00 while fitting T2 is free." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Moved booking uses an eligible free table at20:00 and full configured duration; it does not keep conflicting T1 and old slot seating is released atomically. No unrelated tenant records or real external recipients are affected.
 
@@ -709,7 +709,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -723,7 +723,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Moved booking uses an eligible free table at20:00 and full configured duration; it does not keep conflicting T1 and old slot seating is released atomically.
 
@@ -752,9 +752,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Retain valid manage tokens for SEATED,COMPLETED,CANCELLED and CONFIRMED bookings." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Retain valid manage tokens for SEATED,COMPLETED,CANCELLED and CONFIRMED bookings." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Terminal/in-progress states listed by policy are rejected without new table links; eligible confirmed booking follows normal availability and guest-conflict checks. No unrelated tenant records or real external recipients are affected.
 
@@ -770,7 +770,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -784,7 +784,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Terminal/in-progress states listed by policy are rejected without new table links; eligible confirmed booking follows normal availability and guest-conflict checks.
 
@@ -813,9 +813,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create one guest with visits0 and an eligible live reservation; capture notification count." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create one guest with visits0 and an eligible live reservation; capture notification count." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Guest visits increments exactly once; completion is terminal and repeated/no-op updates do not duplicate visit, review invite or waitlist side effects. No unrelated tenant records or real external recipients are affected.
 
@@ -831,7 +831,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -845,7 +845,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Guest visits increments exactly once; completion is terminal and repeated/no-op updates do not duplicate visit, review invite or waitlist side effects.
 
@@ -874,9 +874,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Prepare a NO_SHOW guest count1 and CANCELLED booking with table now occupied, plus a reset fixture with free capacity." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Prepare a NO_SHOW guest count1 and CANCELLED booking with table now occupied, plus a reset fixture with free capacity." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Occupied/insufficient seating prevents restoration; valid NO_SHOW restoration decrements no-show count once, retains correct guest visit count and does not double-notify. No unrelated tenant records or real external recipients are affected.
 
@@ -892,7 +892,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -906,7 +906,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Occupied/insufficient seating prevents restoration; valid NO_SHOW restoration decrements no-show count once, retains correct guest visit count and does not double-notify.
 
@@ -935,9 +935,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create guestA with only NO_SHOW records and guestB with completed visits plus an upcoming confirmed booking." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create guestA with only NO_SHOW records and guestB with completed visits plus an upcoming confirmed booking." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** No-show-only guest is not treated as a completed visitor/VIP; completed visits and no-shows remain separate, and upcoming pending/confirmed booking remains visible for follow-up. No unrelated tenant records or real external recipients are affected.
 
@@ -953,7 +953,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -967,7 +967,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** No-show-only guest is not treated as a completed visitor/VIP; completed visits and no-shows remain separate, and upcoming pending/confirmed booking remains visible for follow-up.
 
@@ -996,9 +996,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Set Asia/Beirut timezone with a booking just after local midnight whose UTC timestamp is on the previous date; operating hours include19:00." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Set Asia/Beirut timezone with a booking just after local midnight whose UTC timestamp is on the previous date; operating hours include19:00." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Booking belongs to its restaurant-local day,19:00 opening is displayed as local19:00 and all entry points resolve the same intended instant. No unrelated tenant records or real external recipients are affected.
 
@@ -1014,7 +1014,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -1028,7 +1028,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Booking belongs to its restaurant-local day,19:00 opening is displayed as local19:00 and all entry points resolve the same intended instant.
 
@@ -1057,9 +1057,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Prepare separate closed-day, blackout, below-min/above-max party, past-only and genuinely-full-future fixtures." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Prepare separate closed-day, blackout, below-min/above-max party, past-only and genuinely-full-future fixtures." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Ineligible conditions do not expose or accept a misleading waitlist action; eligible future full slot requires valid name/phone and retains the future chosen date. No unrelated tenant records or real external recipients are affected.
 
@@ -1075,7 +1075,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -1089,7 +1089,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Ineligible conditions do not expose or accept a misleading waitlist action; eligible future full slot requires valid name/phone and retains the future chosen date.
 
@@ -1118,9 +1118,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create an unexpired offer for one free table and synchronize another booking consuming it; retain configured90minute duration." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create an unexpired offer for one free table and synchronize another booking consuming it; retain configured90minute duration." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Locking/recheck prevents overselling; acceptance only succeeds with current eligible seating and guest nonoverlap, uses configured duration and cannot create another booking on replay. No unrelated tenant records or real external recipients are affected.
 
@@ -1136,7 +1136,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -1150,7 +1150,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Locking/recheck prevents overselling; acceptance only succeeds with current eligible seating and guest nonoverlap, uses configured duration and cannot create another booking on replay.
 
@@ -1179,9 +1179,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Use runtime tzdb to obtain real Asia/Beirut transition dates; prepare nonexistent and repeated local slots with both UTC interpretations." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Use runtime tzdb to obtain real Asia/Beirut transition dates; prepare nonexistent and repeated local slots with both UTC interpretations." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** A single approved reject/disambiguate/fold policy must define acceptance consistently. Observing whichever instant current Intl conversion picks is not sufficient to mark DST behavior correct. No unrelated tenant records or real external recipients are affected.
 
@@ -1197,7 +1197,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 

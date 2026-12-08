@@ -80,12 +80,25 @@ async function dispatchOrder(
   await supplierPage.getByRole('button', { name: /start processing/i }).click()
   await expect(supplierPage.getByRole('button', { name: /mark.*shipped/i })).toBeVisible()
   await capture(supplierPage, `${prefix}-supplier-processing`)
-  const driverResponse = await supplier.request.post(`${apiOrigin}/api/drivers`, {
-    data: { full_name: 'QA Isolated Delivery Driver', vehicle_type: 'van' },
-  })
-  const driverBody = await driverResponse.json()
-  expect(driverResponse.status(), JSON.stringify(driverBody)).toBe(201)
-  const driverId = driverBody.data.driver.id
+  // Reuse the fixture's QA driver so repeated runs on a reused database stay under the plan's
+  // driver limit; create it only on first use.
+  const existingResponse = await supplier.request.get(`${apiOrigin}/api/drivers`)
+  expect(existingResponse.status(), await existingResponse.text()).toBe(200)
+  const existing = ((await existingResponse.json()).data?.drivers ?? []).find(
+    (driver: { full_name: string; is_active: boolean }) =>
+      driver.full_name === 'QA Isolated Delivery Driver' && driver.is_active
+  )
+  let driverStatus = existingResponse.status()
+  let driverId = existing?.id
+  if (!driverId) {
+    const driverResponse = await supplier.request.post(`${apiOrigin}/api/drivers`, {
+      data: { full_name: 'QA Isolated Delivery Driver', vehicle_type: 'van' },
+    })
+    const driverBody = await driverResponse.json()
+    expect(driverResponse.status(), JSON.stringify(driverBody)).toBe(201)
+    driverStatus = driverResponse.status()
+    driverId = driverBody.data.driver.id
+  }
   const assignmentResponse = await supplier.request.post(
     `${apiOrigin}/api/orders/${id}/assign-driver`,
     {
@@ -99,7 +112,8 @@ async function dispatchOrder(
       {
         orderId: id,
         driverId,
-        driverStatus: driverResponse.status(),
+        driverStatus,
+        driverReused: Boolean(existing),
         assignmentStatus: assignmentResponse.status(),
       },
       null,
@@ -249,9 +263,10 @@ if (process.env.QA_RESUME_ANDROID_ORDER === '1') {
   test('QA-E2E-003 @critical supplier dispatches a real order placed on Android', async ({
     browser,
   }) => {
-    const androidOrder = JSON.parse(
-      fs.readFileSync(path.join(output, '../native/android-created-order.json'), 'utf8')
-    )
+    const androidOrderFile =
+      process.env.QA_ANDROID_ORDER_FILE ||
+      path.join(repo, 'docs/qa/autonomous-2026-12-03/evidence/native/android-created-order.json')
+    const androidOrder = JSON.parse(fs.readFileSync(androidOrderFile, 'utf8'))
     expect(androidOrder.status).toBe('PLACED')
     expect(androidOrder.id).toMatch(/^[0-9a-f-]{36}$/i)
     const supplier = await browser.newContext({
@@ -338,6 +353,34 @@ if (process.env.QA_WAREHOUSE_QA === '1')
           const body = await created.json()
           expect(created.status(), JSON.stringify(body)).toBe(201)
           warehouse = body.data.warehouse
+        }
+        // An interrupted earlier run can leave open orders holding reservations on this product.
+        // Cancel them through the supplier API so cancellation must release the reservation.
+        const { rows: staleOrders } = await db.query(
+          `
+        SELECT DISTINCT o.id FROM customer_order o JOIN order_item oi ON oi.order_id = o.id
+        WHERE oi.product_id = $1 AND o.status IN ('PLACED', 'ACKNOWLEDGED', 'PROCESSING', 'SHIPPED')
+      `,
+          [product.id]
+        )
+        for (const stale of staleOrders) {
+          const cancelled = await supplier.request.patch(`${apiOrigin}/api/orders/${stale.id}`, {
+            data: { status: 'CANCELLED', decline_reason: 'QA cleanup of an interrupted run' },
+          })
+          expect(cancelled.status(), await cancelled.text()).toBe(200)
+        }
+        if (staleOrders.length) {
+          const {
+            rows: [released],
+          } = await db.query(
+            `SELECT COALESCE(SUM(quantity_reserved), 0)::int AS reserved FROM warehouse_inventory WHERE product_id = $1`,
+            [product.id]
+          )
+          expect(released.reserved, 'cancellation released every stale reservation').toBe(0)
+          fs.writeFileSync(
+            path.join(output, `${prefix}-stale-cancellation.json`),
+            JSON.stringify({ productId: product.id, cancelled: staleOrders.map((o) => o.id), reservedAfter: released.reserved }, null, 2)
+          )
         }
         const adjustment = `${apiOrigin}/api/warehouses/${warehouse.id}/inventory/${product.id}`
         const setStock = await supplier.request.patch(adjustment, {

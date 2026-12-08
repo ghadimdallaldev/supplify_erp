@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Growth, switching to Scale
 
-**preconditions:** [ "Isolated, synthetic fixture" ]
+**preconditions:** [   "Isolated, synthetic fixture" ]
 
-**test data:** { "requests": 12, "pool_size": 4, "amount": 349, "currency": "USD" }
+**test data:** {   "requests": 12,   "pool_size": 4,   "amount": 349,   "currency": "USD" }
 
 **expected result:** HTTP 400 and no duplicate records
 
@@ -36,7 +36,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS AFTER FIX
 
-**evidence:** [ "evidence/billing-assistant/live-results.json", "evidence/billing-assistant/live-after.json", "evidence/billing-assistant/unit-after.json" ]
+**evidence:** [   "evidence/billing-assistant/live-results.json",   "evidence/billing-assistant/live-after.json",   "evidence/billing-assistant/unit-after.json" ]
 
 **related bug id:** QA-API-BUG-005
 
@@ -75,9 +75,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Scale, switching to Free Trial
 
-**preconditions:** [ "Isolated, synthetic fixture" ]
+**preconditions:** [   "Isolated, synthetic fixture" ]
 
-**test data:** { "trial_target": "silver" }
+**test data:** {   "trial_target": "silver" }
 
 **expected result:** The existing payment returns and the active trial stays in place
 
@@ -91,7 +91,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS AFTER FIX
 
-**evidence:** [ "evidence/billing-assistant/live-free-before.json", "evidence/billing-assistant/live-after.json" ]
+**evidence:** [   "evidence/billing-assistant/live-free-before.json",   "evidence/billing-assistant/live-after.json" ]
 
 **related bug id:** QA-API-BUG-006
 
@@ -133,13 +133,13 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Expired Free Trial
 
-**preconditions:** [ "Signed local fixtures and disposable PostgreSQL 16" ]
+**preconditions:** [   "Signed local fixtures and disposable PostgreSQL 16" ]
 
-**test data:** { "payments": "stub", "assistant_provider": "none" }
+**test data:** {   "payments": "stub",   "assistant_provider": "none" }
 
 **expected result:** HTTP 200
 
-**actual result:** The original job recorded an expiry lock while signed routes still evaluated writes and reports. The retest returned 402 for the write and both report variants, 200 for products, billing and account deletion status, and zero locks on job replay.
+**actual result:** HEAD retest: signed exercise 9/9 including expired trial job keeps reads, blocks writes and reports with 402, concurrent checkout single charge and replay.
 
 **priority:** P0
 
@@ -149,7 +149,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS AFTER FIX
 
-**evidence:** [ "evidence/billing-assistant/live-trial-expiry-before.json", "evidence/billing-assistant/live-trial-expiry.json", "evidence/billing-assistant/lock-unit-after.json" ]
+**evidence:** [   "evidence/billing-assistant/live-trial-expiry-before.json",   "evidence/billing-assistant/live-trial-expiry-2026-12-07-head.json" ]
 
 **related bug id:** QA-API-BUG-008
 
@@ -163,7 +163,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirements review:** Executable assertions — inspect source and recorded fixture scope
 
-**tested build:** 9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree
+**tested build:** ERP 9b11da44
 
 1. Advance the disposable subscription expiry and run the real expiry job twice
    Expected: The fixture is locked and the duplicate job updates zero accounts

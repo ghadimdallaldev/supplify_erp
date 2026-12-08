@@ -1,0 +1,110 @@
+{
+  "id": "68363e16-b3df-46a7-b6fb-1d2ae18f445f",
+  "response": {
+    "ok": true,
+    "data": {
+      "order": {
+        "id": "68363e16-b3df-46a7-b6fb-1d2ae18f445f",
+        "restaurant_id": "c5efb26f-5973-4ac1-b0c1-d42258f46748",
+        "status": "PLACED",
+        "total_amount": 2.5,
+        "currency": "USD",
+        "placed_at": null,
+        "created_at": "2026-12-07T18:17:15.958Z",
+        "updated_at": "2026-12-07T18:17:15.958Z",
+        "branch_id": "1040d3f9-a21b-48b2-8732-69c0dc01f0ed",
+        "last_reminder_sent_at": null,
+        "reminder_count": 0,
+        "placement_source": null,
+        "cancel_reason": null,
+        "cancelled_by": null,
+        "source_order_id": null,
+        "source_dispute_id": null,
+        "notes": null,
+        "requested_delivery_date": "2026-12-08",
+        "supplier_organization_id": "c5073dbe-c59e-4449-b4b7-4abd1a65e09d",
+        "delivery_location_snapshot": {
+          "id": "1040d3f9-a21b-48b2-8732-69c0dc01f0ed",
+          "code": "QA-TAKEAWAY",
+          "name": "QA Takeaway Counter",
+          "type": "RESTAURANT_BRANCH",
+          "label": null,
+          "address": null,
+          "latitude": null,
+          "longitude": null,
+          "addressNotes": null
+        },
+        "requested_delivery_method": null,
+        "requested_delivery_time": null,
+        "customer_type": "RESTAURANT",
+        "consumer_user_id": null,
+        "customer_contact_snapshot": null,
+        "checkout_payment_method": null,
+        "subtotal_amount": "0.000",
+        "delivery_fee": "0.000",
+        "legacy_stock_committed_at": null,
+        "deliveryResolution": {
+          "deliveryDate": "2026-12-08",
+          "rolled": false,
+          "reason": "no_cutoff",
+          "mode": "none"
+        },
+        "items": [
+          {
+            "id": "750612b0-128f-49a4-b7e5-71768d45909c",
+            "order_id": "68363e16-b3df-46a7-b6fb-1d2ae18f445f",
+            "product_id": "62fbb69b-b93a-4db1-8bca-1005ecebb180",
+            "supplier_id": "7bf98450-e911-49df-8139-6fc4a639ea89",
+            "quantity": "1.000",
+            "unit_price": "2.500",
+            "line_total": "2.500",
+            "notes": null,
+            "source_order_item_id": null,
+            "original_unit_price": null,
+            "pricing_source": "DEFAULT_PRICE",
+            "contract_price_id": null,
+            "default_catalog_price": "2.500",
+            "quote_response_item_id": null
+          }
+        ],
+        "appliedPromotion": null,
+        "loyaltyRedemption": null,
+        "stockMode": "warehouse",
+        "warehouseFulfillment": {
+          "mode": "single",
+          "warehouseId": "78ce3c41-f61c-4b96-9053-9c307629c3fb",
+          "supplierTenantId": "7bf98450-e911-49df-8139-6fc4a639ea89",
+          "assignments": [
+            {
+              "id": "8e37f001-8b95-4e94-bddf-c4a7d0c814dd",
+              "order_id": "68363e16-b3df-46a7-b6fb-1d2ae18f445f",
+              "order_item_id": null,
+              "warehouse_id": "78ce3c41-f61c-4b96-9053-9c307629c3fb",
+              "assigned_by": "auto",
+              "assigned_at": "2026-12-07T18:17:15.958Z",
+              "status": "pending",
+              "dispatched_at": null,
+              "notes": null,
+              "assignment_source": "automatic",
+              "assignment_reason": {
+                "type": "automatic_eligibility",
+                "ruleType": "configured_priority",
+                "distanceKm": null,
+                "supplierTenantId": "7bf98450-e911-49df-8139-6fc4a639ea89",
+                "supplierOrganizationId": "c5073dbe-c59e-4449-b4b7-4abd1a65e09d"
+              },
+              "version": 1,
+              "retry_of_assignment_id": null,
+              "superseded_by_assignment_id": null,
+              "superseded_at": null
+            }
+          ],
+          "reason": "configured_priority"
+        }
+      }
+    },
+    "error": null,
+    "requestId": "5edac7d9"
+  },
+  "errors": []
+}

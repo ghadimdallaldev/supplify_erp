@@ -386,6 +386,8 @@ try {
   if (process.argv.includes('--capture-free-before')) report = './live-free-before.json'
   if (exerciseAssistant) report = './live-assistant-no-provider.json'
   if (exerciseExpiry) report = './live-trial-expiry.json'
+  const outArg = process.argv.find((arg) => arg.startsWith('--out='))
+  if (outArg) report = `./${outArg.slice(6).replace(/[^\w.-]/g, '')}`
   await writeFile(new URL(report, import.meta.url), JSON.stringify(result, null, 2) + '\n')
   console.log(JSON.stringify({ cases: result.cases.length, failing: result.cases.filter((test) => test.status === 'FAIL').map((test) => test.name), aborted: result.aborted }))
   if (result.aborted || result.cases.some((test) => test.status === 'FAIL')) process.exitCode = 1

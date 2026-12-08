@@ -4,7 +4,7 @@ Command Center
 Analytics
 Operations
 Orders
-5
+7
 Products
 Contract Pricing
 Fulfillment
@@ -28,12 +28,18 @@ Supplier Scale
 QA SUPPLIER
 Orders
 QA SUPPLIER
-Plans
+Upgrade
 Find a page…
 Ctrl K
 QS
+
+Limit reached: Drivers
+
+20 / 20 used on Supplier Scale
+
+Upgrade
 Back to Orders
-Order #965F0F4A
+Order #DBA539B2
 
 QA RESTAURANT
 
@@ -47,7 +53,7 @@ Total
 
 Created
 
-Dec 4, 2026
+Dec 8, 2026
 
 Timeline
 Order Details
@@ -55,20 +61,20 @@ Items
 Picking Notes
 Delivery Info
 Packing Slip
-Shortage & substitution
+fulfillmentIssue.title
 
-Report shortages or open a structured chat. The restaurant must accept before order lines change.
+fulfillmentIssue.description
 
-Affected line
-QA Warehouse EUR Tomatoes (1.000 unit)
-Shortage qty
-Available qty
-Replacement qty
-Replacement unit
-Note (optional)
-Report shortage
-Suggest substitution
-Open chat
+fulfillmentIssue.affectedLine
+QA Warehouse EUR Tomatoes (1.000 fulfillmentIssue.unit)
+fulfillmentIssue.shortageQty
+fulfillmentIssue.availableQty
+fulfillmentIssue.replacementQty
+fulfillmentIssue.replacementUnit
+fulfillmentIssue.noteOptional
+fulfillmentIssue.reportShortage
+fulfillmentIssue.suggestSubstitution
+fulfillmentIssue.openChat
 Operations timeline
 
 Fulfillment progress from order receipt through dispatch and delivery.
@@ -76,7 +82,7 @@ Fulfillment progress from order receipt through dispatch and delivery.
 Order received
 In progress
 
-Dec 4, 2026, 3:02 PM
+Dec 8, 2026, 3:04 AM
 
 New order from QA RESTAURANT.
 

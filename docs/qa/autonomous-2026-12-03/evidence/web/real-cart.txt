@@ -3,7 +3,7 @@ Overview
 Restaurant dashboard
 Operations
 Orders
-4
+6
 Products
 My Prices
 Ordering Lists

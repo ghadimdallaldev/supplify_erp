@@ -3,7 +3,7 @@ Overview
 Restaurant dashboard
 Operations
 Orders
-4
+6
 Products
 My Prices
 Ordering Lists
@@ -48,38 +48,55 @@ Delivered does not mean received. Confirm quantities on site even when the suppl
 
 Awaiting receipt
 
-1
+15
 
 Ready to receive
 
-1
+15
 
 Completed reports
 
-2
+24
 
 Supplier reliability
 
 Observed delivery, receiving, completion, and dispute facts from the last 90 days.
 
 QA SUPPLIER
-3 of 7 orders completed
+39 of 45 orders completed
 Fill rate: 100.0%
 Quality: 5
 On time: 100.0%
 Open disputes: 0
 Pending Orders
-1
+15
 Receiving History
 Pending deliveries
 
-1 order
+15 orders
 
-#7794A399
+#0A0446F3
 QA SUPPLIER
 DELIVERED
 
-Placed 12/4/2026, 2:47:59 PM·1 line
+Placed 12/8/2026, 2:48:07 AM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Fresh Tomatoes
+
+QA-LOCAL-TOMATO·3 kg
+
+2.50
+
+#108AFBFE
+QA SUPPLIER
+DELIVERED
+
+Placed 12/7/2026, 8:42:45 PM·1 line
 
 Supplier marked delivered — confirm quantities on site.
 
@@ -92,7 +109,228 @@ QA-LOCAL-TOMATO·1 kg
 
 2.50
 
-Receive Order #7794a399
+#2EE8CE12
+QA SUPPLIER
+DELIVERED
+
+Placed 12/4/2026, 2:49:20 PM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Warehouse Tomatoes
+
+QA-WH-TOMATO·1 kg
+
+2.50
+
+#32AFC370
+QA SUPPLIER
+DELIVERED
+
+Placed 12/8/2026, 2:15:31 AM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Fresh Tomatoes
+
+QA-LOCAL-TOMATO·1 kg
+
+2.50
+
+#369344BB
+QA SUPPLIER
+DELIVERED
+
+Placed 12/8/2026, 3:04:33 AM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Fresh Tomatoes
+
+QA-LOCAL-TOMATO·1 kg
+
+2.50
+
+#38108C54
+QA SUPPLIER
+DELIVERED
+
+Placed 12/8/2026, 2:33:24 AM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Fresh Tomatoes
+
+QA-LOCAL-TOMATO·2 kg
+
+2.50
+
+#3BBBEC17
+QA SUPPLIER
+DELIVERED
+
+Placed 12/7/2026, 8:42:09 PM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Fresh Tomatoes
+
+QA-LOCAL-TOMATO·1 kg
+
+2.50
+
+#71E32030
+QA SUPPLIER
+DELIVERED
+
+Placed 12/7/2026, 5:47:13 PM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Fresh Tomatoes
+
+QA-LOCAL-TOMATO·1 kg
+
+2.50
+
+#8644D508
+QA SUPPLIER
+DELIVERED
+
+Placed 12/8/2026, 2:16:34 AM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Fresh Tomatoes
+
+QA-LOCAL-TOMATO·1 kg
+
+2.50
+
+#892DB399
+QA SUPPLIER
+DELIVERED
+
+Placed 12/7/2026, 8:07:49 PM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Warehouse EUR Tomatoes
+
+QA-WH-TOMATO-EUR·1 kg
+
+2.50
+
+#9EDE341E
+QA SUPPLIER
+DELIVERED
+
+Placed 12/8/2026, 2:16:24 AM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Fresh Tomatoes
+
+QA-LOCAL-TOMATO·1 kg
+
+2.50
+
+#9FD4E587
+QA SUPPLIER
+DELIVERED
+
+Placed 12/7/2026, 8:40:40 PM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Fresh Tomatoes
+
+QA-LOCAL-TOMATO·1 kg
+
+2.50
+
+#BCA56A48
+QA SUPPLIER
+DELIVERED
+
+Placed 12/7/2026, 8:07:38 PM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Warehouse Tomatoes
+
+QA-WH-TOMATO-USD·1 kg
+
+2.50
+
+#CB2F9B43
+QA SUPPLIER
+DELIVERED
+
+Placed 12/8/2026, 2:16:35 AM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Fresh Tomatoes
+
+QA-LOCAL-TOMATO·1 kg
+
+2.50
+
+#E483712F
+QA SUPPLIER
+DELIVERED
+
+Placed 12/7/2026, 8:42:44 PM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Fresh Tomatoes
+
+QA-LOCAL-TOMATO·1 kg
+
+2.50
+
+Receive Order #369344bb
 
 Enter quantities and quality for each line. When you complete receiving, if any items had issues, one dispute form opens for the whole order (not per item).
 

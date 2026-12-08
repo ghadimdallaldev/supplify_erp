@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Scale
 
-**preconditions:** [ "Signed local restaurant session stored in emulator" ]
+**preconditions:** [   "Signed local restaurant session stored in emulator" ]
 
-**test data:** { "product": "QA Fresh Tomatoes", "quantity_kg": 1 }
+**test data:** {   "product": "QA Fresh Tomatoes",   "quantity_kg": 1 }
 
 **expected result:** Cart shows one item and USD 2.50 estimate
 
@@ -36,9 +36,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/native/android-catalog-live.xml", "evidence/native/android-cart-live.png" ]
+**evidence:** [   "evidence/native/android-catalog-live.xml",   "evidence/native/android-cart-live.png" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes, with isolated fixture
 

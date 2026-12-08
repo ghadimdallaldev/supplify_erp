@@ -1,0 +1,8 @@
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=C:/myProjects/supplify_erp/tmp/qa-tools/maestro-state
+Picked up JAVA_TOOL_OPTIONS: -Duser.home=C:/myProjects/supplify_erp/tmp/qa-tools/maestro-state
+
+Waiting for flows to complete...
+[Passed] Receive the dispatched synthetic restaurant order (36s)
+
+1/1 Flow Passed in 36s
+

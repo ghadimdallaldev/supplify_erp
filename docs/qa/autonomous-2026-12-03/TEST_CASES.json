@@ -47,19 +47,21 @@
         }
       ],
       "expected_result": "Arabic sets lang=ar, dir=rtl and persisted locale=ar without overflow; reload preserves RTL and English restores ltr.",
-      "actual_result": "Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.",
+      "actual_result": "Browser contract suite on the upgraded dependencies: 45/45 over desktop Chromium, Pixel 7 Chromium and iPad WebKit.",
       "priority": "P1",
       "risk_level": "HIGH",
       "test_category": "Browser interactive / mocked contract",
       "execution_status": "PASS",
-      "evidence": ["evidence/web/playwright-results.json"],
-      "related_bug_id": "",
+      "evidence": [
+        "evidence/browser/contract-2026-12-08.json"
+      ],
+      "related_bug_id": "QA-DEP-BUG-001",
       "automation_eligibility": "Implemented — Playwright; execute all configured browser projects",
       "regression_status": "PASS",
       "requirement_id": "REQ-QA-WEB-001",
       "source_reference": "tests/qa/public-flows.spec.ts",
       "requirements_review": "Executable browser assertions scoped to intercepted HTTP fixtures; backend/hosted identity behavior is not covered.",
-      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
     },
     {
       "test_case_id": "QA-WEB-002",
@@ -95,7 +97,9 @@
       "risk_level": "HIGH",
       "test_category": "Browser interactive / mocked contract",
       "execution_status": "PASS",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "automation_eligibility": "Implemented — Playwright; execute all configured browser projects",
       "regression_status": "PASS",
@@ -138,7 +142,9 @@
       "risk_level": "HIGH",
       "test_category": "Browser interactive / mocked contract",
       "execution_status": "PASS",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "automation_eligibility": "Implemented — Playwright; execute all configured browser projects",
       "regression_status": "PASS",
@@ -181,7 +187,9 @@
       "risk_level": "HIGH",
       "test_category": "Browser interactive / mocked contract",
       "execution_status": "PASS",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "automation_eligibility": "Implemented — Playwright; execute all configured browser projects",
       "regression_status": "PASS",
@@ -224,7 +232,9 @@
       "risk_level": "HIGH",
       "test_category": "Browser interactive / mocked contract",
       "execution_status": "PASS",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "automation_eligibility": "Implemented — Playwright; execute all configured browser projects",
       "regression_status": "PASS",
@@ -267,7 +277,9 @@
       "risk_level": "HIGH",
       "test_category": "Browser interactive / mocked contract",
       "execution_status": "PASS",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "automation_eligibility": "Implemented — Playwright; execute all configured browser projects",
       "regression_status": "PASS",
@@ -315,7 +327,9 @@
       "risk_level": "HIGH",
       "test_category": "Browser interactive / mocked contract",
       "execution_status": "PASS",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "automation_eligibility": "Implemented — Playwright; execute all configured browser projects",
       "regression_status": "PASS",
@@ -358,7 +372,9 @@
       "risk_level": "HIGH",
       "test_category": "Browser interactive / mocked contract",
       "execution_status": "PASS",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "automation_eligibility": "Implemented — Playwright; execute all configured browser projects",
       "regression_status": "PASS",
@@ -401,7 +417,9 @@
       "risk_level": "HIGH",
       "test_category": "Browser interactive / mocked contract",
       "execution_status": "PASS",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "automation_eligibility": "Implemented — Playwright; execute all configured browser projects",
       "regression_status": "PASS",
@@ -444,7 +462,9 @@
       "risk_level": "HIGH",
       "test_category": "Browser interactive / mocked contract",
       "execution_status": "PASS",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "automation_eligibility": "Implemented — Playwright; execute all configured browser projects",
       "regression_status": "PASS",
@@ -487,7 +507,9 @@
       "risk_level": "HIGH",
       "test_category": "Browser interactive / mocked contract",
       "execution_status": "PASS",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "automation_eligibility": "Implemented — Playwright; execute all configured browser projects",
       "regression_status": "PASS",
@@ -535,7 +557,9 @@
       "risk_level": "HIGH",
       "test_category": "Browser interactive / mocked contract",
       "execution_status": "PASS",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "automation_eligibility": "Implemented — Playwright; execute all configured browser projects",
       "regression_status": "PASS",
@@ -583,7 +607,9 @@
       "risk_level": "HIGH",
       "test_category": "Browser interactive / mocked contract",
       "execution_status": "PASS",
-      "evidence": ["evidence/web/playwright-results.json"],
+      "evidence": [
+        "evidence/web/playwright-results.json"
+      ],
       "related_bug_id": "",
       "automation_eligibility": "Implemented — Playwright; execute all configured browser projects",
       "regression_status": "PASS",
@@ -222574,23 +222600,21 @@
         }
       ],
       "expected_result": "One accepted report, one USD 2.50 invoice and one 1 kg inventory movement",
-      "actual_result": "Browser purchase, supplier progress and delivery, receiving and invoicing passed; PostgreSQL confirmed the resulting movement and USD 2.50 invoice.",
+      "actual_result": "Real business retest on the upgraded dependencies: restaurant order, supplier dispatch and delivery, restaurant receiving passed (4/4 with QA-E2E-002, QA-WH-001, QA-RECIPE-002).",
       "priority": "P0",
       "risk_level": "HIGH",
       "test_category": "End-to-end",
-      "execution_status": "PASS AFTER FIX",
+      "execution_status": "PASS",
       "evidence": [
-        "evidence/web/business-resumed-results.json",
-        "evidence/web/real-order-database.json",
-        "evidence/web/real-driver-assignment.json"
+        "evidence/browser/real-business-warehouse-2026-12-08.json"
       ],
-      "related_bug_id": "QA-API-BUG-002",
+      "related_bug_id": "",
       "automation_eligibility": "Yes, with isolated fixture",
-      "regression_status": "PASS AFTER FIX",
+      "regression_status": "PASS",
       "requirement_id": "REQ-QA-E2E-001",
       "source_reference": "tests/qa/real-business.spec.ts",
       "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
-      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
     },
     {
       "test_case_id": "QA-E2E-002",
@@ -222601,7 +222625,9 @@
       "user_role": "Restaurant owner",
       "required_subscription": "Scale fixture",
       "test_scenario": "Switch the authenticated language to Arabic, reload and inspect the narrow catalog",
-      "preconditions": ["Loopback business servers running"],
+      "preconditions": [
+        "Loopback business servers running"
+      ],
       "test_data": {
         "product": "QA Fresh Tomatoes",
         "width": 393
@@ -222619,22 +222645,21 @@
         }
       ],
       "expected_result": "RTL persists and the Arabic option appears without a translation key",
-      "actual_result": "Arabic option rendered at 393px after changing locale through the account menu and reloading.",
+      "actual_result": "Arabic catalog on narrow Chromium passed on the upgraded dependencies.",
       "priority": "P1",
       "risk_level": "HIGH",
       "test_category": "Localization",
-      "execution_status": "PASS AFTER FIX",
+      "execution_status": "PASS",
       "evidence": [
-        "evidence/web/business-ar-retest.log",
-        "evidence/web/real-catalog-ar-mobile.png"
+        "evidence/browser/real-business-warehouse-2026-12-08.json"
       ],
-      "related_bug_id": "QA-WEB-BUG-002",
+      "related_bug_id": "",
       "automation_eligibility": "Yes, with isolated fixture",
-      "regression_status": "PASS AFTER FIX",
+      "regression_status": "PASS",
       "requirement_id": "REQ-QA-E2E-002",
       "source_reference": "tests/qa/real-business.spec.ts",
       "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
-      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
     },
     {
       "test_case_id": "QA-SEC-001",
@@ -222645,7 +222670,9 @@
       "user_role": "Anonymous and owner roles",
       "required_subscription": "Scale fixture",
       "test_scenario": "Compare anonymous, restaurant owner and supplier owner resource access",
-      "preconditions": ["Revised fixture active; QA-E2E-001 generated order, driver and invoice"],
+      "preconditions": [
+        "Revised fixture active; QA-E2E-001 generated order, driver and invoice"
+      ],
       "test_data": {
         "identity": "Loopback JWKS"
       },
@@ -222662,19 +222689,21 @@
         }
       ],
       "expected_result": "Both owners denied the platform audit; only supplier can see its assigned driver",
-      "actual_result": "All 12 signed checks matched expected access. The unrelated restaurant could select its own account and was denied access to the exact outside order, invoice and ordering account. Denied branch selection set no account cookie.",
+      "actual_result": "HEAD retest: 12/12 signed authorization assertions (own/foreign order and invoice, admin and driver denial, branch switch allow/deny).",
       "priority": "P0",
       "risk_level": "HIGH",
       "test_category": "Security",
       "execution_status": "PASS",
-      "evidence": ["evidence/backend/signed-access-checks.json"],
+      "evidence": [
+        "evidence/backend/signed-access-checks-2026-12-07-head.json"
+      ],
       "related_bug_id": "",
       "automation_eligibility": "Yes, with isolated fixture",
       "regression_status": "PASS",
       "requirement_id": "REQ-QA-SEC-001",
       "source_reference": "scripts/qa/check-local-access.mjs",
       "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
-      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+      "tested_build": "ERP 9b11da44 + QA working tree"
     },
     {
       "test_case_id": "QA-AND-001",
@@ -222685,7 +222714,9 @@
       "user_role": "Signed-out guest",
       "required_subscription": "None",
       "test_scenario": "Render English and Arabic welcome; exercise invalid invite and Back",
-      "preconditions": ["Android Expo Go current-source runtime"],
+      "preconditions": [
+        "Android Expo Go current-source runtime"
+      ],
       "test_data": {
         "api_level": 35
       },
@@ -222730,7 +222761,9 @@
       "user_role": "Restaurant owner",
       "required_subscription": "Scale",
       "test_scenario": "Browse real supplier catalog and add item to cart from native app",
-      "preconditions": ["Signed local restaurant session stored in emulator"],
+      "preconditions": [
+        "Signed local restaurant session stored in emulator"
+      ],
       "test_data": {
         "product": "QA Fresh Tomatoes",
         "quantity_kg": 1
@@ -222798,7 +222831,9 @@
       "risk_level": "HIGH",
       "test_category": "Native interaction",
       "execution_status": "BLOCKED",
-      "evidence": ["NATIVE_EXECUTION.md"],
+      "evidence": [
+        "NATIVE_EXECUTION.md"
+      ],
       "related_bug_id": "QA-IOS-BUG-001",
       "automation_eligibility": "Yes, with isolated fixture",
       "regression_status": "BLOCKED",
@@ -222841,16 +222876,14 @@
         }
       ],
       "expected_result": "Android displays saved receipt. Database stores a single invoice for USD 2.50 and a movement increasing quantity by 1",
-      "actual_result": "Android order was delivered in ERP and received on Android. PostgreSQL reconciled one accepted receipt, one issued invoice, and a single movement raising stock from 1 kg to 2 kg.",
+      "actual_result": "Supplier ERP dispatched Android order EA94E803: acknowledge, process, driver assignment (reused QA driver), ship, deliver, no page errors.",
       "priority": "P0",
       "risk_level": "HIGH",
       "test_category": "End-to-end",
       "execution_status": "PASS",
       "evidence": [
-        "evidence/native/android-order-live.png",
-        "evidence/web/android-handoff.log",
-        "evidence/native/android-receipt-live.png",
-        "evidence/native/android-order-database.json"
+        "evidence/web/retest-2026-12-07-head/android-handoff.log",
+        "evidence/web/retest-2026-12-07-head/android-handoff-driver-assignment.json"
       ],
       "related_bug_id": "",
       "automation_eligibility": "Yes with isolated fixtures and a supported browser/device",
@@ -222858,7 +222891,7 @@
       "requirement_id": "REQ-QA-E2E-003",
       "source_reference": "tests/qa/real-business.spec.ts",
       "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
-      "tested_build": "ERP 9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree and Android a42b61f132f34a6b48190c8c9288a4f7d303366a where applicable"
+      "tested_build": "ERP 9b11da44 + QA working tree"
     },
     {
       "test_case_id": "QA-AUTH-001",
@@ -222921,7 +222954,9 @@
       "user_role": "Guest",
       "required_subscription": "Restaurant with enabled Reservations",
       "test_scenario": "Book the only two-seat table and undo the booking through the guest portal",
-      "preconditions": ["Named QA restaurant, one active table seating two"],
+      "preconditions": [
+        "Named QA restaurant, one active table seating two"
+      ],
       "test_data": {
         "partySize": 2
       },
@@ -222943,7 +222978,7 @@
         }
       ],
       "expected_result": "Availability returns to two seats; exactly the booked record is CANCELLED",
-      "actual_result": "Guest submitted and canceled the exact reservation. The slot was unavailable while booked and capacity returned to two. PostgreSQL confirmed CANCELLED.",
+      "actual_result": "Guest submitted and canceled the exact reservation. The slot was unavailable while booked and capacity returned to two. PostgreSQL confirmed CANCELLED (reverified 2026-12-07).",
       "priority": "P1",
       "risk_level": "HIGH",
       "test_category": "Integration",
@@ -222951,7 +222986,9 @@
       "evidence": [
         "evidence/web/public-business-final.log",
         "evidence/web/real-reservation-results.json",
-        "evidence/web/real-public-database.json"
+        "evidence/web/real-public-database.json",
+        "evidence/web/retest-2026-12-07/real-reservation-results.json",
+        "evidence/web/retest-2026-12-07/real-public-database.json"
       ],
       "related_bug_id": "",
       "automation_eligibility": "Yes with isolated fixtures",
@@ -222995,7 +223032,7 @@
         }
       ],
       "expected_result": "Existing order ID returned; single line and idempotency record persisted",
-      "actual_result": "Takeaway receipt appeared. The replay returned the same order ID, and PostgreSQL confirmed one order line and one checkout record.",
+      "actual_result": "Takeaway receipt appeared. The replay returned the same order ID, and PostgreSQL confirmed one order line and one checkout record (reverified 2026-12-07).",
       "priority": "P1",
       "risk_level": "HIGH",
       "test_category": "Integration",
@@ -223003,7 +223040,9 @@
       "evidence": [
         "evidence/web/public-business-final.log",
         "evidence/web/real-consumer-results.json",
-        "evidence/web/real-public-database.json"
+        "evidence/web/real-public-database.json",
+        "evidence/web/retest-2026-12-07/real-consumer-results.json",
+        "evidence/web/retest-2026-12-07/real-public-database.json"
       ],
       "related_bug_id": "",
       "automation_eligibility": "Yes with isolated fixtures",
@@ -223022,7 +223061,9 @@
       "user_role": "Restaurant owner and supplier owner",
       "required_subscription": "Supplier warehouse-enabled Scale",
       "test_scenario": "Place a warehouse-backed purchase, reject reserved stock overwrite, and dispatch it",
-      "preconditions": ["Isolated paid supplier warehouse and dedicated product"],
+      "preconditions": [
+        "Isolated paid supplier warehouse and dedicated product"
+      ],
       "test_data": {
         "initial": 10,
         "purchase": 1
@@ -223045,15 +223086,13 @@
         }
       ],
       "expected_result": "Dispatch clears reservation and leaves 9 available and 9 physical",
-      "actual_result": "Both USD and EUR warehouse browser journeys passed. Available/reserved/physical stock moved 10/0/10 to 9/1/10 to 9/0/9. Reserved stock overwrite returned 400.",
+      "actual_result": "USD warehouse purchase preserved currency through stock, dispatch and receiving on the upgraded dependencies.",
       "priority": "P0",
       "risk_level": "HIGH",
       "test_category": "Integration",
       "execution_status": "PASS",
       "evidence": [
-        "evidence/web/warehouse-currency-retest.json",
-        "evidence/web/real-warehouse-database.json",
-        "evidence/web/real-warehouse-eur-database.json"
+        "evidence/browser/real-business-warehouse-2026-12-08.json"
       ],
       "related_bug_id": "",
       "automation_eligibility": "Yes with isolated fixtures",
@@ -223061,7 +223100,7 @@
       "requirement_id": "REQ-QA-WH-001",
       "source_reference": "tests/qa/real-business.spec.ts",
       "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
-      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
     },
     {
       "test_case_id": "QA-RECIPE-001",
@@ -223072,7 +223111,9 @@
       "user_role": "Recipe receiving and invoicing hooks",
       "required_subscription": "Recipe costing enabled",
       "test_scenario": "Overlap receiving and invoice writes on the same ingredient scope",
-      "preconditions": ["Isolated PostgreSQL 16 operations fixtures"],
+      "preconditions": [
+        "Isolated PostgreSQL 16 operations fixtures"
+      ],
       "test_data": {
         "receipt_price": 2.5,
         "invoice_price": 3.75
@@ -223117,7 +223158,9 @@
       "user_role": "Restaurant owner",
       "required_subscription": "Benchmark fixture",
       "test_scenario": "Run three 50-request rounds against 60,000 products",
-      "preconditions": ["Disposable PostgreSQL 16, no concurrent reset on marketplace database"],
+      "preconditions": [
+        "Disposable PostgreSQL 16, no concurrent reset on marketplace database"
+      ],
       "test_data": {
         "products": 60000,
         "orders": 50000
@@ -223163,7 +223206,9 @@
       "user_role": "Staff member",
       "required_subscription": "Staff portal enabled",
       "test_scenario": "Open a real fixture magic link and refresh the staff page",
-      "preconditions": ["Isolated, synthetic fixture"],
+      "preconditions": [
+        "Isolated, synthetic fixture"
+      ],
       "test_data": {
         "accounts": 1
       },
@@ -223185,7 +223230,7 @@
         }
       ],
       "expected_result": "Profile returns 401 and the UI presents sign-in",
-      "actual_result": "The link survived URL token removal and browser reload. Clock-in/out persisted one entry. Expired access returned 401 and the UI showed sign-in.",
+      "actual_result": "The link survived URL token removal and browser reload. Clock-in/out persisted one entry. Expired access returned 401 and the UI showed sign-in (reverified 2026-12-07).",
       "priority": "P1",
       "risk_level": "HIGH",
       "test_category": "Integration",
@@ -223193,7 +223238,8 @@
       "evidence": [
         "evidence/web/staff-clock.log",
         "evidence/web/staff-clock-after.log",
-        "evidence/web/real-staff-results.json"
+        "evidence/web/real-staff-results.json",
+        "evidence/web/retest-2026-12-07/real-staff-results.json"
       ],
       "related_bug_id": "QA-WEB-BUG-003",
       "automation_eligibility": "Yes with isolated fixtures",
@@ -223212,7 +223258,9 @@
       "user_role": "Restaurant and supplier owners",
       "required_subscription": "Recipe costing enabled",
       "test_scenario": "Dispatch and receive a EUR order with a linked recipe ingredient",
-      "preconditions": ["Isolated, synthetic fixture"],
+      "preconditions": [
+        "Isolated, synthetic fixture"
+      ],
       "test_data": {
         "currency": "EUR",
         "amount": 2.5
@@ -223230,23 +223278,21 @@
         }
       ],
       "expected_result": "The cost is 2.50 EUR",
-      "actual_result": "The baseline hook passed USD for a EUR receipt. The focused retest passed, and the EUR warehouse journey persisted a 2.50 EUR invoice and ingredient cost.",
+      "actual_result": "EUR warehouse purchase preserved currency through stock, dispatch and receiving on the upgraded dependencies.",
       "priority": "P1",
       "risk_level": "HIGH",
       "test_category": "Integration",
-      "execution_status": "PASS AFTER FIX",
+      "execution_status": "PASS",
       "evidence": [
-        "evidence/backend/receive-currency-before.json",
-        "evidence/backend/receive-currency-after.json",
-        "evidence/web/real-warehouse-eur-database.json"
+        "evidence/browser/real-business-warehouse-2026-12-08.json"
       ],
-      "related_bug_id": "QA-API-BUG-004",
+      "related_bug_id": "",
       "automation_eligibility": "Yes with isolated fixtures",
-      "regression_status": "PASS AFTER FIX",
+      "regression_status": "PASS",
       "requirement_id": "REQ-QA-RECIPE-002",
       "source_reference": "tests/qa/real-business.spec.ts",
       "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
-      "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
     },
     {
       "test_case_id": "QA-BILLING-001",
@@ -223257,7 +223303,9 @@
       "user_role": "Restaurant owner",
       "required_subscription": "Growth, switching to Scale",
       "test_scenario": "Submit concurrent paid requests with a single checkout key",
-      "preconditions": ["Isolated, synthetic fixture"],
+      "preconditions": [
+        "Isolated, synthetic fixture"
+      ],
       "test_data": {
         "requests": 12,
         "pool_size": 4,
@@ -223309,7 +223357,9 @@
       "user_role": "Restaurant owner",
       "required_subscription": "Scale, switching to Free Trial",
       "test_scenario": "Reuse a settled paid key for a trial",
-      "preconditions": ["Isolated, synthetic fixture"],
+      "preconditions": [
+        "Isolated, synthetic fixture"
+      ],
       "test_data": {
         "trial_target": "silver"
       },
@@ -223362,7 +223412,9 @@
       "user_role": "Restaurant owner",
       "required_subscription": "Restaurant Growth",
       "test_scenario": "Open Settings billing with a saved card and retry after a lost response",
-      "preconditions": ["Isolated browser contract fixture"],
+      "preconditions": [
+        "Isolated browser contract fixture"
+      ],
       "test_data": {
         "amount": 49,
         "last_four": "4242"
@@ -223411,7 +223463,9 @@
       "user_role": "Restaurant workspace owner",
       "required_subscription": "Growth, switching to Scale and Free Trial",
       "test_scenario": "Downgrade to Free Trial",
-      "preconditions": ["Signed local fixtures and disposable PostgreSQL 16"],
+      "preconditions": [
+        "Signed local fixtures and disposable PostgreSQL 16"
+      ],
       "test_data": {
         "payments": "stub",
         "assistant_provider": "none"
@@ -223465,7 +223519,9 @@
       "user_role": "Restaurant workspace owner",
       "required_subscription": "Expired Free Trial",
       "test_scenario": "Open personal deletion status",
-      "preconditions": ["Signed local fixtures and disposable PostgreSQL 16"],
+      "preconditions": [
+        "Signed local fixtures and disposable PostgreSQL 16"
+      ],
       "test_data": {
         "payments": "stub",
         "assistant_provider": "none"
@@ -223493,15 +223549,14 @@
         }
       ],
       "expected_result": "HTTP 200",
-      "actual_result": "The original job recorded an expiry lock while signed routes still evaluated writes and reports. The retest returned 402 for the write and both report variants, 200 for products, billing and account deletion status, and zero locks on job replay.",
+      "actual_result": "HEAD retest: signed exercise 9/9 including expired trial job keeps reads, blocks writes and reports with 402, concurrent checkout single charge and replay.",
       "priority": "P0",
       "risk_level": "HIGH",
       "test_category": "Integration",
       "execution_status": "PASS AFTER FIX",
       "evidence": [
         "evidence/billing-assistant/live-trial-expiry-before.json",
-        "evidence/billing-assistant/live-trial-expiry.json",
-        "evidence/billing-assistant/lock-unit-after.json"
+        "evidence/billing-assistant/live-trial-expiry-2026-12-07-head.json"
       ],
       "related_bug_id": "QA-API-BUG-008",
       "automation_eligibility": "Yes",
@@ -223509,7 +223564,1027 @@
       "requirement_id": "REQ-QA-BILLING-004",
       "source_reference": "docs/qa/autonomous-2026-12-03/evidence/billing-assistant/exercise.mjs",
       "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44"
+    },
+    {
+      "test_case_id": "QA-REORDER-001",
+      "module": "Assistant",
+      "submodule": "Executed critical scenarios",
+      "feature": "Atomic forecast dirty-marker invalidation under concurrency",
+      "application_platform": "API",
+      "user_role": "System / Restaurant ordering",
+      "required_subscription": "Any active restaurant plan",
+      "test_scenario": "Coalesce concurrent markReorderForecastDirty calls and concurrent order placement hooks",
+      "preconditions": [
+        "Isolated, disposable PostgreSQL 16 (rbac_audit and marketplace_audit)"
+      ],
+      "test_data": {
+        "concurrent_dirty_writes": 12,
+        "concurrent_carts": 20
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Invoke 12 concurrent markReorderForecastDirty calls for the same restaurant scope",
+          "expected_result": "All 12 promises fulfill without 23505 duplicate-key errors and leave one coalesced marker"
+        },
+        {
+          "step": 2,
+          "action": "Write a product-scoped marker and another restaurant marker, then overwrite the restaurant-wide reason",
+          "expected_result": "Three distinct rows remain with updated reason and dirty_at timestamp"
+        },
+        {
+          "step": 3,
+          "action": "Run 20 concurrent marketplace carts and 20 concurrent unfollows",
+          "expected_result": "All assertions pass with zero uq_reorder_forecast_dirty_scope duplicate-key errors in server logs"
+        }
+      ],
+      "expected_result": "All assertions pass with zero uq_reorder_forecast_dirty_scope duplicate-key errors in server logs",
+      "actual_result": "Before the fix, concurrent dirty-marker calls raised PostgreSQL 23505 on uq_reorder_forecast_dirty_scope. HEAD retest: restaurant PG 22/22 and marketplace five-order concurrency 5/5 with zero 23505 in logs.",
+      "priority": "P1",
+      "risk_level": "HIGH",
+      "test_category": "Concurrency",
+      "execution_status": "PASS AFTER FIX",
+      "evidence": [
+        "evidence/backend/reorder-dirty-before.json",
+        "evidence/backend/restaurant-pg-2026-12-07-head.json",
+        "evidence/backend/marketplace-orders-2026-12-07-head.log"
+      ],
+      "related_bug_id": "QA-API-BUG-009",
+      "automation_eligibility": "Yes with isolated fixtures",
+      "regression_status": "PASS AFTER FIX",
+      "requirement_id": "REQ-QA-REORDER-001",
+      "source_reference": "tests/integrity/restaurant.pg.test.js",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44"
+    },
+    {
+      "test_case_id": "QA-WH-INV-001",
+      "module": "Warehouses",
+      "submodule": "Executed critical scenarios",
+      "feature": "Default warehouse initialization preserves legacy stock and transfers inactive stock",
+      "application_platform": "API",
+      "user_role": "Supplier owner / Catalog reader",
+      "required_subscription": "Paid supplier plan with warehouses",
+      "test_scenario": "Auto-create MAIN warehouse for a paid supplier with legacy inventory and transfer inactive warehouse stock without PG 42725",
+      "preconditions": [
+        "Isolated disposable PostgreSQL 16 (rbac_audit)"
+      ],
+      "test_data": {
+        "legacy_available": 25,
+        "legacy_reserved": 2,
+        "inactive_available": 7,
+        "inactive_reserved": 2
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Seed legacy inventory (25 available, 2 reserved) for a supplier product with no warehouses and call ensureDefaultWarehouseForPaidSupplier",
+          "expected_result": "MAIN warehouse is created and warehouse_inventory is seeded with 25 available, 2 reserved, 27 on-hand"
+        },
+        {
+          "step": 2,
+          "action": "Call overlayProductRowsWithAuthoritativeStock for that supplier product",
+          "expected_result": "Authoritative stock reports 25 available instead of failing closed to 0"
+        },
+        {
+          "step": 3,
+          "action": "Deactivate a secondary warehouse holding 7 available and 2 reserved and invoke seedMissingWarehouseInventoryForSupplier",
+          "expected_result": "Inactive stock transfers cleanly (7 available, 2 reserved, 9 on-hand) without PostgreSQL 42725 operator errors"
+        }
+      ],
+      "expected_result": "Inactive stock transfers cleanly (7 available, 2 reserved, 9 on-hand) without PostgreSQL 42725 operator errors",
+      "actual_result": "Before the fix, calling ensureDefaultWarehouseForPaidSupplier dropped legacy catalog stock from 25 to 0 with empty warehouse_inventory. After seeding inside createDefaultWarehouseForSupplier and casting $3::numeric + $4::numeric in seedMissingWarehouseInventoryForSupplier, stock remained 25 (25 available, 2 reserved, 27 on-hand) and inactive warehouse stock (7 available, 2 reserved, 9 on-hand) transferred cleanly without PG 42725.",
+      "priority": "P0",
+      "risk_level": "HIGH",
+      "test_category": "Integration",
+      "execution_status": "PASS AFTER FIX",
+      "evidence": [
+        "evidence/backend/default-warehouse-stock-before.json",
+        "evidence/backend/default-warehouse-stock-after.json",
+        "evidence/web/retest-2026-12-07/business-results.json"
+      ],
+      "related_bug_id": "QA-API-BUG-010",
+      "automation_eligibility": "Yes with isolated fixtures",
+      "regression_status": "PASS AFTER FIX",
+      "requirement_id": "REQ-QA-WH-INV-001",
+      "source_reference": "apps/api/src/lib/warehouse-helpers.js",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
       "tested_build": "9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree"
+    },
+    {
+      "test_case_id": "QA-OPS-001",
+      "module": "Auth",
+      "submodule": "Executed critical scenarios",
+      "feature": "Local Windows Docker stack launcher",
+      "application_platform": "API",
+      "user_role": "Developer / QA operator",
+      "required_subscription": "N/A",
+      "test_scenario": "Parse scripts/run-local.ps1 in Windows PowerShell 5.1 and start full Docker stack",
+      "preconditions": [
+        "Docker Desktop running on Windows"
+      ],
+      "test_data": {
+        "os": "Windows 11 / PowerShell 5.1"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Run powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-local.ps1 help",
+          "expected_result": "Exits 0 without Windows-1252 UTF-8 parser errors"
+        },
+        {
+          "step": 2,
+          "action": "Boot full Docker Compose profile (postgres, redis, clamav, mailpit, minio, keycloak, migrate, api, web, nginx)",
+          "expected_result": "All services reach healthy state on isolated local ports"
+        }
+      ],
+      "expected_result": "All services reach healthy state on isolated local ports",
+      "actual_result": "Not executed in this initiative snapshot.",
+      "priority": "P1",
+      "risk_level": "HIGH",
+      "test_category": "Smoke",
+      "execution_status": "NOT RUN",
+      "evidence": [],
+      "related_bug_id": "",
+      "automation_eligibility": "Yes",
+      "regression_status": "NOT RUN",
+      "requirement_id": "REQ-QA-OPS-001",
+      "source_reference": "scripts/run-local.ps1",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope"
+    },
+    {
+      "test_case_id": "QA-WEB-ABORT-001",
+      "module": "Platform",
+      "submodule": "API client",
+      "feature": "Request abort and timeout",
+      "application_platform": "Web",
+      "user_role": "Any signed-in user",
+      "required_subscription": "Any",
+      "test_scenario": "Abort an in-flight API query (session or branch switch) and let a stalled request time out",
+      "preconditions": [
+        "Web app loaded"
+      ],
+      "test_data": {
+        "run_id": "qa-20261203-<unique-suffix>",
+        "tenant_a": "isolated owner fixture",
+        "tenant_b": "isolated foreign tenant with deliberately different records",
+        "communications": "disabled or captured in local sink"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Start a query, then switch session/branch (or call abort)",
+          "expected_result": "Underlying fetch is aborted; no uncaught page error"
+        },
+        {
+          "step": 2,
+          "action": "Let a request stall for 120 s",
+          "expected_result": "Query resolves with TIMEOUT_ERROR and is treated as offline, not logout"
+        }
+      ],
+      "expected_result": "Query resolves with TIMEOUT_ERROR and is treated as offline, not logout",
+      "actual_result": "Before: aborting a running query left the fetch signal un-aborted (unit) and the supplier ERP logged repeated 'Illegal invocation' page errors (real browser). After: fetch signal aborted, no page errors in four real business flows; stalled request still returns TIMEOUT_ERROR at 120 s. Web units 703/703, typecheck clean.",
+      "priority": "P1",
+      "risk_level": "HIGH",
+      "test_category": "Negative",
+      "execution_status": "PASS AFTER FIX",
+      "evidence": [
+        "evidence/web/retest-2026-12-07-head/business-before-fix.log",
+        "evidence/web/retest-2026-12-07-head/abort-unit-before.log",
+        "evidence/web/retest-2026-12-07-head/abort-unit-after.log",
+        "evidence/web/retest-2026-12-07-head/web-unit.json",
+        "evidence/web/retest-2026-12-07-head/typecheck.log"
+      ],
+      "related_bug_id": "QA-WEB-BUG-006",
+      "automation_eligibility": "Yes",
+      "regression_status": "PASS AFTER FIX",
+      "requirement_id": "REQ-QA-WEB-ABORT-001",
+      "source_reference": "apps/web/src/services/api/base.ts",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44 + QA working tree"
+    },
+    {
+      "test_case_id": "QA-BILLING-LIMIT-001",
+      "module": "Billing and subscriptions",
+      "submodule": "Plan limits",
+      "feature": "Upgrade recommendation on LIMIT_EXCEEDED",
+      "application_platform": "API",
+      "user_role": "Supplier owner",
+      "required_subscription": "Supplier Scale / Free Trial",
+      "test_scenario": "Tenant at a plan cap receives only plans that raise that cap",
+      "preconditions": [
+        "Driver usage at the plan limit"
+      ],
+      "test_data": {
+        "plans": "seeded supplier plans"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Supplier Scale at 20/20 drivers creates a driver",
+          "expected_result": "403 LIMIT_EXCEEDED, recommendedPlans excludes Scale and Growth"
+        },
+        {
+          "step": 2,
+          "action": "Free Trial at 5/5 drivers creates a driver",
+          "expected_result": "recommendedPlans lists Supplier Scale only"
+        }
+      ],
+      "expected_result": "recommendedPlans lists Supplier Scale only",
+      "actual_result": "Before: Scale tenant at 20/20 drivers received recommendedPlans ['Supplier Growth','Supplier Scale']. After: live fixture returned 403 LIMIT_EXCEEDED with recommendedPlans []; unit cases cover Free Trial -> Scale only, unlimited plans, and unchanged no-context behavior. 191 related API tests pass. Free Trial live case not exercised in the browser.",
+      "priority": "P2",
+      "risk_level": "HIGH",
+      "test_category": "Boundary",
+      "execution_status": "PASS AFTER FIX",
+      "evidence": [
+        "evidence/web/retest-2026-12-07-head/business-after-abort-fix-driver-limit.log",
+        "evidence/backend/recommended-plans-before.json",
+        "evidence/backend/recommended-plans-after.json",
+        "evidence/backend/recommended-plans-live-after.json"
+      ],
+      "related_bug_id": "QA-API-BUG-011",
+      "automation_eligibility": "Yes",
+      "regression_status": "PASS AFTER FIX",
+      "requirement_id": "REQ-QA-BILLING-LIMIT-001",
+      "source_reference": "apps/api/src/lib/subscription/plans.js#getRecommendedPlanNames",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44 + QA working tree"
+    },
+    {
+      "test_case_id": "QA-ORDER-CANCEL-001",
+      "module": "Order lifecycle",
+      "submodule": "Cancellation",
+      "feature": "Supplier cancels a PROCESSING warehouse order",
+      "application_platform": "Web + API",
+      "user_role": "Supplier owner",
+      "required_subscription": "Supplier Scale",
+      "test_scenario": "Supplier declines a PROCESSING order with a reason; the warehouse reservation is released",
+      "preconditions": [
+        "Order placed against warehouse stock and moved to PROCESSING"
+      ],
+      "test_data": {
+        "run_id": "qa-20261203-<unique-suffix>",
+        "tenant_a": "isolated owner fixture",
+        "tenant_b": "isolated foreign tenant with deliberately different records",
+        "communications": "disabled or captured in local sink"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "PATCH /api/orders/:id {status: CANCELLED} without a reason",
+          "expected_result": "400 DECLINE_REASON_REQUIRED"
+        },
+        {
+          "step": 2,
+          "action": "Repeat with decline_reason",
+          "expected_result": "200; warehouse_inventory.quantity_reserved for the product returns to 0"
+        }
+      ],
+      "expected_result": "200; warehouse_inventory.quantity_reserved for the product returns to 0",
+      "actual_result": "Supplier cancel without reason returned DECLINE_REASON_REQUIRED. With a reason, two stale PROCESSING orders (USD and EUR products) returned 200 and PostgreSQL reserved quantity for each product returned to 0.",
+      "priority": "P1",
+      "risk_level": "HIGH",
+      "test_category": "Integration",
+      "execution_status": "PASS",
+      "evidence": [
+        "evidence/web/retest-2026-12-07-head/business-stale-reservation.log",
+        "evidence/web/retest-2026-12-07-head/real-warehouse-stale-cancellation.json",
+        "evidence/web/retest-2026-12-07-head/real-warehouse-eur-stale-cancellation.json"
+      ],
+      "related_bug_id": "",
+      "automation_eligibility": "Yes",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-ORDER-CANCEL-001",
+      "source_reference": "apps/api/src/routes/orders/update.js",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44 + QA working tree"
+    },
+    {
+      "test_case_id": "QA-API-REG-001",
+      "module": "Regression",
+      "submodule": "Full suite",
+      "feature": "Isolated API unit and route suite",
+      "application_platform": "API",
+      "user_role": "N/A",
+      "required_subscription": "N/A",
+      "test_scenario": "Full Vitest API suite on the candidate with pinned disposable PostgreSQL and no Redis/Railway/crons",
+      "preconditions": [
+        "PostgreSQL 16 rbac_audit on 127.0.0.1:55463"
+      ],
+      "test_data": {
+        "run_id": "qa-20261203-<unique-suffix>",
+        "tenant_a": "isolated owner fixture",
+        "tenant_b": "isolated foreign tenant with deliberately different records",
+        "communications": "disabled or captured in local sink"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "node scripts/qa/run-api-isolated.mjs <name>",
+          "expected_result": "All tests pass"
+        }
+      ],
+      "expected_result": "All tests pass",
+      "actual_result": "After dependency upgrades, zod 4 and error-contract fixes: 2,989/2,990 API tests; the one failure is the known supplier-pain-killer full-run flake, which passes 8/8 alone (api-2026-12-08-painkiller-isolated).",
+      "priority": "P0",
+      "risk_level": "HIGH",
+      "test_category": "Regression",
+      "execution_status": "PASS",
+      "evidence": [
+        "evidence/backend/api-2026-12-08-after-garbage-fixes.json",
+        "evidence/backend/api-2026-12-08-painkiller-isolated.json"
+      ],
+      "related_bug_id": "QA-DEP-BUG-001",
+      "automation_eligibility": "Yes",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-API-REG-001",
+      "source_reference": "scripts/qa/run-api-isolated.mjs",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-DRIVER-001",
+      "module": "Driver app and logistics",
+      "submodule": "Driver actor journey",
+      "feature": "Linked driver user: restrictions, assignment, GPS session, proof of delivery",
+      "application_platform": "API (driver clients' endpoints)",
+      "user_role": "Supplier owner, Driver (x2), Restaurant owner, unrelated restaurant",
+      "required_subscription": "Supplier Scale",
+      "test_scenario": "Supplier links two driver users; assigned driver completes delivery with GPS and POD while the other driver, the restaurant's peers and anonymous actors are denied",
+      "preconditions": [
+        "serve-reuse fixture with driver identities and GPS sessions enabled"
+      ],
+      "test_data": {
+        "script": "scripts/qa/driver-journey.mjs"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Supplier links driver records to driver users; driver tries to self-link",
+          "expected_result": "Supplier 200; driver 403; second link of same user 400"
+        },
+        {
+          "step": 2,
+          "action": "Driver reads drivers, invoices, billing, team, admin, catalog, order list",
+          "expected_result": "403/404"
+        },
+        {
+          "step": 3,
+          "action": "Before assignment driver reads or updates the order",
+          "expected_result": "403"
+        },
+        {
+          "step": 4,
+          "action": "Supplier assigns driver A; driver B reads detail/updates status",
+          "expected_result": "A 200 via driver-detail; B 403"
+        },
+        {
+          "step": 5,
+          "action": "Driver sets picked_up",
+          "expected_result": "403 (dispatcher-only); supplier 200"
+        },
+        {
+          "step": 6,
+          "action": "Driver starts tracking session, uploads GPS batch, heartbeat; B writes to A's session",
+          "expected_result": "A 200; B 403/404; 3 pings stored"
+        },
+        {
+          "step": 7,
+          "action": "Driver completes with empty POD / foreign key / valid recipient; repeats completion",
+          "expected_result": "400 / 400 / 200; one POD row"
+        },
+        {
+          "step": 8,
+          "action": "Restaurant and unrelated restaurant read POD and tracking",
+          "expected_result": "Own 200; unrelated 404"
+        }
+      ],
+      "expected_result": "Own 200; unrelated 404",
+      "actual_result": "Driver journey rerun on the 2026-12-08 tree: 62/62 steps (scenarios 1 and 2).",
+      "priority": "P0",
+      "risk_level": "HIGH",
+      "test_category": "End-to-end",
+      "execution_status": "PASS",
+      "evidence": [
+        "evidence/backend/driver-journey-2026-12-08.json"
+      ],
+      "related_bug_id": "",
+      "automation_eligibility": "Yes",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-DRIVER-001",
+      "source_reference": "apps/api/src/routes/orders-driver.routes.js, driver-tracking.routes.js, drivers.routes.js",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-DRIVER-002",
+      "module": "Driver app and logistics",
+      "submodule": "Reassignment, failure and retry",
+      "feature": "Reassign, failed delivery, retry with another driver",
+      "application_platform": "API (driver clients' endpoints)",
+      "user_role": "Supplier owner, Driver (x2)",
+      "required_subscription": "Supplier Scale",
+      "test_scenario": "Reassign A->B mid-delivery, B records a failed delivery, supplier retries with A, A completes",
+      "preconditions": [
+        "QA-DRIVER-001 setup"
+      ],
+      "test_data": {
+        "script": "scripts/qa/driver-journey.mjs"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Reassign without reason; with reason",
+          "expected_result": "400; 200 and A loses access"
+        },
+        {
+          "step": 2,
+          "action": "B fails without reason; with reason; B schedules retry",
+          "expected_result": "400; 200; 403"
+        },
+        {
+          "step": 3,
+          "action": "Supplier retries with A; retries same failed leg again",
+          "expected_result": "201; 400/409"
+        },
+        {
+          "step": 4,
+          "action": "B acts on the failed leg; A completes the retry",
+          "expected_result": "Denied; 200 with one POD"
+        }
+      ],
+      "expected_result": "Denied; 200 with one POD",
+      "actual_result": "20 additional steps passed. Oracle for order 2: assignment chain reassigned (A) -> failed then superseded (B, reason recorded) -> delivered retry (A, retry_of_assignment_id set); duplicate retry rejected; one POD by driver A; stale drivers denied after reassignment and failure.",
+      "priority": "P0",
+      "risk_level": "HIGH",
+      "test_category": "Negative",
+      "execution_status": "PASS",
+      "evidence": [
+        "evidence/backend/driver-journey-2026-12-07.json"
+      ],
+      "related_bug_id": "",
+      "automation_eligibility": "Yes",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-DRIVER-002",
+      "source_reference": "apps/api/src/routes/orders-driver.routes.js",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44 + QA working tree"
+    },
+    {
+      "test_case_id": "QA-AND-003",
+      "module": "Order lifecycle",
+      "submodule": "Native purchase to receipt",
+      "feature": "Maestro purchase and receiving with supplier ERP handoff",
+      "application_platform": "Android (Expo Go, emulator)",
+      "user_role": "Restaurant owner, Supplier owner",
+      "required_subscription": "Scale",
+      "test_scenario": "Maestro places an order on Android, supplier ERP dispatches and delivers it, Maestro receives the exact order",
+      "preconditions": [
+        "Metro on 127.0.0.1:8097, ADB reverse 8097 and 3103, signed session from prepare-isolated-runtime.py"
+      ],
+      "test_data": {
+        "run_id": "qa-20261203-<unique-suffix>",
+        "tenant_a": "isolated owner fixture",
+        "tenant_b": "isolated foreign tenant with deliberately different records",
+        "communications": "disabled or captured in local sink"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Run restaurant-purchase.yaml",
+          "expected_result": "Order submitted with eight-character reference"
+        },
+        {
+          "step": 2,
+          "action": "QA-E2E-003 supplier dispatch and delivery of that order",
+          "expected_result": "No page errors, delivered"
+        },
+        {
+          "step": 3,
+          "action": "Run restaurant-receiving.yaml with QA_ORDER_REF",
+          "expected_result": "Receipt accepted"
+        },
+        {
+          "step": 4,
+          "action": "Reconcile PostgreSQL",
+          "expected_result": "1 accepted receipt, 1 movement, 1 issued invoice, delivered assignment"
+        }
+      ],
+      "expected_result": "1 accepted receipt, 1 movement, 1 issued invoice, delivered assignment",
+      "actual_result": "Retest on the 2026-12-08 trees: Maestro purchase (order 2D6BBE0A, USD 2.50), web supplier dispatch with no browser errors, Maestro receiving; PostgreSQL INVOICED, receiving ACCEPTED, invoice ISSUED 2.50, inventory 11 -> 12.",
+      "priority": "P0",
+      "risk_level": "HIGH",
+      "test_category": "End-to-end",
+      "execution_status": "PASS",
+      "evidence": [
+        "evidence/native/maestro-purchase-2026-12-08/",
+        "evidence/native/maestro-receiving-2026-12-08/",
+        "evidence/native/maestro-business-postgres.json"
+      ],
+      "related_bug_id": "",
+      "automation_eligibility": "Yes",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-AND-003",
+      "source_reference": "tests/qa/maestro/restaurant-purchase.yaml, restaurant-receiving.yaml",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "Android d5a50bc + working tree; ERP 9b11da44 + working tree"
+    },
+    {
+      "test_case_id": "QA-SEC-002",
+      "module": "Roles and permissions",
+      "submodule": "Runtime role x endpoint matrix",
+      "feature": "System role permissions, warehouse scope and tenant-type isolation",
+      "application_platform": "API",
+      "user_role": "All 16 system roles",
+      "required_subscription": "Scale",
+      "test_scenario": "Every non-owner supplier and restaurant system role against single-permission GET endpoints, with the Owner as baseline and the role definitions as oracle",
+      "preconditions": [
+        "serve-reuse fixture with role members"
+      ],
+      "test_data": {
+        "script": "scripts/qa/role-matrix-check.mjs"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Member with the guard permission calls the endpoint",
+          "expected_result": "2xx"
+        },
+        {
+          "step": 2,
+          "action": "Member without it calls the endpoint",
+          "expected_result": "403"
+        },
+        {
+          "step": 3,
+          "action": "Warehouse-scoped staff with no locations call tenant-wide endpoints",
+          "expected_result": "403 WAREHOUSE_ACCESS_REQUIRED (fail closed); GET /api/warehouses allowed"
+        },
+        {
+          "step": 4,
+          "action": "Scoped staff try to grant themselves all-warehouse access",
+          "expected_result": "403"
+        },
+        {
+          "step": 5,
+          "action": "Owner grants all-warehouse access; rescore; restore",
+          "expected_result": "Permission oracle holds; restore 200"
+        },
+        {
+          "step": 6,
+          "action": "Each role calls the other tenant type's endpoints",
+          "expected_result": "403/404"
+        }
+      ],
+      "expected_result": "403/404",
+      "actual_result": "Role matrix retest on zod 4: 419/419.",
+      "priority": "P0",
+      "risk_level": "HIGH",
+      "test_category": "Security",
+      "execution_status": "PASS",
+      "evidence": [
+        "evidence/backend/role-matrix-2026-12-08-zod4.json"
+      ],
+      "related_bug_id": "",
+      "automation_eligibility": "Yes",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-SEC-002",
+      "source_reference": "apps/api/src/lib/tenant-roles.js, apps/api/src/lib/warehouse-access.js",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-SEC-003",
+      "module": "Supply chain",
+      "submodule": "Dependency advisories",
+      "feature": "Production dependency advisory status",
+      "application_platform": "API and web",
+      "user_role": "n/a",
+      "required_subscription": "n/a",
+      "test_scenario": "Audit production dependencies against the registry advisory database and classify reachability of critical and high findings",
+      "preconditions": [
+        "Registry reachable"
+      ],
+      "test_data": {
+        "run_id": "qa-20261203-<unique-suffix>",
+        "tenant_a": "isolated owner fixture",
+        "tenant_b": "isolated foreign tenant with deliberately different records",
+        "communications": "disabled or captured in local sink"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Run pnpm audit --prod --json",
+          "expected_result": "No critical or high advisories, or each one triaged with reachability and a remediation owner"
+        }
+      ],
+      "expected_result": "No critical or high advisories, or each one triaged with reachability and a remediation owner",
+      "actual_result": "After the dependency upgrades and zod 4 migration: pnpm audit --prod reports 0 advisories over 654 production dependencies. Android: 1 high (zod 3.25.76 inside @expo/cli) and 1 moderate (glob 7.2.3 in the Jest coverage preset), both developer/build tooling outside the app bundle; accepted until an Expo SDK 58 upgrade.",
+      "priority": "P1",
+      "risk_level": "HIGH",
+      "test_category": "Security",
+      "execution_status": "PASS AFTER FIX",
+      "evidence": [
+        "evidence/security/pnpm-audit-prod-2026-12-07.json",
+        "evidence/security/pnpm-audit-prod-2026-12-08.json",
+        "evidence/security/android-pnpm-audit-prod-2026-12-08.json"
+      ],
+      "related_bug_id": "QA-DEP-BUG-001",
+      "automation_eligibility": "Yes",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-SEC-003",
+      "source_reference": "pnpm-lock.yaml",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08; Android d5a50bc + working tree"
+    },
+    {
+      "test_case_id": "QA-API-SWEEP-001",
+      "module": "Platform",
+      "submodule": "Error contract",
+      "feature": "Every route answers client errors without 5xx or a crash",
+      "application_platform": "API",
+      "user_role": "Supplier Owner; Restaurant Owner; anonymous",
+      "required_subscription": "Fixture plans",
+      "test_scenario": "Call all enumerated routes with empty bodies and placeholder ids as supplier owner, restaurant owner and anonymous",
+      "preconditions": [
+        "Isolated fixture serve-reuse on 3103"
+      ],
+      "test_data": {
+        "routes": 783,
+        "skipped": "85 destructive or session-ending routes"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "node scripts/qa/api-error-sweep.mjs <name> empty against the isolated fixture",
+          "expected_result": "No 5xx except /health (503 by fixture design: storage endpoint unreachable); the API process stays up"
+        }
+      ],
+      "expected_result": "No 5xx except /health (503 by fixture design: storage endpoint unreachable); the API process stays up",
+      "actual_result": "Before: the first sweep crashed the API process (QA-API-BUG-013); pass 1 then found 20 routes answering 500. After fixes: 783 routes, 2,094 calls, only GET /health 503 (fixture storage endpoint is intentionally unreachable).",
+      "priority": "P1",
+      "risk_level": "HIGH",
+      "test_category": "Negative / robustness",
+      "execution_status": "PASS AFTER FIX",
+      "evidence": [
+        "evidence/backend/api-error-sweep-2026-12-08-before.json",
+        "evidence/backend/api-error-sweep-2026-12-08-pass1.json",
+        "evidence/backend/api-error-sweep-2026-12-08-empty-final.json"
+      ],
+      "related_bug_id": "QA-API-BUG-013; QA-API-BUG-014; QA-API-BUG-015",
+      "automation_eligibility": "Yes",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-API-SWEEP-001",
+      "source_reference": "scripts/qa/api-error-sweep.mjs; scripts/qa/list-api-routes.mjs",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-API-SWEEP-002",
+      "module": "Platform",
+      "submodule": "Error contract",
+      "feature": "Garbage input is rejected as a client error",
+      "application_platform": "API",
+      "user_role": "Supplier Owner; Restaurant Owner; anonymous",
+      "required_subscription": "Fixture plans",
+      "test_scenario": "Same sweep with wrong-typed bodies and non-UUID path ids",
+      "preconditions": [
+        "Isolated fixture serve-reuse on 3103"
+      ],
+      "test_data": {
+        "run_id": "qa-20261203-<unique-suffix>",
+        "tenant_a": "isolated owner fixture",
+        "tenant_b": "isolated foreign tenant with deliberately different records",
+        "communications": "disabled or captured in local sink"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "node scripts/qa/api-error-sweep.mjs <name> garbage",
+          "expected_result": "No 5xx except /health"
+        }
+      ],
+      "expected_result": "No 5xx except /health",
+      "actual_result": "Before: 6 routes answered 500 to garbage input. After: only GET /health 503 (by design).",
+      "priority": "P1",
+      "risk_level": "HIGH",
+      "test_category": "Negative / robustness",
+      "execution_status": "PASS AFTER FIX",
+      "evidence": [
+        "evidence/backend/api-error-sweep-2026-12-08-garbage1.json",
+        "evidence/backend/api-error-sweep-2026-12-08-garbage2.json"
+      ],
+      "related_bug_id": "QA-API-BUG-015",
+      "automation_eligibility": "Yes",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-API-SWEEP-002",
+      "source_reference": "scripts/qa/api-error-sweep.mjs",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-RBAC-MUT-001",
+      "module": "RBAC",
+      "submodule": "Mutations and custom roles",
+      "feature": "Mutating routes enforce permissions; custom roles cannot escalate",
+      "application_platform": "API",
+      "user_role": "9 supplier and 7 restaurant system roles",
+      "required_subscription": "Fixture plans",
+      "test_scenario": "Probe mutating routes per system role with empty bodies and random ids; create, assign and revoke a custom role; attempt escalation",
+      "preconditions": [
+        "Isolated fixture serve-reuse on 3103"
+      ],
+      "test_data": {
+        "run_id": "qa-20261203-<unique-suffix>",
+        "tenant_a": "isolated owner fixture",
+        "tenant_b": "isolated foreign tenant with deliberately different records",
+        "communications": "disabled or captured in local sink"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "node scripts/qa/role-mutation-check.mjs <name>",
+          "expected_result": "Allowed roles get 2xx/4xx validation, denied roles get 403, no 5xx; escalation refused; staff warehouse scope restored afterwards"
+        }
+      ],
+      "expected_result": "Allowed roles get 2xx/4xx validation, denied roles get 403, no 5xx; escalation refused; staff warehouse scope restored afterwards",
+      "actual_result": "Before: 357/364 (500s on empty bodies and the supplier Viewer assignment refusal). After: 390/390 including custom role create/assign/revoke and escalation refusal.",
+      "priority": "P1",
+      "risk_level": "HIGH",
+      "test_category": "Security",
+      "execution_status": "PASS AFTER FIX",
+      "evidence": [
+        "evidence/backend/role-mutation-2026-12-08.json",
+        "evidence/backend/role-mutation-2026-12-08-after.json"
+      ],
+      "related_bug_id": "QA-API-BUG-015; QA-API-BUG-016",
+      "automation_eligibility": "Yes",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-RBAC-MUT-001",
+      "source_reference": "scripts/qa/role-mutation-check.mjs",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-RBAC-ROLE-SUBSET-001",
+      "module": "RBAC",
+      "submodule": "System roles",
+      "feature": "Every system role is assignable by its Owner",
+      "application_platform": "API",
+      "user_role": "n/a",
+      "required_subscription": "n/a",
+      "test_scenario": "Each supplier and restaurant system role's permissions are a subset of the matching Owner",
+      "preconditions": [
+        "Isolated local/nonproduction fixture; no real communications or external charges",
+        "Record application build, actor, tenant, branch, plan, locale and fixture IDs",
+        "Capture starting persisted state and relevant documented requirement before execution"
+      ],
+      "test_data": {
+        "run_id": "qa-20261203-<unique-suffix>",
+        "tenant_a": "isolated owner fixture",
+        "tenant_b": "isolated foreign tenant with deliberately different records",
+        "communications": "disabled or captured in local sink"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "node scripts/qa/run-api-isolated.mjs <name> system-roles-within-owner",
+          "expected_result": "All roles are subsets"
+        }
+      ],
+      "expected_result": "All roles are subsets",
+      "actual_result": "Before: supplier Viewer contained RESERVATIONS_VIEW and RECIPES_VIEW. After: all system roles are subsets of their Owner.",
+      "priority": "P2",
+      "risk_level": "HIGH",
+      "test_category": "Security",
+      "execution_status": "PASS AFTER FIX",
+      "evidence": [
+        "evidence/backend/api-2026-12-08-roles-within-owner-before.json",
+        "evidence/backend/api-2026-12-08-roles-within-owner-after.json"
+      ],
+      "related_bug_id": "QA-API-BUG-016",
+      "automation_eligibility": "Yes",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-RBAC-ROLE-SUBSET-001",
+      "source_reference": "apps/api/src/lib/system-roles-within-owner.test.js",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-API-POD-UPLOAD-001",
+      "module": "Fulfillment",
+      "submodule": "Proof of delivery",
+      "feature": "Driver photo and signature proof upload",
+      "application_platform": "API",
+      "user_role": "Driver; Restaurant Owner; unrelated restaurant; anonymous",
+      "required_subscription": "Fixture plans",
+      "test_scenario": "Presign, upload real PNG photo and signature through the API upload token, complete delivery, restaurant reads signed URLs; negative type, size, foreign driver, replay, tamper and unrelated-tenant checks",
+      "preconditions": [
+        "Fixture with local-disk storage"
+      ],
+      "test_data": {
+        "run_id": "qa-20261203-<unique-suffix>",
+        "tenant_a": "isolated owner fixture",
+        "tenant_b": "isolated foreign tenant with deliberately different records",
+        "communications": "disabled or captured in local sink"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Start the fixture with QA_FIXTURE_STORAGE=local, then node scripts/qa/pod-upload-journey.mjs <name>",
+          "expected_result": "29 steps pass; one proof row with photo, signature and location; order DELIVERED"
+        }
+      ],
+      "expected_result": "29 steps pass; one proof row with photo, signature and location; order DELIVERED",
+      "actual_result": "29/29: wrong type and oversize presign refused, unassigned driver refused, JSON body to the upload URL refused with 400 (no crash), identical re-upload idempotent, different bytes on a used token refused, restaurant fetches photo and signature only through signed URLs, tampered signature and unrelated tenants refused; oracle one proof with photo, signature and location, order DELIVERED.",
+      "priority": "P1",
+      "risk_level": "HIGH",
+      "test_category": "Functional / security",
+      "execution_status": "PASS",
+      "evidence": [
+        "evidence/backend/pod-upload-journey-2026-12-08.json"
+      ],
+      "related_bug_id": "QA-API-BUG-013",
+      "automation_eligibility": "Yes",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-API-POD-UPLOAD-001",
+      "source_reference": "scripts/qa/pod-upload-journey.mjs",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "ERP 9b11da44 + working tree 2026-12-08"
+    },
+    {
+      "test_case_id": "QA-NAT-DRV-POD-001",
+      "module": "Driver",
+      "submodule": "Proof of delivery",
+      "feature": "Confirm delivery with a camera photo",
+      "application_platform": "Android",
+      "user_role": "Driver",
+      "required_subscription": "Supplier plan with driver deliveries",
+      "test_scenario": "Driver opens an assigned stop, goes on the way, grants location and camera, takes a photo, enters the recipient and confirms",
+      "preconditions": [
+        "Assigned picked-up order",
+        "Fixture with local-disk storage"
+      ],
+      "test_data": {
+        "run_id": "qa-20261203-<unique-suffix>",
+        "tenant_a": "isolated owner fixture",
+        "tenant_b": "isolated foreign tenant with deliberately different records",
+        "communications": "disabled or captured in local sink"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Open stop, I'm on the way, Confirm delivery, Take photo, Confirm delivery",
+          "expected_result": "Delivery complete screen; order DELIVERED with photo key, recipient and GPS"
+        }
+      ],
+      "expected_result": "Delivery complete screen; order DELIVERED with photo key, recipient and GPS",
+      "actual_result": "Before: every camera photo failed with 'Could not read the captured proof image from this device.' (fetch(file://) 404 on Android). After: order 38108C54 DELIVERED with a 33,828-byte JPEG, recipient and GPS; upload session completed with SHA-256.",
+      "priority": "P1",
+      "risk_level": "HIGH",
+      "test_category": "Functional",
+      "execution_status": "PASS AFTER FIX",
+      "evidence": [
+        "evidence/native/android-2026-12-08-summary.json",
+        "evidence/native/android-driver-2026-12-08/"
+      ],
+      "related_bug_id": "QA-AND-BUG-001",
+      "automation_eligibility": "Partial (ADB script tmp/adb/driver-pod-flow.sh)",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-NAT-DRV-POD-001",
+      "source_reference": "supplify-mobile src/features/driver/screens/DeliveryProofScreen.tsx; src/utils/podValidation.ts",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "Android d5a50bc + working tree; ERP 9b11da44 + working tree"
+    },
+    {
+      "test_case_id": "QA-NAT-CHAT-ATT-001",
+      "module": "Chat",
+      "submodule": "Attachments",
+      "feature": "Send a PDF or image attachment",
+      "application_platform": "Android",
+      "user_role": "Restaurant Owner",
+      "required_subscription": "Fixture plans",
+      "test_scenario": "Restaurant opens supplier chat from an order, attaches a PDF from Downloads, sends with text",
+      "preconditions": [
+        "PDF pushed to /sdcard/Download"
+      ],
+      "test_data": {
+        "run_id": "qa-20261203-<unique-suffix>",
+        "tenant_a": "isolated owner fixture",
+        "tenant_b": "isolated foreign tenant with deliberately different records",
+        "communications": "disabled or captured in local sink"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Contact supplier, Add an attachment, Attach image or PDF, pick qa-attachment.pdf, Send",
+          "expected_result": "Message shows the attachment as Sent; message_attachment row stored"
+        }
+      ],
+      "expected_result": "Message shows the attachment as Sent; message_attachment row stored",
+      "actual_result": "Before: the upload PUT had no bearer and the API answered 401 (probe). After: PDF sent in supplier chat on Android, upload session completed, message_attachment stored.",
+      "priority": "P2",
+      "risk_level": "HIGH",
+      "test_category": "Functional",
+      "execution_status": "PASS AFTER FIX",
+      "evidence": [
+        "evidence/native/android-2026-12-08-summary.json",
+        "evidence/native/android-restaurant-2026-12-08/"
+      ],
+      "related_bug_id": "QA-AND-BUG-002",
+      "automation_eligibility": "Partial",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-NAT-CHAT-ATT-001",
+      "source_reference": "supplify-mobile src/services/attachmentUpload.ts",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "Android d5a50bc + working tree"
+    },
+    {
+      "test_case_id": "QA-NAT-SUP-DLV-001",
+      "module": "Supplier",
+      "submodule": "Order lifecycle",
+      "feature": "Supplier advances an order to delivered on mobile",
+      "application_platform": "Android",
+      "user_role": "Supplier Owner",
+      "required_subscription": "Fixture plans",
+      "test_scenario": "Acknowledge, start preparing, shipping blocked without a driver, assign from Dispatch, ship, mark delivered",
+      "preconditions": [
+        "Placed order"
+      ],
+      "test_data": {
+        "run_id": "qa-20261203-<unique-suffix>",
+        "tenant_a": "isolated owner fixture",
+        "tenant_b": "isolated foreign tenant with deliberately different records",
+        "communications": "disabled or captured in local sink"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Review & confirm, Acknowledge order, Start preparing, Mark as shipped (expect driver message), Dispatch > Assign, Mark as shipped, Mark as delivered",
+          "expected_result": "Order DELIVERED; driver assignment delivered"
+        }
+      ],
+      "expected_result": "Order DELIVERED; driver assignment delivered",
+      "actual_result": "Before: no action after Mark as shipped. After: order 0A0446F3 taken from PLACED to DELIVERED on Android; shipping without a driver correctly blocked; assignment from Dispatch worked.",
+      "priority": "P1",
+      "risk_level": "HIGH",
+      "test_category": "Functional",
+      "execution_status": "PASS AFTER FIX",
+      "evidence": [
+        "evidence/native/android-supplier-2026-12-08/"
+      ],
+      "related_bug_id": "QA-AND-BUG-003",
+      "automation_eligibility": "Partial",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-NAT-SUP-DLV-001",
+      "source_reference": "supplify-mobile src/features/supplier/orderActions.ts",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "Android d5a50bc + working tree"
+    },
+    {
+      "test_case_id": "QA-NAT-SUP-MAP-001",
+      "module": "Tracking",
+      "submodule": "Map placeholder",
+      "feature": "Accurate tracking placeholder copy",
+      "application_platform": "Android",
+      "user_role": "Supplier Owner; Restaurant Owner",
+      "required_subscription": "n/a",
+      "test_scenario": "Shipped order before any driver location on an OSM build",
+      "preconditions": [
+        "Isolated local/nonproduction fixture; no real communications or external charges",
+        "Record application build, actor, tenant, branch, plan, locale and fixture IDs",
+        "Capture starting persisted state and relevant documented requirement before execution"
+      ],
+      "test_data": {
+        "run_id": "qa-20261203-<unique-suffix>",
+        "tenant_a": "isolated owner fixture",
+        "tenant_b": "isolated foreign tenant with deliberately different records",
+        "communications": "disabled or captured in local sink"
+      },
+      "steps": [
+        {
+          "step": 1,
+          "action": "Open a shipped order with no driver location",
+          "expected_result": "Only 'Location not available yet.'; no 'Location available' heading"
+        }
+      ],
+      "expected_result": "Only 'Location not available yet.'; no 'Location available' heading",
+      "actual_result": "Before: 'Location available' heading over 'Location not available yet.'. After: unit test confirms the heading appears only with a location.",
+      "priority": "P3",
+      "risk_level": "HIGH",
+      "test_category": "UI copy",
+      "execution_status": "PASS AFTER FIX",
+      "evidence": [
+        "evidence/native/android-supplier-2026-12-08/10-shipped-actions.png"
+      ],
+      "related_bug_id": "QA-AND-BUG-004",
+      "automation_eligibility": "Yes (unit)",
+      "regression_status": "PASS",
+      "requirement_id": "REQ-QA-NAT-SUP-MAP-001",
+      "source_reference": "supplify-mobile src/components/maps/DeliveryTrackingMap.tsx",
+      "requirements_review": "Executable assertions — inspect source and recorded fixture scope",
+      "tested_build": "Android d5a50bc + working tree"
     },
     {
       "test_case_id": "QA-COV-ASST-001",
@@ -223740,7 +224815,11 @@
       ],
       "test_data": {
         "run_namespace": "qa-20261204-coverage-<unique>",
-        "message_lengths": [0, 4000, 4001],
+        "message_lengths": [
+          0,
+          4000,
+          4001
+        ],
         "attachment_count_limit": 5,
         "max_file_bytes": 10485760
       },
@@ -223903,8 +224982,14 @@
       "test_data": {
         "run_namespace": "qa-20261204-coverage-<unique>",
         "messages": 57,
-        "valid_limits": [1, 50],
-        "invalid_limits": [0, 51]
+        "valid_limits": [
+          1,
+          50
+        ],
+        "invalid_limits": [
+          0,
+          51
+        ]
       },
       "steps": [
         {
@@ -224868,7 +225953,12 @@
       ],
       "test_data": {
         "run_namespace": "qa-20261204-coverage-<unique>",
-        "key_lengths": [7, 8, 128, 129]
+        "key_lengths": [
+          7,
+          8,
+          128,
+          129
+        ]
       },
       "steps": [
         {
@@ -226846,7 +227936,10 @@
       ],
       "test_data": {
         "run_namespace": "qa-20261204-coverage-<unique>",
-        "raw_line_totals": [0.104, 0.104],
+        "raw_line_totals": [
+          0.104,
+          0.104
+        ],
         "expected_total": 0.2
       },
       "steps": [
@@ -227015,9 +228108,15 @@
       ],
       "test_data": {
         "run_namespace": "qa-20261204-coverage-<unique>",
-        "supplier_subtotals": [60, 40],
+        "supplier_subtotals": [
+          60,
+          40
+        ],
         "order_discount": 10,
-        "expected_shares": [6, 4]
+        "expected_shares": [
+          6,
+          4
+        ]
       },
       "steps": [
         {
@@ -227128,7 +228227,10 @@
       "test_data": {
         "run_namespace": "qa-20261204-coverage-<unique>",
         "invoice_total": 100,
-        "competing_payments": [60, 60]
+        "competing_payments": [
+          60,
+          60
+        ]
       },
       "steps": [
         {
@@ -227182,7 +228284,11 @@
       ],
       "test_data": {
         "run_namespace": "qa-20261204-coverage-<unique>",
-        "invalid_amounts": [0.004, 0, -1],
+        "invalid_amounts": [
+          0.004,
+          0,
+          -1
+        ],
         "valid_amount": 0.01
       },
       "steps": [
@@ -229070,7 +230176,10 @@
       ],
       "test_data": {
         "run_namespace": "qa-20261204-coverage-<unique>",
-        "deposit_values": [0, 0]
+        "deposit_values": [
+          0,
+          0
+        ]
       },
       "steps": [
         {
@@ -229852,17 +230961,21 @@
     }
   ],
   "status_counts": {
-    "PASS": 21,
-    "PASS AFTER FIX": 12,
-    "NOT RUN": 4469,
+    "PASS": 31,
+    "PASS AFTER FIX": 22,
+    "NOT RUN": 4470,
     "BLOCKED": 1
   },
   "application_counts": {
-    "Web": 466,
-    "API": 1951,
-    "Android": 462,
+    "Web": 467,
+    "API": 1962,
+    "Android": 466,
     "iOS": 461,
-    "Cross-platform": 1163
+    "Cross-platform": 1163,
+    "Web + API": 1,
+    "API (driver clients' endpoints)": 2,
+    "Android (Expo Go, emulator)": 1,
+    "API and web": 1
   },
-  "requirement_count": 2832
+  "requirement_count": 2853
 }

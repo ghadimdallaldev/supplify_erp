@@ -1,0 +1,26 @@
+# database=rbac_audit port=55463 PostgreSQL 16.16
+# filters=src/services/supplier-pain-killer.test.js
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mC:/myProjects/supplify_erp/apps/api[39m
+
+(node:12116) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12116) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[2026-12-08 00:12:12.774 +0000] [33mWARN[39m: [36mcatalog version bump failed[39m
+    error: "[vitest] No \"getRedisClient\" export is defined on the \"../lib/cache.js\" mock. Did you forget to return it from \"vi.mock\"?\nIf you need to partially mock a module, you can use \"importOriginal\" helper inside:\n"
+[2026-12-08 00:12:12.776 +0000] [33mWARN[39m:
+    event: "recipe_costing.catalog_hook_failed"
+    productId: "prod-1"
+    error: "Cannot destructure property 'rows' of '(intermediate value)' as it is undefined."
+[2026-12-08 00:12:12.776 +0000] [33mWARN[39m:
+    event: "recipe_costing.catalog_hook_failed"
+    productId: "prod-2"
+    error: "Cannot destructure property 'rows' of '(intermediate value)' as it is undefined."
+ [32m✓[39m src/services/supplier-pain-killer.test.js [2m ([22m[2m8 tests[22m[2m)[22m[33m 8157[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 00:12:04
+[2m   Duration [22m 9.45s[2m (transform 1.58s, setup 12ms, collect 112ms, tests 8.16s, environment 0ms, prepare 624ms)[22m
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/api-2026-12-08-painkiller-isolated.json

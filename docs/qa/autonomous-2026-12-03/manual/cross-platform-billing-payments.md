@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Seed one expired/locked subscription and an authorized billing actor, with no real payment method." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Seed one expired/locked subscription and an authorized billing actor, with no real payment method." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Billing status/recovery remains available while prohibited operational writes remain blocked; the user can see reason and amountDue without regaining paid feature access. No unrelated tenant records or real external recipients are affected.
 
@@ -38,7 +38,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -52,7 +52,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Billing status/recovery remains available while prohibited operational writes remain blocked; the user can see reason and amountDue without regaining paid feature access.
 
@@ -81,9 +81,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Enable billing role/plan then force only self_serve_billing=false for tenant A; leave tenant B unchanged." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Enable billing role/plan then force only self_serve_billing=false for tenant A; leave tenant B unchanged." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** A billing reads still work and its billing mutations are rejected before gateway calls; B is governed by its own switch. No unrelated tenant records or real external recipients are affected.
 
@@ -99,7 +99,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -113,7 +113,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** A billing reads still work and its billing mutations are rejected before gateway calls; B is governed by its own switch.
 
@@ -142,9 +142,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Use a restaurant owner, an active restaurant plan, an inactive restaurant plan and an active supplier plan." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Use a restaurant owner, an active restaurant plan, an inactive restaurant plan and an active supplier plan." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Only the active restaurant plan is eligible; inactive/supplier plan requests return not-found/validation behavior without an invoice charge or subscription change. No unrelated tenant records or real external recipients are affected.
 
@@ -160,7 +160,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -174,7 +174,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Only the active restaurant plan is eligible; inactive/supplier plan requests return not-found/validation behavior without an invoice charge or subscription change.
 
@@ -203,9 +203,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Snapshot subscription and provider-call count for a valid tenant." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Snapshot subscription and provider-call count for a valid tenant." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "key_lengths": [ 7, 8, 128, 129 ] }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "key_lengths": [     7,     8,     128,     129   ] }
 
 **expected result:** Invalid enum/UUID and keys outside 8–128 characters return 400 before charging; accepted boundary keys remain intact in captured payment requests. No unrelated tenant records or real external recipients are affected.
 
@@ -221,7 +221,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -235,7 +235,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Invalid enum/UUID and keys outside 8–128 characters return 400 before charging; accepted boundary keys remain intact in captured payment requests.
 
@@ -264,9 +264,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Store separate A/B gateway-tokenized payment methods; authenticate only as A." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Store separate A/B gateway-tokenized payment methods; authenticate only as A." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** B method is absent from A list and cannot be removed or selected for charge; gateway sees no B token from A request. No unrelated tenant records or real external recipients are affected.
 
@@ -282,7 +282,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -296,7 +296,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** B method is absent from A list and cannot be removed or selected for charge; gateway sees no B token from A request.
 
@@ -325,9 +325,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Tokenize an A fixture method with provider P1 and configure a distinct P2 capture stub." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Tokenize an A fixture method with provider P1 and configure a distinct P2 capture stub." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Only the gateway recorded on the stored method is used; client extra fields cannot reroute a charge or expose its provider token. No unrelated tenant records or real external recipients are affected.
 
@@ -343,7 +343,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -357,7 +357,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Only the gateway recorded on the stored method is used; client extra fields cannot reroute a charge or expose its provider token.
 
@@ -386,9 +386,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Seed A as PAST_DUE with an open USD invoice, grace/lock/failure markers and a local gateway that succeeds." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Seed A as PAST_DUE with an open USD invoice, grace/lock/failure markers and a local gateway that succeeds." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Payment becomes SUCCEEDED, invoice PAID, eligible subscription becomes ACTIVE and past_due/grace/lock/failure markers clear; access refresh reflects the recovered subscription. No unrelated tenant records or real external recipients are affected.
 
@@ -404,7 +404,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -418,7 +418,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Payment becomes SUCCEEDED, invoice PAID, eligible subscription becomes ACTIVE and past_due/grace/lock/failure markers clear; access refresh reflects the recovered subscription.
 
@@ -447,9 +447,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Seed an open invoice and a local gateway returning a deterministic decline, with recorded current access state." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Seed an open invoice and a local gateway returning a deterministic decline, with recorded current access state." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Failure is 402 PAYMENT_FAILED; failed payment/failure event is recorded, invoice is not falsely PAID and paid activation does not silently succeed. No unrelated tenant records or real external recipients are affected.
 
@@ -465,7 +465,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -479,7 +479,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Failure is 402 PAYMENT_FAILED; failed payment/failure event is recorded, invoice is not falsely PAID and paid activation does not silently succeed.
 
@@ -508,9 +508,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Use one open invoice and a counting local gateway with provider-side idempotency; record a fixed explicit key." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Use one open invoice and a counting local gateway with provider-side idempotency; record a fixed explicit key." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** The successful key is recognized as duplicate; exactly one intended invoice settlement/provider charge remains and no repeated paid event or notification is created. No unrelated tenant records or real external recipients are affected.
 
@@ -526,7 +526,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -540,7 +540,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** The successful key is recognized as duplicate; exactly one intended invoice settlement/provider charge remains and no repeated paid event or notification is created.
 
@@ -569,9 +569,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Use a disposable subscription, one explicit request key and a blocking gateway stub to synchronize two requests; count new invoices and payments." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Use a disposable subscription, one explicit request key and a blocking gateway stub to synchronize two requests; count new invoices and payments." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** No double charge or duplicate logical settlement occurs; newly created invoices do not leave an extra payable balance for a retried checkout. Any observed invoice/key ambiguity is recorded as a reproducible defect. No unrelated tenant records or real external recipients are affected.
 
@@ -587,7 +587,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -601,7 +601,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** No double charge or duplicate logical settlement occurs; newly created invoices do not leave an extra payable balance for a retried checkout. Any observed invoice/key ambiguity is recorded as a reproducible defect.
 
@@ -630,9 +630,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Prepare a free-plan selection with an active same-type paid target, a foreign-type paid target and an inactive target." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Prepare a free-plan selection with an active same-type paid target, a foreign-type paid target and an inactive target." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Only an eligible active same-type target is applied; invalid target selection cannot grant another tenant type features or start a paid charge. No unrelated tenant records or real external recipients are affected.
 
@@ -648,7 +648,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -662,7 +662,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Only an eligible active same-type target is applied; invalid target selection cannot grant another tenant type features or start a paid charge.
 
@@ -691,9 +691,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Seed two open A invoices and one B invoice; use one explicit pay-now key and a gateway-call sink." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Seed two open A invoices and one B invoice; use one explicit pay-now key and a gateway-call sink." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** A invoice charge keys use the request key plus each invoice ID, retries do not duplicate successful settlements and B invoice remains unchanged. No unrelated tenant records or real external recipients are affected.
 
@@ -709,7 +709,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -723,7 +723,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** A invoice charge keys use the request key plus each invoice ID, retries do not duplicate successful settlements and B invoice remains unchanged.
 
@@ -752,9 +752,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Seed two A invoices; configure first sandbox charge success and second failure." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Seed two A invoices; configure first sandbox charge success and second failure." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Response reports partial failure truthfully; already successful invoices are not charged again and retry targets remaining open balance only. No unrelated tenant records or real external recipients are affected.
 
@@ -770,7 +770,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -784,7 +784,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Response reports partial failure truthfully; already successful invoices are not charged again and retry targets remaining open balance only.
 
@@ -813,9 +813,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Use an authorized admin impersonating A with read access and a captured sandbox payment method." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Use an authorized admin impersonating A with read access and a captured sandbox payment method." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Read behavior follows documented view-as policy, but every billing mutation is denied before provider calls or data writes. No unrelated tenant records or real external recipients are affected.
 
@@ -831,7 +831,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -845,7 +845,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Read behavior follows documented view-as policy, but every billing mutation is denied before provider calls or data writes.
 
@@ -874,9 +874,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Configure a local sandbox webhook secret and inert dispute fixture; keep raw bytes and timestamp available only to the test harness." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Configure a local sandbox webhook secret and inert dispute fixture; keep raw bytes and timestamp available only to the test harness." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Invalid signature/body variants return400 without billing changes; the valid event is processed by its supported event handler using the raw-body contract. No unrelated tenant records or real external recipients are affected.
 
@@ -892,7 +892,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -906,7 +906,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Invalid signature/body variants return400 without billing changes; the valid event is processed by its supported event handler using the raw-body contract.
 
@@ -935,9 +935,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Disable stripe_webhooks globally in an isolated settings fixture and prepare a valid signed dispute event." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Disable stripe_webhooks globally in an isolated settings fixture and prepare a valid signed dispute event." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Disabled gate returns503 with no handled mutation; re-enabled delivery can be processed rather than acknowledged and lost. No unrelated tenant records or real external recipients are affected.
 
@@ -953,7 +953,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -967,7 +967,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Disabled gate returns503 with no handled mutation; re-enabled delivery can be processed rather than acknowledged and lost.
 
@@ -996,9 +996,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create a promotion ad payment and valid signed charge.dispute.created, charge.dispute.funds_withdrawn and unrelated event fixtures." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create a promotion ad payment and valid signed charge.dispute.created, charge.dispute.funds_withdrawn and unrelated event fixtures." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Supported disputes reach the promotion dispute handler safely on replay; unrelated events return handled=false and cannot be mistaken for subscription payment success. No unrelated tenant records or real external recipients are affected.
 
@@ -1014,7 +1014,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -1028,7 +1028,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Supported disputes reach the promotion dispute handler safely on replay; unrelated events return handled=false and cannot be mistaken for subscription payment success.
 
@@ -1057,9 +1057,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** An isolated active canonical tenant plan; self_serve_billing enabled unless denial is under test
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Record current auto_renew and retain true/false boolean plus string false, missing and null payload variants." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Record current auto_renew and retain true/false boolean plus string false, missing and null payload variants." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Boolean true/false round-trip correctly. Acceptance or rejection of string/missing/null bodies remains a product/API validation decision; do not accept string false silently enabling renewal as a proven business requirement. No unrelated tenant records or real external recipients are affected.
 
@@ -1075,7 +1075,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 

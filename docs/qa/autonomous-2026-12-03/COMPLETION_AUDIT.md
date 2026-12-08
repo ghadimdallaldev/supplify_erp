@@ -39,3 +39,13 @@
 - Run the iOS candidate on an authorized simulator or device, including sign-in, purchase, receiving, backgrounding and permissions. Retain the artifact ID and run reports. [Native execution](NATIVE_EXECUTION.md)
 - Bind a release-candidate commit and build to green web, API, database, Android and iOS results. Record hosted CI, integration sandbox and advisory results. [Regression report](REGRESSION_REPORT.md) · [Security report](SECURITY_REPORT.md)
 - Execute the remaining feasible cases in the traceability ledger and validate the high-risk order, stock, authorization and payment invariants with independent data checks. Include unresolved business policy, environment or capability dependencies in the release decision. [Test workbook](MASTER_MANUAL_TEST_CASES.xlsx) · [Data strategy](TEST_DATA_STRATEGY.md)
+
+## 2026-12-07 update
+
+Closed in this cycle: the mobile-auth integration gate, the web business retest, Android purchase and receiving retest, driver API journey, and the system-role permission matrix. Three defects were fixed with regressions (QA-WEB-BUG-006, QA-API-BUG-011, QA-API-BUG-012). Still open and blocking sign-off: iOS runtime (no authorized host), payment-provider sandbox and webhook reconciliation, provider-backed Assistant, photo and signature proof upload, native driver screens, 1 critical and 24 high dependency advisories (QA-DEP-BUG-001), mutating-action and custom-role authorization, accessibility and sustained performance. Verdict: **NO-GO**.
+
+## 2026-12-08 update
+
+Scope changed by the user: Android only; iOS is not tested in this cycle. Closed: the dependency advisory gate (QA-DEP-BUG-001, ERP production now 0 advisories), an API-wide error-contract sweep over 783 routes, mutating role probes with custom-role escalation checks, photo and signature proof-of-delivery upload, and on-device Android driver, restaurant and supplier journeys. Nine defects were found and fixed in this cycle, one Critical (any authenticated user could crash the API process through the upload endpoint, QA-API-BUG-013) and three High (unhandled async rejections terminate the process; Android drivers could not attach a delivery photo; mobile chat attachments always failed). [Progress](EXECUTION_PROGRESS.md#2026-12-08-checkpoint) · [Bug register](BUG_REGISTER.json)
+
+Still open for release sign-off: the work is uncommitted, so no release-candidate commit or build exists; iOS has the same client code as Android but none of the four Android fixes is ported or tested; real provider login, push, S3 and malware scanning, payment provider and webhook paths, and sustained load were not exercised.

@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Scale
 
-**preconditions:** [ "Disposable Keycloak container with registered loopback callback and authorized local API" ]
+**preconditions:** [   "Disposable Keycloak container with registered loopback callback and authorized local API" ]
 
-**test data:** { "issuer": "local Keycloak 24.0.5", "protected_route": "/app/orders" }
+**test data:** {   "issuer": "local Keycloak 24.0.5",   "protected_route": "/app/orders" }
 
 **expected result:** Refresh creates a new access cookie; signed-out account request returns 401
 
@@ -36,9 +36,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/keycloak-auth-outcomes.json", "evidence/web/keycloak-auth-retest.log", "evidence/web/keycloak-authenticated.png" ]
+**evidence:** [   "evidence/web/keycloak-auth-outcomes.json",   "evidence/web/keycloak-auth-retest.log",   "evidence/web/keycloak-authenticated.png" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes with isolated fixtures and a supported browser/device
 

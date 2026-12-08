@@ -3,7 +3,7 @@ Overview
 Restaurant dashboard
 Operations
 Orders
-4
+6
 Products
 My Prices
 Ordering Lists
@@ -48,9 +48,9 @@ Browse and search products from suppliers
 Request best price
 View Cart
 Other
-1 product
+4 products
 Other
-1
+4
 Favorites
 Supplier
 All Suppliers
@@ -62,6 +62,87 @@ Other
 Price range
 –
 Product	Category	Supplier	Price	Stock	Actions
+
+
+QA Warehouse EUR Tomatoes
+
+QA-WH-TOMATO-EUR
+
+	
+Other
+	
+
+QA SUPPLIER
+
+	
+
+€2.50
+
+per kg
+
+	
+
+9 kg
+
+	
+Add to Cart
+Add to ordering list
+View
+
+
+
+QA Warehouse Tomatoes
+
+QA-WH-TOMATO-USD
+
+	
+Other
+	
+
+QA SUPPLIER
+
+	
+
+$2.50
+
+per kg
+
+	
+
+9 kg
+
+	
+Add to Cart
+Add to ordering list
+View
+
+
+
+QA Warehouse Tomatoes
+
+QA-WH-TOMATO
+
+	
+Other
+	
+
+QA SUPPLIER
+
+	
+
+$2.50
+
+per kg
+
+	
+
+9 kg
+
+	
+Add to Cart
+Add to ordering list
+View
+
 
 
 QA Fresh Tomatoes
@@ -82,14 +163,14 @@ per kg
 
 	
 
-94 kg
+65 kg
 
 	
 Add to Cart
 Add to ordering list
 View
 
-Showing 1–1 of 1
+Showing 1–4 of 4
 
 Previous
 Next

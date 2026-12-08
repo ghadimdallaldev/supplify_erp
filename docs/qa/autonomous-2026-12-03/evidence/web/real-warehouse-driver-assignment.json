@@ -1,6 +1,7 @@
 {
-  "orderId": "8ddb3114-bef6-4aa5-8cbf-9870bfcaba62",
-  "driverId": "a09dcc03-062c-483a-aa72-1a025cb84131",
-  "driverStatus": 201,
+  "orderId": "7fc947b4-e463-4ba4-9568-7bfa8c51dca6",
+  "driverId": "53c84851-dea9-42f6-8430-0a02b96dcc5d",
+  "driverStatus": 200,
+  "driverReused": true,
   "assignmentStatus": 201
 }

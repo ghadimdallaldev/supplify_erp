@@ -20,13 +20,13 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Restaurant with enabled Reservations
 
-**preconditions:** [ "Named QA restaurant, one active table seating two" ]
+**preconditions:** [   "Named QA restaurant, one active table seating two" ]
 
-**test data:** { "partySize": 2 }
+**test data:** {   "partySize": 2 }
 
 **expected result:** Availability returns to two seats; exactly the booked record is CANCELLED
 
-**actual result:** Guest submitted and canceled the exact reservation. The slot was unavailable while booked and capacity returned to two. PostgreSQL confirmed CANCELLED.
+**actual result:** Guest submitted and canceled the exact reservation. The slot was unavailable while booked and capacity returned to two. PostgreSQL confirmed CANCELLED (reverified 2026-12-07).
 
 **priority:** P1
 
@@ -36,9 +36,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/public-business-final.log", "evidence/web/real-reservation-results.json", "evidence/web/real-public-database.json" ]
+**evidence:** [   "evidence/web/public-business-final.log",   "evidence/web/real-reservation-results.json",   "evidence/web/real-public-database.json",   "evidence/web/retest-2026-12-07/real-reservation-results.json",   "evidence/web/retest-2026-12-07/real-public-database.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes with isolated fixtures
 
@@ -75,9 +75,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Use a browser fixture that delays response for restaurant/date/party selectionA and returns selectionB first." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Use a browser fixture that delays response for restaurant/date/party selectionA and returns selectionB first." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Selection change clears slot/deposit acknowledgment; late A data cannot restore an outdated confirmation or make B booking submit stale inputs. No unrelated tenant records or real external recipients are affected.
 
@@ -93,7 +93,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -107,7 +107,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Selection change clears slot/deposit acknowledgment; late A data cannot restore an outdated confirmation or make B booking submit stale inputs.
 
@@ -136,9 +136,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** reservations enabled; restaurant public/host fixture configured explicitly
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Choose a valid slot/contact/deposit acknowledgment and delay the create response in an isolated browser fixture." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Choose a valid slot/contact/deposit acknowledgment and delay the create response in an isolated browser fixture." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** One request is in flight and one booking is created for the initial submission; failure leaves recoverable form state rather than phantom success or an unnoticed duplicate. No unrelated tenant records or real external recipients are affected.
 
@@ -154,7 +154,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -168,7 +168,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** One request is in flight and one booking is created for the initial submission; failure leaves recoverable form state rather than phantom success or an unnoticed duplicate.
 

@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** No unexpected error, duplicate mutation or cross-tenant data; evidence identifies the actual tested route and build.
 
@@ -38,7 +38,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -73,9 +73,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Each state provides visible feedback and recovery; no clipping, inaccessible control or untranslated functional label is accepted.
 
@@ -91,7 +91,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -126,9 +126,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** No protected cached data leaks; the user receives the documented reauthentication or forbidden behavior.
 
@@ -144,7 +144,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -179,9 +179,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Focus stays usable and returns to its trigger; actions, validation and content remain visible and reachable.
 
@@ -197,7 +197,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -232,9 +232,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Focus stays usable and returns to its trigger; actions, validation and content remain visible and reachable.
 
@@ -250,7 +250,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -285,9 +285,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Focus stays usable and returns to its trigger; actions, validation and content remain visible and reachable.
 
@@ -303,7 +303,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -338,9 +338,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Focus stays usable and returns to its trigger; actions, validation and content remain visible and reachable.
 
@@ -356,7 +356,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -391,9 +391,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Focus stays usable and returns to its trigger; actions, validation and content remain visible and reachable.
 
@@ -409,7 +409,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -444,9 +444,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Focus stays usable and returns to its trigger; actions, validation and content remain visible and reachable.
 
@@ -462,7 +462,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 

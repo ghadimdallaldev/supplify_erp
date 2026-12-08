@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Role denial remains effective independently of subscription/flag allowance; no tenant other than the fixture is modified.
 
@@ -38,7 +38,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -73,9 +73,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Role denial remains effective independently of subscription/flag allowance; no tenant other than the fixture is modified.
 
@@ -91,7 +91,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -126,9 +126,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Role denial remains effective independently of subscription/flag allowance; no tenant other than the fixture is modified.
 
@@ -144,7 +144,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -179,9 +179,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Role denial remains effective independently of subscription/flag allowance; no tenant other than the fixture is modified.
 
@@ -197,7 +197,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -232,9 +232,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Role denial remains effective independently of subscription/flag allowance; no tenant other than the fixture is modified.
 
@@ -250,7 +250,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -285,9 +285,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Role denial remains effective independently of subscription/flag allowance; no tenant other than the fixture is modified.
 
@@ -303,7 +303,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -338,9 +338,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Role denial remains effective independently of subscription/flag allowance; no tenant other than the fixture is modified.
 
@@ -356,7 +356,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -391,9 +391,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Role denial remains effective independently of subscription/flag allowance; no tenant other than the fixture is modified.
 
@@ -409,7 +409,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -444,9 +444,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Role denial remains effective independently of subscription/flag allowance; no tenant other than the fixture is modified.
 
@@ -462,7 +462,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -497,9 +497,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Role denial remains effective independently of subscription/flag allowance; no tenant other than the fixture is modified.
 
@@ -515,7 +515,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -550,9 +550,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Role denial remains effective independently of subscription/flag allowance; no tenant other than the fixture is modified.
 
@@ -568,7 +568,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -603,9 +603,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Role denial remains effective independently of subscription/flag allowance; no tenant other than the fixture is modified.
 
@@ -621,7 +621,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic fixture required
 
@@ -656,9 +656,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Every executed assertion has evidence; missing native/web coverage stays NOT RUN or BLOCKED and is never inferred from another platform.
 
@@ -674,7 +674,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Mixed — deterministic API/device automation plus exploratory review
 
@@ -709,9 +709,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Every executed assertion has evidence; missing native/web coverage stays NOT RUN or BLOCKED and is never inferred from another platform.
 
@@ -727,7 +727,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Mixed — deterministic API/device automation plus exploratory review
 
@@ -762,9 +762,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Traceability grows from verified requirements; unexecuted rules remain visible and no document-level case substitutes for all its detailed assertions.
 
@@ -780,7 +780,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Review then split into deterministic cases
 
@@ -815,9 +815,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Traceability grows from verified requirements; unexecuted rules remain visible and no document-level case substitutes for all its detailed assertions.
 
@@ -833,7 +833,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Review then split into deterministic cases
 
@@ -868,9 +868,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Traceability grows from verified requirements; unexecuted rules remain visible and no document-level case substitutes for all its detailed assertions.
 
@@ -886,7 +886,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Review then split into deterministic cases
 
@@ -921,9 +921,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Traceability grows from verified requirements; unexecuted rules remain visible and no document-level case substitutes for all its detailed assertions.
 
@@ -939,7 +939,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Review then split into deterministic cases
 
@@ -974,9 +974,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Traceability grows from verified requirements; unexecuted rules remain visible and no document-level case substitutes for all its detailed assertions.
 
@@ -992,7 +992,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Review then split into deterministic cases
 
@@ -1027,9 +1027,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Traceability grows from verified requirements; unexecuted rules remain visible and no document-level case substitutes for all its detailed assertions.
 
@@ -1045,7 +1045,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Review then split into deterministic cases
 
@@ -1080,9 +1080,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Traceability grows from verified requirements; unexecuted rules remain visible and no document-level case substitutes for all its detailed assertions.
 
@@ -1098,7 +1098,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Review then split into deterministic cases
 
@@ -1133,9 +1133,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Traceability grows from verified requirements; unexecuted rules remain visible and no document-level case substitutes for all its detailed assertions.
 
@@ -1151,7 +1151,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Review then split into deterministic cases
 
@@ -1186,9 +1186,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Traceability grows from verified requirements; unexecuted rules remain visible and no document-level case substitutes for all its detailed assertions.
 
@@ -1204,7 +1204,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Review then split into deterministic cases
 
@@ -1239,9 +1239,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Traceability grows from verified requirements; unexecuted rules remain visible and no document-level case substitutes for all its detailed assertions.
 
@@ -1257,7 +1257,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Review then split into deterministic cases
 
@@ -1292,9 +1292,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Fixture entitlement explicitly recorded; repeat denied plan separately
 
-**preconditions:** [ "Isolated local/nonproduction fixture; no real communications or external charges", "Record application build, actor, tenant, branch, plan, locale and fixture IDs", "Capture starting persisted state and relevant documented requirement before execution" ]
+**preconditions:** [   "Isolated local/nonproduction fixture; no real communications or external charges",   "Record application build, actor, tenant, branch, plan, locale and fixture IDs",   "Capture starting persisted state and relevant documented requirement before execution" ]
 
-**test data:** { "run_id": "qa-20261203-<unique-suffix>", "tenant_a": "isolated owner fixture", "tenant_b": "isolated foreign tenant with deliberately different records", "communications": "disabled or captured in local sink" }
+**test data:** {   "run_id": "qa-20261203-<unique-suffix>",   "tenant_a": "isolated owner fixture",   "tenant_b": "isolated foreign tenant with deliberately different records",   "communications": "disabled or captured in local sink" }
 
 **expected result:** Traceability grows from verified requirements; unexecuted rules remain visible and no document-level case substitutes for all its detailed assertions.
 
@@ -1310,7 +1310,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Review then split into deterministic cases
 

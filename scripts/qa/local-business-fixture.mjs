@@ -53,8 +53,20 @@ Object.assign(process.env, {
   STORAGE_ENDPOINT: 'http://127.0.0.1:59999', S3_ENDPOINT: 'http://127.0.0.1:59999',
   WEB_ORIGIN: `http://127.0.0.1:${webPort}`, WEB_ORIGINS: `http://localhost:${webPort},http://127.0.0.1:${webPort}`,
   PUBLIC_FRONTEND_URL: `http://127.0.0.1:${webPort}`, PUBLIC_API_URL: apiBase,
+  // Mirror the committed Railway api.env so driver GPS sessions are exercised.
+  GPS_TRACKING_ENABLED: 'true', GPS_TRACKING_SESSIONS_ENABLED: 'true',
   LOG_LEVEL: 'error',
 })
+// Opt-in local-disk storage so upload flows (proof of delivery, documents) can run end to end.
+// Files stay under the ignored tmp/ folder; dev malware-scan bypass applies (APP_ENV=dev).
+if (process.env.QA_FIXTURE_STORAGE === 'local') {
+  Object.assign(process.env, {
+    STORAGE_DRIVER: 'local',
+    STORAGE_LOCAL_PATH: path.join(root, 'tmp/qa-autonomous-backend/uploads'),
+    STORAGE_ENDPOINT: '',
+    S3_ENDPOINT: '',
+  })
+}
 const { config } = await import('../../apps/api/src/config/env.js')
 if (config.DATABASE_URL !== url || config.DATABASE_MIGRATION_URL !== url || config.REDIS_URL) {
   throw new Error('Refusing fixture: database/cache configuration escaped isolation')
@@ -78,6 +90,44 @@ const fixtures = reuse
 
 if (!realKeycloak && !fixtures.foreignRestaurant) {
   fixtures.foreignRestaurant = await seedTenant('RESTAURANT', 'foreign-restaurant')
+}
+
+// Synthetic supplier team members provisioned as an accepted invitation would leave them:
+// app_user role SUPPLIER plus the supplier tenant's system role. Linking, assignment, GPS and
+// proof of delivery then go through the real API.
+async function seedSupplierMember(alias, roleName) {
+  return seedTenantMember('SUPPLIER', alias, roleName)
+}
+async function seedTenantMember(tenantType, alias, roleName) {
+  const { ensureTenantSystemRoles, getRoleIdByName, assignTenantUserRole } =
+    await import('../../apps/api/src/lib/tenant-roles.js')
+  const supplierId = (tenantType === 'SUPPLIER' ? fixtures.supplier : fixtures.restaurant).tenantId
+  const sub = `qa-autonomous-20261203-${alias}`
+  const email = `qa-${alias}@qa.invalid`
+  const { rows: [user] } = await pool.query(
+    `INSERT INTO app_user(keycloak_sub,email,display_name,role) VALUES($1,$2,$3,$4)
+     ON CONFLICT(keycloak_sub) DO UPDATE SET email=EXCLUDED.email RETURNING id`,
+    [sub, email, `QA ${alias.toUpperCase()}`, tenantType]
+  )
+  await ensureTenantSystemRoles(supplierId, tenantType)
+  const roleId = await getRoleIdByName(supplierId, tenantType, roleName)
+  if (!roleId) throw new Error(`Missing ${tenantType} system role ${roleName}`)
+  await assignTenantUserRole({ userId: user.id, roleId, tenantId: supplierId, tenantType })
+  return { tenantId: supplierId, tenantType, userId: user.id, sub, email, roleName }
+}
+if (!realKeycloak) {
+  fixtures.driver = await seedSupplierMember('driver', 'Driver')
+  fixtures.secondDriver = await seedSupplierMember('driver-two', 'Driver')
+  // One member per non-owner system role, for the runtime role x endpoint matrix.
+  const { getSystemRoleDefinitions } = await import('../../apps/api/src/lib/tenant-roles.js')
+  fixtures.members = {}
+  for (const tenantType of ['SUPPLIER', 'RESTAURANT']) {
+    for (const role of getSystemRoleDefinitions(tenantType)) {
+      if (role.name === 'Owner') continue
+      const alias = `${tenantType === 'SUPPLIER' ? 'sup' : 'res'}-${role.name.toLowerCase().replace(/[^a-z]+/g, '-')}`
+      fixtures.members[alias] = await seedTenantMember(tenantType, alias, role.name)
+    }
+  }
 }
 
 async function seedTenant(type, alias, resetPlan = false) {
@@ -149,7 +199,12 @@ async function seedFixtures() {
 async function startSyntheticIssuer() {
   const { privateKey, publicKey } = await generateKeyPair('RS256')
   const jwk = { ...(await exportJWK(publicKey)), kid: 'qa-local-20261203', alg: 'RS256', use: 'sig' }
-  for (const type of ['supplier', 'restaurant', 'foreignRestaurant']) {
+  for (const member of Object.values(fixtures.members ?? {})) {
+    member.token = await new SignJWT({ email: member.email, email_verified: true, typ: 'Bearer', azp: 'supplify-web' })
+      .setProtectedHeader({ alg: 'RS256', kid: jwk.kid }).setSubject(member.sub)
+      .setIssuer(issuer).setAudience('supplify-web').setIssuedAt().setExpirationTime('6h').sign(privateKey)
+  }
+  for (const type of ['supplier', 'restaurant', 'foreignRestaurant', 'driver', 'secondDriver'].filter((t) => fixtures[t])) {
     fixtures[type].token = await new SignJWT({ email: fixtures[type].email, email_verified: true, typ: 'Bearer', azp: 'supplify-web' })
       .setProtectedHeader({ alg: 'RS256', kid: jwk.kid }).setSubject(fixtures[type].sub)
       .setIssuer(issuer).setAudience('supplify-web').setIssuedAt().setExpirationTime('6h').sign(privateKey)

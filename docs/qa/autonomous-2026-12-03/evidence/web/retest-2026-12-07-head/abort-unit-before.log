@@ -1,0 +1,34 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mC:/myProjects/supplify_erp/apps/web[39m
+
+ [33m❯[39m src/services/api/base.abort.test.ts [2m ([22m[2m2 tests[22m [2m|[22m [31m1 failed[39m[2m)[22m[90m 172[2mms[22m[39m
+[31m   [33m❯[31m src/services/api/base.abort.test.ts[2m > [22mbase query abort and timeout[2m > [22maborting a running query aborts the underlying fetch without throwing[39m
+[31m     → expected false to be true // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[1m[7m Failed Tests 1 [27m[22m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[31m[1m[7m FAIL [27m[22m[39m src/services/api/base.abort.test.ts[2m > [22mbase query abort and timeout[2m > [22maborting a running query aborts the underlying fetch without throwing
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/services/api/base.abort.test.ts:[2m57:32[22m[39m
+    [90m 55| [39m    running[33m.[39m[34munsubscribe[39m()
+    [90m 56| [39m
+    [90m 57| [39m    [34mexpect[39m(signals[[34m0[39m][33m.[39maborted)[33m.[39m[34mtoBe[39m([35mtrue[39m)
+    [90m   | [39m                               [31m^[39m
+    [90m 58| [39m    [34mexpect[39m(uncaught[33m.[39m[34mmap[39m([33mString[39m)[33m.[39m[34mjoin[39m([32m'\n'[39m))[33m.[39mnot[33m.[39m[34mtoMatch[39m([36m/Illegal invoc[39m…
+    [90m 59| [39m  })
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 20:09:51
+[2m   Duration [22m 6.52s[2m (transform 609ms, setup 2.66s, collect 210ms, tests 172ms, environment 2.70s, prepare 372ms)[22m
+

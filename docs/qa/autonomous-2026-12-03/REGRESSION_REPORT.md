@@ -20,3 +20,30 @@
 The December 4 full marketplace PostgreSQL run recorded 139 passes, one fixture-reset deadlock and nine opt-in benchmarks skipped. On December 5 a follow-up run encountered slow fixture resets, which continued after their hooks timed out and overlapped subsequent resets. A fresh PostgreSQL 16 instance is in use for the final full-suite rerun. The category API and cache suites passed in their dedicated reruns. [December 4 suite](evidence/backend/marketplace-candidate.log) · [Category API](evidence/backend/category-pg-array.log) · [Cache](evidence/backend/category-pg-cache-retry.log)
 
 The [execution ledger](EXECUTION_RESULTS.json) tracks case-level results.
+
+## 2026-12-07 candidate retest
+
+| Suite | Verified outcome |
+| --- | --- |
+| API units | HEAD `9b11da44`: 427 files, 2,959/2,959. Candidate with this cycle's fixes: 429 files, 2,966/2,966 ([evidence](evidence/backend/api-full-2026-12-07-candidate.json)) |
+| Web units | 703/703 including the new abort and timeout regression; `pnpm typecheck` clean |
+| Web browser | Contract suite 45/45 on desktop Chromium, Pixel 7 Chromium and iPad WebKit |
+| Web business | 4/4 real-business cases against the isolated API and PostgreSQL after QA-WEB-BUG-006 |
+| Integrity PostgreSQL | Restaurant and warehouse 45/45, supplier 130/130, marketplace orders 5/5, no unique violations |
+| Signed access | 12/12 selected boundaries; role matrix 419/419 |
+| Driver | 62/62 signed journey steps with a PostgreSQL oracle |
+| Android | Maestro purchase and receiving with ERP handoff on source `d5a50bc` |
+
+## 2026-12-08 retest (upgraded dependencies, zod 4, error contract, Android fixes)
+
+| Suite | Verified outcome |
+| --- | --- |
+| API units | 2,989/2,990 via `run-api-isolated.mjs`; the failure is the known `supplier-pain-killer` full-run flake, 8/8 alone. [Run](evidence/backend/api-2026-12-08-after-garbage-fixes.json) |
+| Role matrix and mutations | 419/419 cells on zod 4; mutation and custom-role probes 390/390. [Matrix](evidence/backend/role-matrix-2026-12-08-zod4.json) · [Mutations](evidence/backend/role-mutation-2026-12-08-after.json) |
+| API error sweep | 783 routes, 2,094 calls per mode (empty and garbage): no 5xx except `/health` 503, by fixture design. [Empty](evidence/backend/api-error-sweep-2026-12-08-empty-final.json) · [Garbage](evidence/backend/api-error-sweep-2026-12-08-garbage2.json) |
+| Driver and POD | Driver journey 62/62; photo and signature POD upload 29/29. [Driver](evidence/backend/driver-journey-2026-12-08.json) · [POD](evidence/backend/pod-upload-journey-2026-12-08.json) |
+| Web browser | Contract 45/45 on three profiles; real business 4/4 including USD and EUR warehouse. [Contract](evidence/browser/contract-2026-12-08.json) · [Business](evidence/browser/real-business-warehouse-2026-12-08.json) |
+| Web units | 189 files, 703/703 on an idle machine. Two earlier full runs under heavy load (emulator, Metro, fixture and web server running) each timed out a different category test (`ProductFormDialog`, then `ProductsPage`); both pass alone. [Run](evidence/web/unit-2026-12-08-idle.txt) |
+| ERP typecheck and build | `pnpm typecheck` exit 0; production web build passed |
+| Android | 80 suites, 323/323 and typecheck. On device: driver photo POD, chat PDF attachment, supplier lifecycle to delivered, Maestro purchase and receiving with web supplier dispatch. [Summary](evidence/native/android-2026-12-08-summary.json) |
+| iOS | Not run (out of scope by user decision on 2026-12-08) |

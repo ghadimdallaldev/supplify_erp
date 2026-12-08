@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** finance_invoices enabled; role denial tested independently
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create an order subtotal100 with order discount10, and accepted received subtotal40; rejected lines must remain separate." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create an order subtotal100 with order discount10, and accepted received subtotal40; rejected lines must remain separate." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "order_subtotal": 100, "order_discount": 10, "accepted_subtotal": 40, "expected_discount": 4 }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "order_subtotal": 100,   "order_discount": 10,   "accepted_subtotal": 40,   "expected_discount": 4 }
 
 **expected result:** Partial discount is4.00; rejected/unreceived quantities do not inflate the accepted subtotal or receive the full order discount. No unrelated tenant records or real external recipients are affected.
 
@@ -38,7 +38,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -52,7 +52,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Partial discount is4.00; rejected/unreceived quantities do not inflate the accepted subtotal or receive the full order discount.
 
@@ -81,9 +81,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** finance_invoices enabled; role denial tested independently
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create a multi-supplier order with subtotals60 and40 and total order discount10." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create a multi-supplier order with subtotals60 and40 and total order discount10." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "supplier_subtotals": [ 60, 40 ], "order_discount": 10, "expected_shares": [ 6, 4 ] }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "supplier_subtotals": [     60,     40   ],   "order_discount": 10,   "expected_shares": [     6,     4   ] }
 
 **expected result:** Shares are6.00 and4.00, not10 on each invoice; summed assigned discount equals10 for this exactly divisible fixture. No unrelated tenant records or real external recipients are affected.
 
@@ -99,7 +99,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -113,7 +113,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Shares are6.00 and4.00, not10 on each invoice; summed assigned discount equals10 for this exactly divisible fixture.
 
@@ -142,9 +142,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** finance_invoices enabled; role denial tested independently
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Issue one unpaid USD100 invoice for supplier A; create two authorized payment sessions." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Issue one unpaid USD100 invoice for supplier A; create two authorized payment sessions." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "invoice_total": 100, "competing_payments": [ 60, 60 ] }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "invoice_total": 100,   "competing_payments": [     60,     60   ] }
 
 **expected result:** At most one60.00 payment commits; the other sees the updated40.00 remainder and fails overpayment validation. Completed settlements never exceed100. No unrelated tenant records or real external recipients are affected.
 
@@ -160,7 +160,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -174,7 +174,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** At most one60.00 payment commits; the other sees the updated40.00 remainder and fails overpayment validation. Completed settlements never exceed100.
 
@@ -203,9 +203,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** finance_invoices enabled; role denial tested independently
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Issue a USD10 payable invoice and record payment count/balance." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Issue a USD10 payable invoice and record payment count/balance." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "invalid_amounts": [ 0.004, 0, -1 ], "valid_amount": 0.01 }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "invalid_amounts": [     0.004,     0,     -1   ],   "valid_amount": 0.01 }
 
 **expected result:** Zero/negative inputs and positive amount rounding to0 are rejected without settlement;0.01 is recorded as exactly0.01. No unrelated tenant records or real external recipients are affected.
 
@@ -221,7 +221,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -235,7 +235,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Zero/negative inputs and positive amount rounding to0 are rejected without settlement;0.01 is recorded as exactly0.01.
 
@@ -264,9 +264,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** finance_invoices enabled; role denial tested independently
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create DRAFT, VOID and ISSUED invoice fixtures with the same positive total and no completed payments." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create DRAFT, VOID and ISSUED invoice fixtures with the same positive total and no completed payments." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** DRAFT/VOID payment attempts are rejected; only a supported payable state can settle and invalid state changes leave no payment side effect. No unrelated tenant records or real external recipients are affected.
 
@@ -282,7 +282,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -296,7 +296,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** DRAFT/VOID payment attempts are rejected; only a supported payable state can settle and invalid state changes leave no payment side effect.
 
@@ -325,9 +325,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** finance_invoices enabled; role denial tested independently
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Issue separate invoices with a completed cash payment and an applied credit, plus an otherwise identical unsettled control." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Issue separate invoices with a completed cash payment and an applied credit, plus an otherwise identical unsettled control." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Cash-settled and credit-settled invoices are refused until reversal; no existing payment/credit is silently erased or left attached to a VOID invoice. No unrelated tenant records or real external recipients are affected.
 
@@ -343,7 +343,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -357,7 +357,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Cash-settled and credit-settled invoices are refused until reversal; no existing payment/credit is silently erased or left attached to a VOID invoice.
 
@@ -386,9 +386,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** finance_invoices enabled; role denial tested independently
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create a USD credit with remaining30 and USD invoice balance20; retain foreign supplier and LBP credit controls." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create a USD credit with remaining30 and USD invoice balance20; retain foreign supplier and LBP credit controls." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Only a valid same-scope same-currency amount up to both limits applies; invoice balance and credit remaining update once transactionally. No unrelated tenant records or real external recipients are affected.
 
@@ -404,7 +404,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -418,7 +418,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Only a valid same-scope same-currency amount up to both limits applies; invoice balance and credit remaining update once transactionally.
 
@@ -447,9 +447,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** finance_invoices enabled; role denial tested independently
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create USD100 and LBP900000 open invoices for the same authorized relationship and VOID/DRAFT controls." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create USD100 and LBP900000 open invoices for the same authorized relationship and VOID/DRAFT controls." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "USD": 100, "LBP": 900000 }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "USD": 100,   "LBP": 900000 }
 
 **expected result:** USD and LBP remain separately labeled and no combined cross-currency money total is shown; ineligible VOID/DRAFT records do not inflate payable invoice balances. No unrelated tenant records or real external recipients are affected.
 
@@ -465,7 +465,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -479,7 +479,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** USD and LBP remain separately labeled and no combined cross-currency money total is shown; ineligible VOID/DRAFT records do not inflate payable invoice balances.
 
@@ -508,9 +508,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** finance_invoices enabled; role denial tested independently
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Seed one currency statement with opening100, period charges50, completed payments30 and credit adjustments10." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Seed one currency statement with opening100, period charges50, completed payments30 and credit adjustments10." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "opening": 100, "charges": 50, "payments": 30, "adjustments": 10, "expected_closing": 110 }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "opening": 100,   "charges": 50,   "payments": 30,   "adjustments": 10,   "expected_closing": 110 }
 
 **expected result:** Closing balance is110 and rows explain each component exactly once; unrelated currencies are not folded into this result. No unrelated tenant records or real external recipients are affected.
 
@@ -526,7 +526,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -540,7 +540,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Closing balance is110 and rows explain each component exactly once; unrelated currencies are not folded into this result.
 
@@ -569,9 +569,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** finance_invoices enabled; role denial tested independently
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Set restaurant timezoneAsia/Beirut, invoice due day2026-12-05 and positive balance; control the clock just before/after local day end." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Set restaurant timezoneAsia/Beirut, invoice due day2026-12-05 and positive balance; control the clock just before/after local day end." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "timezone": "Asia/Beirut", "due_date": "2026-12-05" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "timezone": "Asia/Beirut",   "due_date": "2026-12-05" }
 
 **expected result:** Invoice is not overdue before its local due day ends; days increase by local calendar boundary and a cleared balance reports0 overdue days. No unrelated tenant records or real external recipients are affected.
 
@@ -587,7 +587,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -601,7 +601,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Invoice is not overdue before its local due day ends; days increase by local calendar boundary and a cleared balance reports0 overdue days.
 
@@ -630,9 +630,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** finance_invoices enabled; role denial tested independently
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Prepare decimal1.005 and an order discount0.01 split across three equal supplier/partial-receipt invoices; retain independent decimal half-up and current Math.round outputs." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Prepare decimal1.005 and an order discount0.01 split across three equal supplier/partial-receipt invoices; retain independent decimal half-up and current Math.round outputs." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** A product-approved precision/tie/residual policy must choose the acceptance oracle. Current binary Math.round behavior alone is not proof that half-cent or multi-invoice residual handling is financially intended. No unrelated tenant records or real external recipients are affected.
 
@@ -648,7 +648,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 

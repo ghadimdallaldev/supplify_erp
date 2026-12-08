@@ -20,13 +20,13 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Staff portal enabled
 
-**preconditions:** [ "Isolated, synthetic fixture" ]
+**preconditions:** [   "Isolated, synthetic fixture" ]
 
-**test data:** { "accounts": 1 }
+**test data:** {   "accounts": 1 }
 
 **expected result:** Profile returns 401 and the UI presents sign-in
 
-**actual result:** The link survived URL token removal and browser reload. Clock-in/out persisted one entry. Expired access returned 401 and the UI showed sign-in.
+**actual result:** The link survived URL token removal and browser reload. Clock-in/out persisted one entry. Expired access returned 401 and the UI showed sign-in (reverified 2026-12-07).
 
 **priority:** P1
 
@@ -36,7 +36,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS AFTER FIX
 
-**evidence:** [ "evidence/web/staff-clock.log", "evidence/web/staff-clock-after.log", "evidence/web/real-staff-results.json" ]
+**evidence:** [   "evidence/web/staff-clock.log",   "evidence/web/staff-clock-after.log",   "evidence/web/real-staff-results.json",   "evidence/web/retest-2026-12-07/real-staff-results.json" ]
 
 **related bug id:** QA-WEB-BUG-003
 

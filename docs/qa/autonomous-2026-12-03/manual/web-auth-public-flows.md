@@ -20,13 +20,13 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Synthetic declared entitlement contract; no live billing coverage
 
-**preconditions:** [ "Local web server on 127.0.0.1:5179", "Playwright browser engines available", "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec", "Run each configured browser project independently; do not infer native or backend success" ]
+**preconditions:** [   "Local web server on 127.0.0.1:5179",   "Playwright browser engines available",   "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec",   "Run each configured browser project independently; do not infer native or backend success" ]
 
-**test data:** { "web_origin": "http://127.0.0.1:5179", "staff_email": "qa-staff@example.invalid", "api": "Explicit route interception; no live API/Keycloak/DB coverage", "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
+**test data:** {   "web_origin": "http://127.0.0.1:5179",   "staff_email": "qa-staff@example.invalid",   "api": "Explicit route interception; no live API/Keycloak/DB coverage",   "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
 
 **expected result:** Arabic sets lang=ar, dir=rtl and persisted locale=ar without overflow; reload preserves RTL and English restores ltr.
 
-**actual result:** Assertions passed on desktop Chromium, mobile Chromium and tablet WebKit with intercepted HTTP fixtures.
+**actual result:** Browser contract suite on the upgraded dependencies: 45/45 over desktop Chromium, Pixel 7 Chromium and iPad WebKit.
 
 **priority:** P1
 
@@ -36,9 +36,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/playwright-results.json" ]
+**evidence:** [   "evidence/browser/contract-2026-12-08.json" ]
 
-**related bug id:**
+**related bug id:** QA-DEP-BUG-001
 
 **automation eligibility:** Implemented — Playwright; execute all configured browser projects
 
@@ -50,7 +50,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirements review:** Executable browser assertions scoped to intercepted HTTP fixtures; backend/hosted identity behavior is not covered.
 
-**tested build:** 9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree
+**tested build:** ERP 9b11da44 + working tree 2026-12-08
 
 1. Open /login in English and inspect login button plus document overflow.
    Expected: Login page and enabled primary button render without horizontal overflow.
@@ -72,9 +72,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Synthetic declared entitlement contract; no live billing coverage
 
-**preconditions:** [ "Local web server on 127.0.0.1:5179", "Playwright browser engines available", "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec", "Run each configured browser project independently; do not infer native or backend success" ]
+**preconditions:** [   "Local web server on 127.0.0.1:5179",   "Playwright browser engines available",   "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec",   "Run each configured browser project independently; do not infer native or backend success" ]
 
-**test data:** { "web_origin": "http://127.0.0.1:5179", "staff_email": "qa-staff@example.invalid", "api": "Explicit route interception; no live API/Keycloak/DB coverage", "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
+**test data:** {   "web_origin": "http://127.0.0.1:5179",   "staff_email": "qa-staff@example.invalid",   "api": "Explicit route interception; no live API/Keycloak/DB coverage",   "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
 
 **expected result:** The /auth/login redirect parameter is http://127.0.0.1:5179/app/orders?status=PENDING.
 
@@ -88,9 +88,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/playwright-results.json" ]
+**evidence:** [   "evidence/web/playwright-results.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Implemented — Playwright; execute all configured browser projects
 
@@ -121,9 +121,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Synthetic declared entitlement contract; no live billing coverage
 
-**preconditions:** [ "Local web server on 127.0.0.1:5179", "Playwright browser engines available", "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec", "Run each configured browser project independently; do not infer native or backend success" ]
+**preconditions:** [   "Local web server on 127.0.0.1:5179",   "Playwright browser engines available",   "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec",   "Run each configured browser project independently; do not infer native or backend success" ]
 
-**test data:** { "web_origin": "http://127.0.0.1:5179", "staff_email": "qa-staff@example.invalid", "api": "Explicit route interception; no live API/Keycloak/DB coverage", "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
+**test data:** {   "web_origin": "http://127.0.0.1:5179",   "staff_email": "qa-staff@example.invalid",   "api": "Explicit route interception; no live API/Keycloak/DB coverage",   "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
 
 **expected result:** Navigation stays at the local /auth/login with no attacker redirect parameter.
 
@@ -137,9 +137,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/playwright-results.json" ]
+**evidence:** [   "evidence/web/playwright-results.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Implemented — Playwright; execute all configured browser projects
 
@@ -170,9 +170,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Synthetic declared entitlement contract; no live billing coverage
 
-**preconditions:** [ "Local web server on 127.0.0.1:5179", "Playwright browser engines available", "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec", "Run each configured browser project independently; do not infer native or backend success" ]
+**preconditions:** [   "Local web server on 127.0.0.1:5179",   "Playwright browser engines available",   "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec",   "Run each configured browser project independently; do not infer native or backend success" ]
 
-**test data:** { "web_origin": "http://127.0.0.1:5179", "staff_email": "qa-staff@example.invalid", "api": "Explicit route interception; no live API/Keycloak/DB coverage", "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
+**test data:** {   "web_origin": "http://127.0.0.1:5179",   "staff_email": "qa-staff@example.invalid",   "api": "Explicit route interception; no live API/Keycloak/DB coverage",   "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
 
 **expected result:** Browser navigates to local /auth/register; hosted registration content remains outside this UI fixture.
 
@@ -186,9 +186,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/playwright-results.json" ]
+**evidence:** [   "evidence/web/playwright-results.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Implemented — Playwright; execute all configured browser projects
 
@@ -219,9 +219,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Synthetic declared entitlement contract; no live billing coverage
 
-**preconditions:** [ "Local web server on 127.0.0.1:5179", "Playwright browser engines available", "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec", "Run each configured browser project independently; do not infer native or backend success" ]
+**preconditions:** [   "Local web server on 127.0.0.1:5179",   "Playwright browser engines available",   "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec",   "Run each configured browser project independently; do not infer native or backend success" ]
 
-**test data:** { "web_origin": "http://127.0.0.1:5179", "staff_email": "qa-staff@example.invalid", "api": "Explicit route interception; no live API/Keycloak/DB coverage", "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
+**test data:** {   "web_origin": "http://127.0.0.1:5179",   "staff_email": "qa-staff@example.invalid",   "api": "Explicit route interception; no live API/Keycloak/DB coverage",   "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
 
 **expected result:** Login page renders and returnTo preserves /app/orders?status=PENDING.
 
@@ -235,9 +235,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/playwright-results.json" ]
+**evidence:** [   "evidence/web/playwright-results.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Implemented — Playwright; execute all configured browser projects
 
@@ -268,9 +268,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Synthetic declared entitlement contract; no live billing coverage
 
-**preconditions:** [ "Local web server on 127.0.0.1:5179", "Playwright browser engines available", "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec", "Run each configured browser project independently; do not infer native or backend success" ]
+**preconditions:** [   "Local web server on 127.0.0.1:5179",   "Playwright browser engines available",   "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec",   "Run each configured browser project independently; do not infer native or backend success" ]
 
-**test data:** { "web_origin": "http://127.0.0.1:5179", "staff_email": "qa-staff@example.invalid", "api": "Explicit route interception; no live API/Keycloak/DB coverage", "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
+**test data:** {   "web_origin": "http://127.0.0.1:5179",   "staff_email": "qa-staff@example.invalid",   "api": "Explicit route interception; no live API/Keycloak/DB coverage",   "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
 
 **expected result:** Document article is readable; Back restores Legal center without overflow.
 
@@ -284,9 +284,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/playwright-results.json" ]
+**evidence:** [   "evidence/web/playwright-results.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Implemented — Playwright; execute all configured browser projects
 
@@ -317,9 +317,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Synthetic declared entitlement contract; no live billing coverage
 
-**preconditions:** [ "Local web server on 127.0.0.1:5179", "Playwright browser engines available", "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec", "Run each configured browser project independently; do not infer native or backend success" ]
+**preconditions:** [   "Local web server on 127.0.0.1:5179",   "Playwright browser engines available",   "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec",   "Run each configured browser project independently; do not infer native or backend success" ]
 
-**test data:** { "web_origin": "http://127.0.0.1:5179", "staff_email": "qa-staff@example.invalid", "api": "Explicit route interception; no live API/Keycloak/DB coverage", "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
+**test data:** {   "web_origin": "http://127.0.0.1:5179",   "staff_email": "qa-staff@example.invalid",   "api": "Explicit route interception; no live API/Keycloak/DB coverage",   "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
 
 **expected result:** Exactly one request contains that email; synthetic success feedback appears and no horizontal overflow.
 
@@ -333,9 +333,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/playwright-results.json" ]
+**evidence:** [   "evidence/web/playwright-results.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Implemented — Playwright; execute all configured browser projects
 
@@ -369,9 +369,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Synthetic declared entitlement contract; no live billing coverage
 
-**preconditions:** [ "Local web server on 127.0.0.1:5179", "Playwright browser engines available", "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec", "Run each configured browser project independently; do not infer native or backend success" ]
+**preconditions:** [   "Local web server on 127.0.0.1:5179",   "Playwright browser engines available",   "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec",   "Run each configured browser project independently; do not infer native or backend success" ]
 
-**test data:** { "web_origin": "http://127.0.0.1:5179", "staff_email": "qa-staff@example.invalid", "api": "Explicit route interception; no live API/Keycloak/DB coverage", "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
+**test data:** {   "web_origin": "http://127.0.0.1:5179",   "staff_email": "qa-staff@example.invalid",   "api": "Explicit route interception; no live API/Keycloak/DB coverage",   "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
 
 **expected result:** Synthetic service-unavailable text renders and submit becomes enabled for retry.
 
@@ -385,9 +385,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/playwright-results.json" ]
+**evidence:** [   "evidence/web/playwright-results.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Implemented — Playwright; execute all configured browser projects
 
@@ -418,9 +418,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Synthetic declared entitlement contract; no live billing coverage
 
-**preconditions:** [ "Local web server on 127.0.0.1:5179", "Playwright browser engines available", "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec", "Run each configured browser project independently; do not infer native or backend success" ]
+**preconditions:** [   "Local web server on 127.0.0.1:5179",   "Playwright browser engines available",   "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec",   "Run each configured browser project independently; do not infer native or backend success" ]
 
-**test data:** { "web_origin": "http://127.0.0.1:5179", "staff_email": "qa-staff@example.invalid", "api": "Explicit route interception; no live API/Keycloak/DB coverage", "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
+**test data:** {   "web_origin": "http://127.0.0.1:5179",   "staff_email": "qa-staff@example.invalid",   "api": "Explicit route interception; no live API/Keycloak/DB coverage",   "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
 
 **expected result:** Discover suppliers and No catalogs available render without overflow; the signed-out account link reaches login with returnTo=/shop/account.
 
@@ -434,9 +434,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/playwright-results.json" ]
+**evidence:** [   "evidence/web/playwright-results.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Implemented — Playwright; execute all configured browser projects
 
@@ -467,9 +467,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Synthetic declared entitlement contract; no live billing coverage
 
-**preconditions:** [ "Local web server on 127.0.0.1:5179", "Playwright browser engines available", "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec", "Run each configured browser project independently; do not infer native or backend success" ]
+**preconditions:** [   "Local web server on 127.0.0.1:5179",   "Playwright browser engines available",   "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec",   "Run each configured browser project independently; do not infer native or backend success" ]
 
-**test data:** { "web_origin": "http://127.0.0.1:5179", "staff_email": "qa-staff@example.invalid", "api": "Explicit route interception; no live API/Keycloak/DB coverage", "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
+**test data:** {   "web_origin": "http://127.0.0.1:5179",   "staff_email": "qa-staff@example.invalid",   "api": "Explicit route interception; no live API/Keycloak/DB coverage",   "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
 
 **expected result:** Unknown route shows Page not found and Go to home; invalid legal document offers a legal-center recovery link without overflow.
 
@@ -483,9 +483,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/playwright-results.json" ]
+**evidence:** [   "evidence/web/playwright-results.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Implemented — Playwright; execute all configured browser projects
 
@@ -516,9 +516,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Synthetic declared entitlement contract; no live billing coverage
 
-**preconditions:** [ "Local web server on 127.0.0.1:5179", "Playwright browser engines available", "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec", "Run each configured browser project independently; do not infer native or backend success" ]
+**preconditions:** [   "Local web server on 127.0.0.1:5179",   "Playwright browser engines available",   "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec",   "Run each configured browser project independently; do not infer native or backend success" ]
 
-**test data:** { "web_origin": "http://127.0.0.1:5179", "staff_email": "qa-staff@example.invalid", "api": "Explicit route interception; no live API/Keycloak/DB coverage", "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
+**test data:** {   "web_origin": "http://127.0.0.1:5179",   "staff_email": "qa-staff@example.invalid",   "api": "Explicit route interception; no live API/Keycloak/DB coverage",   "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
 
 **expected result:** Access restricted alert renders and no protected /api/orders fetch is attempted; this fixture does not represent canonical Viewer permissions.
 
@@ -532,9 +532,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/playwright-results.json" ]
+**evidence:** [   "evidence/web/playwright-results.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Implemented — Playwright; execute all configured browser projects
 
@@ -565,9 +565,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Synthetic declared entitlement contract; no live billing coverage
 
-**preconditions:** [ "Local web server on 127.0.0.1:5179", "Playwright browser engines available", "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec", "Run each configured browser project independently; do not infer native or backend success" ]
+**preconditions:** [   "Local web server on 127.0.0.1:5179",   "Playwright browser engines available",   "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec",   "Run each configured browser project independently; do not infer native or backend success" ]
 
-**test data:** { "web_origin": "http://127.0.0.1:5179", "staff_email": "qa-staff@example.invalid", "api": "Explicit route interception; no live API/Keycloak/DB coverage", "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
+**test data:** {   "web_origin": "http://127.0.0.1:5179",   "staff_email": "qa-staff@example.invalid",   "api": "Explicit route interception; no live API/Keycloak/DB coverage",   "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
 
 **expected result:** A new auth request succeeds, Orders page renders and /app/orders remains active without a login redirect. Exact mount/subscription request count is not a documented contract.
 
@@ -581,9 +581,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/playwright-results.json" ]
+**evidence:** [   "evidence/web/playwright-results.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Implemented — Playwright; execute all configured browser projects
 
@@ -617,9 +617,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Synthetic declared entitlement contract; no live billing coverage
 
-**preconditions:** [ "Local web server on 127.0.0.1:5179", "Playwright browser engines available", "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec", "Run each configured browser project independently; do not infer native or backend success" ]
+**preconditions:** [   "Local web server on 127.0.0.1:5179",   "Playwright browser engines available",   "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec",   "Run each configured browser project independently; do not infer native or backend success" ]
 
-**test data:** { "web_origin": "http://127.0.0.1:5179", "staff_email": "qa-staff@example.invalid", "api": "Explicit route interception; no live API/Keycloak/DB coverage", "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
+**test data:** {   "web_origin": "http://127.0.0.1:5179",   "staff_email": "qa-staff@example.invalid",   "api": "Explicit route interception; no live API/Keycloak/DB coverage",   "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
 
 **expected result:** Orders page remains visible and no uncaught browser error occurred; tab persistence is not asserted unless separately tested.
 
@@ -633,9 +633,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/playwright-results.json" ]
+**evidence:** [   "evidence/web/playwright-results.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Implemented — Playwright; execute all configured browser projects
 
@@ -669,9 +669,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Synthetic declared entitlement contract; no live billing coverage
 
-**preconditions:** [ "Local web server on 127.0.0.1:5179", "Playwright browser engines available", "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec", "Run each configured browser project independently; do not infer native or backend success" ]
+**preconditions:** [   "Local web server on 127.0.0.1:5179",   "Playwright browser engines available",   "All external requests blocked; /auth/me, public API and auth entry responses intercepted as declared by spec",   "Run each configured browser project independently; do not infer native or backend success" ]
 
-**test data:** { "web_origin": "http://127.0.0.1:5179", "staff_email": "qa-staff@example.invalid", "api": "Explicit route interception; no live API/Keycloak/DB coverage", "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
+**test data:** {   "web_origin": "http://127.0.0.1:5179",   "staff_email": "qa-staff@example.invalid",   "api": "Explicit route interception; no live API/Keycloak/DB coverage",   "projects": "See tests/qa/playwright.config.ts and per-project evidence" }
 
 **expected result:** Orders page renders without an error heading or uncaught URIError.
 
@@ -685,7 +685,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS AFTER FIX
 
-**evidence:** [ "evidence/web/playwright-results.json", "evidence/web/bugs/QA-WEB-BUG-001/before/" ]
+**evidence:** [   "evidence/web/playwright-results.json",   "evidence/web/bugs/QA-WEB-BUG-001/before/" ]
 
 **related bug id:** QA-WEB-BUG-001
 

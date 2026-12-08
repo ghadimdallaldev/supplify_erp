@@ -5,9 +5,12 @@ import { createRequire } from 'node:module'
 const evidence = new URL('../../docs/qa/autonomous-2026-12-03/evidence/', import.meta.url)
 const android = process.argv.includes('--android')
 const subdir = process.env.QA_EVIDENCE_SUBDIR ? `${process.env.QA_EVIDENCE_SUBDIR.replace(/\/+$/, '')}/` : ''
-const orderEvidence = android ? 'native/android-created-order.json' : `web/${subdir}real-receiving-result.json`
-const dispatchEvidence = android ? 'web/android-handoff-driver-assignment.json' : `web/${subdir}real-driver-assignment.json`
-const output = android ? 'native/android-order-database.json' : `web/${subdir}real-order-database.json`
+const orderEvidence = process.env.QA_ORDER_EVIDENCE ||
+  (android ? 'native/android-created-order.json' : `web/${subdir}real-receiving-result.json`)
+const dispatchEvidence = process.env.QA_DISPATCH_EVIDENCE ||
+  (android ? 'web/android-handoff-driver-assignment.json' : `web/${subdir}real-driver-assignment.json`)
+const output = process.env.QA_RECONCILIATION_OUT ||
+  (android ? 'native/android-order-database.json' : `web/${subdir}real-order-database.json`)
 const recordedOrder = JSON.parse(await fs.readFile(new URL(orderEvidence, evidence), 'utf8'))
 const dispatch = JSON.parse(await fs.readFile(new URL(dispatchEvidence, evidence), 'utf8'))
 const fixture = JSON.parse(await fs.readFile(new URL('../../tmp/qa-autonomous-backend/web-fixtures.local.json', import.meta.url), 'utf8'))

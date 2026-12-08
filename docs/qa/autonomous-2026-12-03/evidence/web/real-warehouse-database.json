@@ -1,5 +1,5 @@
 {
-  "orderId": "8ddb3114-bef6-4aa5-8cbf-9870bfcaba62",
+  "orderId": "7fc947b4-e463-4ba4-9568-7bfa8c51dca6",
   "warehouseId": "78ce3c41-f61c-4b96-9053-9c307629c3fb",
   "productId": "2595594b-b967-4348-853d-744336355c2d",
   "before": {
@@ -19,7 +19,7 @@
   },
   "rejectedReservationOverwrite": 400,
   "invoice": {
-    "id": "8b799738-5f81-41aa-94c6-b8fd73af79b8",
+    "id": "1c4009a2-9b19-4ced-b660-3d47d6171dd3",
     "currency": "USD",
     "total": 2.5
   },

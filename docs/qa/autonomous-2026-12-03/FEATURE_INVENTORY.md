@@ -4,27 +4,27 @@ Discovered on 2026-12-03 from ERP commit `9db9e6ebece573cf87d2202c069556fc6bcf39
 
 This inventory records source declarations and invocation sites. Runtime reachability, feature variants and business-rule completeness remain execution/reconciliation work.
 
-| Surface                           | Count |
-| --------------------------------- | ----: |
-| web routes                        |   100 |
-| api endpoint definitions          |   780 |
-| api resolved definitions          |   762 |
-| api mounted method paths          |   761 |
-| api unresolved definitions        |    18 |
-| android screen files              |    92 |
-| android navigation registrations  |   133 |
-| ios screen files                  |    92 |
-| ios navigation registrations      |   133 |
-| ui surface invocations            |   278 |
-| unique feature keys               |    81 |
-| permission keys                   |    57 |
-| role definitions                  |    16 |
-| migration files                   |   242 |
-| historical table declarations     |   256 |
-| historical foreign key references |   551 |
-| job sources                       |    19 |
-| existing test files               |   680 |
-| requirement documents             |   101 |
+| Surface | Count |
+| --- | ---: |
+| web routes | 100 |
+| api endpoint definitions | 780 |
+| api resolved definitions | 762 |
+| api mounted method paths | 761 |
+| api unresolved definitions | 18 |
+| android screen files | 92 |
+| android navigation registrations | 133 |
+| ios screen files | 92 |
+| ios navigation registrations | 133 |
+| ui surface invocations | 278 |
+| unique feature keys | 81 |
+| permission keys | 57 |
+| role definitions | 16 |
+| migration files | 242 |
+| historical table declarations | 256 |
+| historical foreign key references | 551 |
+| job sources | 19 |
+| existing test files | 680 |
+| requirement documents | 101 |
 
 ## Inventory artifacts
 

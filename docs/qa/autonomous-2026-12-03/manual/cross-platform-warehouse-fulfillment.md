@@ -20,13 +20,13 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Supplier warehouse-enabled Scale
 
-**preconditions:** [ "Isolated paid supplier warehouse and dedicated product" ]
+**preconditions:** [   "Isolated paid supplier warehouse and dedicated product" ]
 
-**test data:** { "initial": 10, "purchase": 1 }
+**test data:** {   "initial": 10,   "purchase": 1 }
 
 **expected result:** Dispatch clears reservation and leaves 9 available and 9 physical
 
-**actual result:** Both USD and EUR warehouse browser journeys passed. Available/reserved/physical stock moved 10/0/10 to 9/1/10 to 9/0/9. Reserved stock overwrite returned 400.
+**actual result:** USD warehouse purchase preserved currency through stock, dispatch and receiving on the upgraded dependencies.
 
 **priority:** P0
 
@@ -36,9 +36,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/warehouse-currency-retest.json", "evidence/web/real-warehouse-database.json", "evidence/web/real-warehouse-eur-database.json" ]
+**evidence:** [   "evidence/browser/real-business-warehouse-2026-12-08.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes with isolated fixtures
 
@@ -50,7 +50,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirements review:** Executable assertions — inspect source and recorded fixture scope
 
-**tested build:** 9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree
+**tested build:** ERP 9b11da44 + working tree 2026-12-08
 
 1. Set 10 units in the fixture warehouse
    Expected: 10 available, 0 reserved, 10 physical

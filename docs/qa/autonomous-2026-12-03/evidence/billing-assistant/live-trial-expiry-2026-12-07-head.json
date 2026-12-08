@@ -1,0 +1,432 @@
+{
+  "startedAt": "2026-12-07T18:01:49.881Z",
+  "database": "rbac_audit",
+  "cases": [
+    {
+      "name": "Public plan matrix and current tier",
+      "status": "PASS",
+      "observed": {
+        "RESTAURANT": [
+          {
+            "code": "silver",
+            "name": "Restaurant Growth",
+            "monthly": 49,
+            "yearly": 490,
+            "assistant": false,
+            "current": true
+          },
+          {
+            "code": "gold",
+            "name": "Restaurant Intelligence",
+            "monthly": 149,
+            "yearly": 1490,
+            "assistant": false,
+            "current": false
+          },
+          {
+            "code": "platinum",
+            "name": "Restaurant Scale",
+            "monthly": 349,
+            "yearly": 3490,
+            "assistant": true,
+            "current": false
+          }
+        ],
+        "SUPPLIER": [
+          {
+            "code": "gold",
+            "name": "Supplier Growth",
+            "monthly": 149,
+            "yearly": 1490,
+            "assistant": false,
+            "current": true
+          },
+          {
+            "code": "platinum",
+            "name": "Supplier Scale",
+            "monthly": 349,
+            "yearly": 3490,
+            "assistant": true,
+            "current": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "Assistant authentication and plan gates",
+      "status": "PASS",
+      "observed": {
+        "anonymous": 401,
+        "restaurantGrowth": 403,
+        "supplierGrowth": 403
+      }
+    },
+    {
+      "name": "Concurrent checkout returns committed billing state and records one charge",
+      "status": "PASS",
+      "observed": {
+        "responses": [
+          {
+            "status": 200,
+            "error": null,
+            "invoice": "PAID",
+            "payment": "SUCCEEDED",
+            "plan": "platinum"
+          },
+          {
+            "status": 200,
+            "error": null,
+            "invoice": "PAID",
+            "payment": "SUCCEEDED",
+            "plan": "platinum"
+          },
+          {
+            "status": 200,
+            "error": null,
+            "invoice": "PAID",
+            "payment": "SUCCEEDED",
+            "plan": "platinum"
+          },
+          {
+            "status": 200,
+            "error": null,
+            "invoice": "PAID",
+            "payment": "SUCCEEDED",
+            "plan": "platinum"
+          },
+          {
+            "status": 200,
+            "error": null,
+            "invoice": "PAID",
+            "payment": "SUCCEEDED",
+            "plan": "platinum"
+          },
+          {
+            "status": 200,
+            "error": null,
+            "invoice": "PAID",
+            "payment": "SUCCEEDED",
+            "plan": "platinum"
+          },
+          {
+            "status": 200,
+            "error": null,
+            "invoice": "PAID",
+            "payment": "SUCCEEDED",
+            "plan": "platinum"
+          },
+          {
+            "status": 200,
+            "error": null,
+            "invoice": "PAID",
+            "payment": "SUCCEEDED",
+            "plan": "platinum"
+          },
+          {
+            "status": 200,
+            "error": null,
+            "invoice": "PAID",
+            "payment": "SUCCEEDED",
+            "plan": "platinum"
+          },
+          {
+            "status": 200,
+            "error": null,
+            "invoice": "PAID",
+            "payment": "SUCCEEDED",
+            "plan": "platinum"
+          },
+          {
+            "status": 200,
+            "error": null,
+            "invoice": "PAID",
+            "payment": "SUCCEEDED",
+            "plan": "platinum"
+          },
+          {
+            "status": 200,
+            "error": null,
+            "invoice": "PAID",
+            "payment": "SUCCEEDED",
+            "plan": "platinum"
+          }
+        ],
+        "saved": {
+          "code": "platinum",
+          "status": "ACTIVE",
+          "trial_active": null,
+          "trial_end": null,
+          "paid": 1,
+          "open": 0,
+          "succeeded": 1,
+          "charge_events": 1
+        },
+        "sameInvoiceAndPayment": true
+      }
+    },
+    {
+      "name": "Same checkout request replays without another invoice or charge",
+      "status": "PASS",
+      "observed": {
+        "status": 200,
+        "error": null,
+        "saved": {
+          "code": "platinum",
+          "status": "ACTIVE",
+          "trial_active": null,
+          "trial_end": null,
+          "paid": 1,
+          "open": 0,
+          "succeeded": 1,
+          "charge_events": 1
+        }
+      }
+    },
+    {
+      "name": "Checkout rejects reuse of a key for a different billing cycle",
+      "status": "PASS",
+      "observed": {
+        "status": 400,
+        "saved": {
+          "code": "platinum",
+          "status": "ACTIVE",
+          "trial_active": null,
+          "trial_end": null,
+          "paid": 1,
+          "open": 0,
+          "succeeded": 1,
+          "charge_events": 1
+        }
+      }
+    },
+    {
+      "name": "Assistant with no provider refuses messages without creating a conversation or usage debit",
+      "status": "PASS",
+      "observed": {
+        "capabilities": 200,
+        "list": 200,
+        "message": 403,
+        "counts": {
+          "conversations": 0,
+          "meters": 0
+        }
+      }
+    },
+    {
+      "name": "Downgrade to Free Trial is nonbillable and retains the selected Growth target",
+      "status": "PASS",
+      "observed": {
+        "status": 200,
+        "plan": "free",
+        "trialActive": true,
+        "selectedTarget": "silver",
+        "assistant": 403
+      }
+    },
+    {
+      "name": "Replaying the paid checkout after downgrade preserves the current trial",
+      "status": "PASS",
+      "observed": {
+        "status": 200,
+        "saved": {
+          "code": "free",
+          "status": "ACTIVE",
+          "trial_active": true,
+          "trial_end": "2027-01-06T18:02:09.315Z",
+          "paid": 1,
+          "open": 0,
+          "succeeded": 1,
+          "charge_events": 1
+        }
+      }
+    },
+    {
+      "name": "Expired trial job preserves ordinary reads and blocks writes and reports",
+      "status": "PASS",
+      "observed": {
+        "read": 200,
+        "write": 402,
+        "report": 402,
+        "recovery": 200,
+        "browserReport": 402,
+        "accountLifecycle": 200,
+        "lockReason": "free_sandbox_expired",
+        "retryLocks": 0
+      }
+    }
+  ],
+  "postgres": "16.16",
+  "planMatrix": {
+    "RESTAURANT": [
+      {
+        "code": "silver",
+        "name": "Restaurant Growth",
+        "monthly": 49,
+        "yearly": 490,
+        "assistant": false,
+        "current": true
+      },
+      {
+        "code": "gold",
+        "name": "Restaurant Intelligence",
+        "monthly": 149,
+        "yearly": 1490,
+        "assistant": false,
+        "current": false
+      },
+      {
+        "code": "platinum",
+        "name": "Restaurant Scale",
+        "monthly": 349,
+        "yearly": 3490,
+        "assistant": true,
+        "current": false
+      }
+    ],
+    "SUPPLIER": [
+      {
+        "code": "gold",
+        "name": "Supplier Growth",
+        "monthly": 149,
+        "yearly": 1490,
+        "assistant": false,
+        "current": true
+      },
+      {
+        "code": "platinum",
+        "name": "Supplier Scale",
+        "monthly": 349,
+        "yearly": 3490,
+        "assistant": true,
+        "current": false
+      }
+    ]
+  },
+  "paymentMethod": {
+    "status": 201,
+    "provider": "stub",
+    "error": null
+  },
+  "firstCheckout": {
+    "responses": [
+      {
+        "status": 200,
+        "error": null,
+        "invoice": "PAID",
+        "payment": "SUCCEEDED",
+        "plan": "platinum"
+      },
+      {
+        "status": 200,
+        "error": null,
+        "invoice": "PAID",
+        "payment": "SUCCEEDED",
+        "plan": "platinum"
+      },
+      {
+        "status": 200,
+        "error": null,
+        "invoice": "PAID",
+        "payment": "SUCCEEDED",
+        "plan": "platinum"
+      },
+      {
+        "status": 200,
+        "error": null,
+        "invoice": "PAID",
+        "payment": "SUCCEEDED",
+        "plan": "platinum"
+      },
+      {
+        "status": 200,
+        "error": null,
+        "invoice": "PAID",
+        "payment": "SUCCEEDED",
+        "plan": "platinum"
+      },
+      {
+        "status": 200,
+        "error": null,
+        "invoice": "PAID",
+        "payment": "SUCCEEDED",
+        "plan": "platinum"
+      },
+      {
+        "status": 200,
+        "error": null,
+        "invoice": "PAID",
+        "payment": "SUCCEEDED",
+        "plan": "platinum"
+      },
+      {
+        "status": 200,
+        "error": null,
+        "invoice": "PAID",
+        "payment": "SUCCEEDED",
+        "plan": "platinum"
+      },
+      {
+        "status": 200,
+        "error": null,
+        "invoice": "PAID",
+        "payment": "SUCCEEDED",
+        "plan": "platinum"
+      },
+      {
+        "status": 200,
+        "error": null,
+        "invoice": "PAID",
+        "payment": "SUCCEEDED",
+        "plan": "platinum"
+      },
+      {
+        "status": 200,
+        "error": null,
+        "invoice": "PAID",
+        "payment": "SUCCEEDED",
+        "plan": "platinum"
+      },
+      {
+        "status": 200,
+        "error": null,
+        "invoice": "PAID",
+        "payment": "SUCCEEDED",
+        "plan": "platinum"
+      }
+    ],
+    "saved": {
+      "code": "platinum",
+      "status": "ACTIVE",
+      "trial_active": null,
+      "trial_end": null,
+      "paid": 1,
+      "open": 0,
+      "succeeded": 1,
+      "charge_events": 1
+    }
+  },
+  "checkoutReplay": {
+    "status": 200,
+    "error": null,
+    "saved": {
+      "code": "platinum",
+      "status": "ACTIVE",
+      "trial_active": null,
+      "trial_end": null,
+      "paid": 1,
+      "open": 0,
+      "succeeded": 1,
+      "charge_events": 1
+    }
+  },
+  "freeCheckout": {
+    "mismatched": 400,
+    "tierBefore": "platinum",
+    "first": 200,
+    "replay": 200,
+    "originalTrialEnd": "2027-01-06T18:02:09.315Z",
+    "replayTrialEnd": "2027-01-06T18:02:09.315Z",
+    "mismatchedPaid": 400
+  },
+  "finishedAt": "2026-12-07T18:02:09.835Z"
+}

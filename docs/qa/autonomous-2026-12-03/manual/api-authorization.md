@@ -20,13 +20,13 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Scale fixture
 
-**preconditions:** [ "Revised fixture active; QA-E2E-001 generated order, driver and invoice" ]
+**preconditions:** [   "Revised fixture active; QA-E2E-001 generated order, driver and invoice" ]
 
-**test data:** { "identity": "Loopback JWKS" }
+**test data:** {   "identity": "Loopback JWKS" }
 
 **expected result:** Both owners denied the platform audit; only supplier can see its assigned driver
 
-**actual result:** All 12 signed checks matched expected access. The unrelated restaurant could select its own account and was denied access to the exact outside order, invoice and ordering account. Denied branch selection set no account cookie.
+**actual result:** HEAD retest: 12/12 signed authorization assertions (own/foreign order and invoice, admin and driver denial, branch switch allow/deny).
 
 **priority:** P0
 
@@ -36,9 +36,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/backend/signed-access-checks.json" ]
+**evidence:** [   "evidence/backend/signed-access-checks-2026-12-07-head.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes, with isolated fixture
 
@@ -50,7 +50,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirements review:** Executable assertions — inspect source and recorded fixture scope
 
-**tested build:** 9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree
+**tested build:** ERP 9b11da44 + QA working tree
 
 1. Read the synthetic invoice with no session and each owner
    Expected: Anonymous denied; both transaction parties can read it

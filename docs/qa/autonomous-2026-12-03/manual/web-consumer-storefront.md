@@ -20,13 +20,13 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Restaurant with enabled Consumer Storefront
 
-**preconditions:** [ "Named QA restaurant, takeaway counter and menu seeded, cash collection disabled" ]
+**preconditions:** [   "Named QA restaurant, takeaway counter and menu seeded, cash collection disabled" ]
 
-**test data:** { "item": "QA Tomato Salad", "amount": 4.75 }
+**test data:** {   "item": "QA Tomato Salad",   "amount": 4.75 }
 
 **expected result:** Existing order ID returned; single line and idempotency record persisted
 
-**actual result:** Takeaway receipt appeared. The replay returned the same order ID, and PostgreSQL confirmed one order line and one checkout record.
+**actual result:** Takeaway receipt appeared. The replay returned the same order ID, and PostgreSQL confirmed one order line and one checkout record (reverified 2026-12-07).
 
 **priority:** P1
 
@@ -36,9 +36,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/web/public-business-final.log", "evidence/web/real-consumer-results.json", "evidence/web/real-public-database.json" ]
+**evidence:** [   "evidence/web/public-business-final.log",   "evidence/web/real-consumer-results.json",   "evidence/web/real-public-database.json",   "evidence/web/retest-2026-12-07/real-consumer-results.json",   "evidence/web/retest-2026-12-07/real-public-database.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes with isolated fixtures
 

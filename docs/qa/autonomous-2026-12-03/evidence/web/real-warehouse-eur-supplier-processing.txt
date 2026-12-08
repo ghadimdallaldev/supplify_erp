@@ -4,7 +4,7 @@ Command Center
 Analytics
 Operations
 Orders
-5
+7
 Products
 Contract Pricing
 Fulfillment
@@ -28,12 +28,18 @@ Supplier Scale
 QA SUPPLIER
 Orders
 QA SUPPLIER
-Plans
+Upgrade
 Find a page…
 Ctrl K
 QS
+
+Limit reached: Drivers
+
+20 / 20 used on Supplier Scale
+
+Upgrade
 Back to Orders
-Order #965F0F4A
+Order #DBA539B2
 
 QA RESTAURANT
 
@@ -46,7 +52,7 @@ Total
 
 Created
 
-Dec 4, 2026
+Dec 8, 2026
 
 Timeline
 Order Details
@@ -77,20 +83,20 @@ Fulfillment progress from order receipt through dispatch and delivery.
 
 Order received
 
-Dec 4, 2026, 3:02 PM
+Dec 8, 2026, 3:04 AM
 
 New order from QA RESTAURANT.
 
 Order acknowledged
 
-Dec 4, 2026, 3:02 PM
+Dec 8, 2026, 3:04 AM
 
 You acknowledged this order.
 
 Picking & processing
 In progress
 
-Dec 4, 2026, 3:02 PM
+Dec 8, 2026, 3:04 AM
 
 Items are being picked and prepared for dispatch.
 

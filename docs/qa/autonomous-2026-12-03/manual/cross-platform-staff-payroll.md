@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create linked STAFF_PORTAL userA, ordinary restaurant manager and foreign employeeB." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create linked STAFF_PORTAL userA, ordinary restaurant manager and foreign employeeB." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** A can use only allowed self/auth endpoints and its linked profile; platform/team administration and foreign staff data stay denied. No unrelated tenant records or real external recipients are affected.
 
@@ -38,7 +38,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -52,7 +52,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** A can use only allowed self/auth endpoints and its linked profile; platform/team administration and foreign staff data stay denied.
 
@@ -81,9 +81,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Link an existing RESTAURANT team user to one ACTIVE staff_member with portal_access_enabled=true." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Link an existing RESTAURANT team user to one ACTIVE staff_member with portal_access_enabled=true." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Platform role/RBAC is not converted to STAFF_PORTAL; self-service still scopes to the linked staff row, not to arbitrary staffId payloads. No unrelated tenant records or real external recipients are affected.
 
@@ -99,7 +99,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -113,7 +113,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Platform role/RBAC is not converted to STAFF_PORTAL; self-service still scopes to the linked staff row, not to arbitrary staffId payloads.
 
@@ -122,7 +122,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 1. Link an existing RESTAURANT team user to one ACTIVE staff_member with portal_access_enabled=true.
    Expected: The named fixture rows, effective permissions/entitlements and starting state match the scenario; preserve a sanitized before snapshot.
 
-2. Use /login for authorized /app work, then call /api/staff/self/\* and inspect app_user role and linked self data.
+2. Use /login for authorized /app work, then call /api/staff/self/* and inspect app_user role and linked self data.
    Expected: Platform role/RBAC is not converted to STAFF_PORTAL; self-service still scopes to the linked staff row, not to arbitrary staffId payloads.
 
 3. Repeat the decisive read/UI state in a fresh session and inspect the affected persisted rows, captured side effects and sanitized response; attach evidence to this case ID.
@@ -142,9 +142,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Use one ACTIVE employee with no open entry and no approved PTO on the clock-in day." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Use one ACTIVE employee with no open entry and no approved PTO on the clock-in day." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Exactly one OPEN punch remains; concurrent/repeated attempts are refused with usable conflict feedback and do not double-count hours. No unrelated tenant records or real external recipients are affected.
 
@@ -160,7 +160,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -174,7 +174,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Exactly one OPEN punch remains; concurrent/repeated attempts are refused with usable conflict feedback and do not double-count hours.
 
@@ -203,9 +203,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create a fixture punch clocked in at09:00 with controlled now12:00 local." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create a fixture punch clocked in at09:00 with controlled now12:00 local." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "clock_in": "09:00", "now": "12:00", "valid_out": "10:00", "valid_break_minutes": 15, "expected_work_hours": 0.75 }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "clock_in": "09:00",   "now": "12:00",   "valid_out": "10:00",   "valid_break_minutes": 15,   "expected_work_hours": 0.75 }
 
 **expected result:** Clock-out before clock-in, in the future and break exceeding elapsed work are rejected; valid close yields45minutes work and cannot be closed again. No unrelated tenant records or real external recipients are affected.
 
@@ -221,7 +221,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -235,7 +235,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Clock-out before clock-in, in the future and break exceeding elapsed work are rejected; valid close yields45minutes work and cannot be closed again.
 
@@ -264,9 +264,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create A and B ACTIVE staff and separate open entries, including another restaurant entry." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create A and B ACTIVE staff and separate open entries, including another restaurant entry." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Foreign entries are not changed or disclosed; A can close only its own authorized open entry. No unrelated tenant records or real external recipients are affected.
 
@@ -282,7 +282,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -296,7 +296,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Foreign entries are not changed or disclosed; A can close only its own authorized open entry.
 
@@ -325,9 +325,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Prepare one ACTIVE staff member, date2026-12-05 and no overlaps/PTO." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Prepare one ACTIVE staff member, date2026-12-05 and no overlaps/PTO." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "date": "2026-12-05", "overnight_start": "22:00", "overnight_end": "02:00" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "date": "2026-12-05",   "overnight_start": "22:00",   "overnight_end": "02:00" }
 
 **expected result:** Equal times are rejected;22:00→02:00 is a4hour next-day shift and is displayed/checked for overlaps across midnight. No unrelated tenant records or real external recipients are affected.
 
@@ -343,7 +343,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -357,7 +357,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Equal times are rejected;22:00→02:00 is a4hour next-day shift and is displayed/checked for overlaps across midnight.
 
@@ -386,9 +386,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create staffA shift09:00→12:00 and a cancelled14:00→16:00 shift." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create staffA shift09:00→12:00 and a cancelled14:00→16:00 shift." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** True overlap with live shift is refused; touching12:00 boundary and a cancelled-shift-only window do not falsely conflict. No unrelated tenant records or real external recipients are affected.
 
@@ -404,7 +404,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -418,7 +418,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** True overlap with live shift is refused; touching12:00 boundary and a cancelled-shift-only window do not falsely conflict.
 
@@ -447,9 +447,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Approve PTO for staffA on2026-12-05 and retain an otherwise available shift/cover fixture." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Approve PTO for staffA on2026-12-05 and retain an otherwise available shift/cover fixture." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Every path enforces the same approved-time-off restriction; no alternate UI/API path schedules or punches A on the blocked day. No unrelated tenant records or real external recipients are affected.
 
@@ -465,7 +465,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -479,7 +479,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Every path enforces the same approved-time-off restriction; no alternate UI/API path schedules or punches A on the blocked day.
 
@@ -508,9 +508,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create pending PTO forA on2026-12-05; separately seed an existing live shift and a time punch on that date." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create pending PTO forA on2026-12-05; separately seed an existing live shift and a time punch on that date." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Conflicting approval is refused without changing status or deleting work evidence; conflict-free approval follows normal policy. No unrelated tenant records or real external recipients are affected.
 
@@ -526,7 +526,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -540,7 +540,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Conflicting approval is refused without changing status or deleting work evidence; conflict-free approval follows normal policy.
 
@@ -569,9 +569,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create A pending PTO Dec5–Dec7 and a separate rejected/cancelled control." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create A pending PTO Dec5–Dec7 and a separate rejected/cancelled control." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Reversed dates and inclusive overlap with A pending/approved dates fail; nonoverlap/other employee is independently evaluated and no foreign staffId can be selected from self-service. No unrelated tenant records or real external recipients are affected.
 
@@ -587,7 +587,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -601,7 +601,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Reversed dates and inclusive overlap with A pending/approved dates fail; nonoverlap/other employee is independently evaluated and no foreign staffId can be selected from self-service.
 
@@ -630,9 +630,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Prepare INACTIVE and ARCHIVED staff with an existing future shift plus an ACTIVE control." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Prepare INACTIVE and ARCHIVED staff with an existing future shift plus an ACTIVE control." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** New scheduling/attendance/PTO/swap assignment is refused for inactive/archived members; cancelling an existing shift remains possible. No unrelated tenant records or real external recipients are affected.
 
@@ -648,7 +648,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -662,7 +662,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** New scheduling/attendance/PTO/swap assignment is refused for inactive/archived members; cancelling an existing shift remains possible.
 
@@ -691,9 +691,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "UseA/B shifts and an A cancelled shift; authenticate A self-service." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "UseA/B shifts and an A cancelled shift; authenticate A self-service." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Only the live own shift is eligible; payload staff IDs cannot transfer requester identity or disclose B shifts. No unrelated tenant records or real external recipients are affected.
 
@@ -709,7 +709,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -723,7 +723,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Only the live own shift is eligible; payload staff IDs cannot transfer requester identity or disclose B shifts.
 
@@ -752,9 +752,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create one pending swap for A, eligible coverB and a second swap with no cover." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create one pending swap for A, eligible coverB and a second swap with no cover." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Row lock permits one decision; approved swap transfers shift once toB, repeated decision is refused and no-cover approval leaves it unapproved. No unrelated tenant records or real external recipients are affected.
 
@@ -770,7 +770,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -784,7 +784,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Row lock permits one decision; approved swap transfers shift once toB, repeated decision is refused and no-cover approval leaves it unapproved.
 
@@ -813,9 +813,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Give coverB a live10:00→12:00 shift; pending swap would move A09:00→11:00 toB." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Give coverB a live10:00→12:00 shift; pending swap would move A09:00→11:00 toB." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Overlapping assignment is refused atomically; adjacent nonoverlapping eligible assignment may succeed without modifying B existing shift. No unrelated tenant records or real external recipients are affected.
 
@@ -831,7 +831,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -845,7 +845,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Overlapping assignment is refused atomically; adjacent nonoverlapping eligible assignment may succeed without modifying B existing shift.
 
@@ -874,9 +874,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Set restaurant timezoneAsia/Beirut and pay period endingDec5; seed an open Dec5 punch and a fixed clock onDec6." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Set restaurant timezoneAsia/Beirut and pay period endingDec5; seed an open Dec5 punch and a fixed clock onDec6." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Open hours never extend beyond now or local pay-period end and hasOpenEntries/note identify provisional data; local-midnight entry is assigned to its local day. No unrelated tenant records or real external recipients are affected.
 
@@ -892,7 +892,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -906,7 +906,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Open hours never extend beyond now or local pay-period end and hasOpenEntries/note identify provisional data; local-midnight entry is assigned to its local day.
 
@@ -935,9 +935,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create two HOURLY employees each with2 approved work hours, one wage_rate0 and the other wage_rateNULL." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create two HOURLY employees each with2 approved work hours, one wage_rate0 and the other wage_rateNULL." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>", "hours_each": 2, "zero_rate": 0, "missing_rate": null }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>",   "hours_each": 2,   "zero_rate": 0,   "missing_rate": null }
 
 **expected result:** Zero-rate employee has numeric0 rate and0 estimated cost without a missing-rate warning; NULL-rate employee is explicitly listed as missing rather than receiving an invented rate. No unrelated tenant records or real external recipients are affected.
 
@@ -953,7 +953,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -967,7 +967,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Zero-rate employee has numeric0 rate and0 estimated cost without a missing-rate warning; NULL-rate employee is explicitly listed as missing rather than receiving an invented rate.
 
@@ -996,9 +996,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Sign in an ACTIVE linked portal user and capture only an in-memory access session; manager disables portal_access_enabled." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Sign in an ACTIVE linked portal user and capture only an in-memory access session; manager disables portal_access_enabled." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** requireStaffPortalAuth rejects the now-disabled profile with STAFF_PORTAL_ACCESS_DENIED; valid identity token alone cannot restore operational access. No unrelated tenant records or real external recipients are affected.
 
@@ -1014,7 +1014,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -1028,7 +1028,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** requireStaffPortalAuth rejects the now-disabled profile with STAFF_PORTAL_ACCESS_DENIED; valid identity token alone cannot restore operational access.
 
@@ -1057,9 +1057,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** staff_management enabled; payroll or advanced-role gates recorded from fixture entitlements
 
-**preconditions:** [ "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.", "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.", "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.", "Create A/B private documents and announcements across two restaurants; link user only toA." ]
+**preconditions:** [   "Use only a disposable local/development/preproduction fixture and record exact build, actor, tenant, branch, locale and clock.",   "Disable real outbound email/WhatsApp/push and real charges; capture intended deliveries and provider calls in local sinks or explicit sandbox.",   "For dated scenarios freeze the disposable fixture clock at 2026-12-04T08:00:00Z unless another clock is specified; alternatively move all related dates and boundaries together.",   "Create A/B private documents and announcements across two restaurants; link user only toA." ]
 
-**test data:** { "run_namespace": "qa-20261204-coverage-<unique>" }
+**test data:** {   "run_namespace": "qa-20261204-coverage-<unique>" }
 
 **expected result:** Only authorized linked staff content/availability is read or updated; a foreign identifier cannot acknowledge another restaurant announcement or reveal document URLs. No unrelated tenant records or real external recipients are affected.
 
@@ -1075,7 +1075,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **evidence:** []
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes — deterministic API/database/browser fixtures; repeat affected native UI on each operating system where relevant
 
@@ -1089,7 +1089,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirement state:** REVIEWED — NOT EXECUTED
 
-**decision required:**
+**decision required:** 
 
 **oracle:** Only authorized linked staff content/availability is read or updated; a foreign identifier cannot acknowledge another restaurant announcement or reveal document URLs.
 

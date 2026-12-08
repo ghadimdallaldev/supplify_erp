@@ -37,8 +37,12 @@ config['expo'].get('extra', {}).pop('eas', None)
 (target / 'app.json').write_text(json.dumps(config, indent=2), encoding='utf-8')
 entry = '''// Isolated QA fixture entry only. No production source changes.
 import React, { useEffect, useState } from 'react';
+import { LogBox } from 'react-native';
 import { registerRootComponent } from 'expo';
 import App from './App';
+// Expo Go's LogBox overlay (for example the expected remote-push capability warning) can cover
+// the app under automation. Warnings still reach the Metro log captured as evidence.
+LogBox.ignoreAllLogs(true);
 import { clearTokens, saveTokens } from './src/features/auth/tokenStorage';
 async function startFixture() {
   await clearTokens();

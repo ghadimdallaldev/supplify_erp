@@ -1,0 +1,811 @@
+{
+  "capturedAt": "2026-12-07T18:42:46.040Z",
+  "database": "web_e2e",
+  "api": "http://127.0.0.1:3103",
+  "auth": "synthetic JWT/JWKS bearer (fixture issuer)",
+  "orderRef": "E483712F",
+  "passed": 62,
+  "failed": 0,
+  "steps": [
+    {
+      "title": "Driver user cannot link itself to a driver record",
+      "actor": "driver",
+      "request": "PATCH /api/drivers/4cc04630",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier links driver A to driver user A",
+      "actor": "supplier",
+      "request": "PATCH /api/drivers/4cc04630",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier cannot link user A to a second driver record",
+      "actor": "supplier",
+      "request": "PATCH /api/drivers/53c84851",
+      "expected": [
+        400,
+        409
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier links driver B to driver user B",
+      "actor": "supplier",
+      "request": "PATCH /api/drivers/53c84851",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver cannot list supplier drivers",
+      "actor": "driver",
+      "request": "GET /api/drivers",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver cannot read invoices",
+      "actor": "driver",
+      "request": "GET /api/invoices",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver cannot read billing subscription",
+      "actor": "driver",
+      "request": "GET /api/billing/subscription",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver cannot manage catalog products",
+      "actor": "driver",
+      "request": "GET /api/supplier/products",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver cannot read the team",
+      "actor": "driver",
+      "request": "GET /api/team/members",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver cannot read admin audit",
+      "actor": "driver",
+      "request": "GET /api/admin/audit",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Restaurant places an order",
+      "actor": "restaurant",
+      "request": "POST /api/orders",
+      "expected": [
+        200,
+        201
+      ],
+      "actual": 201,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver cannot read an order before assignment",
+      "actor": "driver",
+      "request": "GET /api/orders/e483712f",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver cannot update delivery before assignment",
+      "actor": "driver",
+      "request": "PATCH /api/orders/e483712f/delivery-status",
+      "expected": [
+        403,
+        404,
+        409
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier acknowledges",
+      "actor": "supplier",
+      "request": "PATCH /api/orders/e483712f",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier starts processing",
+      "actor": "supplier",
+      "request": "PATCH /api/orders/e483712f",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver cannot assign itself",
+      "actor": "driver",
+      "request": "POST /api/orders/e483712f/assign-driver",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier assigns driver A",
+      "actor": "supplier",
+      "request": "POST /api/orders/e483712f/assign-driver",
+      "expected": [
+        201
+      ],
+      "actual": 201,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Assigned driver still has no general order read (ORDERS_VIEW)",
+      "actor": "driver",
+      "request": "GET /api/orders/e483712f",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Assigned driver reads delivery detail",
+      "actor": "driver",
+      "request": "GET /api/orders/e483712f/driver-detail",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Unassigned driver B cannot read the order",
+      "actor": "secondDriver",
+      "request": "GET /api/orders/e483712f",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Unassigned driver B cannot read delivery detail",
+      "actor": "secondDriver",
+      "request": "GET /api/orders/e483712f/driver-detail",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Unassigned driver B cannot mark it picked up",
+      "actor": "secondDriver",
+      "request": "PATCH /api/orders/e483712f/delivery-status",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Unrelated restaurant cannot read tracking",
+      "actor": "foreignRestaurant",
+      "request": "GET /api/orders/e483712f/tracking",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier marks shipped",
+      "actor": "supplier",
+      "request": "PATCH /api/orders/e483712f",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver cannot set dispatcher-only picked_up",
+      "actor": "driver",
+      "request": "PATCH /api/orders/e483712f/delivery-status",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier dispatcher marks picked up",
+      "actor": "supplier",
+      "request": "PATCH /api/orders/e483712f/delivery-status",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver marks out for delivery",
+      "actor": "driver",
+      "request": "PATCH /api/orders/e483712f/delivery-status",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver starts a tracking session",
+      "actor": "driver",
+      "request": "POST /api/driver/tracking-sessions",
+      "expected": [
+        200,
+        201
+      ],
+      "actual": 201,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver uploads a GPS batch",
+      "actor": "driver",
+      "request": "POST /api/driver/tracking-sessions/331b2147/locations/batch",
+      "expected": [
+        200,
+        201,
+        202
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Second driver cannot write to driver A session",
+      "actor": "secondDriver",
+      "request": "POST /api/driver/tracking-sessions/331b2147/heartbeat",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver heartbeat",
+      "actor": "driver",
+      "request": "POST /api/driver/tracking-sessions/331b2147/heartbeat",
+      "expected": [
+        200,
+        204
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver posts order location",
+      "actor": "driver",
+      "request": "POST /api/orders/e483712f/location",
+      "expected": [
+        200,
+        201
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Restaurant sees live tracking",
+      "actor": "restaurant",
+      "request": "GET /api/orders/e483712f/tracking",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": "{\"orderId\":\"e483712f-78d8-4919-8894-73789956cd89\",\"orderReference\":\"ORD-e483712f\",\"orderStatus\":\"SHIPPED\",\"trackingEnabled\":true,\"etaAvailable\":false,\"etaMinute"
+    },
+    {
+      "title": "Empty proof of delivery is rejected",
+      "actor": "driver",
+      "request": "POST /api/orders/e483712f/complete-delivery",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver cannot use another order prefix as photo key",
+      "actor": "driver",
+      "request": "POST /api/orders/e483712f/complete-delivery",
+      "expected": [
+        400,
+        403
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Unassigned driver B cannot complete delivery",
+      "actor": "secondDriver",
+      "request": "POST /api/orders/e483712f/complete-delivery",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver completes delivery with recipient name and location",
+      "actor": "driver",
+      "request": "POST /api/orders/e483712f/complete-delivery",
+      "expected": [
+        200,
+        201
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Completing the same delivery again is not duplicated",
+      "actor": "driver",
+      "request": "POST /api/orders/e483712f/complete-delivery",
+      "expected": [
+        200,
+        201,
+        400,
+        409
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Restaurant reads proof of delivery",
+      "actor": "restaurant",
+      "request": "GET /api/orders/e483712f/proof-of-delivery",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Unrelated restaurant cannot read proof of delivery",
+      "actor": "foreignRestaurant",
+      "request": "GET /api/orders/e483712f/proof-of-delivery",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver stops tracking session",
+      "actor": "driver",
+      "request": "POST /api/driver/tracking-sessions/331b2147/stop",
+      "expected": [
+        200,
+        204
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver cannot list supplier orders",
+      "actor": "driver",
+      "request": "GET /api/orders?limit=50",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Restaurant places a second order",
+      "actor": "restaurant",
+      "request": "POST /api/orders",
+      "expected": [
+        200,
+        201
+      ],
+      "actual": 201,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier acknowledges order 2",
+      "actor": "supplier",
+      "request": "PATCH /api/orders/108afbfe",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier processes order 2",
+      "actor": "supplier",
+      "request": "PATCH /api/orders/108afbfe",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier assigns driver A to order 2",
+      "actor": "supplier",
+      "request": "POST /api/orders/108afbfe/assign-driver",
+      "expected": [
+        201
+      ],
+      "actual": 201,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Reassignment without a reason is rejected",
+      "actor": "supplier",
+      "request": "POST /api/orders/108afbfe/reassign-driver",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier reassigns order 2 to driver B",
+      "actor": "supplier",
+      "request": "POST /api/orders/108afbfe/reassign-driver",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver A loses access after reassignment",
+      "actor": "driver",
+      "request": "GET /api/orders/108afbfe/driver-detail",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver A cannot complete after reassignment",
+      "actor": "driver",
+      "request": "POST /api/orders/108afbfe/complete-delivery",
+      "expected": [
+        403,
+        404,
+        409
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver B sees the reassigned delivery",
+      "actor": "secondDriver",
+      "request": "GET /api/orders/108afbfe/driver-detail",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier marks order 2 shipped",
+      "actor": "supplier",
+      "request": "PATCH /api/orders/108afbfe",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver B departs",
+      "actor": "secondDriver",
+      "request": "PATCH /api/orders/108afbfe/delivery-status",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Failed delivery without a reason is rejected",
+      "actor": "secondDriver",
+      "request": "PATCH /api/orders/108afbfe/delivery-status",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver B records a failed delivery",
+      "actor": "secondDriver",
+      "request": "PATCH /api/orders/108afbfe/delivery-status",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver cannot schedule the retry itself",
+      "actor": "secondDriver",
+      "request": "POST /api/orders/108afbfe/delivery-retry",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier schedules a retry with driver A",
+      "actor": "supplier",
+      "request": "POST /api/orders/108afbfe/delivery-retry",
+      "expected": [
+        201
+      ],
+      "actual": 201,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Retrying the same failed assignment twice is rejected",
+      "actor": "supplier",
+      "request": "POST /api/orders/108afbfe/delivery-retry",
+      "expected": [
+        400,
+        409
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver A sees the retry assignment",
+      "actor": "driver",
+      "request": "GET /api/orders/108afbfe/driver-detail",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": "driverAssignment,warehouseAssignment,sourceDriverAssignmentId"
+    },
+    {
+      "title": "Driver B can no longer act on the failed leg",
+      "actor": "secondDriver",
+      "request": "POST /api/orders/108afbfe/complete-delivery",
+      "expected": [
+        400,
+        403,
+        404,
+        409
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver A departs on the retry",
+      "actor": "driver",
+      "request": "PATCH /api/orders/108afbfe/delivery-status",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver A completes the retry",
+      "actor": "driver",
+      "request": "POST /api/orders/108afbfe/complete-delivery",
+      "expected": [
+        200,
+        201
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    }
+  ],
+  "oracle": {
+    "identity": {
+      "name": "web_e2e",
+      "port": 55463
+    },
+    "order": {
+      "status": "DELIVERED",
+      "total_amount": "2.500",
+      "currency": "USD"
+    },
+    "assignments": [
+      {
+        "driver_id": "4cc04630-7852-4f85-b7ad-6c500571e569",
+        "status": "delivered",
+        "picked_up": true,
+        "delivered": true
+      }
+    ],
+    "proofs": [
+      {
+        "recipient_name": "QA Receiving Clerk",
+        "delivered_by": "832ee6d6-77d1-4809-9ea7-b53b0f63c8f3",
+        "has_location": true,
+        "driver_assignment_id": "e61d22b1-ad6b-4e12-bcb4-7dcc3b6d70c0"
+      }
+    ],
+    "trackingSessions": [
+      {
+        "status": "STOPPED",
+        "driver_id": "4cc04630-7852-4f85-b7ad-6c500571e569"
+      }
+    ],
+    "locationPoints": [
+      {
+        "n": 3
+      }
+    ],
+    "links": [
+      {
+        "id": "4cc04630-7852-4f85-b7ad-6c500571e569",
+        "user_id": "832ee6d6-77d1-4809-9ea7-b53b0f63c8f3"
+      },
+      {
+        "id": "53c84851-dea9-42f6-8430-0a02b96dcc5d",
+        "user_id": "94964c19-e1bb-49c7-a0a3-a10e579845c9"
+      }
+    ],
+    "retryOrder": {
+      "status": "DELIVERED"
+    },
+    "retryAssignments": [
+      {
+        "driver_id": "4cc04630-7852-4f85-b7ad-6c500571e569",
+        "status": "reassigned",
+        "failure_reason": null,
+        "is_retry": false,
+        "superseded": false
+      },
+      {
+        "driver_id": "53c84851-dea9-42f6-8430-0a02b96dcc5d",
+        "status": "superseded",
+        "failure_reason": "Kitchen closed on arrival",
+        "is_retry": false,
+        "superseded": true
+      },
+      {
+        "driver_id": "4cc04630-7852-4f85-b7ad-6c500571e569",
+        "status": "delivered",
+        "failure_reason": null,
+        "is_retry": true,
+        "superseded": false
+      }
+    ],
+    "retryProofs": [
+      {
+        "recipient_name": "QA Retry Clerk",
+        "delivered_by": "832ee6d6-77d1-4809-9ea7-b53b0f63c8f3"
+      }
+    ]
+  }
+}

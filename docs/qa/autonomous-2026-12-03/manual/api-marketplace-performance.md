@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Benchmark fixture
 
-**preconditions:** [ "Disposable PostgreSQL 16, no concurrent reset on marketplace database" ]
+**preconditions:** [   "Disposable PostgreSQL 16, no concurrent reset on marketplace database" ]
 
-**test data:** { "products": 60000, "orders": 50000 }
+**test data:** {   "products": 60000,   "orders": 50000 }
 
 **expected result:** Best round p95 at most 50 ms
 
@@ -36,7 +36,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS AFTER FIX
 
-**evidence:** [ "evidence/backend/marketplace-targeted-and-bench.log", "evidence/backend/category-performance-array.log", "evidence/backend/category-count-alternative-plans.json", "evidence/backend/category-pg-array.log" ]
+**evidence:** [   "evidence/backend/marketplace-targeted-and-bench.log",   "evidence/backend/category-performance-array.log",   "evidence/backend/category-count-alternative-plans.json",   "evidence/backend/category-pg-array.log" ]
 
 **related bug id:** QA-PERF-BUG-001
 

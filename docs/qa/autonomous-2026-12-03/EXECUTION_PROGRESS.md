@@ -1,5 +1,41 @@
 # Execution progress
 
+## 2026-12-08 checkpoint
+
+Candidate: ERP `9b11da44` and Android `d5a50bc`, each plus its working tree (uncommitted). The user took iOS out of scope on 2026-12-08: test Android only. Verdict stays **NO-GO** overall (see [release readiness](RELEASE_READINESS_REPORT.md)). No defect found in this cycle is open.
+
+| Batch | Observed evidence | Remaining work |
+| --- | --- | --- |
+| Dependencies | Upgrades and the zod 4 migration took ERP production advisories from 1 critical and 24 high to 0 (QA-DEP-BUG-001, PASS AFTER FIX). Android is down to zod 3 inside `@expo/cli` and glob 7 in the Jest preset, both tooling. [ERP](evidence/security/pnpm-audit-prod-2026-12-08.json) · [Android](evidence/security/android-pnpm-audit-prod-2026-12-08.json) | Expo SDK 58 upgrade clears the Android tooling advisories |
+| API regression | 2,989/2,990; the one failure is the known `supplier-pain-killer` full-run flake (8/8 alone). Role matrix 419/419 on zod 4. [Full run](evidence/backend/api-2026-12-08-after-garbage-fixes.json) | None |
+| Error-contract sweep | New `api-error-sweep.mjs` over 783 routes. The first run crashed the API process (QA-API-BUG-013, any authenticated user); global async guard added (QA-API-BUG-014); 20 routes answered 500 to bad input (QA-API-BUG-015). After fixes only `/health` 503 remains, by fixture design. [Final](evidence/backend/api-error-sweep-2026-12-08-empty-final.json) | None |
+| Role mutations | New `role-mutation-check.mjs`: 357/364 before, 390/390 after; found that a supplier Owner could not assign Viewer (QA-API-BUG-016). [After](evidence/backend/role-mutation-2026-12-08-after.json) | None |
+| Proof of delivery | New `pod-upload-journey.mjs` with `QA_FIXTURE_STORAGE=local`: real photo and signature upload, signed reads, negative paths, 29/29. Driver journey 62/62. [POD](evidence/backend/pod-upload-journey-2026-12-08.json) | Real S3 and malware scanner in a hosted environment |
+| Android driver | Device found QA-AND-BUG-001: every camera proof photo failed. Fixed; delivery confirmed with a real camera JPEG, recipient and GPS. [Summary](evidence/native/android-2026-12-08-summary.json) | Mobile offers a signature note, not a drawn signature; the API accepts signature images (product decision) |
+| Android restaurant | Maestro purchase, web supplier dispatch, Maestro receiving passed; PostgreSQL INVOICED, receipt ACCEPTED, invoice ISSUED. Chat PDF attachment found QA-AND-BUG-002 (always 401); fixed and sent on device. | None |
+| Android supplier | Acknowledge, prepare, driver-required block, Dispatch assignment, ship; found QA-AND-BUG-003 (no Mark Delivered) and QA-AND-BUG-004 (contradictory map copy); fixed, order delivered on device. | Pickup order on device (unit-tested only) |
+| Web | Contract 45/45, real business 4/4 (USD and EUR warehouse), typecheck, production build on the upgraded dependencies. Web units 703/703 on an idle machine; two earlier runs under heavy load each timed out a different category test, which passed alone. [Units](evidence/web/unit-2026-12-08-idle.txt) | None |
+| iOS | Not run: out of scope by user decision. The four Android client fixes apply verbatim to the identical iOS files and are not yet ported. | Port and run iOS Jest/tsc, then device retest, before an iOS release |
+
+New harness scripts: `scripts/qa/api-error-sweep.mjs`, `scripts/qa/list-api-routes.mjs`, `scripts/qa/role-mutation-check.mjs`, `scripts/qa/pod-upload-journey.mjs`; `QA_FIXTURE_STORAGE=local` for the fixture.
+
+## 2026-12-07 checkpoint
+
+Candidate: ERP `9b11da44` plus this cycle's working tree. Verdict stays **NO-GO**.
+
+| Batch | Observed evidence | Remaining work |
+| --- | --- | --- |
+| Mobile-auth integration | The five 503 failures from `api-lock-final` did not recur on HEAD with the database pinned by `run-api-isolated.mjs`; their original cause was not isolated. HEAD full API suite 2,959/2,959; focused mobile-auth and billing guard 25/25. [Full run](evidence/backend/api-full-2026-12-07-head.json) · [Focused](evidence/backend/mobile-auth-focused-2026-12-07.json) | None for this gate |
+| Web business retest | First run: three failures from `Illegal invocation` page errors (QA-WEB-BUG-006, RTK `fetchBaseQuery` timeout). After the fix: 4/4 real-business, contract suite 45/45 on three profiles, web units 703/703, typecheck clean. [Business](evidence/web/retest-2026-12-07-head/business-results.json) · [Contract](evidence/web/retest-2026-12-07-head/playwright-contract.log) | None for this gate |
+| Plan limits | `recommendedPlans` offered the current or a lower plan at the cap (QA-API-BUG-011). Fixed; live probe at the Scale driver cap returns an empty list. [Live](evidence/backend/recommended-plans-live-after.json) | Product decision: what a top-plan tenant is offered |
+| Android | Maestro purchase (order `EA94E803`), ERP supplier handoff and Maestro receiving passed on source `d5a50bc`; PostgreSQL reconciliation agrees. [Reconciliation](evidence/native/android-order-database-2026-12-07-head.json) | Native driver UI, provider login, hardware |
+| Driver | 62/62 signed steps: linking, restrictions, assignment, driver-detail isolation, dispatcher-only pickup, GPS session/batch/heartbeat, POD validation, completion idempotency, reassignment, failed delivery and retry, with a read-only PostgreSQL oracle. [Journey](evidence/backend/driver-journey-2026-12-07.json) | Photo and signature POD upload (fixture storage), native driver screens |
+| Role matrix | 419/419 cells over all 16 system roles, warehouse scope fail-closed, denied self-grant, Owner grant/restore and cross-tenant-type probes. Found QA-API-BUG-012 (supplier receiving view blocked by a restaurant plan feature), fixed. [Before](evidence/backend/role-matrix-2026-12-07-before-receiving-fix.json) · [After](evidence/backend/role-matrix-2026-12-07.json) | Mutating actions, custom roles, restaurant organization reports |
+| Dependency advisories | `pnpm audit --prod`: 1 critical, 24 high, 30 moderate, 3 low over 655 packages (QA-DEP-BUG-001, FAIL; no upgrades applied). [Audit](evidence/security/pnpm-audit-prod-2026-12-07.json) | Upgrade decision, then full regression |
+| iOS runtime | BLOCKED: no authorized Mac, simulator or device | Needs an authorized host; hosted simulators need approval |
+
+New harness scripts: `scripts/qa/run-api-isolated.mjs`, `scripts/qa/driver-journey.mjs`, `scripts/qa/role-matrix-check.mjs`, `scripts/qa/record-qa-outcomes.py`. See [the operations guide](../../operations/autonomous-qa.md).
+
 ## 2026-12-05 checkpoint
 
 | Batch                   | Observed evidence                                                                                                                                                                                                                                                                               | Remaining work                                                     |

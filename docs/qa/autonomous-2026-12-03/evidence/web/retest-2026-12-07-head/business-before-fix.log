@@ -1,0 +1,200 @@
+
+> supplify@1.0.0 qa:business C:\myProjects\supplify_erp
+> playwright test --config tests/qa/real-business.config.ts
+
+[2m[WebServer] [22m[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+
+Running 4 tests using 1 worker
+
+[2m[WebServer] [22mBrowserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+[2m[WebServer] [22m  npx update-browserslist-db@latest
+[2m[WebServer] [22m  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[2m[WebServer] [22m
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - The class `duration-[160ms]` is ambiguous and matches multiple utilities.
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - If this is content and not a class, replace it with `duration-&lsqb;160ms&rsqb;` to silence this warning.
+[2m[WebServer] [22m
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - The class `duration-[180ms]` is ambiguous and matches multiple utilities.
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - If this is content and not a class, replace it with `duration-&lsqb;180ms&rsqb;` to silence this warning.
+[2m[WebServer] [22m[2m8:07:17 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:07:20 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+  ✓  1 tests\qa\real-business.spec.ts:119:1 › QA-E2E-002 @critical Arabic catalog on a narrow browser (7.6s)
+[2m[WebServer] [22m[2m8:07:22 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:07:24 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:07:26 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:07:28 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:07:30 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+  ✘  2 tests\qa\real-business.spec.ts:172:1 › QA-E2E-001 @critical restaurant order, supplier dispatch and delivery, restaurant receiving (10.2s)
+[2m[WebServer] [22m[2m8:07:35 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:07:37 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:07:39 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:07:41 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+  ✘  3 tests\qa\real-business.spec.ts:284:5 › QA-WH-001 @critical warehouse purchase preserves USD through stock, dispatch, and receiving (8.5s)
+[2m[WebServer] [22m[2m8:07:46 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:07:48 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:07:50 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:07:52 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+  ✘  4 tests\qa\real-business.spec.ts:284:5 › QA-RECIPE-002 @critical warehouse purchase preserves EUR through stock, dispatch, and receiving (8.5s)
+
+
+  1) tests\qa\real-business.spec.ts:172:1 › QA-E2E-001 @critical restaurant order, supplier dispatch and delivery, restaurant receiving 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  -  1[39m
+    [31m+ Received  + 17[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+ ][39m
+
+      238 |     await expect(receivingDialog).toHaveCount(0)
+      239 |     await capture(page, 'real-receiving-completed')
+    > 240 |     expect(errors).toEqual([])
+          |                    ^
+      241 |   } finally {
+      242 |     await capture(page, 'real-restaurant-last')
+      243 |     await restaurant.close()
+        at C:\myProjects\supplify_erp\tests\qa\real-business.spec.ts:240:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp\qa-business\test-results\real-business-QA-E2E-001-c-e60ba-livery-restaurant-receiving\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp\qa-business\test-results\real-business-QA-E2E-001-c-e60ba-livery-restaurant-receiving\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\qa\real-business.spec.ts:284:5 › QA-WH-001 @critical warehouse purchase preserves USD through stock, dispatch, and receiving 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 8[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+ ][39m
+
+      380 |         const errors: string[] = []
+      381 |         await dispatchOrder(supplier, id, prefix, errors)
+    > 382 |         expect(errors).toEqual([])
+          |                        ^
+      383 |         const after = await readStock()
+      384 |         expect(after).toEqual({ available: 9, reserved: 0, physical: 9 })
+      385 |         await page.goto('/app/receiving')
+        at C:\myProjects\supplify_erp\tests\qa\real-business.spec.ts:382:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp\qa-business\test-results\real-business-QA-WH-001-cr-ced9c-tock-dispatch-and-receiving\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp\qa-business\test-results\real-business-QA-WH-001-cr-ced9c-tock-dispatch-and-receiving\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\qa\real-business.spec.ts:284:5 › QA-RECIPE-002 @critical warehouse purchase preserves EUR through stock, dispatch, and receiving 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 8[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+   "Failed to execute 'abort' on 'AbortController': Illegal invocation",[39m
+    [31m+ ][39m
+
+      380 |         const errors: string[] = []
+      381 |         await dispatchOrder(supplier, id, prefix, errors)
+    > 382 |         expect(errors).toEqual([])
+          |                        ^
+      383 |         const after = await readStock()
+      384 |         expect(after).toEqual({ available: 9, reserved: 0, physical: 9 })
+      385 |         await page.goto('/app/receiving')
+        at C:\myProjects\supplify_erp\tests\qa\real-business.spec.ts:382:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp\qa-business\test-results\real-business-QA-RECIPE-00-dd86b-tock-dispatch-and-receiving\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp\qa-business\test-results\real-business-QA-RECIPE-00-dd86b-tock-dispatch-and-receiving\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests\qa\real-business.spec.ts:172:1 › QA-E2E-001 @critical restaurant order, supplier dispatch and delivery, restaurant receiving 
+    tests\qa\real-business.spec.ts:284:5 › QA-WH-001 @critical warehouse purchase preserves USD through stock, dispatch, and receiving 
+    tests\qa\real-business.spec.ts:284:5 › QA-RECIPE-002 @critical warehouse purchase preserves EUR through stock, dispatch, and receiving 
+  1 passed (45.7s)
+ ELIFECYCLE  Command failed with exit code 1.

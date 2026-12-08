@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Recipe costing enabled
 
-**preconditions:** [ "Isolated PostgreSQL 16 operations fixtures" ]
+**preconditions:** [   "Isolated PostgreSQL 16 operations fixtures" ]
 
-**test data:** { "receipt_price": 2.5, "invoice_price": 3.75 }
+**test data:** {   "receipt_price": 2.5,   "invoice_price": 3.75 }
 
 **expected result:** Newer invoice amount, currency and source remain
 
@@ -36,7 +36,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS AFTER FIX
 
-**evidence:** [ "evidence/backend/ingredient-cost-before.json", "evidence/backend/ingredient-cost-after.json", "evidence/web/business-resumed-results.json" ]
+**evidence:** [   "evidence/backend/ingredient-cost-before.json",   "evidence/backend/ingredient-cost-after.json",   "evidence/web/business-resumed-results.json" ]
 
 **related bug id:** QA-API-BUG-003
 

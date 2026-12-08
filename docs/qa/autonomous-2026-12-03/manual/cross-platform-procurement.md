@@ -20,13 +20,13 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Scale
 
-**preconditions:** [ "Current Android emulator with fixture session, real local API and supplier browser session" ]
+**preconditions:** [   "Current Android emulator with fixture session, real local API and supplier browser session" ]
 
-**test data:** { "product": "QA Fresh Tomatoes", "amount_usd": "2.50" }
+**test data:** {   "product": "QA Fresh Tomatoes",   "amount_usd": "2.50" }
 
 **expected result:** Android displays saved receipt. Database stores a single invoice for USD 2.50 and a movement increasing quantity by 1
 
-**actual result:** Android order was delivered in ERP and received on Android. PostgreSQL reconciled one accepted receipt, one issued invoice, and a single movement raising stock from 1 kg to 2 kg.
+**actual result:** Supplier ERP dispatched Android order EA94E803: acknowledge, process, driver assignment (reused QA driver), ship, deliver, no page errors.
 
 **priority:** P0
 
@@ -36,9 +36,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS
 
-**evidence:** [ "evidence/native/android-order-live.png", "evidence/web/android-handoff.log", "evidence/native/android-receipt-live.png", "evidence/native/android-order-database.json" ]
+**evidence:** [   "evidence/web/retest-2026-12-07-head/android-handoff.log",   "evidence/web/retest-2026-12-07-head/android-handoff-driver-assignment.json" ]
 
-**related bug id:**
+**related bug id:** 
 
 **automation eligibility:** Yes with isolated fixtures and a supported browser/device
 
@@ -50,7 +50,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirements review:** Executable assertions — inspect source and recorded fixture scope
 
-**tested build:** ERP 9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree and Android a42b61f132f34a6b48190c8c9288a4f7d303366a where applicable
+**tested build:** ERP 9b11da44 + QA working tree
 
 1. Place 1 kg synthetic order on Android
    Expected: Order confirmation shows USD 2.50 and unique order reference

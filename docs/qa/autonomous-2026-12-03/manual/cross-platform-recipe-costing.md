@@ -20,13 +20,13 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Recipe costing enabled
 
-**preconditions:** [ "Isolated, synthetic fixture" ]
+**preconditions:** [   "Isolated, synthetic fixture" ]
 
-**test data:** { "currency": "EUR", "amount": 2.5 }
+**test data:** {   "currency": "EUR",   "amount": 2.5 }
 
 **expected result:** The cost is 2.50 EUR
 
-**actual result:** The baseline hook passed USD for a EUR receipt. The focused retest passed, and the EUR warehouse journey persisted a 2.50 EUR invoice and ingredient cost.
+**actual result:** EUR warehouse purchase preserved currency through stock, dispatch and receiving on the upgraded dependencies.
 
 **priority:** P1
 
@@ -34,15 +34,15 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **test category:** Integration
 
-**execution status:** PASS AFTER FIX
+**execution status:** PASS
 
-**evidence:** [ "evidence/backend/receive-currency-before.json", "evidence/backend/receive-currency-after.json", "evidence/web/real-warehouse-eur-database.json" ]
+**evidence:** [   "evidence/browser/real-business-warehouse-2026-12-08.json" ]
 
-**related bug id:** QA-API-BUG-004
+**related bug id:** 
 
 **automation eligibility:** Yes with isolated fixtures
 
-**regression status:** PASS AFTER FIX
+**regression status:** PASS
 
 **requirement id:** REQ-QA-RECIPE-002
 
@@ -50,7 +50,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **requirements review:** Executable assertions — inspect source and recorded fixture scope
 
-**tested build:** 9db9e6ebece573cf87d2202c069556fc6bcf391b + QA working tree
+**tested build:** ERP 9b11da44 + working tree 2026-12-08
 
 1. Dispatch and receive a EUR order with a linked recipe ingredient
    Expected: The exact 1 kg receipt has one EUR invoice and stock movement

@@ -1,27 +1,31 @@
 {
-  "test_cases": 4503,
-  "requirements": 2832,
+  "test_cases": 4524,
+  "requirements": 2853,
   "status_counts": {
-    "PASS": 21,
-    "PASS AFTER FIX": 12,
-    "NOT RUN": 4469,
+    "PASS": 31,
+    "PASS AFTER FIX": 22,
+    "NOT RUN": 4470,
     "BLOCKED": 1
   },
   "application_counts": {
-    "Web": 466,
-    "API": 1951,
-    "Android": 462,
+    "Web": 467,
+    "API": 1962,
+    "Android": 466,
     "iOS": 461,
-    "Cross-platform": 1163
+    "Cross-platform": 1163,
+    "Web + API": 1,
+    "API (driver clients' endpoints)": 2,
+    "Android (Expo Go, emulator)": 1,
+    "API and web": 1
   },
   "role_permission_rows": 912,
   "workbook_rows_verified": {
-    "MASTER_MANUAL_TEST_CASES.xlsx": 4503,
-    "REQUIREMENTS_TRACEABILITY_MATRIX.xlsx": 2832,
+    "MASTER_MANUAL_TEST_CASES.xlsx": 4524,
+    "REQUIREMENTS_TRACEABILITY_MATRIX.xlsx": 2853,
     "ROLE_PERMISSION_MATRIX.xlsx": 912,
-    "BUG_REGISTER.xlsx": 16
+    "BUG_REGISTER.xlsx": 33
   },
-  "unique_case_ids": 4503,
+  "unique_case_ids": 4524,
   "all_requirement_case_references_resolve": true,
   "source_commit": "9db9e6ebece573cf87d2202c069556fc6bcf391b",
   "scope": "Source-seeded baseline plus explicit critical workflows; not a claim of exhaustive requirements decomposition or execution."

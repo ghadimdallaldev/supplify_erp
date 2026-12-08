@@ -20,9 +20,9 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **required subscription:** Restaurant Growth
 
-**preconditions:** [ "Isolated browser contract fixture" ]
+**preconditions:** [   "Isolated browser contract fixture" ]
 
-**test data:** { "amount": 49, "last_four": "4242" }
+**test data:** {   "amount": 49,   "last_four": "4242" }
 
 **expected result:** The second request carries the original idempotency key and the success view closes the dialog
 
@@ -36,7 +36,7 @@ Source-seeded baseline; every execution status is recorded per case. An unexecut
 
 **execution status:** PASS AFTER FIX
 
-**evidence:** [ "evidence/billing-assistant/web-checkout-card-default-before.md", "evidence/web/playwright-final.json" ]
+**evidence:** [   "evidence/billing-assistant/web-checkout-card-default-before.md",   "evidence/web/playwright-final.json" ]
 
 **related bug id:** QA-WEB-BUG-004
 

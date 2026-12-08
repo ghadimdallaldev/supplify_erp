@@ -1,17 +1,17 @@
 {
-  "id": "7794a399-814f-43a4-a39f-a60619ada86c",
+  "id": "369344bb-183c-4d85-b8b6-aebd5950c097",
   "response": {
     "ok": true,
     "data": {
       "order": {
-        "id": "7794a399-814f-43a4-a39f-a60619ada86c",
+        "id": "369344bb-183c-4d85-b8b6-aebd5950c097",
         "restaurant_id": "c5efb26f-5973-4ac1-b0c1-d42258f46748",
         "status": "PLACED",
         "total_amount": 2.5,
         "currency": "USD",
         "placed_at": null,
-        "created_at": "2026-12-04T12:47:59.138Z",
-        "updated_at": "2026-12-04T12:47:59.138Z",
+        "created_at": "2026-12-08T01:04:33.363Z",
+        "updated_at": "2026-12-08T01:04:33.363Z",
         "branch_id": "1040d3f9-a21b-48b2-8732-69c0dc01f0ed",
         "last_reminder_sent_at": null,
         "reminder_count": 0,
@@ -21,7 +21,7 @@
         "source_order_id": null,
         "source_dispute_id": null,
         "notes": null,
-        "requested_delivery_date": "2026-12-05",
+        "requested_delivery_date": "2026-12-09",
         "supplier_organization_id": "c5073dbe-c59e-4449-b4b7-4abd1a65e09d",
         "delivery_location_snapshot": {
           "id": "1040d3f9-a21b-48b2-8732-69c0dc01f0ed",
@@ -44,15 +44,15 @@
         "delivery_fee": "0.000",
         "legacy_stock_committed_at": null,
         "deliveryResolution": {
-          "deliveryDate": "2026-12-05",
+          "deliveryDate": "2026-12-09",
           "rolled": false,
           "reason": "no_cutoff",
           "mode": "none"
         },
         "items": [
           {
-            "id": "e3a5ea42-119f-4594-aee0-5e8b6458d4ea",
-            "order_id": "7794a399-814f-43a4-a39f-a60619ada86c",
+            "id": "8fa01262-5444-490a-ae88-c3bacf8e948b",
+            "order_id": "369344bb-183c-4d85-b8b6-aebd5950c097",
             "product_id": "62fbb69b-b93a-4db1-8bca-1005ecebb180",
             "supplier_id": "7bf98450-e911-49df-8139-6fc4a639ea89",
             "quantity": "1.000",
@@ -69,12 +69,42 @@
         ],
         "appliedPromotion": null,
         "loyaltyRedemption": null,
-        "stockMode": "legacy",
-        "warehouseFulfillment": null
+        "stockMode": "warehouse",
+        "warehouseFulfillment": {
+          "mode": "single",
+          "warehouseId": "78ce3c41-f61c-4b96-9053-9c307629c3fb",
+          "supplierTenantId": "7bf98450-e911-49df-8139-6fc4a639ea89",
+          "assignments": [
+            {
+              "id": "87ecd101-e883-4ddf-9ee1-afcb1d67bc53",
+              "order_id": "369344bb-183c-4d85-b8b6-aebd5950c097",
+              "order_item_id": null,
+              "warehouse_id": "78ce3c41-f61c-4b96-9053-9c307629c3fb",
+              "assigned_by": "auto",
+              "assigned_at": "2026-12-08T01:04:33.363Z",
+              "status": "pending",
+              "dispatched_at": null,
+              "notes": null,
+              "assignment_source": "automatic",
+              "assignment_reason": {
+                "type": "automatic_eligibility",
+                "ruleType": "configured_priority",
+                "distanceKm": null,
+                "supplierTenantId": "7bf98450-e911-49df-8139-6fc4a639ea89",
+                "supplierOrganizationId": "c5073dbe-c59e-4449-b4b7-4abd1a65e09d"
+              },
+              "version": 1,
+              "retry_of_assignment_id": null,
+              "superseded_by_assignment_id": null,
+              "superseded_at": null
+            }
+          ],
+          "reason": "configured_priority"
+        }
       }
     },
     "error": null,
-    "requestId": "60f9a9c3"
+    "requestId": "755ef7b9"
   },
   "errors": []
 }

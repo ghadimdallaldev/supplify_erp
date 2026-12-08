@@ -56,7 +56,9 @@
           "expected_result": "RTL persists and the Arabic option appears without a translation key"
         }
       ],
-      "preconditions": ["Loopback business servers running"],
+      "preconditions": [
+        "Loopback business servers running"
+      ],
       "test_data": {
         "product": "QA Fresh Tomatoes",
         "width": 393
@@ -85,7 +87,9 @@
           "expected_result": "Both owners denied the platform audit; only supplier can see its assigned driver"
         }
       ],
-      "preconditions": ["Revised fixture active; QA-E2E-001 generated order, driver and invoice"],
+      "preconditions": [
+        "Revised fixture active; QA-E2E-001 generated order, driver and invoice"
+      ],
       "test_data": {
         "identity": "Loopback JWKS"
       },
@@ -113,7 +117,9 @@
           "expected_result": "Validation displayed and Back restores entry page"
         }
       ],
-      "preconditions": ["Android Expo Go current-source runtime"],
+      "preconditions": [
+        "Android Expo Go current-source runtime"
+      ],
       "test_data": {
         "api_level": 35
       },
@@ -141,7 +147,9 @@
           "expected_result": "Cart shows one item and USD 2.50 estimate"
         }
       ],
-      "preconditions": ["Signed local restaurant session stored in emulator"],
+      "preconditions": [
+        "Signed local restaurant session stored in emulator"
+      ],
       "test_data": {
         "product": "QA Fresh Tomatoes",
         "quantity_kg": 1
@@ -274,7 +282,9 @@
           "expected_result": "Availability returns to two seats; exactly the booked record is CANCELLED"
         }
       ],
-      "preconditions": ["Named QA restaurant, one active table seating two"],
+      "preconditions": [
+        "Named QA restaurant, one active table seating two"
+      ],
       "test_data": {
         "partySize": 2
       },
@@ -341,7 +351,9 @@
           "expected_result": "Dispatch clears reservation and leaves 9 available and 9 physical"
         }
       ],
-      "preconditions": ["Isolated paid supplier warehouse and dedicated product"],
+      "preconditions": [
+        "Isolated paid supplier warehouse and dedicated product"
+      ],
       "test_data": {
         "initial": 10,
         "purchase": 1
@@ -370,7 +382,9 @@
           "expected_result": "Newer invoice amount, currency and source remain"
         }
       ],
-      "preconditions": ["Isolated PostgreSQL 16 operations fixtures"],
+      "preconditions": [
+        "Isolated PostgreSQL 16 operations fixtures"
+      ],
       "test_data": {
         "receipt_price": 2.5,
         "invoice_price": 3.75
@@ -399,7 +413,9 @@
           "expected_result": "Best round p95 at most 50 ms"
         }
       ],
-      "preconditions": ["Disposable PostgreSQL 16, no concurrent reset on marketplace database"],
+      "preconditions": [
+        "Disposable PostgreSQL 16, no concurrent reset on marketplace database"
+      ],
       "test_data": {
         "products": 60000,
         "orders": 50000
@@ -432,7 +448,9 @@
           "expected_result": "Profile returns 401 and the UI presents sign-in"
         }
       ],
-      "preconditions": ["Isolated, synthetic fixture"],
+      "preconditions": [
+        "Isolated, synthetic fixture"
+      ],
       "test_data": {
         "accounts": 1
       },
@@ -460,7 +478,9 @@
           "expected_result": "The cost is 2.50 EUR"
         }
       ],
-      "preconditions": ["Isolated, synthetic fixture"],
+      "preconditions": [
+        "Isolated, synthetic fixture"
+      ],
       "test_data": {
         "currency": "EUR",
         "amount": 2.5
@@ -493,7 +513,9 @@
           "expected_result": "HTTP 400 and no duplicate records"
         }
       ],
-      "preconditions": ["Isolated, synthetic fixture"],
+      "preconditions": [
+        "Isolated, synthetic fixture"
+      ],
       "test_data": {
         "requests": 12,
         "pool_size": 4,
@@ -532,7 +554,9 @@
           "expected_result": "The existing payment returns and the active trial stays in place"
         }
       ],
-      "preconditions": ["Isolated, synthetic fixture"],
+      "preconditions": [
+        "Isolated, synthetic fixture"
+      ],
       "test_data": {
         "trial_target": "silver"
       },
@@ -564,7 +588,9 @@
           "expected_result": "The second request carries the original idempotency key and the success view closes the dialog"
         }
       ],
-      "preconditions": ["Isolated browser contract fixture"],
+      "preconditions": [
+        "Isolated browser contract fixture"
+      ],
       "test_data": {
         "amount": 49,
         "last_four": "4242"
@@ -601,7 +627,9 @@
           "expected_result": "Assistant returns 403"
         }
       ],
-      "preconditions": ["Signed local fixtures and disposable PostgreSQL 16"],
+      "preconditions": [
+        "Signed local fixtures and disposable PostgreSQL 16"
+      ],
       "test_data": {
         "payments": "stub",
         "assistant_provider": "none"
@@ -638,7 +666,9 @@
           "expected_result": "HTTP 200"
         }
       ],
-      "preconditions": ["Signed local fixtures and disposable PostgreSQL 16"],
+      "preconditions": [
+        "Signed local fixtures and disposable PostgreSQL 16"
+      ],
       "test_data": {
         "payments": "stub",
         "assistant_provider": "none"
@@ -671,7 +701,9 @@
           "expected_result": "All assertions pass with zero uq_reorder_forecast_dirty_scope duplicate-key errors in server logs"
         }
       ],
-      "preconditions": ["Isolated, disposable PostgreSQL 16 (rbac_audit and marketplace_audit)"],
+      "preconditions": [
+        "Isolated, disposable PostgreSQL 16 (rbac_audit and marketplace_audit)"
+      ],
       "test_data": {
         "concurrent_dirty_writes": 12,
         "concurrent_carts": 20
@@ -704,7 +736,9 @@
           "expected_result": "Inactive stock transfers cleanly (7 available, 2 reserved, 9 on-hand) without PostgreSQL 42725 operator errors"
         }
       ],
-      "preconditions": ["Isolated disposable PostgreSQL 16 (rbac_audit)"],
+      "preconditions": [
+        "Isolated disposable PostgreSQL 16 (rbac_audit)"
+      ],
       "test_data": {
         "legacy_available": 25,
         "legacy_reserved": 2,
@@ -735,13 +769,539 @@
           "expected_result": "All services reach healthy state on isolated local ports"
         }
       ],
-      "preconditions": ["Docker Desktop running on Windows"],
+      "preconditions": [
+        "Docker Desktop running on Windows"
+      ],
       "test_data": {
         "os": "Windows 11 / PowerShell 5.1"
       },
       "test_category": "Smoke",
       "priority": "P1",
       "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-WEB-ABORT-001",
+      "application_platform": "Web",
+      "module": "Platform",
+      "submodule": "API client",
+      "feature": "Request abort and timeout",
+      "test_scenario": "Abort an in-flight API query (session or branch switch) and let a stalled request time out",
+      "source_reference": "apps/web/src/services/api/base.ts",
+      "user_role": "Any signed-in user",
+      "required_subscription": "Any",
+      "steps": [
+        {
+          "action": "Start a query, then switch session/branch (or call abort)",
+          "expected_result": "Underlying fetch is aborted; no uncaught page error"
+        },
+        {
+          "action": "Let a request stall for 120 s",
+          "expected_result": "Query resolves with TIMEOUT_ERROR and is treated as offline, not logout"
+        }
+      ],
+      "preconditions": [
+        "Web app loaded"
+      ],
+      "test_data": {},
+      "test_category": "Negative",
+      "priority": "P1",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-BILLING-LIMIT-001",
+      "application_platform": "API",
+      "module": "Billing and subscriptions",
+      "submodule": "Plan limits",
+      "feature": "Upgrade recommendation on LIMIT_EXCEEDED",
+      "test_scenario": "Tenant at a plan cap receives only plans that raise that cap",
+      "source_reference": "apps/api/src/lib/subscription/plans.js#getRecommendedPlanNames",
+      "user_role": "Supplier owner",
+      "required_subscription": "Supplier Scale / Free Trial",
+      "steps": [
+        {
+          "action": "Supplier Scale at 20/20 drivers creates a driver",
+          "expected_result": "403 LIMIT_EXCEEDED, recommendedPlans excludes Scale and Growth"
+        },
+        {
+          "action": "Free Trial at 5/5 drivers creates a driver",
+          "expected_result": "recommendedPlans lists Supplier Scale only"
+        }
+      ],
+      "preconditions": [
+        "Driver usage at the plan limit"
+      ],
+      "test_data": {
+        "plans": "seeded supplier plans"
+      },
+      "test_category": "Boundary",
+      "priority": "P2",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-ORDER-CANCEL-001",
+      "application_platform": "Web + API",
+      "module": "Order lifecycle",
+      "submodule": "Cancellation",
+      "feature": "Supplier cancels a PROCESSING warehouse order",
+      "test_scenario": "Supplier declines a PROCESSING order with a reason; the warehouse reservation is released",
+      "source_reference": "apps/api/src/routes/orders/update.js",
+      "user_role": "Supplier owner",
+      "required_subscription": "Supplier Scale",
+      "steps": [
+        {
+          "action": "PATCH /api/orders/:id {status: CANCELLED} without a reason",
+          "expected_result": "400 DECLINE_REASON_REQUIRED"
+        },
+        {
+          "action": "Repeat with decline_reason",
+          "expected_result": "200; warehouse_inventory.quantity_reserved for the product returns to 0"
+        }
+      ],
+      "preconditions": [
+        "Order placed against warehouse stock and moved to PROCESSING"
+      ],
+      "test_data": {},
+      "test_category": "Integration",
+      "priority": "P1",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-API-REG-001",
+      "application_platform": "API",
+      "module": "Regression",
+      "submodule": "Full suite",
+      "feature": "Isolated API unit and route suite",
+      "test_scenario": "Full Vitest API suite on the candidate with pinned disposable PostgreSQL and no Redis/Railway/crons",
+      "source_reference": "scripts/qa/run-api-isolated.mjs",
+      "user_role": "N/A",
+      "required_subscription": "N/A",
+      "steps": [
+        {
+          "action": "node scripts/qa/run-api-isolated.mjs <name>",
+          "expected_result": "All tests pass"
+        }
+      ],
+      "preconditions": [
+        "PostgreSQL 16 rbac_audit on 127.0.0.1:55463"
+      ],
+      "test_data": {},
+      "test_category": "Regression",
+      "priority": "P0",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-DRIVER-001",
+      "application_platform": "API (driver clients' endpoints)",
+      "module": "Driver app and logistics",
+      "submodule": "Driver actor journey",
+      "feature": "Linked driver user: restrictions, assignment, GPS session, proof of delivery",
+      "test_scenario": "Supplier links two driver users; assigned driver completes delivery with GPS and POD while the other driver, the restaurant's peers and anonymous actors are denied",
+      "source_reference": "apps/api/src/routes/orders-driver.routes.js, driver-tracking.routes.js, drivers.routes.js",
+      "user_role": "Supplier owner, Driver (x2), Restaurant owner, unrelated restaurant",
+      "required_subscription": "Supplier Scale",
+      "steps": [
+        {
+          "action": "Supplier links driver records to driver users; driver tries to self-link",
+          "expected_result": "Supplier 200; driver 403; second link of same user 400"
+        },
+        {
+          "action": "Driver reads drivers, invoices, billing, team, admin, catalog, order list",
+          "expected_result": "403/404"
+        },
+        {
+          "action": "Before assignment driver reads or updates the order",
+          "expected_result": "403"
+        },
+        {
+          "action": "Supplier assigns driver A; driver B reads detail/updates status",
+          "expected_result": "A 200 via driver-detail; B 403"
+        },
+        {
+          "action": "Driver sets picked_up",
+          "expected_result": "403 (dispatcher-only); supplier 200"
+        },
+        {
+          "action": "Driver starts tracking session, uploads GPS batch, heartbeat; B writes to A's session",
+          "expected_result": "A 200; B 403/404; 3 pings stored"
+        },
+        {
+          "action": "Driver completes with empty POD / foreign key / valid recipient; repeats completion",
+          "expected_result": "400 / 400 / 200; one POD row"
+        },
+        {
+          "action": "Restaurant and unrelated restaurant read POD and tracking",
+          "expected_result": "Own 200; unrelated 404"
+        }
+      ],
+      "preconditions": [
+        "serve-reuse fixture with driver identities and GPS sessions enabled"
+      ],
+      "test_data": {
+        "script": "scripts/qa/driver-journey.mjs"
+      },
+      "test_category": "End-to-end",
+      "priority": "P0",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-DRIVER-002",
+      "application_platform": "API (driver clients' endpoints)",
+      "module": "Driver app and logistics",
+      "submodule": "Reassignment, failure and retry",
+      "feature": "Reassign, failed delivery, retry with another driver",
+      "test_scenario": "Reassign A->B mid-delivery, B records a failed delivery, supplier retries with A, A completes",
+      "source_reference": "apps/api/src/routes/orders-driver.routes.js",
+      "user_role": "Supplier owner, Driver (x2)",
+      "required_subscription": "Supplier Scale",
+      "steps": [
+        {
+          "action": "Reassign without reason; with reason",
+          "expected_result": "400; 200 and A loses access"
+        },
+        {
+          "action": "B fails without reason; with reason; B schedules retry",
+          "expected_result": "400; 200; 403"
+        },
+        {
+          "action": "Supplier retries with A; retries same failed leg again",
+          "expected_result": "201; 400/409"
+        },
+        {
+          "action": "B acts on the failed leg; A completes the retry",
+          "expected_result": "Denied; 200 with one POD"
+        }
+      ],
+      "preconditions": [
+        "QA-DRIVER-001 setup"
+      ],
+      "test_data": {
+        "script": "scripts/qa/driver-journey.mjs"
+      },
+      "test_category": "Negative",
+      "priority": "P0",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-AND-003",
+      "application_platform": "Android (Expo Go, emulator)",
+      "module": "Order lifecycle",
+      "submodule": "Native purchase to receipt",
+      "feature": "Maestro purchase and receiving with supplier ERP handoff",
+      "test_scenario": "Maestro places an order on Android, supplier ERP dispatches and delivers it, Maestro receives the exact order",
+      "source_reference": "tests/qa/maestro/restaurant-purchase.yaml, restaurant-receiving.yaml",
+      "user_role": "Restaurant owner, Supplier owner",
+      "required_subscription": "Scale",
+      "steps": [
+        {
+          "action": "Run restaurant-purchase.yaml",
+          "expected_result": "Order submitted with eight-character reference"
+        },
+        {
+          "action": "QA-E2E-003 supplier dispatch and delivery of that order",
+          "expected_result": "No page errors, delivered"
+        },
+        {
+          "action": "Run restaurant-receiving.yaml with QA_ORDER_REF",
+          "expected_result": "Receipt accepted"
+        },
+        {
+          "action": "Reconcile PostgreSQL",
+          "expected_result": "1 accepted receipt, 1 movement, 1 issued invoice, delivered assignment"
+        }
+      ],
+      "preconditions": [
+        "Metro on 127.0.0.1:8097, ADB reverse 8097 and 3103, signed session from prepare-isolated-runtime.py"
+      ],
+      "test_data": {},
+      "test_category": "End-to-end",
+      "priority": "P0",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-SEC-002",
+      "application_platform": "API",
+      "module": "Roles and permissions",
+      "submodule": "Runtime role x endpoint matrix",
+      "feature": "System role permissions, warehouse scope and tenant-type isolation",
+      "test_scenario": "Every non-owner supplier and restaurant system role against single-permission GET endpoints, with the Owner as baseline and the role definitions as oracle",
+      "source_reference": "apps/api/src/lib/tenant-roles.js, apps/api/src/lib/warehouse-access.js",
+      "user_role": "All 16 system roles",
+      "required_subscription": "Scale",
+      "steps": [
+        {
+          "action": "Member with the guard permission calls the endpoint",
+          "expected_result": "2xx"
+        },
+        {
+          "action": "Member without it calls the endpoint",
+          "expected_result": "403"
+        },
+        {
+          "action": "Warehouse-scoped staff with no locations call tenant-wide endpoints",
+          "expected_result": "403 WAREHOUSE_ACCESS_REQUIRED (fail closed); GET /api/warehouses allowed"
+        },
+        {
+          "action": "Scoped staff try to grant themselves all-warehouse access",
+          "expected_result": "403"
+        },
+        {
+          "action": "Owner grants all-warehouse access; rescore; restore",
+          "expected_result": "Permission oracle holds; restore 200"
+        },
+        {
+          "action": "Each role calls the other tenant type's endpoints",
+          "expected_result": "403/404"
+        }
+      ],
+      "preconditions": [
+        "serve-reuse fixture with role members"
+      ],
+      "test_data": {
+        "script": "scripts/qa/role-matrix-check.mjs"
+      },
+      "test_category": "Security",
+      "priority": "P0",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-SEC-003",
+      "application_platform": "API and web",
+      "module": "Supply chain",
+      "submodule": "Dependency advisories",
+      "feature": "Production dependency advisory status",
+      "test_scenario": "Audit production dependencies against the registry advisory database and classify reachability of critical and high findings",
+      "source_reference": "pnpm-lock.yaml",
+      "user_role": "n/a",
+      "required_subscription": "n/a",
+      "steps": [
+        {
+          "action": "Run pnpm audit --prod --json",
+          "expected_result": "No critical or high advisories, or each one triaged with reachability and a remediation owner"
+        }
+      ],
+      "preconditions": [
+        "Registry reachable"
+      ],
+      "test_data": {},
+      "test_category": "Security",
+      "priority": "P1",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-API-SWEEP-001",
+      "application_platform": "API",
+      "module": "Platform",
+      "submodule": "Error contract",
+      "feature": "Every route answers client errors without 5xx or a crash",
+      "test_scenario": "Call all enumerated routes with empty bodies and placeholder ids as supplier owner, restaurant owner and anonymous",
+      "source_reference": "scripts/qa/api-error-sweep.mjs; scripts/qa/list-api-routes.mjs",
+      "user_role": "Supplier Owner; Restaurant Owner; anonymous",
+      "required_subscription": "Fixture plans",
+      "steps": [
+        {
+          "action": "node scripts/qa/api-error-sweep.mjs <name> empty against the isolated fixture",
+          "expected_result": "No 5xx except /health (503 by fixture design: storage endpoint unreachable); the API process stays up"
+        }
+      ],
+      "preconditions": [
+        "Isolated fixture serve-reuse on 3103"
+      ],
+      "test_data": {
+        "routes": 783,
+        "skipped": "85 destructive or session-ending routes"
+      },
+      "test_category": "Negative / robustness",
+      "priority": "P1",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-API-SWEEP-002",
+      "application_platform": "API",
+      "module": "Platform",
+      "submodule": "Error contract",
+      "feature": "Garbage input is rejected as a client error",
+      "test_scenario": "Same sweep with wrong-typed bodies and non-UUID path ids",
+      "source_reference": "scripts/qa/api-error-sweep.mjs",
+      "user_role": "Supplier Owner; Restaurant Owner; anonymous",
+      "required_subscription": "Fixture plans",
+      "steps": [
+        {
+          "action": "node scripts/qa/api-error-sweep.mjs <name> garbage",
+          "expected_result": "No 5xx except /health"
+        }
+      ],
+      "preconditions": [
+        "Isolated fixture serve-reuse on 3103"
+      ],
+      "test_data": {},
+      "test_category": "Negative / robustness",
+      "priority": "P1",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-RBAC-MUT-001",
+      "application_platform": "API",
+      "module": "RBAC",
+      "submodule": "Mutations and custom roles",
+      "feature": "Mutating routes enforce permissions; custom roles cannot escalate",
+      "test_scenario": "Probe mutating routes per system role with empty bodies and random ids; create, assign and revoke a custom role; attempt escalation",
+      "source_reference": "scripts/qa/role-mutation-check.mjs",
+      "user_role": "9 supplier and 7 restaurant system roles",
+      "required_subscription": "Fixture plans",
+      "steps": [
+        {
+          "action": "node scripts/qa/role-mutation-check.mjs <name>",
+          "expected_result": "Allowed roles get 2xx/4xx validation, denied roles get 403, no 5xx; escalation refused; staff warehouse scope restored afterwards"
+        }
+      ],
+      "preconditions": [
+        "Isolated fixture serve-reuse on 3103"
+      ],
+      "test_data": {},
+      "test_category": "Security",
+      "priority": "P1",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-RBAC-ROLE-SUBSET-001",
+      "application_platform": "API",
+      "module": "RBAC",
+      "submodule": "System roles",
+      "feature": "Every system role is assignable by its Owner",
+      "test_scenario": "Each supplier and restaurant system role's permissions are a subset of the matching Owner",
+      "source_reference": "apps/api/src/lib/system-roles-within-owner.test.js",
+      "user_role": "n/a",
+      "required_subscription": "n/a",
+      "steps": [
+        {
+          "action": "node scripts/qa/run-api-isolated.mjs <name> system-roles-within-owner",
+          "expected_result": "All roles are subsets"
+        }
+      ],
+      "preconditions": [],
+      "test_data": {},
+      "test_category": "Security",
+      "priority": "P2",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-API-POD-UPLOAD-001",
+      "application_platform": "API",
+      "module": "Fulfillment",
+      "submodule": "Proof of delivery",
+      "feature": "Driver photo and signature proof upload",
+      "test_scenario": "Presign, upload real PNG photo and signature through the API upload token, complete delivery, restaurant reads signed URLs; negative type, size, foreign driver, replay, tamper and unrelated-tenant checks",
+      "source_reference": "scripts/qa/pod-upload-journey.mjs",
+      "user_role": "Driver; Restaurant Owner; unrelated restaurant; anonymous",
+      "required_subscription": "Fixture plans",
+      "steps": [
+        {
+          "action": "Start the fixture with QA_FIXTURE_STORAGE=local, then node scripts/qa/pod-upload-journey.mjs <name>",
+          "expected_result": "29 steps pass; one proof row with photo, signature and location; order DELIVERED"
+        }
+      ],
+      "preconditions": [
+        "Fixture with local-disk storage"
+      ],
+      "test_data": {},
+      "test_category": "Functional / security",
+      "priority": "P1",
+      "automation_eligibility": "Yes"
+    },
+    {
+      "test_case_id": "QA-NAT-DRV-POD-001",
+      "application_platform": "Android",
+      "module": "Driver",
+      "submodule": "Proof of delivery",
+      "feature": "Confirm delivery with a camera photo",
+      "test_scenario": "Driver opens an assigned stop, goes on the way, grants location and camera, takes a photo, enters the recipient and confirms",
+      "source_reference": "supplify-mobile src/features/driver/screens/DeliveryProofScreen.tsx; src/utils/podValidation.ts",
+      "user_role": "Driver",
+      "required_subscription": "Supplier plan with driver deliveries",
+      "steps": [
+        {
+          "action": "Open stop, I'm on the way, Confirm delivery, Take photo, Confirm delivery",
+          "expected_result": "Delivery complete screen; order DELIVERED with photo key, recipient and GPS"
+        }
+      ],
+      "preconditions": [
+        "Assigned picked-up order",
+        "Fixture with local-disk storage"
+      ],
+      "test_data": {},
+      "test_category": "Functional",
+      "priority": "P1",
+      "automation_eligibility": "Partial (ADB script tmp/adb/driver-pod-flow.sh)"
+    },
+    {
+      "test_case_id": "QA-NAT-CHAT-ATT-001",
+      "application_platform": "Android",
+      "module": "Chat",
+      "submodule": "Attachments",
+      "feature": "Send a PDF or image attachment",
+      "test_scenario": "Restaurant opens supplier chat from an order, attaches a PDF from Downloads, sends with text",
+      "source_reference": "supplify-mobile src/services/attachmentUpload.ts",
+      "user_role": "Restaurant Owner",
+      "required_subscription": "Fixture plans",
+      "steps": [
+        {
+          "action": "Contact supplier, Add an attachment, Attach image or PDF, pick qa-attachment.pdf, Send",
+          "expected_result": "Message shows the attachment as Sent; message_attachment row stored"
+        }
+      ],
+      "preconditions": [
+        "PDF pushed to /sdcard/Download"
+      ],
+      "test_data": {},
+      "test_category": "Functional",
+      "priority": "P2",
+      "automation_eligibility": "Partial"
+    },
+    {
+      "test_case_id": "QA-NAT-SUP-DLV-001",
+      "application_platform": "Android",
+      "module": "Supplier",
+      "submodule": "Order lifecycle",
+      "feature": "Supplier advances an order to delivered on mobile",
+      "test_scenario": "Acknowledge, start preparing, shipping blocked without a driver, assign from Dispatch, ship, mark delivered",
+      "source_reference": "supplify-mobile src/features/supplier/orderActions.ts",
+      "user_role": "Supplier Owner",
+      "required_subscription": "Fixture plans",
+      "steps": [
+        {
+          "action": "Review & confirm, Acknowledge order, Start preparing, Mark as shipped (expect driver message), Dispatch > Assign, Mark as shipped, Mark as delivered",
+          "expected_result": "Order DELIVERED; driver assignment delivered"
+        }
+      ],
+      "preconditions": [
+        "Placed order"
+      ],
+      "test_data": {},
+      "test_category": "Functional",
+      "priority": "P1",
+      "automation_eligibility": "Partial"
+    },
+    {
+      "test_case_id": "QA-NAT-SUP-MAP-001",
+      "application_platform": "Android",
+      "module": "Tracking",
+      "submodule": "Map placeholder",
+      "feature": "Accurate tracking placeholder copy",
+      "test_scenario": "Shipped order before any driver location on an OSM build",
+      "source_reference": "supplify-mobile src/components/maps/DeliveryTrackingMap.tsx",
+      "user_role": "Supplier Owner; Restaurant Owner",
+      "required_subscription": "n/a",
+      "steps": [
+        {
+          "action": "Open a shipped order with no driver location",
+          "expected_result": "Only 'Location not available yet.'; no 'Location available' heading"
+        }
+      ],
+      "preconditions": [],
+      "test_data": {},
+      "test_category": "UI copy",
+      "priority": "P3",
+      "automation_eligibility": "Yes (unit)"
     }
   ]
 }

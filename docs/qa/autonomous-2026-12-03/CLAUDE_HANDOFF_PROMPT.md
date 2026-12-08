@@ -2,6 +2,32 @@
 
 Take over the existing Supplify autonomous QA and bug-remediation initiative in `C:/myProjects/supplify_erp`. Continue execution from the current working trees. The user's full 14-section brief is at `C:/Users/ghadi.mdallal/.codex/attachments/c600f1c2-07b6-4d18-84b5-b24a07d1ab43/Pasted text.txt`. Read it and the applicable `AGENTS.md` files. Use the existing `.claude/skills/supplify-qa/SKILL.md` if present or `.agents/skills/supplify-qa/SKILL.md` as the fallback. Follow `docs/operations/autonomous-qa.md` for the established harnesses. Begin with diagnosis and execution in the same session.
 
+## 2026-12-08 resume point (supersedes the 2026-12-07 point below)
+
+Scope from the user on 2026-12-08: **Android only; do not test iOS.** Do not edit `supplify-mobile-ios` unless the user asks; the iOS port is recorded as pending in the parity log.
+
+Done on ERP `9b11da44` and Android `d5a50bc`, each plus an uncommitted working tree: dependency upgrades and zod 4 (ERP production advisories 0), API 2,989/2,990 (known flake), role matrix 419/419, mutations 390/390, a 783-route error sweep, POD upload 29/29, driver 62/62, contract 45/45, real business 4/4, typecheck and build, Android Jest 80/323 and device journeys for driver, restaurant and supplier. Nine defects were fixed (QA-API-BUG-013 to -016, QA-AND-BUG-001 to -004, QA-DEP-BUG-001). [Progress](EXECUTION_PROGRESS.md#2026-12-08-checkpoint) · [Release readiness](RELEASE_READINESS_REPORT.md)
+
+Next:
+
+1. Web units passed 703/703 on an idle machine; under heavy load two category tests time out, so stop the emulator, Metro and web server before full runs.
+2. When the user approves, commit on a branch (never `main` or `prod`), then rerun the suites against that commit and refresh `CANDIDATE_PROVENANCE.json`.
+3. Open coverage: pickup order completion on the device, a drawn-signature decision, hosted-environment integrations (real login, push, S3 and scanner, payment provider), sustained load.
+
+Harness notes: start the fixture with `QA_FIXTURE_STORAGE=local` for any upload test. Metro with `CI=1` does not watch files, so restart it after `prepare-isolated-runtime.py`. A stopped Metro task can leave node listening on 8097; kill that PID. Maestro CLI is at `tmp/qa-tools/maestro-2.13.0/maestro/bin/maestro.bat`. ADB UI helpers are in `tmp/adb/` (`ui.sh`, `driver-pod-flow.sh`). The fixture supplier is at its 20-driver plan limit, so reuse drivers.
+
+## 2026-12-07 resume point (supersedes the first batch below)
+
+Done on ERP `9b11da44` plus working tree, Android `d5a50bc`, iOS `96ddb8d` (see [progress](EXECUTION_PROGRESS.md) and [provenance](CANDIDATE_PROVENANCE.json)): mobile-auth gate, full API 2,966/2,966, web units 703/703, typecheck, contract 45/45, real-business 4/4, Android purchase and receiving, driver journey 62/62, role matrix 419/419. Fixed QA-WEB-BUG-006, QA-API-BUG-011, QA-API-BUG-012 and QA-TEST-BUG-003. Open: QA-DEP-BUG-001 (dependency advisories, upgrade not applied).
+
+To resume:
+
+1. Start PostgreSQL 16 on 55463 (`tmp/platform-audit-pg16-binaries`, data `tmp/qa-autonomous-backend/pgdata`), then `node scripts/qa/local-business-fixture.mjs serve-reuse`. Each start rotates the signing key.
+2. For Android, rerun `prepare-isolated-runtime.py restaurant --retest`, start Metro on 127.0.0.1:8097 with `NODE_OPTIONS=--dns-result-order=ipv4first`, set ADB reverse for 8097 and 3103, and force-stop Expo Go.
+3. Run API suites only through `node scripts/qa/run-api-isolated.mjs`.
+4. Next gaps: mutating-action and custom-role authorization, restaurant organization reports, photo and signature proof upload, native driver screens, notification capture through local Mailpit, accessibility and RTL, sustained performance, inventory and finance reconciliation breadth, and the product decision on top-plan upgrade offers.
+5. Still needs authorization: an iOS host (Mac, simulator or device), the payment-provider sandbox, the Assistant provider, and the dependency upgrade.
+
 ## Start from this checkpoint
 
 - Check Git status and revisions in the ERP, Android (`C:/myProjects/supplify-mobile`), and iOS (`C:/myProjects/supplify-mobile-ios`) repos. On December 7, 2026 the measured base revisions were `9db9e6eb`, `a42b61f`, and `29f7bdb`, respectively. The ERP and iOS have substantive uncommitted changes. Android's behavior was already present at its recorded base and its QA notes are untracked. Preserve the QA changes and unrelated `output/dashboard-redesign/`, `output/erp-v5/`, and `output/onboarding-redesign/`. The QA tooling and evidence include untracked files. Avoid any cleanup, reset, merge, or branch switch that could lose or overwrite work.

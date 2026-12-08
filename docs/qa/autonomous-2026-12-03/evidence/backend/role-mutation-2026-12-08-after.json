@@ -1,0 +1,3505 @@
+{
+  "capturedAt": "2026-12-08T00:05:10.072Z",
+  "database": "web_e2e",
+  "api": "http://127.0.0.1:3103",
+  "oracle": "tenant-roles.js system roles + route-permissions.js and route guards",
+  "scored": 390,
+  "passed": 390,
+  "failed": 0,
+  "scopeGrants": [
+    {
+      "role": "Warehouse Manager",
+      "granted": 200,
+      "restored": 200
+    },
+    {
+      "role": "Order Fulfillment Staff",
+      "granted": 200,
+      "restored": 200
+    }
+  ],
+  "baselineUnavailable": [],
+  "failures": [],
+  "cells": [
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/products",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/products",
+      "role": "Supplier Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/products",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/products",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/products",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/products",
+      "role": "Catalog Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/products",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/products",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/products",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/products/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/products/:id",
+      "role": "Supplier Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/products/:id",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/products/:id",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/products/:id",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/products/:id",
+      "role": "Catalog Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/products/:id",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/products/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/products/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/products/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/products/:id",
+      "role": "Supplier Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/products/:id",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/products/:id",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/products/:id",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/products/:id",
+      "role": "Catalog Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/products/:id",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/products/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/products/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/invoices",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/invoices",
+      "role": "Supplier Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/invoices",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/invoices",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/invoices",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/invoices",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/invoices",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/invoices",
+      "role": "Accountant",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/invoices",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/invoices/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/invoices/:id",
+      "role": "Supplier Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/invoices/:id",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/invoices/:id",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/invoices/:id",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/invoices/:id",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/invoices/:id",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/invoices/:id",
+      "role": "Accountant",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/invoices/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Supplier Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Order Fulfillment Staff",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles",
+      "role": "Supplier Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/roles/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/roles/:id",
+      "role": "Supplier Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/roles/:id",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/roles/:id",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/roles/:id",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/roles/:id",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/roles/:id",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/roles/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/roles/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Supplier Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/drivers/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/drivers/:id",
+      "role": "Supplier Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/drivers/:id",
+      "role": "Warehouse Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/drivers/:id",
+      "role": "Order Fulfillment Staff",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/drivers/:id",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/drivers/:id",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/drivers/:id",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/drivers/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/drivers/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/drivers/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/drivers/:id",
+      "role": "Supplier Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/drivers/:id",
+      "role": "Warehouse Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/drivers/:id",
+      "role": "Order Fulfillment Staff",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/drivers/:id",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/drivers/:id",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/drivers/:id",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/drivers/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/drivers/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/routes",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/routes",
+      "role": "Supplier Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/routes",
+      "role": "Warehouse Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/routes",
+      "role": "Order Fulfillment Staff",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/routes",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/routes",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/routes",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/routes",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/routes",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/fulfillment/routes/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/fulfillment/routes/:id",
+      "role": "Supplier Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/fulfillment/routes/:id",
+      "role": "Warehouse Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/fulfillment/routes/:id",
+      "role": "Order Fulfillment Staff",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/fulfillment/routes/:id",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/fulfillment/routes/:id",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/fulfillment/routes/:id",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/fulfillment/routes/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/fulfillment/routes/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/waves/generate",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/waves/generate",
+      "role": "Supplier Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/waves/generate",
+      "role": "Warehouse Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/waves/generate",
+      "role": "Order Fulfillment Staff",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/waves/generate",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/waves/generate",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/waves/generate",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/waves/generate",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/fulfillment/waves/generate",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/credit-notes/:id/apply",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/credit-notes/:id/apply",
+      "role": "Supplier Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/credit-notes/:id/apply",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/credit-notes/:id/apply",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/credit-notes/:id/apply",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/credit-notes/:id/apply",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/credit-notes/:id/apply",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/credit-notes/:id/apply",
+      "role": "Accountant",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/credit-notes/:id/apply",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/supplier/growth/sponsorships",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/supplier/growth/sponsorships",
+      "role": "Supplier Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/supplier/growth/sponsorships",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/supplier/growth/sponsorships",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/supplier/growth/sponsorships",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/supplier/growth/sponsorships",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/supplier/growth/sponsorships",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/supplier/growth/sponsorships",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/supplier/growth/sponsorships",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Supplier Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/loyalty/supplier/program",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/loyalty/supplier/program",
+      "role": "Supplier Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/loyalty/supplier/program",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/loyalty/supplier/program",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/loyalty/supplier/program",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/loyalty/supplier/program",
+      "role": "Catalog Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 200,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/loyalty/supplier/program",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/loyalty/supplier/program",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PUT /api/loyalty/supplier/program",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/inventory/product/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/inventory/product/:id",
+      "role": "Supplier Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/inventory/product/:id",
+      "role": "Warehouse Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/inventory/product/:id",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/inventory/product/:id",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/inventory/product/:id",
+      "role": "Catalog Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/inventory/product/:id",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/inventory/product/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "PATCH /api/inventory/product/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/inventory/product/:id/adjustment",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/inventory/product/:id/adjustment",
+      "role": "Supplier Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/inventory/product/:id/adjustment",
+      "role": "Warehouse Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/inventory/product/:id/adjustment",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/inventory/product/:id/adjustment",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/inventory/product/:id/adjustment",
+      "role": "Catalog Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/inventory/product/:id/adjustment",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/inventory/product/:id/adjustment",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/inventory/product/:id/adjustment",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/warehouses/routing/rules",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/warehouses/routing/rules",
+      "role": "Supplier Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/warehouses/routing/rules",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/warehouses/routing/rules",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/warehouses/routing/rules",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/warehouses/routing/rules",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/warehouses/routing/rules",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/warehouses/routing/rules",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/warehouses/routing/rules",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/warehouses/routing/rules/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/warehouses/routing/rules/:id",
+      "role": "Supplier Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/warehouses/routing/rules/:id",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/warehouses/routing/rules/:id",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/warehouses/routing/rules/:id",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/warehouses/routing/rules/:id",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/warehouses/routing/rules/:id",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/warehouses/routing/rules/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "DELETE /api/warehouses/routing/rules/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Supplier Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Warehouse Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Order Fulfillment Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Driver",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Catalog Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Promotions Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/quick-lists",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/quick-lists",
+      "role": "Restaurant Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/quick-lists",
+      "role": "Purchaser",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/quick-lists",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/quick-lists",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/quick-lists",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/quick-lists",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/quick-lists/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/quick-lists/:id",
+      "role": "Restaurant Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/quick-lists/:id",
+      "role": "Purchaser",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/quick-lists/:id",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/quick-lists/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/quick-lists/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/quick-lists/:id",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/orders",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/orders",
+      "role": "Restaurant Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/orders",
+      "role": "Purchaser",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/orders",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/orders",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/orders",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/orders",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Restaurant Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Purchaser",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/orders/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/orders/:id",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/receiving/receive",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/receiving/receive",
+      "role": "Restaurant Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/receiving/receive",
+      "role": "Purchaser",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/receiving/receive",
+      "role": "Receiving Staff",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/receiving/receive",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/receiving/receive",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/receiving/receive",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-finance/invoices/:id/pay",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-finance/invoices/:id/pay",
+      "role": "Restaurant Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-finance/invoices/:id/pay",
+      "role": "Purchaser",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-finance/invoices/:id/pay",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-finance/invoices/:id/pay",
+      "role": "Accountant",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-finance/invoices/:id/pay",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-finance/invoices/:id/pay",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-inventory/adjust",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-inventory/adjust",
+      "role": "Restaurant Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-inventory/adjust",
+      "role": "Purchaser",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-inventory/adjust",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-inventory/adjust",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-inventory/adjust",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-inventory/adjust",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/restaurant-inventory/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/restaurant-inventory/:id",
+      "role": "Restaurant Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/restaurant-inventory/:id",
+      "role": "Purchaser",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/restaurant-inventory/:id",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/restaurant-inventory/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/restaurant-inventory/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/restaurant-inventory/:id",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/recipes",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/recipes",
+      "role": "Restaurant Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/recipes",
+      "role": "Purchaser",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/recipes",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/recipes",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/recipes",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/recipes",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/recipes/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/recipes/:id",
+      "role": "Restaurant Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/recipes/:id",
+      "role": "Purchaser",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/recipes/:id",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/recipes/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/recipes/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/recipes/:id",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/reservations/tables",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/reservations/tables",
+      "role": "Restaurant Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/reservations/tables",
+      "role": "Purchaser",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/reservations/tables",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/reservations/tables",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/reservations/tables",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/reservations/tables",
+      "role": "FOH Staff",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/reservations/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/reservations/:id",
+      "role": "Restaurant Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/reservations/:id",
+      "role": "Purchaser",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/reservations/:id",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/reservations/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/reservations/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/reservations/:id",
+      "role": "FOH Staff",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/staff/members",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/staff/members",
+      "role": "Restaurant Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/staff/members",
+      "role": "Purchaser",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/staff/members",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/staff/members",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/staff/members",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/staff/members",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/staff/shifts/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/staff/shifts/:id",
+      "role": "Restaurant Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/staff/shifts/:id",
+      "role": "Purchaser",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/staff/shifts/:id",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/staff/shifts/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/staff/shifts/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PATCH /api/staff/shifts/:id",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-onboarding/team",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-onboarding/team",
+      "role": "Restaurant Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-onboarding/team",
+      "role": "Purchaser",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-onboarding/team",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-onboarding/team",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-onboarding/team",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/restaurant-onboarding/team",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/restaurant-onboarding/team/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/restaurant-onboarding/team/:id",
+      "role": "Restaurant Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/restaurant-onboarding/team/:id",
+      "role": "Purchaser",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/restaurant-onboarding/team/:id",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/restaurant-onboarding/team/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/restaurant-onboarding/team/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/restaurant-onboarding/team/:id",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/disputes",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/disputes",
+      "role": "Restaurant Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/disputes",
+      "role": "Purchaser",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/disputes",
+      "role": "Receiving Staff",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/disputes",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/disputes",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/disputes",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/disputes/:id/attachments",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/disputes/:id/attachments",
+      "role": "Restaurant Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/disputes/:id/attachments",
+      "role": "Purchaser",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/disputes/:id/attachments",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/disputes/:id/attachments",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/disputes/:id/attachments",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/disputes/:id/attachments",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/loyalty/restaurant/redeem-preview",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/loyalty/restaurant/redeem-preview",
+      "role": "Restaurant Manager",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/loyalty/restaurant/redeem-preview",
+      "role": "Purchaser",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/loyalty/restaurant/redeem-preview",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/loyalty/restaurant/redeem-preview",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/loyalty/restaurant/redeem-preview",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/loyalty/restaurant/redeem-preview",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/roles",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/roles",
+      "role": "Restaurant Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/roles",
+      "role": "Purchaser",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/roles",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/roles",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/roles",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/roles",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 404,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Restaurant Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Purchaser",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/roles/:id",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "DELETE /api/roles/:id",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Restaurant Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Purchaser",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "PUT /api/notifications/webhook",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Owner",
+      "allowed": true,
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Restaurant Manager",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Purchaser",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Receiving Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Accountant",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "Viewer",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "probe": "POST /api/roles/users/:id/assign",
+      "role": "FOH Staff",
+      "allowed": false,
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    }
+  ],
+  "custom": [
+    {
+      "tenantType": "SUPPLIER",
+      "step": "Owner creates custom role",
+      "expected": "200/201",
+      "actual": 201,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "step": "Viewer before grant: POST /api/products",
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "step": "Owner assigns custom role to Viewer member",
+      "expected": 200,
+      "actual": 200,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "step": "custom role grants POST /api/products",
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS",
+      "error": "VALIDATION_ERROR: Invalid product data"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "step": "custom role still denies DELETE /api/products/:id",
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "step": "custom role still denies POST /api/invoices",
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "step": "Owner restores Viewer role",
+      "expected": 200,
+      "actual": 200,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "step": "grant revoked immediately after reassignment",
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "step": "manager cannot assign Owner role to self",
+      "expected": "403/400",
+      "actual": 403,
+      "status": "PASS",
+      "error": "FORBIDDEN: Missing one of: STAFF_MANAGE, STAFF_INVITE, SETTINGS_MANAGE"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "step": "Viewer cannot assign Owner role to self",
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "SUPPLIER",
+      "step": "Owner deletes unused custom role",
+      "expected": "2xx",
+      "actual": 200,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "step": "Owner creates custom role",
+      "expected": "200/201",
+      "actual": 201,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "step": "Viewer before grant: POST /api/quick-lists",
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "step": "Owner assigns custom role to Viewer member",
+      "expected": 200,
+      "actual": 200,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "step": "custom role grants POST /api/quick-lists",
+      "expected": "not 403/5xx",
+      "actual": 400,
+      "status": "PASS",
+      "error": "VALIDATION_ERROR: Invalid quick list data"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "step": "custom role still denies PATCH /api/orders/:id",
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "step": "custom role still denies POST /api/receiving/receive",
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "step": "Owner restores Viewer role",
+      "expected": 200,
+      "actual": 200,
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "step": "grant revoked immediately after reassignment",
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "step": "manager cannot assign Owner role to self",
+      "expected": "403/400",
+      "actual": 403,
+      "status": "PASS",
+      "error": "FORBIDDEN: Missing one of: STAFF_MANAGE, STAFF_INVITE, SETTINGS_MANAGE"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "step": "Viewer cannot assign Owner role to self",
+      "expected": 403,
+      "actual": 403,
+      "status": "PASS"
+    },
+    {
+      "tenantType": "RESTAURANT",
+      "step": "Owner deletes unused custom role",
+      "expected": "2xx",
+      "actual": 200,
+      "status": "PASS",
+      "error": null
+    }
+  ]
+}
