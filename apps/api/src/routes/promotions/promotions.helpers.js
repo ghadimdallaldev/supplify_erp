@@ -76,15 +76,15 @@ const promotionBodySchema = z.object({
   endsAt: z.string().optional().nullable(),
   usageLimit: z.number().int().positive().optional().nullable(),
   isFeatured: z.boolean().optional(),
-  productIds: z.array(z.string().uuid()).optional(),
+  productIds: z.array(z.string().guid()).optional(),
   /** Leaf platform categories: the deal covers this supplier's products in them. */
-  categoryIds: z.array(z.string().uuid()).optional(),
+  categoryIds: z.array(z.string().guid()).optional(),
   /** The supplier's own shelves. */
-  shelfIds: z.array(z.string().uuid()).optional(),
+  shelfIds: z.array(z.string().guid()).optional(),
   // Deals are app-wide (spec §6.2 item 4): restaurant targeting is no longer accepted.
   restaurantIds: z
     .undefined({
-      errorMap: () => ({ message: 'restaurantIds is no longer supported; deals are app-wide' }),
+      error: 'restaurantIds is no longer supported; deals are app-wide',
     })
     .optional(),
   imageUrl: z.string().url().optional().nullable(),
@@ -135,15 +135,15 @@ const interactBodySchema = z.object({
 })
 
 const cartPreviewSchema = z.object({
-  supplierId: z.string().uuid(),
-  promotionId: z.string().uuid().optional(),
+  supplierId: z.string().guid(),
+  promotionId: z.string().guid().optional(),
   couponCode: z.string().optional(),
   subtotal: z.number().nonnegative(),
   lineItems: z
     .array(
       z.object({
-        productId: z.string().uuid().optional(),
-        categoryId: z.string().uuid().optional(),
+        productId: z.string().guid().optional(),
+        categoryId: z.string().guid().optional(),
         quantity: z.number().nonnegative(),
         unitPrice: z.number().nonnegative().optional(),
         lineTotal: z.number().nonnegative().optional(),

@@ -1,0 +1,63 @@
+# database=rbac_audit port=55463 PostgreSQL 16.16
+# filters=src/lib/subscription src/lib/storage-upload src/middlewares src/routes/drivers src/routes/orders
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mC:/myProjects/supplify_erp/apps/api[39m
+
+ [32m✓[39m src/middlewares/request-timing.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 9[2mms[22m[39m
+ [32m✓[39m src/lib/subscription/free-trial-plan-features.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 66[2mms[22m[39m
+ [32m✓[39m src/middlewares/activeTenantContext.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 12[2mms[22m[39m
+ [32m✓[39m src/lib/subscription-plan-display.test.js [2m ([22m[2m1 test[22m[2m)[22m[33m 1720[2mms[22m[39m
+ [32m✓[39m src/middlewares/errorHandler.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 59[2mms[22m[39m
+ [32m✓[39m src/lib/subscription.test.js [2m ([22m[2m25 tests[22m[2m)[22m[33m 1749[2mms[22m[39m
+ [32m✓[39m src/routes/orders-feature-gates.routes.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 273[2mms[22m[39m
+ [32m✓[39m src/middlewares/billingAccess.test.js [2m ([22m[2m15 tests[22m[2m)[22m[33m 2048[2mms[22m[39m
+ [32m✓[39m src/middlewares/csrf.test.js [2m ([22m[2m19 tests[22m[2m)[22m[33m 407[2mms[22m[39m
+[2026-12-07 18:20:13.051 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+ [32m✓[39m src/lib/subscription/recommended-plans.test.js [2m ([22m[2m4 tests[22m[2m)[22m[33m 2423[2mms[22m[39m
+ [32m✓[39m src/routes/orders/create.follow.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/lib/subscription-addons.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 11[2mms[22m[39m
+ [32m✓[39m src/middlewares/sanitizeServerErrors.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 131[2mms[22m[39m
+[2026-12-07 18:20:16.200 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+(node:34980) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:34980) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-12-07 18:20:15.815 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+(node:34980) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:34980) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-12-07 18:20:16.018 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+(node:34980) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:34980) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(node:34980) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ [32m✓[39m src/routes/orders.calendar.routes.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 147[2mms[22m[39m
+(node:34980) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34980) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34980) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/orders.calendar.routes.feature.test.js [2m ([22m[2m1 test[22m[2m)[22m[90m 49[2mms[22m[39m
+(node:34980) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/lib/storage-upload.test.js [2m ([22m[2m7 tests[22m[2m)[22m[90m 7[2mms[22m[39m
+(node:34980) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:34980) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/drivers.routes.test.js [2m ([22m[2m3 tests[22m[2m)[22m[33m 2926[2mms[22m[39m
+ [32m✓[39m src/routes/orders-driver-tracking.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 121[2mms[22m[39m
+ [32m✓[39m src/routes/orders-driver-location.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 153[2mms[22m[39m
+ [32m✓[39m src/routes/orders-driver-access.routes.test.js [2m ([22m[2m11 tests[22m[2m)[22m[90m 181[2mms[22m[39m
+ [32m✓[39m src/routes/orders-chat-permissions.routes.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 157[2mms[22m[39m
+(node:34980) ExperimentalWarning: Importing JSON modules is an experimental feature and might change at any time
+ [32m✓[39m src/routes/orders/orders.helpers.test.js [2m ([22m[2m8 tests[22m[2m)[22m[90m 17[2mms[22m[39m
+ [32m✓[39m src/routes/orders.routes.test.js [2m ([22m[2m32 tests[22m[2m)[22m[33m 675[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+[2m      Tests [22m [1m[32m191 passed[39m[22m[90m (191)[39m
+[2m   Start at [22m 18:20:09
+[2m   Duration [22m 9.89s[2m (transform 6.01s, setup 1.10s, collect 88.93s, tests 13.36s, environment 9ms, prepare 13.74s)[22m
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/recommended-plans-after.json

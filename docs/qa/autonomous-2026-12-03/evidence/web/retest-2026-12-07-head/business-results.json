@@ -1,0 +1,234 @@
+{
+  "config": {
+    "configFile": "C:\\myProjects\\supplify_erp\\tests\\qa\\real-business.config.ts",
+    "rootDir": "C:/myProjects/supplify_erp/tests/qa",
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/myProjects/supplify_erp/tmp/qa-business/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/myProjects/supplify_erp/tests/qa",
+        "testIgnore": [],
+        "testMatch": [
+          "real-business.spec.ts"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../../docs/qa/autonomous-2026-12-03/evidence/web/retest-2026-12-07-head/business-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.58.2",
+    "workers": 1,
+    "webServer": {
+      "command": "node scripts/qa/start-web.mjs",
+      "env": {
+        "QA_API_URL": "http://127.0.0.1:3103",
+        "QA_WEB_PORT": "5180"
+      },
+      "url": "http://127.0.0.1:5180/login",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "cwd": "../.."
+    }
+  },
+  "suites": [
+    {
+      "title": "real-business.spec.ts",
+      "file": "real-business.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "QA-E2E-002 @critical Arabic catalog on a narrow browser",
+          "ok": true,
+          "tags": [
+            "critical"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7110,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T18:17:04.920Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72db1070539000d02f2a-ebb2bf2e61b06ee9d33e",
+          "file": "real-business.spec.ts",
+          "line": 133,
+          "column": 1
+        },
+        {
+          "title": "QA-E2E-001 @critical restaurant order, supplier dispatch and delivery, restaurant receiving",
+          "ok": true,
+          "tags": [
+            "critical"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11441,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T18:17:12.313Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72db1070539000d02f2a-1f244887e3fafa24fe45",
+          "file": "real-business.spec.ts",
+          "line": 186,
+          "column": 1
+        },
+        {
+          "title": "QA-WH-001 @critical warehouse purchase preserves USD through stock, dispatch, and receiving",
+          "ok": true,
+          "tags": [
+            "critical"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11982,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T18:17:23.772Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72db1070539000d02f2a-17e11ecd4619cac867a9",
+          "file": "real-business.spec.ts",
+          "line": 298,
+          "column": 5
+        },
+        {
+          "title": "QA-RECIPE-002 @critical warehouse purchase preserves EUR through stock, dispatch, and receiving",
+          "ok": true,
+          "tags": [
+            "critical"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8616,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T18:17:35.767Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "72db1070539000d02f2a-675a6370f4ce054bc0ea",
+          "file": "real-business.spec.ts",
+          "line": 298,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T18:17:00.485Z",
+    "duration": 44866.054000000004,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

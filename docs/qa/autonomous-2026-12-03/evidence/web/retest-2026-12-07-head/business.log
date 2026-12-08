@@ -1,0 +1,91 @@
+
+> supplify@1.0.0 qa:business C:\myProjects\supplify_erp
+> playwright test --config tests/qa/real-business.config.ts
+
+[2m[WebServer] [22m[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+
+Running 4 tests using 1 worker
+
+[2m[WebServer] [22mBrowserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+[2m[WebServer] [22m  npx update-browserslist-db@latest
+[2m[WebServer] [22m  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[2m[WebServer] [22m
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - The class `duration-[160ms]` is ambiguous and matches multiple utilities.
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - If this is content and not a class, replace it with `duration-&lsqb;160ms&rsqb;` to silence this warning.
+[2m[WebServer] [22m
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - The class `duration-[180ms]` is ambiguous and matches multiple utilities.
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - If this is content and not a class, replace it with `duration-&lsqb;180ms&rsqb;` to silence this warning.
+[2m[WebServer] [22m[2m8:17:08 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:17:11 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+  ✓  1 tests\qa\real-business.spec.ts:133:1 › QA-E2E-002 @critical Arabic catalog on a narrow browser (7.1s)
+[2m[WebServer] [22m[2m8:17:13 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:17:15 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:17:17 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:17:19 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:17:21 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+  ✓  2 tests\qa\real-business.spec.ts:186:1 › QA-E2E-001 @critical restaurant order, supplier dispatch and delivery, restaurant receiving (11.4s)
+[2m[WebServer] [22m[2m8:17:25 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:17:28 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:17:31 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:17:32 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:17:34 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+  ✓  3 tests\qa\real-business.spec.ts:298:5 › QA-WH-001 @critical warehouse purchase preserves USD through stock, dispatch, and receiving (12.0s)
+[2m[WebServer] [22m[2m8:17:36 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:17:38 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:17:39 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:17:41 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:17:42 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+  ✓  4 tests\qa\real-business.spec.ts:298:5 › QA-RECIPE-002 @critical warehouse purchase preserves EUR through stock, dispatch, and receiving (8.6s)
+
+  4 passed (44.9s)

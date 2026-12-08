@@ -85,6 +85,7 @@ import { adminDashboardPermissionGuard, requireAnyPermission } from '../../lib/r
 import { PERMISSION_KEYS as P } from '../../lib/permission-keys.js'
 
 import { logAudit } from './audit.helpers.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 const router = Router()
 
@@ -160,6 +161,7 @@ router.get('/subscriptions', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get subscriptions error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -170,7 +172,7 @@ router.get('/subscriptions', async (req, res) => {
 })
 
 const updateSubscriptionSchema = z.object({
-  planId: z.string().uuid().optional(),
+  planId: z.string().guid().optional(),
   status: z.enum(['TRIALING', 'ACTIVE', 'SUSPENDED', 'CANCELLED', 'PAST_DUE']).optional(),
   cancelReason: z.string().optional(),
   allowExceedance: z.boolean().optional(),
@@ -321,6 +323,7 @@ router.post('/subscriptions/:id/preview-change', async (req, res) => {
     })
   } catch (error) {
     logger.error('Preview plan change error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -663,6 +666,7 @@ router.patch('/subscriptions/:id', async (req, res) => {
     })
   } catch (error) {
     logger.error('Update subscription error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -782,6 +786,7 @@ router.post('/subscriptions/:id/extend-free-trial', async (req, res) => {
       })
     }
     logger.error('Extend free trial error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -899,6 +904,7 @@ router.post('/subscriptions/:id/unlock', async (req, res) => {
       })
     }
     logger.error('Unlock subscription error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -936,6 +942,7 @@ router.get('/usage/:tenantId', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get usage error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

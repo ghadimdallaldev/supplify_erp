@@ -10,7 +10,7 @@ import {
 } from '../lib/rbac.js'
 import { query, withTransaction } from '../lib/db.js'
 import { logger } from '../lib/logger.js'
-import { ValidationError } from '../middlewares/errorHandler.js'
+import { ValidationError, sendClientError } from '../middlewares/errorHandler.js'
 import { requireFeature } from '../lib/subscription.js'
 import { z } from 'zod'
 import { notifyPaymentReceived } from '../services/notification.service.js'
@@ -31,7 +31,7 @@ const financeInvoicesGate = requireFeature(
 )
 
 const paymentSchema = z.object({
-  invoice_id: z.string().uuid(),
+  invoice_id: z.string().guid(),
   payment_amount: z.number().positive(),
   payment_date: z.string(),
   payment_method: z.enum([
@@ -163,13 +163,14 @@ router.post('/', requireRole(['SUPPLIER', 'ADMIN']), async (req, res) => {
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid payment data',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
     }
 
     logger.error('Record payment error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(error.statusCode || 500).json({
       ok: false,
       data: null,
@@ -256,6 +257,7 @@ router.get('/invoice/:invoiceId', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get payments error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

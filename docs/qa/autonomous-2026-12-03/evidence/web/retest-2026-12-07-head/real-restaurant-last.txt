@@ -1,0 +1,147 @@
+Supplify
+Overview
+Restaurant dashboard
+Operations
+Orders
+6
+Products
+My Prices
+Ordering Lists
+Cart
+Quote requests
+Receiving
+Intelligence
+Suppliers
+Reports
+Disputes
+Deals
+Price Intelligence
+Invoices
+Chat
+Account
+Recipe Costing
+Recipes
+Inventory
+Settings
+Hospitality add-ons
+Reservations
+Staff
+Guest menu
+Guest orders
+Guest rewards
+QR
+QA Restaurant Owner
+Restaurant
+Restaurant Scale
+QA RESTAURANT
+Receiving
+QA RESTAURANT
+Plans
+Find a page…
+Ctrl K
+QR
+Receiving desk
+
+Confirm deliveries and record quality issues
+
+Delivered does not mean received. Confirm quantities on site even when the supplier marks an order as delivered.
+
+Awaiting receipt
+
+4
+
+Ready to receive
+
+4
+
+Completed reports
+
+19
+
+Supplier reliability
+
+Observed delivery, receiving, completion, and dispute facts from the last 90 days.
+
+QA SUPPLIER
+23 of 29 orders completed
+Fill rate: 100.0%
+Quality: 5
+On time: 100.0%
+Open disputes: 0
+Pending Orders
+4
+Receiving History
+Pending deliveries
+
+4 orders
+
+#2EE8CE12
+QA SUPPLIER
+DELIVERED
+
+Placed 12/4/2026, 2:49:20 PM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Warehouse Tomatoes
+
+QA-WH-TOMATO·1 kg
+
+2.50
+
+#71E32030
+QA SUPPLIER
+DELIVERED
+
+Placed 12/7/2026, 5:47:13 PM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Fresh Tomatoes
+
+QA-LOCAL-TOMATO·1 kg
+
+2.50
+
+#892DB399
+QA SUPPLIER
+DELIVERED
+
+Placed 12/7/2026, 8:07:49 PM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Warehouse EUR Tomatoes
+
+QA-WH-TOMATO-EUR·1 kg
+
+2.50
+
+#BCA56A48
+QA SUPPLIER
+DELIVERED
+
+Placed 12/7/2026, 8:07:38 PM·1 line
+
+Supplier marked delivered — confirm quantities on site.
+
+Receive now
+View order
+
+QA Warehouse Tomatoes
+
+QA-WH-TOMATO-USD·1 kg
+
+2.50
+
+Receiving complete — invoice issued
+View invoice

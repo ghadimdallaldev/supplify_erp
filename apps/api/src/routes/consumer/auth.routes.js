@@ -14,6 +14,7 @@ import {
 } from '../../services/consumer-auth.service.js'
 import { getConsumerMemberBalance } from '../../services/loyalty.service.js'
 import { optionalAuthConsumer } from '../../middlewares/consumerAuth.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 function jsonOk(res, data, status = 200) {
   res.status(status).json({ ok: true, data, error: null, requestId: res.req.requestId })
@@ -84,7 +85,7 @@ consumerAuthPublicRoutes.post('/signup', credentialLimiter, async (req, res) => 
     jsonOk(res, { member }, 201)
   } catch (error) {
     if (error.name === 'ZodError') {
-      return jsonError(res, 400, 'VALIDATION_ERROR', 'Invalid signup payload', error.errors)
+      return jsonError(res, 400, 'VALIDATION_ERROR', 'Invalid signup payload', error.issues)
     }
     if (error.name === 'USERNAME_TAKEN' || error.name === 'EMAIL_TAKEN') {
       return jsonError(res, 409, error.name, error.message)
@@ -98,6 +99,7 @@ consumerAuthPublicRoutes.post('/signup', credentialLimiter, async (req, res) => 
       return jsonError(res, 400, error.name, error.message)
     }
     logger.error('Consumer signup failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     jsonError(res, 500, 'SIGNUP_ERROR', 'Unable to create account')
   }
 })
@@ -115,12 +117,13 @@ consumerAuthPublicRoutes.post('/login', credentialLimiter, async (req, res) => {
     jsonOk(res, { member })
   } catch (error) {
     if (error.name === 'ZodError') {
-      return jsonError(res, 400, 'VALIDATION_ERROR', 'Invalid login payload', error.errors)
+      return jsonError(res, 400, 'VALIDATION_ERROR', 'Invalid login payload', error.issues)
     }
     if (error.name === 'INVALID_CREDENTIALS') {
       return jsonError(res, 401, error.name, error.message)
     }
     logger.error('Consumer login failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     jsonError(res, 500, 'LOGIN_ERROR', 'Unable to sign in')
   }
 })
@@ -160,6 +163,7 @@ consumerAuthPublicRoutes.get('/me', optionalAuthConsumer, async (req, res) => {
     })
   } catch (error) {
     logger.error('Consumer me failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     jsonError(res, 500, 'ME_ERROR', 'Unable to load account')
   }
 })

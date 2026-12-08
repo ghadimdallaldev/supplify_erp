@@ -1,0 +1,40 @@
+# database=rbac_audit port=55463 PostgreSQL 16.16
+# filters=src/routes/consumer src/routes/notifications src/routes/restaurant-inventory src/routes/org src/lib/branch-account src/middlewares
+
+[7m[1m[36m RUN [39m[22m[27m [36mv1.6.1[39m [90mC:/myProjects/supplify_erp/apps/api[39m
+
+ [32m✓[39m src/lib/branch-account-billing.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 20[2mms[22m[39m
+ [32m✓[39m src/middlewares/request-timing.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 45[2mms[22m[39m
+ [32m✓[39m src/middlewares/activeTenantContext.test.js [2m ([22m[2m3 tests[22m[2m)[22m[90m 15[2mms[22m[39m
+ [32m✓[39m src/middlewares/errorHandler.test.js [2m ([22m[2m6 tests[22m[2m)[22m[90m 96[2mms[22m[39m
+ [32m✓[39m src/middlewares/csrf.test.js [2m ([22m[2m19 tests[22m[2m)[22m[33m 437[2mms[22m[39m
+ [32m✓[39m src/routes/restaurant-inventory.pagination.test.js [2m ([22m[2m3 tests[22m[2m)[22m[33m 1373[2mms[22m[39m
+ [32m✓[39m src/middlewares/billingAccess.test.js [2m ([22m[2m15 tests[22m[2m)[22m[33m 4000[2mms[22m[39m
+ [32m✓[39m src/routes/consumer/consumer-auth.routes.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 168[2mms[22m[39m
+ [32m✓[39m src/middlewares/sanitizeServerErrors.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 161[2mms[22m[39m
+ [32m✓[39m src/routes/notifications.routes.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 166[2mms[22m[39m
+ [32m✓[39m src/routes/org.routes.test.js [2m ([22m[2m17 tests[22m[2m)[22m[33m 397[2mms[22m[39m
+[2026-12-08 00:03:28.509 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+[2026-12-08 00:03:29.612 +0000] [32mINFO[39m: [36mRedis cache connection established (shared cross-request cache enabled)[39m
+(node:43596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:43596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/restaurant-inventory.routes.test.js [2m ([22m[2m9 tests[22m[2m)[22m[90m 215[2mms[22m[39m
+(node:43596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/consumer/menu.routes.test.js [2m ([22m[2m4 tests[22m[2m)[22m[90m 178[2mms[22m[39m
+ [32m✓[39m src/routes/consumer-reviews.routes.test.js [2m ([22m[2m5 tests[22m[2m)[22m[90m 145[2mms[22m[39m
+(node:43596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/consumer/orders.routes.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 82[2mms[22m[39m
+(node:43596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [32m✓[39m src/routes/restaurant-inventory.count.test.js [2m ([22m[2m2 tests[22m[2m)[22m[90m 68[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[32m106 passed[39m[22m[90m (106)[39m
+[2m   Start at [22m 00:03:20
+[2m   Duration [22m 11.36s[2m (transform 5.06s, setup 507ms, collect 72.49s, tests 7.57s, environment 11ms, prepare 15.86s)[22m
+
+JSON report written to C:/myProjects/supplify_erp/docs/qa/autonomous-2026-12-03/evidence/backend/api-2026-12-08-targeted2.json

@@ -11,7 +11,12 @@ import { getEffectiveTenant } from '../lib/impersonation.js'
 import { invoicesMutationGuard } from '../lib/route-permissions.js'
 import { query, withTransaction } from '../lib/db.js'
 import { logger } from '../lib/logger.js'
-import { ForbiddenError, NotFoundError, ValidationError } from '../middlewares/errorHandler.js'
+import {
+  ForbiddenError,
+  NotFoundError,
+  ValidationError,
+  sendClientError,
+} from '../middlewares/errorHandler.js'
 import { z } from 'zod'
 import { notifyInvoiceIssued } from '../services/notification.service.js'
 import { requireFeature } from '../lib/subscription.js'
@@ -77,8 +82,8 @@ const invoiceListSchema = z.object({
 })
 
 const invoiceCreateSchema = z.object({
-  restaurant_id: z.string().uuid(),
-  order_id: z.string().uuid().optional(),
+  restaurant_id: z.string().guid(),
+  order_id: z.string().guid().optional(),
   due_date: z.string(),
   tax_rate: z.number().default(0),
   tax_included: z.boolean().default(false),
@@ -166,6 +171,7 @@ router.get('/', requireAuth, requireRole(['SUPPLIER', 'ADMIN', 'RESTAURANT']), a
     })
   } catch (error) {
     logger.error({ message: 'Get invoices error', error: error.message, stack: error.stack })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -190,6 +196,7 @@ router.get('/:id/pdf', requireAuth, async (req, res) => {
     res.send(pdfBuffer)
   } catch (error) {
     logger.error('Invoice PDF error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(error.statusCode || 500).json({
       ok: false,
       data: null,
@@ -217,6 +224,7 @@ router.get('/:id', requireAuth, async (req, res) => {
     })
   } catch (error) {
     logger.error('Get invoice error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(error.statusCode || 500).json({
       ok: false,
       data: null,
@@ -318,13 +326,14 @@ router.post('/', requireAuth, requireRole(['SUPPLIER', 'ADMIN']), async (req, re
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid invoice data',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
     }
 
     logger.error('Create invoice error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(error.statusCode || 500).json({
       ok: false,
       data: null,

@@ -1,0 +1,342 @@
+{
+  "capturedAt": "2026-12-08T00:16:26.078Z",
+  "api": "http://127.0.0.1:3103",
+  "database": "web_e2e",
+  "storage": "local disk (tmp/)",
+  "total": 29,
+  "passed": 29,
+  "failed": 0,
+  "steps": [
+    {
+      "title": "Restaurant places an order",
+      "actor": "restaurant",
+      "request": "POST /api/orders",
+      "expected": [
+        200,
+        201
+      ],
+      "actual": 201,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier acknowledges",
+      "actor": "supplier",
+      "request": "PATCH /api/orders/9ede341e",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier processes",
+      "actor": "supplier",
+      "request": "PATCH /api/orders/9ede341e",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier assigns driver A",
+      "actor": "supplier",
+      "request": "POST /api/orders/9ede341e/assign-driver",
+      "expected": [
+        201
+      ],
+      "actual": 201,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver reads delivery detail",
+      "actor": "driver",
+      "request": "GET /api/orders/9ede341e/driver-detail",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Supplier marks shipped",
+      "actor": "supplier",
+      "request": "PATCH /api/orders/9ede341e",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Dispatcher marks picked up",
+      "actor": "supplier",
+      "request": "PATCH /api/orders/9ede341e/delivery-status",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver marks out for delivery",
+      "actor": "driver",
+      "request": "PATCH /api/orders/9ede341e/delivery-status",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Presign refuses a non-image type",
+      "actor": "driver",
+      "request": "POST /api/orders/9ede341e/proof-of-delivery/presign",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Presign refuses an oversize photo",
+      "actor": "driver",
+      "request": "POST /api/orders/9ede341e/proof-of-delivery/presign",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Unassigned driver cannot presign",
+      "actor": "secondDriver",
+      "request": "POST /api/orders/9ede341e/proof-of-delivery/presign",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver presigns the delivery photo",
+      "actor": "driver",
+      "request": "POST /api/orders/9ede341e/proof-of-delivery/presign",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver presigns the signature",
+      "actor": "driver",
+      "request": "POST /api/orders/9ede341e/proof-of-delivery/presign",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "JSON body to the upload URL is refused, not a crash",
+      "actor": "driver",
+      "request": "PUT /api/files/upload/fyyEshuwgbU6Quo5iedvsqGPp2_jK_nwOWVT1x4iq_A",
+      "expected": [
+        400
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Unassigned driver cannot use the photo upload token",
+      "actor": "secondDriver",
+      "request": "PUT /api/files/upload/fyyEshuwgbU6Quo5iedvsqGPp2_jK_nwOWVT1x4iq_A",
+      "expected": [
+        400,
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver uploads the photo bytes",
+      "actor": "driver",
+      "request": "PUT /api/files/upload/fyyEshuwgbU6Quo5iedvsqGPp2_jK_nwOWVT1x4iq_A",
+      "expected": [
+        200,
+        204
+      ],
+      "actual": 204,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Identical re-upload on the same token is idempotent",
+      "actor": "driver",
+      "request": "PUT /api/files/upload/fyyEshuwgbU6Quo5iedvsqGPp2_jK_nwOWVT1x4iq_A",
+      "expected": [
+        200,
+        204
+      ],
+      "actual": 204,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Different bytes on a used token are refused",
+      "actor": "driver",
+      "request": "PUT /api/files/upload/fyyEshuwgbU6Quo5iedvsqGPp2_jK_nwOWVT1x4iq_A",
+      "expected": [
+        400,
+        409
+      ],
+      "actual": 400,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver uploads the signature bytes",
+      "actor": "driver",
+      "request": "PUT /api/files/upload/v7lfCyqnEvCwFRYTEs8vY6FLy7LsQzlHu9LAHItlYTM",
+      "expected": [
+        200,
+        204
+      ],
+      "actual": 204,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Driver completes delivery with photo and signature",
+      "actor": "driver",
+      "request": "POST /api/orders/9ede341e/complete-delivery",
+      "expected": [
+        200,
+        201
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Restaurant reads proof with photo and signature",
+      "actor": "restaurant",
+      "request": "GET /api/orders/9ede341e/proof-of-delivery",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Restaurant without a signature cannot fetch the raw key",
+      "actor": "restaurant",
+      "request": "GET /api/files/object",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Restaurant fetches the signature image through its signed URL",
+      "actor": "restaurant",
+      "request": "GET /api/files/object",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Tampered signature on the photo URL is refused",
+      "actor": "foreignRestaurant",
+      "request": "GET /api/files/object",
+      "expected": [
+        403
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Restaurant fetches the delivery photo through its signed URL",
+      "actor": "restaurant",
+      "request": "GET /api/files/object",
+      "expected": [
+        200
+      ],
+      "actual": 200,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Unrelated restaurant cannot fetch the photo",
+      "actor": "foreignRestaurant",
+      "request": "GET /api/files/object",
+      "expected": [
+        401,
+        403,
+        404
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Anonymous caller cannot fetch the signature",
+      "actor": "anonymous",
+      "request": "GET /api/files/object",
+      "expected": [
+        401,
+        403,
+        404
+      ],
+      "actual": 403,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Unrelated restaurant cannot read the proof",
+      "actor": "foreignRestaurant",
+      "request": "GET /api/orders/9ede341e/proof-of-delivery",
+      "expected": [
+        403,
+        404
+      ],
+      "actual": 404,
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "title": "Database oracle: one proof with photo, signature and location; order DELIVERED",
+      "actor": "postgres",
+      "request": "SELECT proof_of_delivery, orders",
+      "expected": [
+        "1 complete proof"
+      ],
+      "actual": "{\"proofRows\":1,\"proof\":{\"recipient_name\":\"QA Signature Clerk\",\"has_photo\":true,\"has_signature\":true,\"has_location\":true},\"orderStatus\":\"DELIVERED\"}",
+      "status": "PASS"
+    }
+  ]
+}

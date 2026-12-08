@@ -1,0 +1,66 @@
+{
+  "orderId": "ea94e803-5a42-4016-a9c1-a26845dd0328",
+  "lines": [
+    {
+      "quantity": 1,
+      "lineTotal": 2.5,
+      "unitPrice": 2.5
+    }
+  ],
+  "reports": [
+    {
+      "id": "ef6322ec-a1b7-4338-843e-7c23e81f1626",
+      "status": "ACCEPTED",
+      "received": 1,
+      "actualCost": 2.5
+    }
+  ],
+  "invoices": [
+    {
+      "id": "b363ec73-f67e-455e-9a12-3186c229afad",
+      "tax": 0,
+      "total": 2.5,
+      "status": "ISSUED",
+      "balance": 2.5,
+      "currency": "USD"
+    }
+  ],
+  "movements": [
+    {
+      "qty": 1,
+      "after": 11,
+      "before": 10
+    }
+  ],
+  "stockMode": "warehouse",
+  "orderTotal": 2.5,
+  "assignments": [
+    {
+      "driver": "4cc04630-7852-4f85-b7ad-6c500571e569",
+      "status": "delivered"
+    }
+  ],
+  "orderStatus": "INVOICED",
+  "orderCurrency": "USD",
+  "supplierStock": {
+    "reserved": 4,
+    "available": 93
+  },
+  "warehouseStock": [
+    {
+      "onHand": 88,
+      "reserved": 4,
+      "available": 84,
+      "warehouseId": "78ce3c41-f61c-4b96-9053-9c307629c3fb"
+    }
+  ],
+  "restaurantStock": 11,
+  "reservationCommitted": true,
+  "warehouseAssignments": [
+    {
+      "status": "dispatched",
+      "dispatched": true,
+      "warehouseId": "78ce3c41-f61c-4b96-9053-9c307629c3fb"
+    }
+  ]
+}

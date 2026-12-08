@@ -12,7 +12,7 @@ import {
 import { query } from '../lib/db.js'
 import { canViewCatalog } from '../lib/relationship.js'
 import { logger } from '../lib/logger.js'
-import { ValidationError } from '../middlewares/errorHandler.js'
+import { ValidationError, sendClientError } from '../middlewares/errorHandler.js'
 import { z } from 'zod'
 import { buildWhitelistedUpdate } from '../lib/safe-update.js'
 import { resolveRequestLocale, localizedError } from '../i18n/index.js'
@@ -26,7 +26,7 @@ function priceErr(req, name, key, vars = {}) {
 
 // Validation schemas
 const priceCreateSchema = z.object({
-  productId: z.string().uuid(),
+  productId: z.string().guid(),
   currency: z.string().min(3).max(3),
   amount: z.number().positive(),
   minQty: z.number().positive().default(1),
@@ -123,6 +123,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get prices error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -212,13 +213,14 @@ router.post(
           data: null,
           error: {
             ...priceErr(req, 'VALIDATION_ERROR', 'invalidPriceData'),
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
       }
 
       logger.error('Create price error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -317,13 +319,14 @@ router.patch(
           data: null,
           error: {
             ...priceErr(req, 'VALIDATION_ERROR', 'invalidUpdateData'),
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
       }
 
       logger.error('Update price error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

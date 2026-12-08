@@ -21,7 +21,7 @@ import {
 const router = express.Router()
 
 const messageSchema = z.object({
-  conversationId: z.string().uuid().optional().nullable(),
+  conversationId: z.string().guid().optional().nullable(),
   message: z.string().min(1).max(4000),
   attachments: z
     .array(
@@ -145,8 +145,8 @@ router.get('/conversations/:conversationId/messages', async (req, res, next) => 
     const ctx = await buildAssistantContext(req)
     const params = z
       .object({
-        conversationId: z.string().uuid(),
-        before: z.string().uuid().optional(),
+        conversationId: z.string().guid(),
+        before: z.string().guid().optional(),
         limit: z.coerce.number().int().min(1).max(50).default(50),
       })
       .parse({ ...req.query, conversationId: req.params.conversationId })

@@ -1,0 +1,28 @@
+
+> supplify@1.0.0 qa:business C:\myProjects\supplify_erp
+> playwright test --config tests/qa/real-business.config.ts "--grep" "QA-E2E-003"
+
+[2m[WebServer] [22m[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+
+Running 1 test using 1 worker
+
+[2m[WebServer] [22mBrowserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+[2m[WebServer] [22m  npx update-browserslist-db@latest
+[2m[WebServer] [22m  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[2m[WebServer] [22m
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - The class `duration-[160ms]` is ambiguous and matches multiple utilities.
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - If this is content and not a class, replace it with `duration-&lsqb;160ms&rsqb;` to silence this warning.
+[2m[WebServer] [22m
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - The class `duration-[180ms]` is ambiguous and matches multiple utilities.
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - If this is content and not a class, replace it with `duration-&lsqb;180ms&rsqb;` to silence this warning.
+[2m[WebServer] [22m[2m8:30:17 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:30:20 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+  ✓  1 tests\qa\real-business.spec.ts:263:3 › QA-E2E-003 @critical supplier dispatches a real order placed on Android (8.1s)
+
+  1 passed (15.8s)

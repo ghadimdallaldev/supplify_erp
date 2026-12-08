@@ -25,6 +25,7 @@ import {
 } from '../lib/restaurant-invitations.js'
 import { ensureTenantSystemRoles } from '../lib/tenant-roles.js'
 import { tenantFeatureGate } from '../lib/tenant-feature-gate.js'
+import { sendClientError } from '../middlewares/errorHandler.js'
 
 const router = express.Router()
 
@@ -225,6 +226,7 @@ membersRouter.get('/', async (req, res) => {
     res.json({ ok: true, data: { invitations }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('GET restaurant member invitations error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -251,6 +253,7 @@ membersRouter.get('/roles', async (req, res) => {
     res.json({ ok: true, data: { roles: rows }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('GET restaurant member invitation roles error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -276,6 +279,7 @@ membersRouter.delete('/:id', async (req, res) => {
     res.json({ ok: true, data: { revoked: true }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('DELETE restaurant member invitation error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -310,6 +314,7 @@ membersRouter.post('/:id/regenerate', async (req, res) => {
     })
   } catch (error) {
     logger.error('POST regenerate restaurant member invitation error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -394,6 +399,7 @@ branchesRouter.post('/', async (req, res) => {
     })
   } catch (error) {
     logger.error('POST restaurant branch invitation error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(error.status || 500).json({
       ok: false,
       data: null,
@@ -411,6 +417,7 @@ branchesRouter.get('/', async (req, res) => {
     res.json({ ok: true, data: { invitations }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('GET restaurant branch invitations error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -453,6 +460,7 @@ branchesRouter.get('/roles', async (req, res) => {
     res.json({ ok: true, data: { roles: rows }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('GET restaurant branch invitation roles error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -478,6 +486,7 @@ branchesRouter.delete('/:id', async (req, res) => {
     res.json({ ok: true, data: { revoked: true }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('DELETE restaurant branch invitation error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -512,6 +521,7 @@ branchesRouter.post('/:id/regenerate', async (req, res) => {
     })
   } catch (error) {
     logger.error('POST regenerate restaurant branch invitation error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

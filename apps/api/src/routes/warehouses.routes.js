@@ -29,7 +29,7 @@ import {
 import { buildSimulationFromPayload } from '../services/warehouseRouting.js'
 import { seedMissingWarehouseInventoryForSupplier } from '../services/supplier-stock.service.js'
 import { syncLegacyMirrorFromWarehouse } from '../services/supplier-order-stock.service.js'
-import { NotFoundError, ValidationError } from '../middlewares/errorHandler.js'
+import { NotFoundError, ValidationError, sendClientError } from '../middlewares/errorHandler.js'
 import { normalizeZoneCoverage } from '../lib/delivery-zone-input.js'
 import { withTransaction } from '../lib/db.js'
 
@@ -146,6 +146,7 @@ router.get(
       })
     } catch (error) {
       logger.error('Get warehouses error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -189,6 +190,7 @@ router.get(
       res.json({ ok: true, data: { rules: rows }, error: null, requestId: req.requestId })
     } catch (error) {
       logger.error('List routing rules error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -245,6 +247,7 @@ router.post(
         })
       }
       logger.error('Create routing rule error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -315,6 +318,7 @@ router.patch(
           requestId: req.requestId,
         })
       }
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -348,6 +352,7 @@ router.delete(
           requestId: req.requestId,
         })
       }
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -496,6 +501,7 @@ router.post(
           requestId: req.requestId,
         })
       logger.error('Simulate routing error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -552,7 +558,7 @@ router.post(
         notes,
       } = req.body
 
-      if (!name?.trim()) {
+      if (typeof name !== 'string' || !name.trim()) {
         return res.status(400).json({
           ok: false,
           data: null,
@@ -654,6 +660,7 @@ router.post(
           requestId: req.requestId,
         })
       }
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -785,6 +792,7 @@ router.patch(
         })
       }
       logger.error('Update warehouse error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -836,6 +844,7 @@ router.post(
           requestId: req.requestId,
         })
       }
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -889,6 +898,7 @@ router.delete(
           requestId: req.requestId,
         })
       }
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -931,6 +941,7 @@ router.get(
           requestId: req.requestId,
         })
       }
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -979,6 +990,7 @@ router.patch(
           requestId: req.requestId,
         })
       }
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1022,6 +1034,7 @@ router.get(
           requestId: req.requestId,
         })
       }
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1057,6 +1070,7 @@ router.get(
           requestId: req.requestId,
         })
       }
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1127,6 +1141,7 @@ router.post(
           requestId: req.requestId,
         })
       }
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1201,6 +1216,7 @@ router.patch(
           requestId: req.requestId,
         })
       }
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1234,6 +1250,7 @@ router.delete(
           requestId: req.requestId,
         })
       }
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

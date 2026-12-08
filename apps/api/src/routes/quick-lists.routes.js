@@ -10,7 +10,7 @@ import { ordersCreateMutationGuard } from '../lib/route-permissions.js'
 import { query, withTransaction } from '../lib/db.js'
 import { assertLegacyBranchOwnedByRestaurant } from '../lib/branch-scope.js'
 import { logger } from '../lib/logger.js'
-import { NotFoundError, ValidationError } from '../middlewares/errorHandler.js'
+import { NotFoundError, ValidationError, sendClientError } from '../middlewares/errorHandler.js'
 import { executeScheduledOrders } from '../services/scheduled-orders.service.js'
 import {
   suggestQuickListItems,
@@ -42,13 +42,13 @@ const quickListsFeatureGate = requireFeature(
 const createQuickListSchema = z.object({
   name: z.string().min(1),
   description: z.string().optional(),
-  supplierId: z.string().uuid().optional(),
-  branchId: z.string().uuid().optional(),
+  supplierId: z.string().guid().optional(),
+  branchId: z.string().guid().optional(),
   items: z
     .array(
       z.object({
-        productId: z.string().uuid(),
-        supplierId: z.string().uuid(),
+        productId: z.string().guid(),
+        supplierId: z.string().guid(),
         quantity: z.number().positive(),
         notes: z.string().optional(),
       })
@@ -60,8 +60,8 @@ const createQuickListSchema = z.object({
 const updateQuickListSchema = z.object({
   name: z.string().min(1).optional(),
   description: z.string().optional(),
-  supplierId: z.string().uuid().optional(),
-  branchId: z.string().uuid().optional().nullable(),
+  supplierId: z.string().guid().optional(),
+  branchId: z.string().guid().optional().nullable(),
 })
 
 const scheduleQuickListSchema = z
@@ -100,8 +100,8 @@ const scheduleQuickListSchema = z
   )
 
 const addItemSchema = z.object({
-  productId: z.string().uuid(),
-  supplierId: z.string().uuid(),
+  productId: z.string().guid(),
+  supplierId: z.string().guid(),
   quantity: z.number().positive(),
   notes: z.string().optional(),
   defaultUnit: z.string().optional(),
@@ -115,18 +115,18 @@ const quickListListSchema = z.object({
       const parsed = Number.isFinite(n) ? n : 50
       return Math.min(Math.max(parsed, 1), 100)
     })
-    .default('50'),
+    .prefault('50'),
   offset: z
     .string()
     .transform((val) => {
       const n = parseInt(val, 10)
       return Number.isFinite(n) && n >= 0 ? n : 0
     })
-    .default('0'),
+    .prefault('0'),
   includeItems: z
     .string()
     .transform((val) => val !== 'false')
-    .default('true'),
+    .prefault('true'),
 })
 
 async function respondLimitExceeded(req, res, limitCheck, limitKey, restaurantId) {
@@ -283,6 +283,7 @@ router.get('/', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), async (req, r
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -365,6 +366,7 @@ router.get('/:id', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), async (req
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -496,7 +498,7 @@ router.post('/', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), async (req, 
         error: {
           name: 'VALIDATION_ERROR',
           message: 'Invalid quick list data',
-          details: error.errors,
+          details: error.issues,
         },
         requestId: req.requestId,
       })
@@ -513,6 +515,7 @@ router.post('/', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), async (req, 
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -599,6 +602,7 @@ router.patch('/:id', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), async (r
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -652,6 +656,7 @@ router.delete('/:id', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), async (
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -753,6 +758,7 @@ router.post('/:id/items', requireAuth, requireRole(['RESTAURANT', 'ADMIN']), asy
       error: error.message,
       stack: error.stack,
     })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -823,6 +829,7 @@ router.delete(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1054,7 +1061,7 @@ router.post(
           error: {
             name: 'VALIDATION_ERROR',
             message: 'Invalid schedule data',
-            details: error.errors,
+            details: error.issues,
           },
           requestId: req.requestId,
         })
@@ -1065,6 +1072,7 @@ router.post(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1140,6 +1148,7 @@ router.delete(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -1159,8 +1168,8 @@ const aiSuggestApplySchema = z.object({
     .array(
       z.object({
         action: z.enum(['add', 'update']),
-        productId: z.string().uuid(),
-        supplierId: z.string().uuid(),
+        productId: z.string().guid(),
+        supplierId: z.string().guid(),
         quantity: z.number().positive(),
       })
     )
@@ -1232,6 +1241,7 @@ router.post(
         error: error.message,
         stack: error.stack,
       })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

@@ -15,6 +15,8 @@ import {
   getFulfillmentOptions,
   resolveRestaurantBySlug,
 } from '../../services/consumer-menu.service.js'
+import { partialPatch } from '../../lib/zod-partial.js'
+import { sendClientError } from '../../middlewares/errorHandler.js'
 
 function jsonOk(res, data) {
   res.json({ ok: true, data, error: null, requestId: res.req.requestId })
@@ -30,7 +32,7 @@ function jsonError(res, status, name, message) {
 }
 
 const branchQuerySchema = z.object({
-  branchId: z.string().uuid().optional(),
+  branchId: z.string().guid().optional(),
 })
 
 const fulfillmentConfigSchema = z.object({
@@ -59,7 +61,7 @@ const deliveryZoneCreateSchema = z.object({
   isActive: z.boolean().optional(),
 })
 
-const deliveryZoneUpdateSchema = deliveryZoneCreateSchema.partial()
+const deliveryZoneUpdateSchema = partialPatch(deliveryZoneCreateSchema)
 
 async function assertBranchForRestaurant(branchId, restaurantId) {
   const { rows } = await query(
@@ -103,6 +105,7 @@ consumerFulfillmentPublicRoutes.get('/', async (req, res) => {
       return jsonError(res, 400, 'VALIDATION_ERROR', error.message || 'Invalid request')
     }
     logger.error('Public fulfillment options fetch failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     jsonError(res, 500, 'FULFILLMENT_OPTIONS_ERROR', 'Unable to load fulfillment options')
   }
 })
@@ -130,6 +133,7 @@ consumerFulfillmentAdminRoutes.get('/', async (req, res) => {
       return jsonError(res, 400, 'VALIDATION_ERROR', error.message || 'Invalid request')
     }
     logger.error('Admin fulfillment options fetch failed', { error: error.message })
+    if (sendClientError(req, res, error)) return
     jsonError(res, 500, 'FULFILLMENT_OPTIONS_ERROR', 'Unable to load fulfillment options')
   }
 })

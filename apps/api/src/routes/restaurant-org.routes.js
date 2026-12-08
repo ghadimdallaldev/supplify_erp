@@ -58,6 +58,7 @@ import {
   restaurantOrgAdvancedAnalytics,
 } from '../services/org-reports.service.js'
 import { tenantFeatureGate } from '../lib/tenant-feature-gate.js'
+import { sendClientError } from '../middlewares/errorHandler.js'
 
 const router = express.Router()
 
@@ -296,6 +297,7 @@ router.get('/', async (req, res) => {
     })
   } catch (error) {
     logger.error('GET /api/restaurant-org error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -340,6 +342,7 @@ router.get('/branches', async (req, res) => {
     })
   } catch (error) {
     logger.error('GET /api/restaurant-org/branches error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -385,7 +388,7 @@ router.post('/branches', requireRestaurantOrgOwner, multiBranchFeature, async (r
 
     const { name, branchName, branch_code, phone, address, contact_phone } = req.body
     const resolvedName = name || branchName
-    if (!resolvedName) {
+    if (typeof resolvedName !== 'string' || !resolvedName.trim()) {
       return res.status(400).json({
         ok: false,
         data: null,
@@ -434,6 +437,7 @@ router.post('/branches', requireRestaurantOrgOwner, multiBranchFeature, async (r
         requestId: req.requestId,
       })
     logger.error('POST /api/restaurant-org/branches error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -488,6 +492,7 @@ router.get('/branches/:restaurantId', async (req, res) => {
     })
   } catch (error) {
     logger.error('GET /api/restaurant-org/branches/:id error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -633,6 +638,7 @@ router.patch('/branches/:restaurantId', async (req, res) => {
     })
   } catch (error) {
     logger.error('PATCH /api/restaurant-org/branches/:id error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -698,6 +704,7 @@ router.delete('/branches/:restaurantId', requireRestaurantOrgOwner, async (req, 
     })
   } catch (error) {
     logger.error('DELETE /api/restaurant-org/branches/:id error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -782,6 +789,7 @@ router.post(
           requestId: req.requestId,
         })
       logger.error('POST restaurant-org reactivate error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -916,6 +924,7 @@ router.get('/link-invitations', requireRestaurantOrgOwner, async (req, res) => {
     res.json({ ok: true, data: { invitations }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('GET restaurant-org link-invitations error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -952,6 +961,7 @@ router.post(
       })
     } catch (error) {
       logger.error('POST restaurant-org link-invitations error:', error)
+      if (sendClientError(req, res, error)) return
       const status =
         error.code === 'LIMIT_EXCEEDED'
           ? 403
@@ -963,7 +973,7 @@ router.post(
         data: null,
         error: {
           name: error.code || 'INTERNAL_ERROR',
-          message: error.message || 'Failed to create link invitation',
+          message: status === 500 ? 'Failed to create link invitation' : error.message,
           details: error.details,
         },
         requestId: req.requestId,
@@ -990,6 +1000,7 @@ router.delete('/link-invitations/:id', requireRestaurantOrgOwner, async (req, re
     res.json({ ok: true, data: { cancelled: true }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('DELETE restaurant-org link-invitation error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1022,6 +1033,7 @@ router.post('/link-invitations/:id/resend', requireRestaurantOrgOwner, async (re
     })
   } catch (error) {
     logger.error('POST restaurant-org link-invitation resend error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1055,6 +1067,7 @@ router.get('/users', requireRestaurantOrgOwner, async (req, res) => {
     res.json({ ok: true, data: { users: rows }, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('GET /api/restaurant-org/users error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1179,6 +1192,7 @@ router.post('/users/:userId/role', requireRestaurantOrgOwner, async (req, res) =
     })
   } catch (error) {
     logger.error('POST restaurant-org user role error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1263,6 +1277,7 @@ router.post('/context/switch', async (req, res) => {
     })
   } catch (error) {
     logger.error('POST /api/restaurant-org/context/switch error:', error)
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1285,6 +1300,7 @@ router.get('/reports/overview', async (req, res) => {
     res.json({ ok: true, ...result, error: null, requestId: req.requestId })
   } catch (error) {
     logger.error('GET /api/restaurant-org/reports/overview error:', error)
+    if (sendClientError(req, res, error)) return
     const status = error.statusCode || error.status || 500
     res.status(status).json({
       ok: false,
@@ -1325,6 +1341,7 @@ router.get(
       res.json({ ok: true, ...result, error: null, requestId: req.requestId })
     } catch (error) {
       logger.error('GET /api/restaurant-org/reports/comparison error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(error.statusCode || error.status || 500).json({
         ok: false,
         data: null,
@@ -1358,6 +1375,7 @@ router.get(
       res.json({ ok: true, ...result, error: null, requestId: req.requestId })
     } catch (error) {
       logger.error('GET /api/restaurant-org/reports/demand-forecast error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(error.statusCode || error.status || 500).json({
         ok: false,
         data: null,
@@ -1386,6 +1404,7 @@ router.get(
       res.json({ ok: true, ...result, error: null, requestId: req.requestId })
     } catch (error) {
       logger.error('GET /api/restaurant-org/reports/purchasing-insights error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(error.statusCode || error.status || 500).json({
         ok: false,
         data: null,
@@ -1419,6 +1438,7 @@ router.get(
       res.json({ ok: true, ...result, error: null, requestId: req.requestId })
     } catch (error) {
       logger.error('GET /api/restaurant-org/reports/stock-transfer-suggestions error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(error.statusCode || error.status || 500).json({
         ok: false,
         data: null,
@@ -1446,6 +1466,7 @@ router.get(
       res.json({ ok: true, ...result, error: null, requestId: req.requestId })
     } catch (error) {
       logger.error('GET /api/restaurant-org/reports/advanced-analytics error:', error)
+      if (sendClientError(req, res, error)) return
       res.status(error.statusCode || error.status || 500).json({
         ok: false,
         data: null,

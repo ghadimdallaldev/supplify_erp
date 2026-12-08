@@ -1,0 +1,140 @@
+Supplify
+Overview
+Command Center
+Analytics
+Operations
+Orders
+6
+Products
+Contract Pricing
+Fulfillment
+Run sheet
+Restaurants
+Quote inbox
+Disputes
+Intelligence
+Customer Growth
+Reports
+Deals
+Loyalty program
+Invoices
+Chat
+Account
+Settings
+QS
+QA SUPPLIER owner
+Supplier
+Supplier Scale
+QA SUPPLIER
+Orders
+QA SUPPLIER
+Upgrade
+Find a page…
+Ctrl K
+QS
+
+Limit reached: Drivers
+
+20 / 20 used on Supplier Scale
+
+Upgrade
+Back to Orders
+Order #FD581166
+
+QA RESTAURANT
+
+Delivered
+Delivered
+
+Total
+
+$2.50
+
+Created
+
+Dec 7, 2026
+
+Timeline
+Order Details
+Items
+Picking Notes
+Delivery Info
+Packing Slip
+
+No substitute mappings for items on this order. Add substitutes on the product detail page first.
+
+Shortage & substitution
+
+Report shortages or open a structured chat. The restaurant must accept before order lines change.
+
+Affected line
+QA Warehouse Tomatoes (1.000 unit)
+Shortage qty
+Available qty
+Replacement qty
+Replacement unit
+Note (optional)
+Report shortage
+Suggest substitution
+Open chat
+Operations timeline
+
+Fulfillment progress from order receipt through dispatch and delivery.
+
+Order received
+
+Dec 7, 2026, 8:17 PM
+
+New order from QA RESTAURANT.
+
+Order acknowledged
+
+Dec 7, 2026, 8:17 PM
+
+You acknowledged this order.
+
+Picking & processing
+
+Dec 7, 2026, 8:17 PM
+
+Items are being picked and prepared for dispatch.
+
+Order shipped
+
+Dec 7, 2026, 8:17 PM
+
+Order has left the warehouse and is on its way.
+
+Driver assigned (QA Isolated Delivery Driver)
+
+Delivery milestone: driver assigned.
+
+Picked up (QA Isolated Delivery Driver)
+
+Delivery milestone: picked up.
+
+Out for delivery (QA Isolated Delivery Driver)
+
+Delivery milestone: out for delivery.
+
+Delivered by driver (QA Isolated Delivery Driver)
+
+Delivery milestone: delivered by driver.
+
+Marked delivered
+
+Dec 7, 2026, 8:17 PM
+
+Delivery completed. The restaurant can confirm receipt.
+
+ORDER LIFECYCLE
+Order received
+Acknowledged
+Substitutions
+Picking
+Shipped
+Delivered
+Restaurant receipt
+Dispute
+Order status updated to Delivered
+Order status updated to Shipped

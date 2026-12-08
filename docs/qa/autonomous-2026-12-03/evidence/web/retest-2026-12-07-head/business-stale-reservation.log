@@ -1,0 +1,92 @@
+
+> supplify@1.0.0 qa:business C:\myProjects\supplify_erp
+> playwright test --config tests/qa/real-business.config.ts
+
+[2m[WebServer] [22m[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+
+Running 4 tests using 1 worker
+
+[2m[WebServer] [22mBrowserslist: browsers data (caniuse-lite) is 14 months old. Please run:
+[2m[WebServer] [22m  npx update-browserslist-db@latest
+[2m[WebServer] [22m  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[2m[WebServer] [22m
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - The class `duration-[160ms]` is ambiguous and matches multiple utilities.
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - If this is content and not a class, replace it with `duration-&lsqb;160ms&rsqb;` to silence this warning.
+[2m[WebServer] [22m
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - The class `duration-[180ms]` is ambiguous and matches multiple utilities.
+[2m[WebServer] [22m[1m[33mwarn[39m[22m - If this is content and not a class, replace it with `duration-&lsqb;180ms&rsqb;` to silence this warning.
+[2m[WebServer] [22m[2m8:14:58 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:15:00 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+  ✓  1 tests\qa\real-business.spec.ts:133:1 › QA-E2E-002 @critical Arabic catalog on a narrow browser (7.3s)
+[2m[WebServer] [22m[2m8:15:02 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:15:04 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:15:06 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:15:08 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+[2m[WebServer] [22m[2m8:15:09 PM[22m [31m[1m[vite][22m[39m [31mhttp proxy error: /auth/me[39m
+[2m[WebServer] [22mAggregateError [ECONNREFUSED]: 
+[2m[WebServer] [22m    at internalConnectMultiple (node:net:1121:18)
+[2m[WebServer] [22m    at afterConnectMultiple (node:net:1688:7)
+  ✓  2 tests\qa\real-business.spec.ts:186:1 › QA-E2E-001 @critical restaurant order, supplier dispatch and delivery, restaurant receiving (9.7s)
+  ✘  3 tests\qa\real-business.spec.ts:298:5 › QA-WH-001 @critical warehouse purchase preserves USD through stock, dispatch, and receiving (268ms)
+  ✘  4 tests\qa\real-business.spec.ts:298:5 › QA-RECIPE-002 @critical warehouse purchase preserves EUR through stock, dispatch, and receiving (394ms)
+
+
+  1) tests\qa\real-business.spec.ts:298:5 › QA-WH-001 @critical warehouse purchase preserves USD through stock, dispatch, and receiving 
+
+    Error: {"ok":false,"data":null,"error":{"name":"VALIDATION_ERROR","message":"Available plus reserved quantity must not exceed on-hand quantity"},"requestId":"13aa878a"}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m200[39m
+    Received: [31m400[39m
+
+      358 |           data: { quantity_available: 10, quantity_on_hand: 10 },
+      359 |         })
+    > 360 |         expect(setStock.status(), await setStock.text()).toBe(200)
+          |                                                          ^
+      361 |         const readStock = async () => {
+      362 |           const {
+      363 |             rows: [row],
+        at C:\myProjects\supplify_erp\tests\qa\real-business.spec.ts:360:58
+
+  2) tests\qa\real-business.spec.ts:298:5 › QA-RECIPE-002 @critical warehouse purchase preserves EUR through stock, dispatch, and receiving 
+
+    Error: {"ok":false,"data":null,"error":{"name":"VALIDATION_ERROR","message":"Available plus reserved quantity must not exceed on-hand quantity"},"requestId":"1955f9d9"}
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m200[39m
+    Received: [31m400[39m
+
+      358 |           data: { quantity_available: 10, quantity_on_hand: 10 },
+      359 |         })
+    > 360 |         expect(setStock.status(), await setStock.text()).toBe(200)
+          |                                                          ^
+      361 |         const readStock = async () => {
+      362 |           const {
+      363 |             rows: [row],
+        at C:\myProjects\supplify_erp\tests\qa\real-business.spec.ts:360:58
+
+  2 failed
+    tests\qa\real-business.spec.ts:298:5 › QA-WH-001 @critical warehouse purchase preserves USD through stock, dispatch, and receiving 
+    tests\qa\real-business.spec.ts:298:5 › QA-RECIPE-002 @critical warehouse purchase preserves EUR through stock, dispatch, and receiving 
+  2 passed (25.8s)
+ ELIFECYCLE  Command failed with exit code 1.

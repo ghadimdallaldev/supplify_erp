@@ -27,7 +27,7 @@ import { getWarehouseAccess } from '../lib/warehouse-access.js'
 import { rolesIncludeOwner } from '../lib/tenant-roles.js'
 import { logger } from '../lib/logger.js'
 import { config } from '../config/env.js'
-import { ValidationError } from '../middlewares/errorHandler.js'
+import { ValidationError, sendClientError } from '../middlewares/errorHandler.js'
 import { isUniqueViolation } from '../lib/identity-normalize.js'
 import {
   getUserLegalAcceptanceStatus,
@@ -576,6 +576,7 @@ router.get('/me', requireAuth, async (req, res) => {
     })
   } catch (error) {
     logger.error('Get user info error', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -628,6 +629,7 @@ router.post('/legal-acceptance', requireAuth, async (req, res) => {
       })
     }
     logger.error('Legal re-acceptance error', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -939,6 +941,7 @@ router.get('/admin-preferences', requireAuth, async (req, res) => {
     })
   } catch (error) {
     logger.error('Get admin preferences error', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -985,11 +988,12 @@ router.patch('/me/locale', requireAuth, async (req, res) => {
       return res.status(400).json({
         ok: false,
         data: null,
-        error: { name: 'VALIDATION_ERROR', message: error.errors[0]?.message || 'Invalid input' },
+        error: { name: 'VALIDATION_ERROR', message: error.issues[0]?.message || 'Invalid input' },
         requestId: req.requestId,
       })
     }
     logger.error('Update locale preference error', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -1024,11 +1028,12 @@ router.patch('/admin-preferences', requireAuth, async (req, res) => {
       return res.status(400).json({
         ok: false,
         data: null,
-        error: { name: 'VALIDATION_ERROR', message: error.errors[0]?.message || 'Invalid input' },
+        error: { name: 'VALIDATION_ERROR', message: error.issues[0]?.message || 'Invalid input' },
         requestId: req.requestId,
       })
     }
     logger.error('Update admin preferences error', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,

@@ -21,6 +21,7 @@ import {
   IMPERSONATION_RESTRICTED_ACTIONS,
 } from '../lib/impersonation-guards.js'
 import { tenantFeatureGate } from '../lib/tenant-feature-gate.js'
+import { sendClientError } from '../middlewares/errorHandler.js'
 
 const router = express.Router()
 
@@ -55,15 +56,15 @@ const addPaymentMethodSchema = z.object({
 })
 
 const checkoutSchema = z.object({
-  planId: z.string().uuid(),
+  planId: z.string().guid(),
   billingCycle: z.enum(['MONTHLY', 'YEARLY']),
-  paymentMethodId: z.string().uuid().optional(),
+  paymentMethodId: z.string().guid().optional(),
   idempotencyKey: z.string().min(8).max(128).optional(),
-  trialTargetPlanId: z.string().uuid().optional(),
+  trialTargetPlanId: z.string().guid().optional(),
 })
 
 const payNowSchema = z.object({
-  paymentMethodId: z.string().uuid().optional(),
+  paymentMethodId: z.string().guid().optional(),
   idempotencyKey: z.string().min(8).max(128).optional(),
 })
 
@@ -104,6 +105,7 @@ router.get('/status', async (req, res) => {
     })
   } catch (error) {
     logger.error('Get billing status error', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -147,6 +149,7 @@ router.get('/payment-methods', async (req, res) => {
       })
     }
     logger.error('List payment methods error', { error: error.message })
+    if (sendClientError(req, res, error)) return
     res.status(500).json({
       ok: false,
       data: null,
@@ -247,6 +250,7 @@ router.delete(
       res.json({ ok: true, data: { removed: true }, error: null, requestId: req.requestId })
     } catch (error) {
       logger.error('Remove payment method error', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,
@@ -423,6 +427,7 @@ router.patch(
       res.json({ ok: true, data: result, error: null, requestId: req.requestId })
     } catch (error) {
       logger.error('Set auto-renew error', { error: error.message })
+      if (sendClientError(req, res, error)) return
       res.status(500).json({
         ok: false,
         data: null,

@@ -5,6 +5,7 @@ import {
   getRecentReviewsForSuppliersBatch,
 } from '../../services/reviews.service.js'
 import { getActiveStoreWideDealsBatch } from '../../services/store-deals.service.js'
+import { partialPatch } from '../../lib/zod-partial.js'
 
 export const multiWarehouseFeature = requireFeature(
   'multi_warehouse',
@@ -105,7 +106,7 @@ export const supplierCreateSchema = z.object({
     .optional(),
 })
 
-export const supplierUpdateSchema = supplierCreateSchema.partial().extend({
+export const supplierUpdateSchema = partialPatch(supplierCreateSchema).extend({
   legalName: z.string().max(200).optional(),
   tradeLicenseNo: z.string().max(50).optional(),
   publicCatalogEnabled: z.boolean().optional(),
@@ -125,9 +126,9 @@ export const supplierListSchema = z.object({
   limit: z
     .string()
     .transform((val) => parseInt(val, 10))
-    .default('20'),
+    .prefault('20'),
   offset: z
     .string()
     .transform((val) => parseInt(val, 10))
-    .default('0'),
+    .prefault('0'),
 })
