@@ -47,18 +47,16 @@ export function DealBoostPackagePicker({
   }, [defaultKey, onSelect, selectedPricingKey])
 
   if (isLoading) {
-    return <p className="text-sm text-[var(--text-muted)]">{t('boostPackagePicker.loading')}</p>
+    return <p className="text-sm text-ink-muted">{t('boostPackagePicker.loading')}</p>
   }
 
   if (options.length === 0) {
-    return (
-      <p className="text-sm text-[var(--text-muted)]">{t('boostPackagePicker.noneAvailable')}</p>
-    )
+    return <p className="text-sm text-ink-muted">{t('boostPackagePicker.noneAvailable')}</p>
   }
 
   return (
     <div className="space-y-3">
-      <p className="text-xs text-[var(--text-muted)] rounded-md bg-[var(--surface-muted)] px-3 py-2">
+      <p className="text-xs text-ink-muted rounded-md bg-surface-muted px-3 py-2">
         {t('boostPackagePicker.helperText')}
       </p>
       <div className="grid gap-3">
@@ -73,9 +71,7 @@ export function DealBoostPackagePicker({
               disabled={disabled}
               onClick={() => onSelect(opt.pricing_key)}
               className={`text-start rounded-xl border-2 p-4 transition-colors disabled:opacity-60 ${
-                isSelected
-                  ? 'border-[var(--brand)] bg-brand/5'
-                  : 'border-[var(--app-border)] hover:border-brand/40'
+                isSelected ? 'border-brand bg-brand/5' : 'border-line hover:border-brand/40'
               }`}
             >
               <div className="flex items-start justify-between gap-3">
@@ -96,24 +92,20 @@ export function DealBoostPackagePicker({
                         </Badge>
                       ) : null}
                     </div>
-                    <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                    <p className="text-xs text-ink-muted mt-0.5">
                       {days
                         ? t('boostPackagePicker.days', { count: days })
                         : t('boostPackagePicker.boostPeriod')}
                       {opt.estimated_reach_label ? ` · ${opt.estimated_reach_label}` : ''}
                     </p>
                     {opt.description ? (
-                      <p className="text-xs text-[var(--text-muted)] mt-1 line-clamp-2">
-                        {opt.description}
-                      </p>
+                      <p className="text-xs text-ink-muted mt-1 line-clamp-2">{opt.description}</p>
                     ) : null}
                   </div>
                 </div>
                 <div className="text-end shrink-0">
                   <p className="text-lg font-bold tabular-nums">${Number(opt.amount).toFixed(0)}</p>
-                  <p className="text-[10px] uppercase tracking-wide text-[var(--text-muted)]">
-                    {t('boostPackagePicker.oneTime')}
-                  </p>
+                  <p className="text-[10px] text-ink-muted">{t('boostPackagePicker.oneTime')}</p>
                 </div>
               </div>
             </button>

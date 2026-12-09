@@ -6,7 +6,7 @@ exports[`FollowAndAddButton > renders right-to-left in Arabic 1`] = `
 >
   <button
     aria-label="تابِع وأضِف"
-    class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-[background-color,border-color,color,opacity] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mid/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none erp-pressable bg-[var(--brand-solid)] text-white border border-[var(--brand)] shadow-none hover:bg-[var(--brand-solid-hover)] hover:border-[var(--brand-mid)] h-10 px-4 py-2"
+    class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-[background-color,border-color,color,opacity,transform] duration-ui ease-out active:scale-[0.98] active:duration-press focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 aria-busy:cursor-progress motion-reduce:transition-none motion-reduce:active:scale-100 border border-transparent bg-brand-solid text-on-brand [@media(hover:hover)_and_(pointer:fine)]:hover:bg-brand-solid-hover h-10 px-4 py-2"
     data-follow-required="true"
     title="تابِع وأضِف"
   >

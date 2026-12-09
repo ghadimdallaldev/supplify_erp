@@ -131,24 +131,24 @@ function DepartmentTile({ dept, language }: { dept: CategoryDepartment; language
     <Link
       to={categoryPath(dept.slug)}
       className={cn(
-        'group flex items-center gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3',
-        'transition-[border-color,transform] duration-150 ease-out hover:border-[var(--app-border-mid)] active:scale-[0.98]',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]'
+        'group flex items-center gap-3 rounded-xl border border-line bg-surface p-3',
+        'transition-[border-color,transform] duration-150 ease-out hover:border-line-strong active:scale-[0.98]',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand'
       )}
     >
       <CategoryIconBadge iconKey={dept.icon_key} tintKey={dept.slug} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-medium text-[var(--text)]">
+        <span className="block truncate text-sm font-medium text-ink">
           {localizedName(dept, language)}
         </span>
-        <span className="block text-xs tabular-nums text-[var(--text-muted)]">
+        <span className="block text-xs tabular-nums text-ink-muted">
           {t('categories.productCount', { count: dept.product_count })}
         </span>
       </span>
       <ChevronRight
         data-testid="category-tile-chevron"
         aria-hidden="true"
-        className="h-4 w-4 shrink-0 text-[var(--text-muted)] rtl:-scale-x-100"
+        className="h-4 w-4 shrink-0 text-ink-muted rtl:-scale-x-100"
       />
     </Link>
   )
@@ -171,12 +171,12 @@ function RailChip({
         'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors duration-150',
         active
           ? 'border-[var(--brand)] bg-[var(--brand-pale)] font-medium text-[var(--brand-mid)]'
-          : 'border-[var(--app-border)] text-[var(--text-mid)] hover:bg-[var(--app-bg-subtle)]'
+          : 'border-line text-ink-mid hover:bg-subtle'
       )}
     >
       <CategoryIconBadge iconKey={cat.icon_key} size="sm" />
       <span>{localizedName(cat, language)}</span>
-      <span className="text-xs tabular-nums text-[var(--text-muted)]">{cat.product_count}</span>
+      <span className="text-xs tabular-nums text-ink-muted">{cat.product_count}</span>
     </Link>
   )
 }
@@ -197,9 +197,7 @@ export function CategorySearchHits({ query, className }: { query: string; classN
       aria-label={t('categories.searchGroupLabel')}
       className={cn('flex flex-wrap items-center gap-2', className)}
     >
-      <span className="text-xs font-medium text-[var(--text-muted)]">
-        {t('categories.searchGroupLabel')}
-      </span>
+      <span className="text-xs font-medium text-ink-muted">{t('categories.searchGroupLabel')}</span>
       {hits.map((hit) => (
         <RailChip key={hit.id} cat={hit as CategoryNode} active={false} language={i18n.language} />
       ))}

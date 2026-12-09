@@ -59,7 +59,7 @@ function ProductCard({
   const initial = product.name.charAt(0).toUpperCase()
 
   return (
-    <article className="consumer-menu-item flex h-full flex-col overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
+    <article className="consumer-menu-item flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface">
       {product.imageUrl ? (
         <img
           src={product.imageUrl}
@@ -70,7 +70,7 @@ function ProductCard({
       ) : (
         <div
           aria-hidden
-          className="flex aspect-[4/3] w-full items-center justify-center bg-[var(--brand-pale)] text-3xl font-semibold text-[var(--brand-mid)]"
+          className="flex aspect-[4/3] w-full items-center justify-center bg-brand-pale text-3xl font-semibold text-brand-mid"
         >
           {initial}
         </div>
@@ -78,26 +78,26 @@ function ProductCard({
 
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-base font-medium leading-snug text-[var(--text)]">{product.name}</h3>
+          <h3 className="text-base font-medium leading-snug text-ink">{product.name}</h3>
           {product.inStock === false ? (
             <Badge variant="secondary" className="shrink-0">
               {t('catalog.product.outOfStock')}
             </Badge>
           ) : product.inStock ? (
-            <Badge variant="outline" className="shrink-0 border-mint/30 text-[var(--mint)]">
+            <Badge variant="outline" className="shrink-0 border-mint/30 text-mint">
               {t('catalog.product.inStock')}
             </Badge>
           ) : null}
         </div>
 
-        <p className="mt-1 text-xs text-[var(--text-muted)]">
+        <p className="mt-1 text-xs text-ink-muted">
           {product.sku}
           {product.unit ? ` · ${product.unit}` : ''}
         </p>
 
         {(product.categoryName || product.category) && (
           <p className="mt-2">
-            <span className="inline-flex rounded-full bg-[var(--brand-ultra)] px-2 py-0.5 text-xs font-medium text-[var(--text-mid)]">
+            <span className="inline-flex rounded-full bg-brand-ultra px-2 py-0.5 text-xs font-medium text-ink-mid">
               {localizedCategoryName(product, i18n.language)}
             </span>
           </p>
@@ -105,19 +105,19 @@ function ProductCard({
 
         <div className="mt-3 flex flex-1 flex-col gap-3">
           {product.description && (
-            <p className="line-clamp-2 text-sm leading-relaxed text-[var(--text-mid)]">
+            <p className="line-clamp-2 text-sm leading-relaxed text-ink-mid">
               {product.description}
             </p>
           )}
 
           {showPrice && product.currentPrice != null ? (
-            <p className="text-lg font-semibold tabular-nums text-[var(--text)]">
+            <p className="text-lg font-semibold tabular-nums text-ink">
               {formatPrice(product.currentPrice)}
             </p>
           ) : (
             <Link
               to={loginHref}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--brand-mid)] hover:text-[var(--brand)]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-mid hover:text-brand"
             >
               <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden />
               {t('catalog.product.signInForPricing')}
@@ -127,7 +127,7 @@ function ProductCard({
           <div className="mt-auto flex flex-wrap gap-2 pt-1">
             {canOrder && onAdd && (followRequired || product.inStock !== false) && (
               <Button size="sm" className="consumer-pressable" onClick={() => onAdd(product)}>
-                <ShoppingCart className="mr-1 h-4 w-4" />
+                <ShoppingCart className="me-1 h-4 w-4" />
                 {followRequired
                   ? t('common:marketplace.followAndAdd')
                   : t('catalog.product.addToCart')}
@@ -167,30 +167,24 @@ function CatalogStats({
 
   return (
     <dl
-      className={`mb-6 grid grid-cols-1 divide-y divide-[var(--app-border)] overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)] ${gridClass} sm:divide-x sm:divide-y-0`}
+      className={`mb-6 grid grid-cols-1 divide-y divide-line overflow-hidden rounded-xl border border-line bg-brand-ultra ${gridClass} sm:divide-x sm:divide-y-0`}
     >
-      <div className="px-4 py-3 text-center sm:text-left">
-        <dt className="text-xs font-medium text-[var(--text-muted)]">
-          {t('catalog.stats.catalog')}
-        </dt>
-        <dd className="mt-1 text-sm font-semibold tabular-nums text-[var(--text)]">
+      <div className="px-4 py-3 text-center sm:text-start">
+        <dt className="text-xs font-medium text-ink-muted">{t('catalog.stats.catalog')}</dt>
+        <dd className="mt-1 text-sm font-semibold tabular-nums text-ink">
           {t('catalog.stats.product', { count: productCount })}
         </dd>
       </div>
       {paymentTerms && (
-        <div className="px-4 py-3 text-center sm:text-left">
-          <dt className="text-xs font-medium text-[var(--text-muted)]">
-            {t('catalog.stats.paymentTerms')}
-          </dt>
-          <dd className="mt-1 text-sm font-semibold text-[var(--text)]">{paymentTerms}</dd>
+        <div className="px-4 py-3 text-center sm:text-start">
+          <dt className="text-xs font-medium text-ink-muted">{t('catalog.stats.paymentTerms')}</dt>
+          <dd className="mt-1 text-sm font-semibold text-ink">{paymentTerms}</dd>
         </div>
       )}
       {minimumOrderAmount != null && minimumOrderAmount > 0 && (
-        <div className="px-4 py-3 text-center sm:text-left">
-          <dt className="text-xs font-medium text-[var(--text-muted)]">
-            {t('catalog.stats.minimumOrder')}
-          </dt>
-          <dd className="mt-1 text-sm font-semibold tabular-nums text-[var(--text)]">
+        <div className="px-4 py-3 text-center sm:text-start">
+          <dt className="text-xs font-medium text-ink-muted">{t('catalog.stats.minimumOrder')}</dt>
+          <dd className="mt-1 text-sm font-semibold tabular-nums text-ink">
             {formatPrice(minimumOrderAmount)}
           </dd>
         </div>
@@ -207,7 +201,7 @@ function GuestAccessPanel({ loginHref }: { loginHref: string }) {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <p className="font-medium text-[var(--text)]">{t('catalog.guestPanel.title')}</p>
-          <p className="mt-1 text-sm leading-relaxed text-[var(--text-mid)]">
+          <p className="mt-1 text-sm leading-relaxed text-ink-mid">
             {t('catalog.guestPanel.description')}
           </p>
         </div>
@@ -218,13 +212,13 @@ function GuestAccessPanel({ loginHref }: { loginHref: string }) {
             className="consumer-pressable bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
           >
             <Link to={loginHref}>
-              <LogIn className="mr-1.5 h-4 w-4" />
+              <LogIn className="me-1.5 h-4 w-4" />
               {t('catalog.logInToOrder')}
             </Link>
           </Button>
           <Button asChild size="sm" variant="outline" className="consumer-pressable">
             <Link to="/register">
-              <UserPlus className="mr-1.5 h-4 w-4" />
+              <UserPlus className="me-1.5 h-4 w-4" />
               {t('catalog.requestAccess')}
             </Link>
           </Button>
@@ -464,13 +458,13 @@ export function PublicSupplierCatalogPage({
         className="consumer-pressable bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
       >
         <Link to={loginHref}>
-          <LogIn className="mr-1.5 h-4 w-4" />
+          <LogIn className="me-1.5 h-4 w-4" />
           {t('catalog.logInToOrder')}
         </Link>
       </Button>
       <Button asChild size="sm" variant="outline" className="consumer-pressable">
         <Link to="/register">
-          <UserPlus className="mr-1.5 h-4 w-4" />
+          <UserPlus className="me-1.5 h-4 w-4" />
           {t('catalog.requestAccess')}
         </Link>
       </Button>
@@ -509,11 +503,11 @@ export function PublicSupplierCatalogPage({
       <div className="mb-4">
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
             aria-hidden
           />
           <Input
-            className="h-11 pl-9 shadow-none"
+            className="h-11 ps-9 shadow-none"
             placeholder={t('catalog.searchPlaceholder')}
             value={search}
             onChange={(e) => {
@@ -542,7 +536,7 @@ export function PublicSupplierCatalogPage({
       {categories.length > 0 && (
         <div className="mb-4">
           <select
-            className="h-11 w-full rounded-lg border border-[var(--app-border)] bg-[var(--surface)] px-3 text-sm text-[var(--text)] sm:w-auto"
+            className="h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink sm:w-auto"
             value={categoryId}
             onChange={(e) => {
               setCategoryId(e.target.value)
@@ -598,7 +592,7 @@ export function PublicSupplierCatalogPage({
         />
       ) : (
         <>
-          <p className="mb-4 text-sm text-[var(--text-muted)]">
+          <p className="mb-4 text-sm text-ink-muted">
             {t('catalog.showing', { shown: products.length, total })}
             {isFetching ? ` ${t('catalog.updating')}` : ''}
           </p>
@@ -633,7 +627,7 @@ export function PublicSupplierCatalogPage({
               >
                 {t('catalog.previous')}
               </Button>
-              <span className="self-center text-sm text-[var(--text-muted)]">
+              <span className="self-center text-sm text-ink-muted">
                 {t('catalog.pageOf', { page, total: totalPages })}
               </span>
               <Button
@@ -664,14 +658,12 @@ export function PublicSupplierCatalogPage({
       <PublicPanel className="mt-8">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex min-w-0 items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-pale)] text-[var(--brand-mid)]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-pale text-brand-mid">
               <Link2 className="h-5 w-5" aria-hidden />
             </span>
             <div className="min-w-0">
               <p className="font-medium text-[var(--text)]">{t('catalog.share.title')}</p>
-              <p className="mt-0.5 text-sm text-[var(--text-muted)]">
-                {t('catalog.share.description')}
-              </p>
+              <p className="mt-0.5 text-sm text-ink-muted">{t('catalog.share.description')}</p>
             </div>
           </div>
           <div className="flex w-full shrink-0 flex-wrap gap-2 sm:w-auto">
@@ -683,12 +675,12 @@ export function PublicSupplierCatalogPage({
             >
               {linkCopied ? (
                 <>
-                  <Check className="mr-1.5 h-4 w-4 text-[var(--mint)]" />
+                  <Check className="me-1.5 h-4 w-4 text-mint" />
                   {t('catalog.share.copied')}
                 </>
               ) : (
                 <>
-                  <ClipboardCopy className="mr-1.5 h-4 w-4" />
+                  <ClipboardCopy className="me-1.5 h-4 w-4" />
                   {t('catalog.share.copyLink')}
                 </>
               )}

@@ -209,7 +209,7 @@ export function SupplierDetailPage() {
           <img
             src={supplier.logo_url}
             alt={supplier.name}
-            className="h-20 w-20 rounded-lg object-cover border-2 border-[var(--app-border)] shadow-md"
+            className="h-20 w-20 rounded-lg object-cover border-2 border-line shadow-md"
             onError={(e) => {
               const target = e.target as HTMLImageElement
               target.style.display = 'none'
@@ -219,7 +219,7 @@ export function SupplierDetailPage() {
           />
         ) : null}
         <div
-          className={`h-20 w-20 rounded-lg bg-gradient-to-br from-[var(--brand)] to-[var(--brand-mid)] flex items-center justify-center text-white font-bold text-3xl shadow-md ${supplier.logo_url ? 'hidden' : ''}`}
+          className={`h-20 w-20 rounded-lg bg-surface-mid flex items-center justify-center text-white font-bold text-3xl shadow-md ${supplier.logo_url ? 'hidden' : ''}`}
         >
           {supplier.name.charAt(0).toUpperCase()}
         </div>
@@ -255,7 +255,7 @@ export function SupplierDetailPage() {
                         disabled={isFollowing || isUnfollowing}
                       >
                         <Heart
-                          className={`h-4 w-4 mr-2 ${supplier.is_followed ? 'fill-current' : ''}`}
+                          className={`h-4 w-4 me-2 ${supplier.is_followed ? 'fill-current' : ''}`}
                         />
                         {supplier.is_followed ? t('detail.following') : t('detail.follow')}
                       </Button>
@@ -265,7 +265,7 @@ export function SupplierDetailPage() {
                         onClick={handleSendMessage}
                         disabled={isCreatingConversation}
                       >
-                        <MessageSquare className="h-4 w-4 mr-2" />
+                        <MessageSquare className="h-4 w-4 me-2" />
                         {isCreatingConversation ? t('detail.opening') : t('detail.message')}
                       </Button>
                       <Button variant="outline" className="whitespace-normal" asChild>
@@ -287,18 +287,18 @@ export function SupplierDetailPage() {
                             },
                           }}
                         >
-                          <FileQuestion className="h-4 w-4 mr-2" />
+                          <FileQuestion className="h-4 w-4 me-2" />
                           {t('detail.requestBestPrice')}
                         </Link>
                       </Button>
                       <Button
                         variant="outline"
-                        className="whitespace-normal text-[var(--red)] border-red/30 hover:bg-red-50"
+                        className="whitespace-normal text-red border-red/30 hover:bg-red-pale"
                         onClick={() => setShowBlockDialog(true)}
                         disabled={isBlocking}
                         data-testid="block-supplier"
                       >
-                        <Ban className="h-4 w-4 mr-2" />
+                        <Ban className="h-4 w-4 me-2" />
                         {t('detail.block')}
                       </Button>
                     </>
@@ -308,11 +308,11 @@ export function SupplierDetailPage() {
             }
           />
           {ratingSummary?.avg_rating != null && Number(ratingSummary.avg_rating) > 0 ? (
-            <p className="flex items-center gap-1 text-sm text-amber-600 mt-1">
+            <p className="flex items-center gap-1 text-sm text-amber mt-1">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star
                   key={i}
-                  className={`h-4 w-4 ${i < Math.round(Number(ratingSummary.avg_rating)) ? 'fill-amber-400' : 'text-amber-200'}`}
+                  className={`h-4 w-4 ${i < Math.round(Number(ratingSummary.avg_rating)) ? 'fill-amber' : 'text-amber'}`}
                 />
               ))}
               <span>
@@ -324,9 +324,7 @@ export function SupplierDetailPage() {
             </p>
           ) : null}
           {supplier.description && (
-            <p className="text-sm text-[var(--text-muted)] mt-2 max-w-2xl">
-              {supplier.description}
-            </p>
+            <p className="text-sm text-ink-muted mt-2 max-w-2xl">{supplier.description}</p>
           )}
         </div>
       </div>
@@ -338,10 +336,10 @@ export function SupplierDetailPage() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-[var(--text-muted)]">
+                  <p className="text-sm font-medium text-ink-muted">
                     {t('detail.stats.totalOrders')}
                   </p>
-                  <p className="text-2xl font-bold text-[var(--text)]">{stats.totalOrders}</p>
+                  <p className="text-2xl font-bold text-ink">{stats.totalOrders}</p>
                 </div>
                 <ShoppingCart className="h-8 w-8 text-[var(--brand-mid)]" />
               </div>
@@ -351,10 +349,10 @@ export function SupplierDetailPage() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-[var(--text-muted)]">
+                  <p className="text-sm font-medium text-ink-muted">
                     {t('detail.stats.totalSpent')}
                   </p>
-                  <p className="text-2xl font-bold text-[var(--text)]">
+                  <p className="text-2xl font-bold text-ink">
                     {formatCurrency(stats.totalSpent, { maximumFractionDigits: 0 })}
                   </p>
                 </div>
@@ -366,10 +364,10 @@ export function SupplierDetailPage() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-[var(--text-muted)]">
+                  <p className="text-sm font-medium text-ink-muted">
                     {t('detail.stats.avgOrderValue')}
                   </p>
-                  <p className="text-2xl font-bold text-[var(--text)]">
+                  <p className="text-2xl font-bold text-ink">
                     {formatCurrency(stats.averageOrderValue, { maximumFractionDigits: 0 })}
                   </p>
                 </div>
@@ -381,12 +379,10 @@ export function SupplierDetailPage() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-[var(--text-muted)]">
+                  <p className="text-sm font-medium text-ink-muted">
                     {t('detail.stats.productsAvailable')}
                   </p>
-                  <p className="text-2xl font-bold text-[var(--text)]">
-                    {supplier.product_count || 0}
-                  </p>
+                  <p className="text-2xl font-bold text-ink">{supplier.product_count || 0}</p>
                 </div>
                 <Package className="h-8 w-8 text-[var(--amber-mid)]" />
               </div>
@@ -406,7 +402,7 @@ export function SupplierDetailPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-center gap-2">
-              <Mail className="h-4 w-4 text-[var(--text-muted)] flex-shrink-0" />
+              <Mail className="h-4 w-4 text-ink-muted flex-shrink-0" />
               <a
                 href={`mailto:${supplier.contact_email}`}
                 className="text-[var(--brand-mid)] hover:underline truncate"
@@ -416,11 +412,8 @@ export function SupplierDetailPage() {
             </div>
             {supplier.phone && (
               <div className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-[var(--text-muted)] flex-shrink-0" />
-                <a
-                  href={`tel:${supplier.phone}`}
-                  className="text-[var(--text-mid)] hover:text-[var(--brand-mid)]"
-                >
+                <Phone className="h-4 w-4 text-ink-muted flex-shrink-0" />
+                <a href={`tel:${supplier.phone}`} className="text-ink-mid hover:text-brand-mid">
                   {supplier.phone}
                 </a>
               </div>
@@ -428,7 +421,7 @@ export function SupplierDetailPage() {
             <CardAddressBlock address={supplier.address_json} icon={MapPin} />
             {supplier.website && (
               <div className="flex items-center gap-2">
-                <Globe className="h-4 w-4 text-[var(--text-muted)] flex-shrink-0" />
+                <Globe className="h-4 w-4 text-ink-muted flex-shrink-0" />
                 <a
                   href={supplier.website}
                   target="_blank"
@@ -453,24 +446,24 @@ export function SupplierDetailPage() {
           <CardContent className="space-y-4">
             {supplier.legal_name && (
               <div>
-                <p className="text-sm text-[var(--text-muted)]">{t('detail.legalName')}</p>
+                <p className="text-sm text-ink-muted">{t('detail.legalName')}</p>
                 <p className="font-medium">{supplier.legal_name}</p>
               </div>
             )}
             {supplier.vat_no && (
               <div>
-                <p className="text-sm text-[var(--text-muted)]">{t('detail.vatNumber')}</p>
+                <p className="text-sm text-ink-muted">{t('detail.vatNumber')}</p>
                 <p className="font-medium">{supplier.vat_no}</p>
               </div>
             )}
             {supplier.trade_license_no && (
               <div>
-                <p className="text-sm text-[var(--text-muted)]">{t('detail.tradeLicense')}</p>
+                <p className="text-sm text-ink-muted">{t('detail.tradeLicense')}</p>
                 <p className="font-medium">{supplier.trade_license_no}</p>
               </div>
             )}
             <div>
-              <p className="text-sm text-[var(--text-muted)]">{t('detail.memberSince')}</p>
+              <p className="text-sm text-ink-muted">{t('detail.memberSince')}</p>
               <p className="font-medium flex items-center gap-1">
                 <Clock className="h-3 w-3" />
                 {new Date(supplier.created_at).toLocaleDateString('en-US', {
@@ -494,18 +487,12 @@ export function SupplierDetailPage() {
           <CardContent className="space-y-4">
             <div>
               <p className="text-3xl font-bold">{supplier.product_count || 0}</p>
-              <p className="text-sm text-[var(--text-muted)]">
-                {t('detail.totalProductsAvailable')}
-              </p>
+              <p className="text-sm text-ink-muted">{t('detail.totalProductsAvailable')}</p>
             </div>
             {supplier.avg_price > 0 && (
               <div>
-                <p className="text-2xl font-bold text-[var(--mint)]">
-                  {formatPrice(supplier.avg_price)}
-                </p>
-                <p className="text-sm text-[var(--text-muted)]">
-                  {t('detail.averageProductPrice')}
-                </p>
+                <p className="text-2xl font-bold text-mint">{formatPrice(supplier.avg_price)}</p>
+                <p className="text-sm text-ink-muted">{t('detail.averageProductPrice')}</p>
               </div>
             )}
           </CardContent>
@@ -517,13 +504,13 @@ export function SupplierDetailPage() {
         <div className="flex space-x-4">
           <Button asChild>
             <Link to={`/app/products?supplier=${supplier.id}`}>
-              <Package className="h-4 w-4 mr-2" />
+              <Package className="h-4 w-4 me-2" />
               {t('detail.viewAllProducts')}
             </Link>
           </Button>
           <Button variant="outline" asChild>
             <Link to={`/app/chat?supplier=${supplier.id}`}>
-              <MessageSquare className="h-4 w-4 mr-2" />
+              <MessageSquare className="h-4 w-4 me-2" />
               {t('detail.sendMessage')}
             </Link>
           </Button>
@@ -551,14 +538,12 @@ export function SupplierDetailPage() {
                 </Button>
               )}
               {isRestaurant && !reviewsWriteEnabled && (
-                <p className="text-xs text-[var(--text-muted)]">
-                  {t('detail.reviews.upgradeHint')}
-                </p>
+                <p className="text-xs text-ink-muted">{t('detail.reviews.upgradeHint')}</p>
               )}
             </CardHeader>
             <CardContent className="space-y-3">
               {(reviewsData?.reviews || []).length === 0 ? (
-                <p className="text-sm text-[var(--text-muted)]">{t('detail.reviews.empty')}</p>
+                <p className="text-sm text-ink-muted">{t('detail.reviews.empty')}</p>
               ) : (
                 (reviewsData?.reviews || []).map((r: Record<string, unknown>) => {
                   const reviewId = String(r.id)
@@ -583,17 +568,17 @@ export function SupplierDetailPage() {
                     <div key={reviewId} className="rounded-lg border p-3 text-sm">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex flex-col gap-1">
-                          <div className="flex items-center gap-1 text-amber-600">
+                          <div className="flex items-center gap-1 text-amber">
                             {Array.from({ length: 5 }).map((_, i) => (
                               <Star
                                 key={i}
-                                className={`h-3.5 w-3.5 ${i < Number(r.overall_rating || 0) ? 'fill-amber-400' : 'text-amber-200'}`}
+                                className={`h-3.5 w-3.5 ${i < Number(r.overall_rating || 0) ? 'fill-amber' : 'text-amber'}`}
                               />
                             ))}
                           </div>
                           {r.reviewer_label ? (
                             <span
-                              className="text-xs text-[var(--text-muted)]"
+                              className="text-xs text-ink-muted"
                               data-testid={`review-reviewer-${reviewId}`}
                             >
                               {t('common:marketplace.verifiedRestaurant')}
@@ -644,7 +629,7 @@ export function SupplierDetailPage() {
                         )}
                       </div>
                       {r.comment ? <p className="mt-2">{String(r.comment)}</p> : null}
-                      <p className="text-xs text-[var(--text-muted)] mt-1">
+                      <p className="text-xs text-ink-muted mt-1">
                         {r.created_at ? new Date(String(r.created_at)).toLocaleDateString() : ''}
                       </p>
                     </div>
@@ -670,24 +655,22 @@ export function SupplierDetailPage() {
             <CardContent>
               {isLoadingProducts ? (
                 <div className="flex items-center justify-center py-8">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[var(--brand)]"></div>
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand"></div>
                 </div>
               ) : isRestaurant &&
                 !supplier.is_followed &&
                 supplier.public_catalog_enabled === false ? (
                 <div className="text-center py-12" data-testid="supplier-private-catalog">
-                  <Package className="h-12 w-12 text-[var(--text-muted)] mx-auto mb-4" />
-                  <p className="text-[var(--text-muted)]">
-                    {t('common:marketplace.privateCatalog')}
-                  </p>
+                  <Package className="h-12 w-12 text-ink-muted mx-auto mb-4" />
+                  <p className="text-ink-muted">{t('common:marketplace.privateCatalog')}</p>
                   <Button className="mt-4" onClick={handleFollowToggle} disabled={isFollowing}>
                     {t('common:marketplace.followToSeeCatalog')}
                   </Button>
                 </div>
               ) : productsData?.products.length === 0 ? (
                 <div className="text-center py-12">
-                  <Package className="h-12 w-12 text-[var(--text-muted)] mx-auto mb-4" />
-                  <p className="text-[var(--text-muted)]">{t('detail.productsTab.empty')}</p>
+                  <Package className="h-12 w-12 text-ink-muted mx-auto mb-4" />
+                  <p className="text-ink-muted">{t('detail.productsTab.empty')}</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -712,7 +695,7 @@ export function SupplierDetailPage() {
                           </Badge>
                         )}
                       </div>
-                      <p className="text-sm text-[var(--text-muted)] mb-2">{product.sku}</p>
+                      <p className="text-sm text-ink-muted mb-2">{product.sku}</p>
                       <div className="flex items-center justify-between gap-2">
                         {product.current_price != null ? (
                           <ContractPriceDisplay
@@ -724,7 +707,7 @@ export function SupplierDetailPage() {
                         ) : (
                           <p className="font-semibold">{t('detail.productsTab.notAvailable')}</p>
                         )}
-                        <p className="text-sm text-[var(--text-muted)] shrink-0">
+                        <p className="text-sm text-ink-muted shrink-0">
                           {t('detail.productsTab.stock', {
                             count: product.available_qty || 0,
                           })}

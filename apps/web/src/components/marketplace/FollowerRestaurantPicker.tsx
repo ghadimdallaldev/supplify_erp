@@ -64,7 +64,7 @@ export function FollowerRestaurantPicker({
     <div className={cn('relative', className)}>
       <div className="relative">
         <Search
-          className="pointer-events-none absolute start-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+          className="pointer-events-none absolute start-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
           aria-hidden
         />
         <input
@@ -74,7 +74,7 @@ export function FollowerRestaurantPicker({
           aria-controls={listId}
           aria-autocomplete="list"
           disabled={disabled}
-          className="h-10 w-full rounded-md border border-[var(--app-border-mid)] bg-[var(--surface)] ps-8 pe-8 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+          className="h-10 w-full rounded-md border border-line-strong bg-surface ps-8 pe-8 text-sm outline-none focus-visible:ring-2 focus-visible:ring-brand"
           placeholder={selected || placeholder || t('marketplace.searchFollowers')}
           value={search}
           onChange={(e) => {
@@ -88,11 +88,11 @@ export function FollowerRestaurantPicker({
           }}
         />
         {isFetching ? (
-          <Loader2 className="absolute end-2.5 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-[var(--text-muted)]" />
+          <Loader2 className="absolute end-2.5 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-ink-muted" />
         ) : value ? (
           <button
             type="button"
-            className="absolute end-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-[var(--text-muted)] hover:text-[var(--text)]"
+            className="absolute end-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-ink-muted hover:text-ink"
             aria-label={clearLabel || t('actions.clear', { defaultValue: 'Clear' })}
             onClick={() => choose(null)}
             disabled={disabled}
@@ -105,7 +105,7 @@ export function FollowerRestaurantPicker({
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-50 mt-1 max-h-64 w-full overflow-auto rounded-md border border-[var(--app-border)] bg-[var(--surface)] py-1 shadow-lg"
+          className="absolute z-50 mt-1 max-h-64 w-full overflow-auto rounded-md border border-line bg-surface py-1 shadow-lg"
           onMouseDown={() => {
             if (blurTimer.current) window.clearTimeout(blurTimer.current)
           }}
@@ -114,7 +114,7 @@ export function FollowerRestaurantPicker({
             <li
               role="option"
               aria-selected={!value}
-              className="cursor-pointer px-3 py-2 text-sm text-[var(--text-mid)] hover:bg-[var(--brand-ultra)]"
+              className="cursor-pointer px-3 py-2 text-sm text-ink-mid hover:bg-brand-ultra"
               onClick={() => choose(null)}
             >
               {clearLabel}
@@ -126,7 +126,7 @@ export function FollowerRestaurantPicker({
               role="option"
               aria-selected={restaurant.id === value}
               className={cn(
-                'cursor-pointer px-3 py-2 text-sm hover:bg-[var(--brand-ultra)]',
+                'cursor-pointer px-3 py-2 text-sm hover:bg-brand-ultra',
                 restaurant.id === value && 'font-medium text-[var(--brand-mid)]'
               )}
               onClick={() => choose(restaurant)}
@@ -135,7 +135,7 @@ export function FollowerRestaurantPicker({
             </li>
           ))}
           {restaurants.length === 0 && !isFetching ? (
-            <li className="px-3 py-2 text-sm text-[var(--text-muted)]">
+            <li className="px-3 py-2 text-sm text-ink-muted">
               {debouncedSearch
                 ? t('marketplace.noFollowersMatch')
                 : t('marketplace.noFollowersYet')}

@@ -135,7 +135,7 @@ export function DealTargetingPickers({ value, onChange }: Props) {
 
   return (
     <div className="space-y-3 border rounded-lg p-3 bg-surface-mid/30">
-      <p className="text-xs text-[var(--text-muted)]">{t('targeting.helperText')}</p>
+      <p className="text-xs text-ink-muted">{t('targeting.helperText')}</p>
       <div>
         <Label htmlFor="deal-applies-to">{t('targeting.appliesTo')}</Label>
         <Select
@@ -184,7 +184,7 @@ export function DealTargetingPickers({ value, onChange }: Props) {
             </div>
           ) : null}
           <div className="relative">
-            <Search className="absolute start-2 top-2.5 h-4 w-4 text-[var(--text-muted)]" />
+            <Search className="absolute start-2 top-2.5 h-4 w-4 text-ink-muted" />
             <Input
               className="ps-8"
               placeholder={t('targeting.searchProducts')}
@@ -193,7 +193,7 @@ export function DealTargetingPickers({ value, onChange }: Props) {
             />
           </div>
           {isSupplier && !supplierId ? (
-            <p className="text-xs text-[var(--text-muted)]">{t('targeting.loadingCatalog')}</p>
+            <p className="text-xs text-ink-muted">{t('targeting.loadingCatalog')}</p>
           ) : productsLoading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
@@ -205,22 +205,20 @@ export function DealTargetingPickers({ value, onChange }: Props) {
                   <button
                     key={id}
                     type="button"
-                    className={`w-full text-start px-3 py-2 text-sm hover:bg-[var(--app-bg-subtle)] ${
+                    className={`w-full text-start px-3 py-2 text-sm hover:bg-subtle ${
                       selected ? 'bg-brand/10 font-medium' : ''
                     }`}
                     onClick={() => toggleProduct(id)}
                   >
                     {String(p.name)}
                     {p.sku ? (
-                      <span className="text-xs text-[var(--text-muted)] ms-2">{String(p.sku)}</span>
+                      <span className="text-xs text-ink-muted ms-2">{String(p.sku)}</span>
                     ) : null}
                   </button>
                 )
               })}
               {products.length === 0 ? (
-                <p className="px-3 py-4 text-xs text-[var(--text-muted)]">
-                  {t('targeting.noProductsFound')}
-                </p>
+                <p className="px-3 py-4 text-xs text-ink-muted">{t('targeting.noProductsFound')}</p>
               ) : null}
             </div>
           )}
@@ -230,20 +228,20 @@ export function DealTargetingPickers({ value, onChange }: Props) {
       {value.appliesTo === 'specific_categories' ? (
         <div className="space-y-2">
           <Label>{t('targeting.categories')}</Label>
-          <p className="text-xs text-[var(--text-muted)]">{t('targeting.categoriesHelper')}</p>
+          <p className="text-xs text-ink-muted">{t('targeting.categoriesHelper')}</p>
           {categoriesLoading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <div className="max-h-56 overflow-y-auto border rounded-md p-2 space-y-2">
               {departments.map((dept) => (
                 <div key={dept.id} role="group" aria-label={localizedName(dept, i18n.language)}>
-                  <p className="px-1 text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <p className="px-1 text-[11px] font-semibold text-ink-muted">
                     {localizedName(dept, i18n.language)}
                   </p>
                   {dept.categories.map((c) => (
                     <label
                       key={c.id}
-                      className="flex items-center gap-2 text-sm cursor-pointer px-1 py-1 rounded hover:bg-[var(--app-bg-subtle)]"
+                      className="flex items-center gap-2 text-sm cursor-pointer px-1 py-1 rounded hover:bg-subtle"
                     >
                       <input
                         type="checkbox"
@@ -251,17 +249,13 @@ export function DealTargetingPickers({ value, onChange }: Props) {
                         onChange={() => toggleCategory(c.id)}
                       />
                       <span className="flex-1">{localizedName(c, i18n.language)}</span>
-                      <span className="text-xs tabular-nums text-[var(--text-muted)]">
-                        {c.product_count}
-                      </span>
+                      <span className="text-xs tabular-nums text-ink-muted">{c.product_count}</span>
                     </label>
                   ))}
                 </div>
               ))}
               {departments.length === 0 ? (
-                <p className="text-xs text-[var(--text-muted)]">
-                  {t('targeting.noCategoriesAvailable')}
-                </p>
+                <p className="text-xs text-ink-muted">{t('targeting.noCategoriesAvailable')}</p>
               ) : null}
             </div>
           )}
@@ -288,7 +282,7 @@ export function DealTargetingPickers({ value, onChange }: Props) {
               {shelves.map((shelf) => (
                 <label
                   key={shelf.id}
-                  className="flex items-center gap-2 text-sm cursor-pointer px-1 py-1 rounded hover:bg-[var(--app-bg-subtle)]"
+                  className="flex items-center gap-2 text-sm cursor-pointer px-1 py-1 rounded hover:bg-subtle"
                 >
                   <input
                     type="checkbox"
@@ -296,13 +290,11 @@ export function DealTargetingPickers({ value, onChange }: Props) {
                     onChange={() => toggleShelf(shelf.id)}
                   />
                   <span className="flex-1">{localizedName(shelf, i18n.language)}</span>
-                  <span className="text-xs tabular-nums text-[var(--text-muted)]">
-                    {shelf.product_count}
-                  </span>
+                  <span className="text-xs tabular-nums text-ink-muted">{shelf.product_count}</span>
                 </label>
               ))}
               {shelves.length === 0 ? (
-                <p className="text-xs text-[var(--text-muted)]">{t('targeting.noShelves')}</p>
+                <p className="text-xs text-ink-muted">{t('targeting.noShelves')}</p>
               ) : null}
             </div>
           )}
@@ -321,7 +313,7 @@ export function DealTargetingPickers({ value, onChange }: Props) {
 
       <div className="space-y-2 border-t pt-3">
         <Label>{t('targeting.audienceTitle')}</Label>
-        <p className="text-xs text-[var(--text-muted)]">{t('targeting.audienceHelper')}</p>
+        <p className="text-xs text-ink-muted">{t('targeting.audienceHelper')}</p>
         <div className="flex flex-wrap gap-2">
           {RESTAURANT_BUSINESS_TYPES.map((type) => {
             const selected = (value.restaurantTypes || []).includes(type)
@@ -331,9 +323,7 @@ export function DealTargetingPickers({ value, onChange }: Props) {
                 type="button"
                 onClick={() => toggleRestaurantType(type)}
                 className={`rounded-md border px-2 py-1 text-xs ${
-                  selected
-                    ? 'border-[var(--brand)] bg-brand/10 font-medium'
-                    : 'hover:bg-[var(--app-bg-subtle)]'
+                  selected ? 'border-brand bg-brand/10 font-medium' : 'hover:bg-subtle'
                 }`}
               >
                 {t(`targeting.restaurantTypes.${type}`, { defaultValue: type.replace(/_/g, ' ') })}

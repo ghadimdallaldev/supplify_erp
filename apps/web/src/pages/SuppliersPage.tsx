@@ -305,21 +305,21 @@ export function SuppliersPage() {
             ]}
           />
 
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface p-3">
             <SearchHistoryDropdown
               entityType="supplier"
               value={search}
               onChange={setSearch}
               placeholder={t('list.searchPlaceholder')}
               className="min-w-0 basis-full md:min-w-48 md:flex-1"
-              inputClassName="rounded-lg border-[var(--app-border-mid)]"
+              inputClassName="rounded-lg border-line-strong"
               aria-label={t('list.searchAriaLabel')}
             />
             <Input
               placeholder={t('list.cityPlaceholder')}
               value={cityFilter}
               onChange={(e) => setCityFilter(e.target.value)}
-              className="h-10 min-w-0 flex-1 rounded-lg border-[var(--app-border-mid)] md:max-w-40"
+              className="h-10 min-w-0 flex-1 rounded-lg border-line-strong md:max-w-40"
               aria-label={t('list.cityAriaLabel')}
             />
             <div className="flex flex-wrap gap-2">
@@ -435,16 +435,16 @@ export function SuppliersPage() {
               {onboardingSteps.map(({ step, title, body, icon: Icon, to }) => (
                 <div
                   key={step}
-                  className="rounded-xl border border-[var(--app-border-mid)] bg-[var(--surface)] p-4 shadow-sm"
+                  className="rounded-xl border border-line-strong bg-surface p-4 shadow-sm"
                 >
                   <div className="mb-2 flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--brand-pale)] text-xs font-bold text-[var(--brand-mid)]">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-pale text-xs font-bold text-brand-mid">
                       {step}
                     </span>
                     <Icon className="h-4 w-4 text-[var(--brand-mid)]" aria-hidden />
-                    <span className="text-sm font-semibold text-[var(--text)]">{title}</span>
+                    <span className="text-sm font-semibold text-ink">{title}</span>
                   </div>
-                  <p className="text-sm leading-relaxed text-[var(--text-muted)]">{body}</p>
+                  <p className="text-sm leading-relaxed text-ink-muted">{body}</p>
                   {to && (
                     <Button variant="link" size="sm" className="mt-2 h-auto p-0" asChild>
                       <Link to={to}>{t('list.onboarding.goToProducts')}</Link>
@@ -473,7 +473,7 @@ export function SuppliersPage() {
                         alt={supplier.name}
                         loading="lazy"
                         decoding="async"
-                        className="h-12 w-12 rounded-lg object-cover border-2 border-[var(--app-border)] shadow-md"
+                        className="h-12 w-12 rounded-lg object-cover border-2 border-line shadow-md"
                         onError={(e) => {
                           // Fallback to gradient if image fails to load
                           const target = e.target as HTMLImageElement
@@ -484,7 +484,7 @@ export function SuppliersPage() {
                       />
                     ) : null}
                     <div
-                      className={`h-12 w-12 rounded-lg bg-[var(--brand-pale)] text-[var(--brand-action)] flex items-center justify-center font-bold text-lg ${supplier.logo_url ? 'hidden' : ''}`}
+                      className={`h-12 w-12 rounded-lg bg-brand-pale text-brand-action flex items-center justify-center font-bold text-lg ${supplier.logo_url ? 'hidden' : ''}`}
                     >
                       {supplier.name.charAt(0).toUpperCase()}
                     </div>
@@ -493,32 +493,32 @@ export function SuppliersPage() {
                         <CardTitle className="text-lg min-w-0 flex-1">
                           <span className="block truncate">{supplier.name}</span>
                           {supplier.avg_rating != null && Number(supplier.avg_rating) > 0 ? (
-                            <span className="inline-flex items-center gap-0.5 text-sm font-normal text-amber-600 mt-0.5">
-                              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400 shrink-0" />
+                            <span className="inline-flex items-center gap-0.5 text-sm font-normal text-amber mt-0.5">
+                              <Star className="h-3.5 w-3.5 fill-amber text-amber shrink-0" />
                               {Number(supplier.avg_rating).toFixed(1)}
                             </span>
                           ) : null}
                         </CardTitle>
                         <CardStatusBadges className="shrink-0 max-w-[45%] justify-end">
                           {isNew && (
-                            <Badge className="bg-[var(--mint-solid)] text-white flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
+                            <Badge className="bg-mint-solid text-on-brand flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
                               <Sparkles className="h-3 w-3 shrink-0" />
                               {t('list.badges.new')}
                             </Badge>
                           )}
                           {supplier.is_featured && (
-                            <Badge className="bg-amber-500 text-white flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
+                            <Badge className="bg-amber-solid text-on-brand flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
                               {t('list.badges.featured')}
                             </Badge>
                           )}
                           {supplier.has_store_deal && supplier.store_deal_label && (
-                            <Badge className="bg-[var(--red-solid)] text-white flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
+                            <Badge className="bg-red-solid text-on-brand flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
                               <Tag className="h-3 w-3 shrink-0" />
                               {supplier.store_deal_label}
                             </Badge>
                           )}
                           {isRestaurant && supplier.is_followed && (
-                            <Badge className="bg-[var(--brand-solid)] text-white flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
+                            <Badge className="bg-brand-solid text-on-brand flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
                               <Heart className="h-3 w-3 fill-current shrink-0" />
                               {t('list.badges.following')}
                             </Badge>
@@ -533,26 +533,26 @@ export function SuppliersPage() {
                 <CardContent className="space-y-4">
                   {/* Key Stats */}
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="bg-[var(--brand-ultra)] rounded-lg p-3 border border-[var(--app-border)]">
+                    <div className="bg-brand-ultra rounded-lg p-3 border border-line">
                       <div className="flex items-center gap-2 mb-1">
                         <Package className="h-4 w-4 text-[var(--brand-mid)]" />
-                        <span className="text-xs font-medium text-[var(--brand-mid)]">
+                        <span className="text-xs font-medium text-brand-mid">
                           {t('list.card.products')}
                         </span>
                       </div>
-                      <p className="text-xl font-bold text-[var(--text)]">
+                      <p className="text-xl font-bold text-ink">
                         {Number(supplier.product_count || 0)}
                       </p>
                     </div>
                     {supplier.avg_price > 0 && (
-                      <div className="bg-[var(--mint-pale)] rounded-lg p-3 border border-mint/25">
+                      <div className="bg-mint-pale rounded-lg p-3 border border-mint/25">
                         <div className="flex items-center gap-2 mb-1">
                           <TrendingUp className="h-4 w-4 text-[var(--mint)]" />
-                          <span className="text-xs font-medium text-[var(--mint)]">
+                          <span className="text-xs font-medium text-mint">
                             {t('list.card.avgPrice')}
                           </span>
                         </div>
-                        <p className="text-xl font-bold text-[var(--mint)]">
+                        <p className="text-xl font-bold text-mint">
                           ${formatPrice(supplier.avg_price)}
                         </p>
                       </div>
@@ -561,7 +561,7 @@ export function SuppliersPage() {
 
                   {/* Location */}
                   {locationLine ? (
-                    <CardMetaLine icon={MapPin} className="bg-[var(--brand-ultra)] rounded-md p-2">
+                    <CardMetaLine icon={MapPin} className="bg-brand-ultra rounded-md p-2">
                       {locationLine}
                     </CardMetaLine>
                   ) : isRestaurant ? (
@@ -684,7 +684,7 @@ export function SuppliersPage() {
                         alt={supplier.name}
                         loading="lazy"
                         decoding="async"
-                        className="h-16 w-16 rounded-lg object-cover border-2 border-[var(--app-border)] shadow-md"
+                        className="h-16 w-16 rounded-lg object-cover border-2 border-line shadow-md"
                         onError={(e) => {
                           const target = e.target as HTMLImageElement
                           target.style.display = 'none'
@@ -694,32 +694,32 @@ export function SuppliersPage() {
                       />
                     ) : null}
                     <div
-                      className={`h-16 w-16 rounded-lg bg-[var(--brand-pale)] text-[var(--brand-action)] flex items-center justify-center font-bold text-xl ${supplier.logo_url ? 'hidden' : ''}`}
+                      className={`h-16 w-16 rounded-lg bg-brand-pale text-brand-action flex items-center justify-center font-bold text-xl ${supplier.logo_url ? 'hidden' : ''}`}
                     >
                       {supplier.name.charAt(0).toUpperCase()}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="text-lg font-bold text-[var(--text)]">{supplier.name}</h3>
+                        <h3 className="text-lg font-bold text-ink">{supplier.name}</h3>
                         {supplier.is_featured && (
-                          <Badge className="bg-amber-500 text-white text-xs">
+                          <Badge className="bg-amber-solid text-on-brand text-xs">
                             {t('list.badges.featured')}
                           </Badge>
                         )}
                         {supplier.has_store_deal && supplier.store_deal_label && (
-                          <Badge className="bg-[var(--red-solid)] text-white text-xs flex items-center gap-1">
+                          <Badge className="bg-red-solid text-on-brand text-xs flex items-center gap-1">
                             <Tag className="h-3 w-3 shrink-0" />
                             {supplier.store_deal_label}
                           </Badge>
                         )}
                         {isRestaurant && supplier.is_followed && (
-                          <Badge className="bg-[var(--brand-solid)] text-white">
-                            <Heart className="h-3 w-3 mr-1 fill-current" />
+                          <Badge className="bg-brand-solid text-on-brand">
+                            <Heart className="h-3 w-3 me-1 fill-current" />
                             {t('list.badges.following')}
                           </Badge>
                         )}
                       </div>
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--text-muted)]">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
                         <span className="flex items-center gap-1 shrink-0">
                           <Package className="h-4 w-4 shrink-0" />
                           {t('list.card.productsCount', {

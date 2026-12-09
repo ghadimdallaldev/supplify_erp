@@ -84,18 +84,16 @@ export function PromoteDealDialog({
           </DialogTitle>
         </DialogHeader>
 
-        <p className="text-sm text-[var(--text-muted)]">{t('promoteDialog.description')}</p>
+        <p className="text-sm text-ink-muted">{t('promoteDialog.description')}</p>
 
-        <p className="text-xs text-[var(--text-muted)] rounded-md bg-[var(--surface-muted)] px-3 py-2">
+        <p className="text-xs text-ink-muted rounded-md bg-surface-muted px-3 py-2">
           {t('promoteDialog.helperText')}
         </p>
 
         {loadingPricing ? (
-          <p className="text-sm text-[var(--text-muted)] py-4">{t('promoteDialog.loading')}</p>
+          <p className="text-sm text-ink-muted py-4">{t('promoteDialog.loading')}</p>
         ) : pricingOptions.length === 0 ? (
-          <p className="text-sm text-[var(--text-muted)] py-4">
-            {t('promoteDialog.noneAvailable')}
-          </p>
+          <p className="text-sm text-ink-muted py-4">{t('promoteDialog.noneAvailable')}</p>
         ) : (
           <div className="grid gap-3 mt-1">
             {pricingOptions.map((opt, index) => {
@@ -108,9 +106,7 @@ export function PromoteDealDialog({
                   type="button"
                   onClick={() => setSelectedPricingKey(opt.pricing_key)}
                   className={`text-start rounded-xl border-2 p-4 transition-colors ${
-                    isSelected
-                      ? 'border-[var(--brand)] bg-brand/5'
-                      : 'border-[var(--app-border)] hover:border-brand/40'
+                    isSelected ? 'border-brand bg-brand/5' : 'border-line hover:border-brand/40'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -134,14 +130,14 @@ export function PromoteDealDialog({
                             <Badge>{t('promoteDialog.recommended')}</Badge>
                           ) : null}
                         </div>
-                        <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                        <p className="text-xs text-ink-muted mt-0.5">
                           {days
                             ? t('promoteDialog.daysBoost', { count: days })
                             : t('promoteDialog.boostPeriod')}
                           {opt.estimated_reach_label ? ` · ${opt.estimated_reach_label}` : ''}
                         </p>
                         {opt.description ? (
-                          <p className="text-xs text-[var(--text-muted)] mt-1 line-clamp-2">
+                          <p className="text-xs text-ink-muted mt-1 line-clamp-2">
                             {opt.description}
                           </p>
                         ) : null}
@@ -151,9 +147,7 @@ export function PromoteDealDialog({
                       <p className="text-lg font-bold tabular-nums">
                         ${Number(opt.amount).toFixed(0)}
                       </p>
-                      <p className="text-[10px] uppercase tracking-wide text-[var(--text-muted)]">
-                        {t('promoteDialog.oneTime')}
-                      </p>
+                      <p className="text-[10px] text-ink-muted">{t('promoteDialog.oneTime')}</p>
                     </div>
                   </div>
                 </button>
@@ -167,7 +161,7 @@ export function PromoteDealDialog({
             <p className="font-medium">
               {t('promoteDialog.boostingWith', { name: selected.display_name })}
             </p>
-            <p className="text-xs text-[var(--text-muted)] mt-1">
+            <p className="text-xs text-ink-muted mt-1">
               {selected.duration_days
                 ? t('promoteDialog.priceForDays', {
                     amount: Number(selected.amount).toFixed(2),
