@@ -115,17 +115,17 @@ export function InventoryBulkImportPanel({
 
   const content = (
     <div className="space-y-4">
-      <div className="rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)] p-3 text-xs text-[var(--text-mid)]">
+      <div className="rounded-lg border border-line bg-brand-ultra p-3 text-xs text-ink-mid">
         <p className="font-medium text-[var(--text)]">{t('bulkImportPanel.columnsTitle')}</p>
         <p className="mt-1 font-mono text-[11px] leading-relaxed">
           {t('bulkImportPanel.columnsHint')}
         </p>
-        <p className="mt-2 text-[var(--text-muted)]">{t('bulkImportPanel.columnsHelp')}</p>
+        <p className="mt-2 text-ink-muted">{t('bulkImportPanel.columnsHelp')}</p>
       </div>
 
       <div className="flex flex-wrap gap-2">
         <Button type="button" variant="outline" size="sm" onClick={handleDownloadTemplate}>
-          <Download className="mr-1.5 h-4 w-4" aria-hidden />
+          <Download className="me-1.5 h-4 w-4" aria-hidden />
           {t('bulkImportPanel.downloadTemplate')}
         </Button>
         <Button
@@ -134,7 +134,7 @@ export function InventoryBulkImportPanel({
           size="sm"
           onClick={() => fileInputRef.current?.click()}
         >
-          <FileUp className="mr-1.5 h-4 w-4" aria-hidden />
+          <FileUp className="me-1.5 h-4 w-4" aria-hidden />
           {t('bulkImportPanel.uploadCsv')}
         </Button>
         <input
@@ -150,7 +150,7 @@ export function InventoryBulkImportPanel({
         <Label htmlFor="inventoryImportCsv">{t('bulkImportPanel.pasteCsv')}</Label>
         <textarea
           id="inventoryImportCsv"
-          className="min-h-[140px] w-full rounded-lg border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2 font-mono text-xs text-[var(--text)]"
+          className="min-h-[140px] w-full rounded-lg border border-line bg-surface px-3 py-2 font-mono text-xs text-ink"
           placeholder={INVENTORY_IMPORT_CSV_TEMPLATE.split('\n').slice(0, 3).join('\n')}
           value={csvText}
           onChange={(event) => {
@@ -170,7 +170,7 @@ export function InventoryBulkImportPanel({
           disabled={importing || !csvText.trim() || Boolean(preview?.limitWarning)}
           className="bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
         >
-          <Upload className="mr-1.5 h-4 w-4" aria-hidden />
+          <Upload className="me-1.5 h-4 w-4" aria-hidden />
           {importing ? t('bulkImportPanel.importing') : t('bulkImportPanel.importInventory')}
         </Button>
       </div>
@@ -184,8 +184,8 @@ export function InventoryBulkImportPanel({
       ) : null}
 
       {preview ? (
-        <div className="overflow-hidden rounded-lg border border-[var(--app-border)]">
-          <div className="flex flex-wrap gap-3 border-b border-[var(--app-border)] bg-[var(--brand-ultra)] px-3 py-2 text-xs text-[var(--text-muted)]">
+        <div className="overflow-hidden rounded-lg border border-line">
+          <div className="flex flex-wrap gap-3 border-b border-line bg-brand-ultra px-3 py-2 text-xs text-ink-muted">
             <span>{t('bulkImportPanel.rowSummary', { count: preview.totalRows })}</span>
             <span className="text-[var(--mint)]">
               {t('bulkImportPanel.valid', { count: preview.validCount })}
@@ -221,7 +221,7 @@ export function InventoryBulkImportPanel({
                   </span>
                 </div>
                 {row.status === 'valid' ? (
-                  <p className="mt-0.5 text-[var(--text-muted)]">
+                  <p className="mt-0.5 text-ink-muted">
                     {t('bulkImportPanel.rowValidDetail', {
                       sku: String(row.mapped.sku),
                       quantity: String(row.mapped.quantity),

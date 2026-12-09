@@ -48,7 +48,7 @@ function ProductThumb({ product, size }: { product: any; size: 'sm' | 'md' }) {
           className="h-full w-full object-cover"
         />
       ) : (
-        <Package className="h-6 w-6 text-[var(--text-muted)]" />
+        <Package className="h-6 w-6 text-ink-muted" />
       )}
     </div>
   )
@@ -162,9 +162,9 @@ function PriceCell({ product, layout }: { product: any; layout: 'card' | 'table'
     )
   }
   if (layout === 'card') {
-    return <span className="text-[var(--text-muted)]">{t('catalog.notAvailable')}</span>
+    return <span className="text-ink-muted">{t('catalog.notAvailable')}</span>
   }
-  return <p className="text-sm text-[var(--text-muted)]">{t('catalog.notAvailable')}</p>
+  return <p className="text-sm text-ink-muted">{t('catalog.notAvailable')}</p>
 }
 
 function StockLabel({ product, layout }: { product: any; layout: 'card' | 'table' }) {
@@ -327,14 +327,16 @@ function ProductCatalogRowInner({
           <ProductThumb product={product} size="sm" />
           <div className="min-w-0 flex-1">
             <div className="flex items-start gap-1">
-              <p className="font-medium text-[var(--text)]">{product.name}</p>
+              <p className="min-w-0 font-medium text-ink [overflow-wrap:anywhere]">
+                {product.name}
+              </p>
               <FavoriteButton
                 product={product}
                 showFavorite={showFavorite}
                 onToggleFavorite={onToggleFavorite}
               />
             </div>
-            <p className="text-sm text-[var(--text-muted)]">{product.sku}</p>
+            <p className="break-words font-mono text-xs text-ink-muted">{product.sku}</p>
             <CategoryBadges product={product} layout="card" isSupplier={isSupplier} />
           </div>
         </div>
@@ -356,7 +358,7 @@ function ProductCatalogRowInner({
 
   return (
     <tr
-      className="transition-colors hover:bg-brand-ultra/50"
+      className="transition-colors duration-ui hover:bg-surface-mid"
       data-testid={`product-row-${product.id}`}
     >
       <td className={cn(cellClassName, isLastRow && 'border-b-0')}>
@@ -364,14 +366,18 @@ function ProductCatalogRowInner({
           <ProductThumb product={product} size="md" />
           <div className="min-w-0">
             <div className="flex items-center gap-1">
-              <p className="truncate font-medium text-[var(--text)]">{product.name}</p>
+              <p className="min-w-0 max-w-72 truncate font-medium text-ink" title={product.name}>
+                {product.name}
+              </p>
               <FavoriteButton
                 product={product}
                 showFavorite={showFavorite}
                 onToggleFavorite={onToggleFavorite}
               />
             </div>
-            <p className="truncate text-sm text-[var(--text-muted)]">{product.sku}</p>
+            <p className="truncate font-mono text-xs text-ink-muted" title={product.sku}>
+              {product.sku}
+            </p>
           </div>
         </div>
       </td>
@@ -385,7 +391,7 @@ function ProductCatalogRowInner({
           responsiveDataListClasses.columnTertiary
         )}
       >
-        <p className="text-sm text-[var(--text-muted)]">
+        <p className="text-sm text-ink-muted">
           {product.supplier_name || t('catalog.notAvailable')}
         </p>
       </td>

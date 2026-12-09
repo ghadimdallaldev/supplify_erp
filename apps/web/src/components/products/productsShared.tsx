@@ -72,7 +72,7 @@ function ProductCardSkeleton() {
             <Skeleton className="h-4 w-20" />
             <Skeleton className="h-4 w-16" />
           </div>
-          <div className="grid grid-cols-2 gap-2 border-t border-[var(--app-border)] pt-3">
+          <div className="grid grid-cols-2 gap-2 border-t border-line pt-3">
             <Skeleton className="h-9 w-full" />
             <Skeleton className="h-9 w-full" />
           </div>
@@ -87,7 +87,7 @@ function ProductTableSkeleton() {
     <TableScroll aria-label="Loading products">
       <table className="w-full min-w-[640px] border-collapse">
         <thead>
-          <tr className="border-b border-[var(--app-border)] bg-brand-ultra/80">
+          <tr className="border-b border-line bg-brand-ultra/80">
             {Array.from({ length: 6 }).map((_, i) => (
               <th key={i} className="px-4 py-3">
                 <Skeleton className="h-4 w-16" />
@@ -97,7 +97,7 @@ function ProductTableSkeleton() {
         </thead>
         <tbody>
           {Array.from({ length: 6 }).map((_, i) => (
-            <tr key={i} className="border-b border-[var(--app-border)]">
+            <tr key={i} className="border-b border-line">
               <td className="px-4 py-4">
                 <div className="flex items-center gap-3">
                   <Skeleton className="h-12 w-12 shrink-0 rounded" />

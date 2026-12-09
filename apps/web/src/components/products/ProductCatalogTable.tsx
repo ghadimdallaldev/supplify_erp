@@ -16,8 +16,8 @@ type ProductCatalogTableProps = {
   canAdjustStock?: boolean
 }
 
-const thClass = cn('border-b border-[var(--app-border)] text-start', tableHeadCellClass)
-const tdClass = 'border-b border-[var(--app-border)] align-middle'
+const thClass = cn('border-b border-line text-start', tableHeadCellClass)
+const tdClass = 'border-b border-line align-middle'
 
 export function ProductCatalogTable({
   filteredProducts,

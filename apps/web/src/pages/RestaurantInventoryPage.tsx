@@ -90,11 +90,11 @@ export function RestaurantInventoryPage() {
                 variant="outline"
                 className="flex-1 sm:flex-none"
               >
-                <Upload className="h-4 w-4 mr-2" />
+                <Upload className="h-4 w-4 me-2" />
                 {t('page.bulkUpload')}
               </Button>
               <Button onClick={() => setShowAddProductDialog(true)} className="flex-1 sm:flex-none">
-                <Plus className="h-4 w-4 mr-2" />
+                <Plus className="h-4 w-4 me-2" />
                 {t('page.addProduct')}
               </Button>
             </>

@@ -197,7 +197,7 @@ export function InventoryPage() {
             description={t('supplierPage.description')}
             actions={
               <Button variant="outline" onClick={() => setShowWarehouseView(!showWarehouseView)}>
-                <Warehouse className="mr-2 h-4 w-4" />
+                <Warehouse className="me-2 h-4 w-4" />
                 {showWarehouseView ? t('supplierPage.tableView') : t('supplierPage.byWarehouse')}
               </Button>
             }
@@ -252,7 +252,7 @@ export function InventoryPage() {
                   stickyHeader
                   densityControl
                   actions={
-                    <span className="text-xs text-[var(--text-muted)]">
+                    <span className="text-xs text-ink-muted">
                       {t('supplierPage.table.productCount', { count: inventory.length })}
                     </span>
                   }
@@ -264,10 +264,8 @@ export function InventoryPage() {
                     {inventory.map((item: any) => (
                       <div key={item.id} className="space-y-3 p-4">
                         <div className="min-w-0">
-                          <p className="text-sm font-medium text-[var(--text)]">
-                            {item.product_name}
-                          </p>
-                          <p className="text-xs text-[var(--text-muted)]">{item.sku}</p>
+                          <p className="text-sm font-medium text-ink">{item.product_name}</p>
+                          <p className="text-xs text-ink-muted">{item.sku}</p>
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
                           {renderInventoryStatus(item)}
@@ -316,20 +314,22 @@ export function InventoryPage() {
                     <table className="w-full min-w-[640px]">
                       <thead>
                         <tr style={{ borderBottom: '1px solid var(--app-border)' }}>
-                          <th className="py-3 px-4 text-left">{t('supplierPage.table.product')}</th>
-                          <th className="hidden py-3 px-4 text-left xl:table-cell">
+                          <th className="py-3 px-4 text-start">
+                            {t('supplierPage.table.product')}
+                          </th>
+                          <th className="hidden py-3 px-4 text-start xl:table-cell">
                             {t('supplierPage.table.warehouse')}
                           </th>
-                          <th className="hidden py-3 px-4 text-right lg:table-cell">
+                          <th className="hidden py-3 px-4 text-end lg:table-cell">
                             {t('supplierPage.table.onHand')}
                           </th>
-                          <th className="hidden py-3 px-4 text-right xl:table-cell">
+                          <th className="hidden py-3 px-4 text-end xl:table-cell">
                             {t('supplierPage.table.reserved')}
                           </th>
-                          <th className="py-3 px-4 text-right">
+                          <th className="py-3 px-4 text-end">
                             {t('supplierPage.table.available')}
                           </th>
-                          <th className="py-3 px-4 text-right">{t('supplierPage.table.status')}</th>
+                          <th className="py-3 px-4 text-end">{t('supplierPage.table.status')}</th>
                           <th className="py-3 px-4 text-center">
                             {t('supplierPage.table.actions')}
                           </th>
@@ -340,33 +340,31 @@ export function InventoryPage() {
                           <tr key={item.id} style={{ borderBottom: '1px solid var(--app-border)' }}>
                             <td className="py-3 px-4">
                               <div>
-                                <p className="text-sm font-medium text-[var(--text)]">
-                                  {item.product_name}
-                                </p>
-                                <p className="text-xs text-[var(--text-muted)]">{item.sku}</p>
+                                <p className="text-sm font-medium text-ink">{item.product_name}</p>
+                                <p className="text-xs text-ink-muted">{item.sku}</p>
                               </div>
                             </td>
                             <td className="hidden py-3 px-4 xl:table-cell">
                               {item.warehouse_name ? (
                                 <div className="flex items-center gap-2">
-                                  <Warehouse className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+                                  <Warehouse className="h-4 w-4 shrink-0 text-ink-muted" />
                                   <div>
-                                    <p className="text-sm font-medium text-[var(--text)]">
+                                    <p className="text-sm font-medium text-ink">
                                       {item.warehouse_name}
                                     </p>
                                     {item.warehouse_code && (
-                                      <p className="text-xs text-[var(--text-muted)]">
+                                      <p className="text-xs text-ink-muted">
                                         {item.warehouse_code}
                                       </p>
                                     )}
                                   </div>
                                 </div>
                               ) : (
-                                <span className="text-sm text-[var(--text-muted)]">—</span>
+                                <span className="text-sm text-ink-muted">—</span>
                               )}
                             </td>
-                            <td className="hidden py-3 px-4 text-right lg:table-cell">
-                              <span className="text-sm font-medium text-[var(--text)]">
+                            <td className="hidden py-3 px-4 text-end lg:table-cell">
+                              <span className="text-sm font-medium text-ink">
                                 {formatNumber(
                                   parseFloat(String(item.available_qty || 0)) +
                                     parseFloat(String(item.reserved_qty || 0)),
@@ -374,12 +372,12 @@ export function InventoryPage() {
                                 )}
                               </span>
                             </td>
-                            <td className="hidden py-3 px-4 text-right xl:table-cell">
+                            <td className="hidden py-3 px-4 text-end xl:table-cell">
                               <span className="text-sm" style={{ color: 'var(--amber)' }}>
                                 {item.reserved_qty || 0}
                               </span>
                             </td>
-                            <td className="py-3 px-4 text-right">
+                            <td className="py-3 px-4 text-end">
                               <span
                                 className="text-sm font-medium"
                                 style={{ color: 'var(--mint)' }}
@@ -387,7 +385,7 @@ export function InventoryPage() {
                                 {item.available_qty || 0}
                               </span>
                             </td>
-                            <td className="py-3 px-4 text-right">{renderInventoryStatus(item)}</td>
+                            <td className="py-3 px-4 text-end">{renderInventoryStatus(item)}</td>
                             <td className="py-3 px-4">
                               <div className="flex items-center justify-center gap-1.5">
                                 {canAdjustInventory && (
@@ -402,7 +400,7 @@ export function InventoryPage() {
                                     aria-label={t('supplierPage.table.adjust')}
                                     title={t('supplierPage.table.adjust')}
                                   >
-                                    <Package className="h-4 w-4 xl:mr-1" />
+                                    <Package className="h-4 w-4 xl:me-1" />
                                     <span className="hidden xl:inline">
                                       {t('supplierPage.table.adjust')}
                                     </span>
@@ -491,7 +489,7 @@ export function InventoryPage() {
                             <Warehouse className="h-5 w-5" />
                             {warehouse.name}
                             {warehouse.code && (
-                              <Badge variant="outline" className="ml-2">
+                              <Badge variant="outline" className="ms-2">
                                 {warehouse.code}
                               </Badge>
                             )}
@@ -506,7 +504,7 @@ export function InventoryPage() {
                             })}
                           </CardDescription>
                         </div>
-                        <div className="text-right">
+                        <div className="text-end">
                           <p className="text-sm font-semibold" style={{ color: 'var(--mint)' }}>
                             {t('supplierPage.warehouseView.availableLabel', {
                               count: warehouse.total_available_qty || 0,
@@ -526,36 +524,33 @@ export function InventoryPage() {
                           <table className="w-full min-w-[480px]">
                             <thead className="bg-[var(--brand-ultra)]">
                               <tr>
-                                <th className="px-4 py-2 text-left text-xs font-medium text-[var(--text-muted)]">
+                                <th className="px-4 py-2 text-start text-xs font-medium text-ink-muted">
                                   {t('supplierPage.table.product')}
                                 </th>
-                                <th className="px-4 py-2 text-right text-xs font-medium text-[var(--text-muted)]">
+                                <th className="px-4 py-2 text-end text-xs font-medium text-ink-muted">
                                   {t('supplierPage.table.onHand')}
                                 </th>
-                                <th className="px-4 py-2 text-right text-xs font-medium text-[var(--text-muted)]">
+                                <th className="px-4 py-2 text-end text-xs font-medium text-ink-muted">
                                   {t('supplierPage.table.reserved')}
                                 </th>
-                                <th className="px-4 py-2 text-right text-xs font-medium text-[var(--text-muted)]">
+                                <th className="px-4 py-2 text-end text-xs font-medium text-ink-muted">
                                   {t('supplierPage.table.available')}
                                 </th>
-                                <th className="px-4 py-2 text-center text-xs font-medium text-[var(--text-muted)]">
+                                <th className="px-4 py-2 text-center text-xs font-medium text-ink-muted">
                                   {t('supplierPage.table.status')}
                                 </th>
                               </tr>
                             </thead>
                             <tbody>
                               {warehouse.inventory.map((item: any) => (
-                                <tr
-                                  key={item.id}
-                                  className="border-b hover:bg-[var(--brand-ultra)]"
-                                >
+                                <tr key={item.id} className="border-b hover:bg-brand-ultra">
                                   <td className="px-4 py-2">
                                     <div>
                                       <p className="text-sm font-medium">{item.product_name}</p>
-                                      <p className="text-xs text-[var(--text-muted)]">{item.sku}</p>
+                                      <p className="text-xs text-ink-muted">{item.sku}</p>
                                     </div>
                                   </td>
-                                  <td className="px-4 py-2 text-right">
+                                  <td className="px-4 py-2 text-end">
                                     <span className="text-sm">
                                       {formatNumber(
                                         parseFloat(String(item.available_qty || 0)) +
@@ -564,12 +559,12 @@ export function InventoryPage() {
                                       )}
                                     </span>
                                   </td>
-                                  <td className="px-4 py-2 text-right">
+                                  <td className="px-4 py-2 text-end">
                                     <span className="text-sm" style={{ color: 'var(--amber)' }}>
                                       {item.reserved_qty || 0}
                                     </span>
                                   </td>
-                                  <td className="px-4 py-2 text-right">
+                                  <td className="px-4 py-2 text-end">
                                     <span
                                       className="text-sm font-medium"
                                       style={{ color: 'var(--mint)' }}
@@ -586,7 +581,7 @@ export function InventoryPage() {
                           </table>
                         </TableScroll>
                       ) : (
-                        <div className="py-8 text-center text-sm text-[var(--text-muted)]">
+                        <div className="py-8 text-center text-sm text-ink-muted">
                           {t('supplierPage.warehouseView.noInventory')}
                         </div>
                       )}
@@ -659,7 +654,7 @@ export function InventoryPage() {
                     {t('supplierPage.adjustDialog.notes')}
                   </label>
                   <textarea
-                    className="w-full rounded-md border border-[var(--app-border-mid)] px-3 py-2 text-sm"
+                    className="w-full rounded-md border border-line-strong px-3 py-2 text-sm"
                     rows={3}
                     value={adjustmentForm.notes}
                     onChange={(e) => setAdjustmentForm((f) => ({ ...f, notes: e.target.value }))}
@@ -671,7 +666,7 @@ export function InventoryPage() {
                   {t('supplierPage.adjustDialog.cancel')}
                 </Button>
                 <Button onClick={handleAdjustment} disabled={isAdjusting}>
-                  {isAdjusting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                  {isAdjusting ? <Loader2 className="me-2 h-4 w-4 animate-spin" /> : null}
                   {t('supplierPage.adjustDialog.record')}
                 </Button>
               </DialogFooter>

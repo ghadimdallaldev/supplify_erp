@@ -68,7 +68,7 @@ export function ProductFilterFields({
 
   const priceRangeFields = (
     <>
-      <Label className="mb-1.5 block text-xs font-medium text-[var(--text-muted)]">
+      <Label className="mb-1.5 block text-xs font-medium text-ink-muted">
         {t('filters.priceRange')}
       </Label>
       <div className="flex items-center gap-2">
@@ -82,7 +82,7 @@ export function ProductFilterFields({
           step="0.01"
           className={cn(filterControlClass, 'min-w-0 flex-1')}
         />
-        <span className="shrink-0 text-sm text-[var(--text-muted)]">–</span>
+        <span className="shrink-0 text-sm text-ink-muted">–</span>
         <Input
           type="number"
           placeholder={t('filters.maxPrice')}
@@ -116,7 +116,7 @@ export function ProductFilterFields({
         <div className="min-w-0">
           <Label
             htmlFor="product-supplier-filter"
-            className="mb-1.5 block text-xs font-medium text-[var(--text-muted)]"
+            className="mb-1.5 block text-xs font-medium text-ink-muted"
           >
             {t('filters.supplier')}
           </Label>
@@ -135,7 +135,7 @@ export function ProductFilterFields({
       <div className="min-w-0">
         <Label
           htmlFor="product-category-filter"
-          className="mb-1.5 block text-xs font-medium text-[var(--text-muted)]"
+          className="mb-1.5 block text-xs font-medium text-ink-muted"
         >
           {t('filters.category')}
         </Label>
@@ -220,11 +220,11 @@ export function ProductActiveFilters({
   }
   return (
     <div className="flex flex-wrap items-center gap-2 px-4 py-3">
-      <span className="text-sm text-[var(--text-muted)]">{t('filters.filteredBy')}</span>
+      <span className="text-sm text-ink-muted">{t('filters.filteredBy')}</span>
       {supplierFilter && (
         <Badge
           variant="secondary"
-          className="cursor-pointer hover:bg-[var(--app-border-mid)]"
+          className="cursor-pointer hover:bg-line-strong"
           onClick={() => setSupplierFilter('')}
         >
           {t('filters.filterSupplier', { value: supplierFilter })}
@@ -233,7 +233,7 @@ export function ProductActiveFilters({
       {categoryId && (
         <Badge
           variant="secondary"
-          className="cursor-pointer hover:bg-[var(--app-border-mid)]"
+          className="cursor-pointer hover:bg-line-strong"
           onClick={() => setCategoryId('')}
         >
           {t('filters.filterCategory', {
@@ -245,7 +245,7 @@ export function ProductActiveFilters({
         <Badge
           key={tag}
           variant="secondary"
-          className="cursor-pointer hover:bg-[var(--app-border-mid)]"
+          className="cursor-pointer hover:bg-line-strong"
           onClick={() => setSelectedTags((prev) => prev.filter((item) => item !== tag))}
         >
           {t('filters.filterTag', { value: tag })}
@@ -254,7 +254,7 @@ export function ProductActiveFilters({
       {(minPrice || maxPrice) && (
         <Badge
           variant="secondary"
-          className="cursor-pointer hover:bg-[var(--app-border-mid)]"
+          className="cursor-pointer hover:bg-line-strong"
           onClick={() => {
             setMinPrice('')
             setMaxPrice('')

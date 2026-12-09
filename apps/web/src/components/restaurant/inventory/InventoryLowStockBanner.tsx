@@ -50,7 +50,7 @@ export function InventoryLowStockBanner({
         </span>
         <div className="min-w-0">
           <p className="font-semibold text-[var(--text)]">{t('alerts.attentionTitle')}</p>
-          <p className="text-sm text-[var(--text-muted)]">
+          <p className="text-sm text-ink-muted">
             {urgent
               ? t('alerts.attentionOutOfStock', { out: outOfStockCount, low: lowStockCount })
               : t('alerts.attentionLowStock', { count: lowStockCount })}
@@ -63,12 +63,12 @@ export function InventoryLowStockBanner({
         </Button>
         {onReorder ? (
           <Button type="button" variant="outline" size="sm" onClick={onReorder}>
-            <ShoppingCart className="mr-1.5 h-4 w-4" />
+            <ShoppingCart className="me-1.5 h-4 w-4" />
             {t('alerts.reorderAssist')}
           </Button>
         ) : null}
         <Button type="button" size="sm" onClick={onScrollToItems}>
-          <ArrowDown className="mr-1.5 h-4 w-4" />
+          <ArrowDown className="me-1.5 h-4 w-4" />
           {t('alerts.viewItems')}
         </Button>
       </div>

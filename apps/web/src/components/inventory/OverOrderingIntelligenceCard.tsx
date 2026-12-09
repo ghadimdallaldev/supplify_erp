@@ -32,14 +32,14 @@ export function OverOrderingIntelligenceCard({ days = 90 }: { days?: number }) {
       </CardHeader>
       <CardContent>
         {products.length === 0 ? (
-          <p className="text-sm text-[var(--text-muted)]">{t('overOrdering.empty')}</p>
+          <p className="text-sm text-ink-muted">{t('overOrdering.empty')}</p>
         ) : (
           <ul className="grid gap-3">
             {products.map((product) => (
               <li key={product.productId} className="rounded-lg border p-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-medium">{product.productName}</span>
-                  <span className="text-xs text-[var(--text-muted)]">
+                  <span className="text-xs text-ink-muted">
                     {t('overOrdering.stockCoverage', {
                       days: amount(product.stock.coverageDays, 0),
                     })}
@@ -73,7 +73,7 @@ export function OverOrderingIntelligenceCard({ days = 90 }: { days?: number }) {
           </ul>
         )}
         {summary?.productsWithReceiptUnitMismatch ? (
-          <p className="mt-3 text-xs text-[var(--text-muted)]">
+          <p className="mt-3 text-xs text-ink-muted">
             {t('overOrdering.unitCoverage', {
               count: summary.productsWithReceiptUnitMismatch,
             })}
