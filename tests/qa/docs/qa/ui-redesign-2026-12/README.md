@@ -22,4 +22,8 @@ These runs use the isolated loopback web and API fixture. Scratch paths are rela
 
 The workspace shell and theme phase passed 10 focused tests. Dashboard, orders and account menu captures are in `tmp/ui-redesign/task-7`. The account menu switched, followed the OS theme, persisted across reload and returned focus after Escape. The Arabic restaurant navigation fit at 375 px with 69 px-high targets. The dark Upgrade action measured 5.85:1.
 
+The command palette phase passed six focused header and dialog tests and produced five captures in `tmp/ui-redesign/task-8`. Results are filtered locally from the available navigation entries, so the interface has no remote loading state.
+
+The admin shell phase passed 14 focused tests. The isolated fixture has no authenticated platform-admin user. The public gate was captured in `tmp/ui-redesign/task-9`. That run reached sign-in for each variant and detected that the Arabic request rendered left-to-right. Authenticated admin layouts were reviewed in code and exercised in component tests.
+
 Mobile parity is recorded for both apps in the [parity log](../../../../../docs/mobile/MOBILE_FEATURE_PARITY.md).

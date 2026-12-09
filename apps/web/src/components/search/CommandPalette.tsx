@@ -69,7 +69,6 @@ export function CommandPalette({
       <CommandInput
         aria-label={t('command.searchPages')}
         placeholder={t('command.searchPages')}
-        value={query}
         onValueChange={setQuery}
         endHint={
           <kbd className="workspace-keycap" aria-hidden>

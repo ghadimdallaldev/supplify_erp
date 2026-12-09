@@ -1,7 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../ui/button'
-import { ChevronDown, Loader2 } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { EmptyState } from '../ui/empty-state'
 import { ErrorState } from '../ui/error-state'
 import { Skeleton } from '../ui/skeleton'
@@ -35,9 +35,9 @@ export function AdminSectionHeader({
   return (
     <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
       <div className="min-w-0">
-        <h2 className="text-base font-semibold text-[var(--text)]">{title}</h2>
+        <h2 className="text-base font-semibold text-ink">{title}</h2>
         {description ? (
-          <p className="mt-1 text-sm leading-relaxed text-[var(--text-mid)]">{description}</p>
+          <p className="mt-1 text-sm leading-relaxed text-ink-mid">{description}</p>
         ) : null}
       </div>
       {action}
@@ -68,9 +68,9 @@ export function AdminCollapsibleSection({
     >
       <summary className="admin-collapsible-summary">
         <span className="min-w-0">
-          <span className="block text-sm font-semibold text-[var(--text)]">{title}</span>
+          <span className="block text-sm font-semibold text-ink">{title}</span>
           {description ? (
-            <span className="mt-0.5 block text-sm text-[var(--text-mid)]">{description}</span>
+            <span className="mt-0.5 block text-sm text-ink-mid">{description}</span>
           ) : null}
         </span>
         <ChevronDown className="admin-collapsible-chevron h-4 w-4 shrink-0" aria-hidden />
@@ -97,12 +97,9 @@ export function AdminLoadingState({ label }: { label?: string }) {
   const { t } = useTranslation('admin')
   const resolvedLabel = label ?? t('common.loading')
   return (
-    <div
-      className="flex items-center justify-center gap-2 py-8 text-sm text-[var(--text-muted)]"
-      role="status"
-    >
-      <Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden />
-      {resolvedLabel}
+    <div className="py-2" role="status" aria-busy="true">
+      <span className="sr-only">{resolvedLabel}</span>
+      <AdminLoadingSkeleton />
     </div>
   )
 }
@@ -167,7 +164,7 @@ export function AdminRefreshBar({
 }) {
   const { t } = useTranslation('admin')
   return (
-    <div className="flex items-center justify-end gap-2 text-xs text-[var(--text-muted)]">
+    <div className="flex items-center justify-end gap-2 text-xs text-ink-muted">
       {lastUpdated && (
         <span>
           {t('common.updatedAt', {

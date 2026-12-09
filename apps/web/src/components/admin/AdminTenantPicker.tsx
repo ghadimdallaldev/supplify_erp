@@ -85,9 +85,9 @@ export function AdminTenantPicker({
         <div className={showTypeFilter ? 'md:col-span-2' : 'md:col-span-3'}>
           <Label>Search tenant</Label>
           <div className="relative mt-1">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-[var(--text-muted)]" />
+            <Search className="pointer-events-none absolute start-2.5 top-3 size-4 text-ink-muted" />
             <Input
-              className="pl-9 pr-9"
+              className="ps-9 pe-14"
               placeholder={t('tenantPicker.searchExtendedPlaceholder')}
               value={open ? query : selected ? selected.name : query}
               onChange={(e) => {
@@ -102,7 +102,7 @@ export function AdminTenantPicker({
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="absolute right-1 top-1 h-8 w-8 p-0"
+                className="absolute end-1 top-1 size-8 p-0"
                 onClick={() => {
                   setQuery('')
                   onSelect(null)
@@ -110,12 +110,12 @@ export function AdminTenantPicker({
                 }}
                 aria-label={t('tenantPicker.clearTenantAriaLabel')}
               >
-                <X className="h-4 w-4" />
+                <X className="size-4" />
               </Button>
             )}
-            <ChevronDown className="pointer-events-none absolute right-9 top-2.5 h-4 w-4 text-[var(--text-muted)]" />
+            <ChevronDown className="pointer-events-none absolute end-9 top-3 size-4 text-ink-muted" />
           </div>
-          <p className="mt-1 text-xs text-[var(--text-mid)]">
+          <p className="mt-1 text-xs text-ink-mid">
             Pick a tenant by name — no UUID required. Add-ons bill against the org main branch when
             applicable.
           </p>
@@ -123,7 +123,7 @@ export function AdminTenantPicker({
       </div>
 
       {onOrgMainOnlyChange && (
-        <label className="flex items-center gap-2 text-sm text-[var(--text-mid)]">
+        <label className="flex items-center gap-2 text-sm text-ink-mid">
           <input
             type="checkbox"
             checked={orgMainOnly}
@@ -135,22 +135,18 @@ export function AdminTenantPicker({
       )}
 
       {open && (
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] shadow-lg max-h-64 overflow-y-auto">
+        <div className="max-h-64 overflow-y-auto rounded-lg border border-line bg-surface">
           {loading ? (
-            <p className="px-3 py-4 text-sm text-[var(--text-muted)]">
-              {t('tenantPicker.loadingTenants')}
-            </p>
+            <p className="px-3 py-4 text-sm text-ink-muted">{t('tenantPicker.loadingTenants')}</p>
           ) : filtered.length === 0 ? (
-            <p className="px-3 py-4 text-sm text-[var(--text-muted)]">
-              No tenants match your search.
-            </p>
+            <p className="px-3 py-4 text-sm text-ink-muted">No tenants match your search.</p>
           ) : (
             <ul className="divide-y divide-[var(--border)]">
               {filtered.slice(0, 50).map((t) => (
                 <li key={t.id}>
                   <button
                     type="button"
-                    className="w-full text-left px-3 py-2.5 hover:bg-brand-ultra/40 transition-colors"
+                    className="w-full text-start px-3 py-2.5 hover:bg-brand-ultra/40 transition-colors"
                     onClick={() => {
                       onSelect(t)
                       setQuery('')
@@ -159,9 +155,9 @@ export function AdminTenantPicker({
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-medium text-[var(--text)]">{t.name}</span>
-                      <span className="text-xs text-[var(--text-muted)]">{t.tenantType}</span>
+                      <span className="text-xs text-ink-muted">{t.tenantType}</span>
                     </div>
-                    <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-[var(--text-muted)] mt-0.5">
+                    <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-ink-muted mt-0.5">
                       {t.slug ? <span>@{t.slug}</span> : null}
                       <span>Plan: {formatPlanCodeLabel(t.planCode, t.tenantType)}</span>
                       <AdminStatusBadge status={t.status} />
@@ -175,7 +171,7 @@ export function AdminTenantPicker({
             </ul>
           )}
           {filtered.length > 50 && (
-            <p className="px-3 py-2 text-xs text-[var(--text-muted)] border-t">
+            <p className="px-3 py-2 text-xs text-ink-muted border-t">
               Showing first 50 matches — refine your search.
             </p>
           )}
@@ -185,11 +181,11 @@ export function AdminTenantPicker({
       {selected && !open && (
         <div className="rounded-lg border border-[var(--border)] bg-subtle/50 px-3 py-2 text-sm">
           <span className="font-medium">{selected.name}</span>
-          <span className="text-[var(--text-muted)]">
+          <span className="text-ink-muted">
             {' '}
             · {formatPlanCodeLabel(selected.planCode, selected.tenantType)} · {selected.status}
           </span>
-          <span className="block text-xs text-[var(--text-muted)] mt-0.5 font-mono truncate">
+          <span className="block text-xs text-ink-muted mt-0.5 font-mono truncate">
             ID: {selected.id}
           </span>
         </div>
