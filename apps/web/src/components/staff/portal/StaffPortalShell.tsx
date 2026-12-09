@@ -125,7 +125,7 @@ export function StaffPortalShell({
                   <Icon className="size-5 shrink-0 sm:size-4" aria-hidden />
                   <span className="min-w-0 break-words">{t(`portal.shell.${labelKey}`)}</span>
                   {badge != null && badge > 0 ? (
-                    <span className="rounded-full bg-[var(--red)] px-1 text-[10px] font-semibold text-white">
+                    <span className="rounded-full bg-[var(--red-solid)] px-1 text-[10px] font-semibold text-white">
                       {badge > 9 ? '9+' : badge}
                     </span>
                   ) : null}

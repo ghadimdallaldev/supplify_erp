@@ -63,7 +63,7 @@ export function RecentActivityList({
         return (
           <li
             key={`${event.event_type}-${event.id}`}
-            className="flex items-start gap-2 border-b border-[var(--app-border)]/60 pb-2 last:border-0"
+            className="flex items-start gap-2 border-b border-line/60 pb-2 last:border-0"
           >
             <div
               className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md"

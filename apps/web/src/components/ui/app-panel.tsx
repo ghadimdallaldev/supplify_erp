@@ -90,8 +90,8 @@ export function SummaryMetric({
   const shellClass = cn(
     'min-w-0 px-4 py-3.5 sm:px-5',
     onClick &&
-      'cursor-pointer transition-colors hover:bg-[var(--app-bg-subtle)]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-mid)]',
-    active && 'bg-[var(--brand-ultra)]/50'
+      'cursor-pointer transition-colors hover:bg-subtle/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-mid)]',
+    active && 'bg-brand-ultra/50'
   )
 
   if (onClick) {

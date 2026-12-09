@@ -216,7 +216,7 @@ export function ReceivingDialog({
             </div>
           </div>
 
-          <div className="rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)]/40 p-4 space-y-4">
+          <div className="rounded-xl border border-[var(--app-border)] bg-brand-ultra/40 p-4 space-y-4">
             <div>
               <Label htmlFor="qualityScore" className="text-sm font-semibold text-[var(--text)]">
                 {t('receiving.dialog.overallQualityScore')}

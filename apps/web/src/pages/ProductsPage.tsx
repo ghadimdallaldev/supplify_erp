@@ -619,7 +619,7 @@ export function ProductsPage() {
             <div className="relative">
               {isFetching && !showInitialLoad && (
                 <div
-                  className="pointer-events-none absolute inset-0 z-10 flex items-start justify-center bg-[var(--surface)]/70 pt-6"
+                  className="pointer-events-none absolute inset-0 z-10 flex items-start justify-center bg-surface/70 pt-6"
                   aria-live="polite"
                   data-testid="products-table-fetching"
                 >

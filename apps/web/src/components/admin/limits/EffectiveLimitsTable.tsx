@@ -101,7 +101,7 @@ export function EffectiveLimitsTable({
       >
         <table className="w-full min-w-[820px] text-sm">
           <thead>
-            <tr className="border-b bg-[var(--app-bg-subtle)]/50 text-start text-xs text-[var(--text-muted)]">
+            <tr className="border-b bg-subtle/50 text-start text-xs text-[var(--text-muted)]">
               <th className="px-3 py-2">{t('common.table.limit')}</th>
               <th className={cn('px-3 py-2', responsiveDataListClasses.columnSecondary)}>
                 {t('common.table.planBase')}
@@ -120,7 +120,7 @@ export function EffectiveLimitsTable({
           </thead>
           <tbody className="divide-y">
             {rows.map((row) => (
-              <tr key={row.key} className="hover:bg-[var(--brand-ultra)]/30">
+              <tr key={row.key} className="hover:bg-brand-ultra/30">
                 <td className="px-3 py-2 font-medium">
                   {t(`limitKeys.${row.key}`, { defaultValue: formatLimitKeyLabel(row.key) })}
                 </td>

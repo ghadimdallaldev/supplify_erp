@@ -293,7 +293,7 @@ export function SupplierDetailPage() {
                       </Button>
                       <Button
                         variant="outline"
-                        className="whitespace-normal text-[var(--red)] border-[var(--red)]/30 hover:bg-red-50"
+                        className="whitespace-normal text-[var(--red)] border-red/30 hover:bg-red-50"
                         onClick={() => setShowBlockDialog(true)}
                         disabled={isBlocking}
                         data-testid="block-supplier"

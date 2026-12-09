@@ -534,7 +534,7 @@ export function ReservationTableBuilder({
 
         <div
           className={`relative flex h-full w-full select-none flex-col items-center justify-center border-2 text-xs font-semibold shadow-lg transition ${
-            isSelected ? 'ring-2 ring-[var(--brand-mid)]/40' : ''
+            isSelected ? 'ring-2 ring-brand-mid/40' : ''
           }`}
           style={{
             backgroundColor: bgColor,
@@ -701,7 +701,7 @@ export function ReservationTableBuilder({
                   className={`flex items-center gap-2 rounded-full border px-3 py-1 text-xs transition ${
                     active
                       ? 'border-[var(--brand)] bg-[var(--brand-pale)] text-[var(--brand-mid)]'
-                      : 'border-[var(--app-border)] text-[var(--text-muted)] hover:border-[var(--brand)]/40 hover:text-[var(--brand-mid)]'
+                      : 'border-[var(--app-border)] text-[var(--text-muted)] hover:border-brand/40 hover:text-[var(--brand-mid)]'
                   }`}
                   onClick={() => handleShapeChange(selectedTable, value)}
                 >
@@ -727,7 +727,7 @@ export function ReservationTableBuilder({
                   className={`rounded-xl border px-3 py-2 text-xs font-medium transition ${
                     active
                       ? 'border-[var(--brand)] bg-[var(--brand-pale)] text-[var(--brand-mid)]'
-                      : 'border-[var(--app-border)] text-[var(--text-muted)] hover:border-[var(--brand)]/40 hover:text-[var(--brand-mid)]'
+                      : 'border-[var(--app-border)] text-[var(--text-muted)] hover:border-brand/40 hover:text-[var(--brand-mid)]'
                   }`}
                   onClick={() => updateTable(selectedTable.localId, { zone: value })}
                 >
@@ -750,7 +750,7 @@ export function ReservationTableBuilder({
                   key={value}
                   type="button"
                   title={label}
-                  className={`relative h-8 w-8 rounded-full border-2 transition ${active ? 'border-[var(--brand)] ring-2 ring-[var(--brand-mid)]/40' : 'border-white shadow'}`}
+                  className={`relative h-8 w-8 rounded-full border-2 transition ${active ? 'border-[var(--brand)] ring-2 ring-brand-mid/40' : 'border-white shadow'}`}
                   style={{ backgroundColor: value }}
                   onClick={() => updateTable(selectedTable.localId, { color: value })}
                 >
@@ -777,7 +777,7 @@ export function ReservationTableBuilder({
                   className={`rounded-full border px-3 py-1 text-xs transition ${
                     active
                       ? 'border-[var(--brand)] bg-[var(--brand-pale)] text-[var(--brand-mid)]'
-                      : 'border-[var(--app-border)] text-[var(--text-muted)] hover:border-[var(--brand)]/40 hover:text-[var(--brand-mid)]'
+                      : 'border-[var(--app-border)] text-[var(--text-muted)] hover:border-brand/40 hover:text-[var(--brand-mid)]'
                   }`}
                   onClick={() => toggleFeature(selectedTable, value)}
                 >
@@ -862,7 +862,7 @@ export function ReservationTableBuilder({
             <Button
               variant={serviceMode ? 'default' : 'outline'}
               size="sm"
-              className={`shrink-0 flex items-center gap-2 rounded-full ${serviceMode ? 'bg-[var(--brand)] text-white hover:bg-[var(--brand-mid)]' : ''}`}
+              className={`shrink-0 flex items-center gap-2 rounded-full ${serviceMode ? 'bg-[var(--brand-solid)] text-white hover:bg-[var(--brand-solid-hover)]' : ''}`}
               onClick={() => setServiceMode((v) => !v)}
             >
               <Eye className="h-4 w-4" />
@@ -909,7 +909,7 @@ export function ReservationTableBuilder({
               <div className="flex items-center gap-1 rounded-full border border-[var(--app-border)] bg-[var(--surface)] p-1">
                 <button
                   type="button"
-                  className={`rounded-full px-3 py-1 text-xs font-medium transition ${zoneFilter === 'all' ? 'bg-[var(--brand)] text-white' : 'text-[var(--text-muted)] hover:text-[var(--brand-mid)]'}`}
+                  className={`rounded-full px-3 py-1 text-xs font-medium transition ${zoneFilter === 'all' ? 'bg-[var(--brand-solid)] text-white' : 'text-[var(--text-muted)] hover:text-[var(--brand-mid)]'}`}
                   onClick={() => setZoneFilter('all')}
                 >
                   {t('common.all')}
@@ -919,7 +919,7 @@ export function ReservationTableBuilder({
                     key={value}
                     type="button"
                     title={label}
-                    className={`rounded-full px-3 py-1 text-xs font-medium transition ${zoneFilter === value ? 'bg-[var(--brand)] text-white' : 'text-[var(--text-muted)] hover:text-[var(--brand-mid)]'}`}
+                    className={`rounded-full px-3 py-1 text-xs font-medium transition ${zoneFilter === value ? 'bg-[var(--brand-solid)] text-white' : 'text-[var(--text-muted)] hover:text-[var(--brand-mid)]'}`}
                     onClick={() => setZoneFilter((prev) => (prev === value ? 'all' : value))}
                   >
                     {emoji} {label}
@@ -958,7 +958,7 @@ export function ReservationTableBuilder({
                   className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                     gridSnap
                       ? 'border-[var(--brand)] bg-[var(--brand-pale)] text-[var(--brand-mid)]'
-                      : 'border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--brand)]/40 hover:text-[var(--brand-mid)]'
+                      : 'border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-brand/40 hover:text-[var(--brand-mid)]'
                   }`}
                   onClick={() => setGridSnap((v) => !v)}
                 >

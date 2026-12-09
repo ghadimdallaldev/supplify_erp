@@ -55,7 +55,7 @@ export function StaffSelfServiceLogin() {
         <div className="space-y-2">
           <Button
             type="button"
-            className="consumer-pressable pwa-touch-target w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+            className="consumer-pressable pwa-touch-target w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
             onClick={handleKeycloakLogin}
           >
             {t('portal.signIn.emailPassword')}

@@ -36,6 +36,7 @@ import { localizedCategoryName, localizedName } from '../lib/categoryLabel'
 import { ensureNamespace } from '../i18n'
 import { PublicSalesCheckout } from '../components/public/PublicSalesCheckout'
 import { readPublicCart, writePublicCart, type PublicCart } from '../lib/publicSalesCart'
+import { brandSeedStyle } from '../lib/oklch'
 
 function ProductCard({
   product,
@@ -83,10 +84,7 @@ function ProductCard({
               {t('catalog.product.outOfStock')}
             </Badge>
           ) : product.inStock ? (
-            <Badge
-              variant="outline"
-              className="shrink-0 border-[var(--mint)]/30 text-[var(--mint)]"
-            >
+            <Badge variant="outline" className="shrink-0 border-mint/30 text-[var(--mint)]">
               {t('catalog.product.inStock')}
             </Badge>
           ) : null}
@@ -205,7 +203,7 @@ function GuestAccessPanel({ loginHref }: { loginHref: string }) {
   const { t } = useTranslation('public')
 
   return (
-    <PublicPanel className="mb-6 border-[var(--brand-light)]/25 bg-[color-mix(in_srgb,var(--brand-pale)_45%,var(--surface))]">
+    <PublicPanel className="mb-6 border-brand-light/25 bg-[color-mix(in_srgb,var(--brand-pale)_45%,var(--surface))]">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <p className="font-medium text-[var(--text)]">{t('catalog.guestPanel.title')}</p>
@@ -217,7 +215,7 @@ function GuestAccessPanel({ loginHref }: { loginHref: string }) {
           <Button
             asChild
             size="sm"
-            className="consumer-pressable bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+            className="consumer-pressable bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
           >
             <Link to={loginHref}>
               <LogIn className="mr-1.5 h-4 w-4" />
@@ -307,13 +305,13 @@ export function PublicSupplierCatalogPage({
   const catalog = isRestaurant ? pricedProducts : publicProducts
   const loadingProducts = isRestaurant ? loadingPricedProducts : loadingPublicProducts
 
-  const brandStyle = useMemo(() => {
-    if (!supplier?.brandPrimary) return undefined
-    return {
-      ['--brand-primary' as string]: supplier.brandPrimary,
-      ['--brand-mid' as string]: supplier.brandAccent || supplier.brandPrimary,
-    } as React.CSSProperties
-  }, [supplier])
+  const brandStyle = useMemo(
+    () =>
+      (brandSeedStyle(supplier?.brandPrimary, supplier?.brandAccent) ?? undefined) as
+        | React.CSSProperties
+        | undefined,
+    [supplier]
+  )
 
   // Shelf sections: the supplier's own groupings, plus "All products". Empty shelves are hidden.
   const shelfNavItems = useMemo(() => {
@@ -463,7 +461,7 @@ export function PublicSupplierCatalogPage({
       <Button
         asChild
         size="sm"
-        className="consumer-pressable bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+        className="consumer-pressable bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
       >
         <Link to={loginHref}>
           <LogIn className="mr-1.5 h-4 w-4" />
@@ -495,7 +493,7 @@ export function PublicSupplierCatalogPage({
       logoUrl={supplier.logoUrl}
       logoInitial={displayName.charAt(0).toUpperCase()}
       headerActions={headerActions}
-      className="pb-12"
+      className={brandStyle ? 'brand-scope pb-12' : 'pb-12'}
       style={brandStyle}
     >
       <CatalogStats
@@ -699,7 +697,7 @@ export function PublicSupplierCatalogPage({
               <Button
                 asChild
                 size="sm"
-                className="consumer-pressable flex-1 bg-[var(--brand-mid)] hover:bg-[var(--brand)] sm:flex-none"
+                className="consumer-pressable flex-1 bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)] sm:flex-none"
               >
                 <Link to={loginHref}>{t('catalog.logInToOrder')}</Link>
               </Button>

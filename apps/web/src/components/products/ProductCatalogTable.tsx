@@ -65,7 +65,7 @@ export function ProductCatalogTable({
         />
       )}
       tableHeader={
-        <thead className="bg-[var(--brand-ultra)]/80">
+        <thead className="bg-brand-ultra/80">
           <tr>
             <th className={thClass}>{t('catalog.product')}</th>
             <th className={thClass}>{t('catalog.category')}</th>

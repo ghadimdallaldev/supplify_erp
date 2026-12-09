@@ -493,8 +493,8 @@ export function RecipesListPage() {
                         key={recipe.id}
                         className={cn(
                           'hover:bg-[var(--brand-ultra)]',
-                          recipe.calcStatus === 'MISSING_DATA' && 'bg-[var(--red-pale)]/25',
-                          recipe.calcStatus === 'WARNING' && 'bg-[var(--amber-pale)]/20'
+                          recipe.calcStatus === 'MISSING_DATA' && 'bg-red-pale/25',
+                          recipe.calcStatus === 'WARNING' && 'bg-amber-pale/20'
                         )}
                       >
                         <td className="px-4 py-4">
@@ -616,8 +616,8 @@ const RecipeRowCard = memo(function RecipeRowCard({
     <div
       className={cn(
         'rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4',
-        recipe.calcStatus === 'MISSING_DATA' && 'border-[var(--red)]/20',
-        recipe.calcStatus === 'WARNING' && 'border-[var(--amber-mid)]/20'
+        recipe.calcStatus === 'MISSING_DATA' && 'border-red/20',
+        recipe.calcStatus === 'WARNING' && 'border-amber-mid/20'
       )}
     >
       <div className="flex items-start justify-between gap-3">

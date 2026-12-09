@@ -25,8 +25,8 @@ import { toast } from 'sonner'
 import { GripVertical } from 'lucide-react'
 
 const STATUS_COLUMN_META: Array<{ id: ReservationStatus; tone: string }> = [
-  { id: 'PENDING', tone: 'border-[var(--amber-mid)]/35 bg-[var(--amber-pale)]' },
-  { id: 'CONFIRMED', tone: 'border-[var(--mint)]/35 bg-[var(--mint-pale)]' },
+  { id: 'PENDING', tone: 'border-amber-mid/35 bg-[var(--amber-pale)]' },
+  { id: 'CONFIRMED', tone: 'border-mint/35 bg-[var(--mint-pale)]' },
   { id: 'SEATED', tone: 'border-[var(--app-border)] bg-[var(--brand-ultra)]' },
   { id: 'WAITLIST', tone: 'border-amber-200 bg-amber-50' },
   { id: 'NO_SHOW', tone: 'border-rose-200 bg-rose-50' },
@@ -374,7 +374,7 @@ export function ReservationBoard({
             {columns.map((column) => (
               <div
                 key={column.id}
-                className="flex min-w-0 flex-col rounded-2xl border border-[var(--app-border)] bg-[var(--brand-ultra)]/70 p-3 sm:p-4"
+                className="flex min-w-0 flex-col rounded-2xl border border-[var(--app-border)] bg-brand-ultra/70 p-3 sm:p-4"
               >
                 <div className="mb-3 flex items-center justify-between">
                   <h3 className="text-sm font-semibold uppercase tracking-wide text-[var(--text-muted)]">

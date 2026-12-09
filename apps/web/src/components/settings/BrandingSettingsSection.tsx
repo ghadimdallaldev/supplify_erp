@@ -136,8 +136,9 @@ export function BrandingSettingsSection({ tenantType, canEdit = true }: Props) {
           Brand colors
         </CardTitle>
         <CardDescription>
-          Customize your workspace colors. Logo upload is available above. Custom domains are not
-          yet supported.
+          Your primary color drives buttons, links and selection. Supplify adjusts its lightness for
+          light and dark themes so text stays readable; the accent is used only when no primary is
+          set. Logo upload is available above. Custom domains are not yet supported.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

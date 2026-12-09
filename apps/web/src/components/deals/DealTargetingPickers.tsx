@@ -134,7 +134,7 @@ export function DealTargetingPickers({ value, onChange }: Props) {
   }
 
   return (
-    <div className="space-y-3 border rounded-lg p-3 bg-[var(--app-muted)]/30">
+    <div className="space-y-3 border rounded-lg p-3 bg-surface-mid/30">
       <p className="text-xs text-[var(--text-muted)]">{t('targeting.helperText')}</p>
       <div>
         <Label htmlFor="deal-applies-to">{t('targeting.appliesTo')}</Label>
@@ -206,7 +206,7 @@ export function DealTargetingPickers({ value, onChange }: Props) {
                     key={id}
                     type="button"
                     className={`w-full text-start px-3 py-2 text-sm hover:bg-[var(--app-bg-subtle)] ${
-                      selected ? 'bg-[var(--brand)]/10 font-medium' : ''
+                      selected ? 'bg-brand/10 font-medium' : ''
                     }`}
                     onClick={() => toggleProduct(id)}
                   >
@@ -332,7 +332,7 @@ export function DealTargetingPickers({ value, onChange }: Props) {
                 onClick={() => toggleRestaurantType(type)}
                 className={`rounded-md border px-2 py-1 text-xs ${
                   selected
-                    ? 'border-[var(--brand)] bg-[var(--brand)]/10 font-medium'
+                    ? 'border-[var(--brand)] bg-brand/10 font-medium'
                     : 'hover:bg-[var(--app-bg-subtle)]'
                 }`}
               >

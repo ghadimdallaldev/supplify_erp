@@ -200,7 +200,7 @@ export function SupplierRunSheetPage() {
                         <Link
                           to={item.href}
                           data-testid={`run-sheet-priority-${item.id}`}
-                          className="flex items-center justify-between gap-2 rounded-[10px] border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2.5 text-[13px] font-semibold text-[var(--text)] no-underline transition-colors hover:border-[var(--brand-light)] hover:bg-[var(--brand-ultra)]/30 print:pointer-events-none"
+                          className="flex items-center justify-between gap-2 rounded-[10px] border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2.5 text-[13px] font-semibold text-[var(--text)] no-underline transition-colors hover:border-[var(--brand-light)] hover:bg-brand-ultra/30 print:pointer-events-none"
                         >
                           {item.title}
                           <ArrowRight

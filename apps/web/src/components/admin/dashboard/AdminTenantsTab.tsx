@@ -634,7 +634,7 @@ export function AdminTenantsTab({
                   >
                     <table className="w-full min-w-[880px] text-sm">
                       <thead>
-                        <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                        <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                           <th className="px-4 py-3">{t('common.supplier')}</th>
                           <th className="px-4 py-3">{t('common.table.plan')}</th>
                           <th className="px-4 py-3">{t('common.table.status')}</th>
@@ -669,7 +669,7 @@ export function AdminTenantsTab({
                         {filteredSuppliers.map((supplier) => (
                           <tr
                             key={supplier.id}
-                            className="transition-colors hover:bg-[var(--brand-ultra)]/35"
+                            className="transition-colors hover:bg-brand-ultra/35"
                           >
                             <td className="px-4 py-3.5">
                               <div className="min-w-0">
@@ -977,7 +977,7 @@ export function AdminTenantsTab({
                   >
                     <table className="w-full min-w-[760px] text-sm">
                       <thead>
-                        <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                        <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                           <th className="px-4 py-3">{t('common.restaurant')}</th>
                           <th className="px-4 py-3">{t('common.table.plan')}</th>
                           <th className="px-4 py-3">{t('common.table.status')}</th>
@@ -1004,7 +1004,7 @@ export function AdminTenantsTab({
                         {filteredRestaurants.map((restaurant) => (
                           <tr
                             key={restaurant.id}
-                            className="transition-colors hover:bg-[var(--brand-ultra)]/35"
+                            className="transition-colors hover:bg-brand-ultra/35"
                           >
                             <td className="px-4 py-3.5">
                               <div className="min-w-0">

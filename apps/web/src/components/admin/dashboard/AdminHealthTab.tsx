@@ -313,7 +313,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                   >
                     <table className="w-full min-w-[640px] text-sm">
                       <thead>
-                        <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                        <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                           <th className="px-4 py-3">{t('common.table.time')}</th>
                           <th className="px-4 py-3">{t('common.table.event')}</th>
                           <th
@@ -329,10 +329,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                       </thead>
                       <tbody className="divide-y divide-[var(--app-border)]">
                         {emailFailures.map((e, i) => (
-                          <tr
-                            key={e.id || i}
-                            className="transition-colors hover:bg-[var(--brand-ultra)]/35"
-                          >
+                          <tr key={e.id || i} className="transition-colors hover:bg-brand-ultra/35">
                             <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[var(--text-muted)]">
                               {formatAdminDateTime(e.createdAt)}
                             </td>
@@ -481,7 +478,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                         >
                           <table className="w-full min-w-[880px] text-sm">
                             <thead>
-                              <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                              <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                                 <th className="px-4 py-3">{t('common.table.time')}</th>
                                 <th className="px-4 py-3">{t('common.table.method')}</th>
                                 <th className="px-4 py-3">{t('common.table.status')}</th>
@@ -524,7 +521,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                               {filteredApiErrors.map((e, i) => (
                                 <tr
                                   key={e.id || i}
-                                  className="transition-colors hover:bg-[var(--brand-ultra)]/35"
+                                  className="transition-colors hover:bg-brand-ultra/35"
                                 >
                                   <td
                                     className="whitespace-nowrap px-4 py-3.5 text-xs text-[var(--text-muted)]"

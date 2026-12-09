@@ -81,7 +81,7 @@ export function CustomDomainCard({ allowed, planName, planCode }: Props) {
       </CardHeader>
       <CardContent className="space-y-4">
         {!allowed ? (
-          <div className="flex items-start gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-bg-subtle)]/40 p-4">
+          <div className="flex items-start gap-3 rounded-xl border border-[var(--app-border)] bg-subtle/40 p-4">
             <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)]" />
             <p className="text-sm text-[var(--text-mid)]">
               {customDomainUpgradeMessage(planName, planCode)}
@@ -99,7 +99,7 @@ export function CustomDomainCard({ allowed, planName, planCode }: Props) {
             </div>
 
             {instructions && (
-              <div className="rounded-lg border border-[var(--app-border)] bg-[var(--app-bg-subtle)]/40 p-4 text-sm space-y-2">
+              <div className="rounded-lg border border-[var(--app-border)] bg-subtle/40 p-4 text-sm space-y-2">
                 <p className="font-medium text-[var(--text)]">DNS verification</p>
                 <p className="text-[var(--text-muted)]">{instructions.note}</p>
                 <p>

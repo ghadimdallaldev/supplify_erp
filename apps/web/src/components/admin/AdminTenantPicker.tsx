@@ -150,7 +150,7 @@ export function AdminTenantPicker({
                 <li key={t.id}>
                   <button
                     type="button"
-                    className="w-full text-left px-3 py-2.5 hover:bg-[var(--brand-ultra)]/40 transition-colors"
+                    className="w-full text-left px-3 py-2.5 hover:bg-brand-ultra/40 transition-colors"
                     onClick={() => {
                       onSelect(t)
                       setQuery('')
@@ -183,7 +183,7 @@ export function AdminTenantPicker({
       )}
 
       {selected && !open && (
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--app-bg-subtle)]/50 px-3 py-2 text-sm">
+        <div className="rounded-lg border border-[var(--border)] bg-subtle/50 px-3 py-2 text-sm">
           <span className="font-medium">{selected.name}</span>
           <span className="text-[var(--text-muted)]">
             {' '}

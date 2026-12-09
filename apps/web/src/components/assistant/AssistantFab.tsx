@@ -130,8 +130,8 @@ export function AssistantFab() {
           className={cn(
             'workspace-assistant-fab fixed z-40 flex h-12 w-12 items-center justify-center rounded-full',
             'bottom-[calc(5rem+env(safe-area-inset-bottom))] end-4 lg:bottom-6',
-            'erp-pressable bg-[var(--brand)] text-white shadow-lg ring-1 ring-inset ring-white/20',
-            'hover:bg-[var(--brand-mid)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-action)]'
+            'erp-pressable bg-[var(--brand-solid)] text-white shadow-lg ring-1 ring-inset ring-white/20',
+            'hover:bg-[var(--brand-solid-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-action)]'
           )}
         >
           <Sparkles className="h-5 w-5" aria-hidden />
@@ -487,7 +487,7 @@ function AssistantChatBody({
             className={cn(
               'max-w-[92%] rounded-xl px-3.5 py-2.5 text-sm leading-relaxed',
               m.role === 'user'
-                ? 'ms-auto bg-[var(--brand-mid)] text-white'
+                ? 'ms-auto bg-[var(--brand-solid)] text-white'
                 : 'me-auto border border-[var(--app-border)] bg-[var(--surface)]'
             )}
           >

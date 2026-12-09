@@ -250,7 +250,7 @@ export function StaffTodayTab({ onTabChange }: StaffTodayTabProps) {
           }
         >
           {alerts.length === 0 ? (
-            <div className="flex items-start gap-3 rounded-xl border border-[var(--mint)]/25 bg-[var(--mint-pale)]/40 p-4">
+            <div className="flex items-start gap-3 rounded-xl border border-mint/25 bg-mint-pale/40 p-4">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mint-pale)]">
                 <CheckCircle2 className="h-5 w-5 text-[var(--mint)]" aria-hidden />
               </div>
@@ -271,7 +271,7 @@ export function StaffTodayTab({ onTabChange }: StaffTodayTabProps) {
               {alerts.map((alert) => (
                 <li
                   key={alert.id}
-                  className="flex flex-col gap-3 px-4 py-4 transition-colors hover:bg-[var(--brand-ultra)]/50 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+                  className="flex flex-col gap-3 px-4 py-4 transition-colors hover:bg-brand-ultra/50 sm:flex-row sm:items-center sm:justify-between sm:px-5"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -314,7 +314,7 @@ export function StaffTodayTab({ onTabChange }: StaffTodayTabProps) {
               {overtimeRisk.map((row) => (
                 <li
                   key={row.staffId}
-                  className="flex items-center justify-between gap-3 px-4 py-3 text-sm transition-colors hover:bg-[var(--brand-ultra)]/50 sm:px-5"
+                  className="flex items-center justify-between gap-3 px-4 py-3 text-sm transition-colors hover:bg-brand-ultra/50 sm:px-5"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--amber-pale)]">

@@ -186,7 +186,7 @@ export function MenuBulkImportPanel({ onImported }: MenuBulkImportPanelProps) {
             type="button"
             onClick={handleImport}
             disabled={importing || !csvText.trim()}
-            className="bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+            className="bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
           >
             <Upload className="mr-1.5 h-4 w-4" aria-hidden />
             {importing ? 'Importing…' : 'Import menu'}
@@ -206,10 +206,7 @@ export function MenuBulkImportPanel({ onImported }: MenuBulkImportPanelProps) {
               {preview.preview.map((row) => (
                 <li
                   key={row.rowNumber}
-                  className={cn(
-                    'px-3 py-2 text-xs',
-                    row.status === 'error' && 'bg-[var(--red-pale)]/40'
-                  )}
+                  className={cn('px-3 py-2 text-xs', row.status === 'error' && 'bg-red-pale/40')}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <span className="font-medium text-[var(--text)]">

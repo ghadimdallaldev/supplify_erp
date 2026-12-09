@@ -538,7 +538,7 @@ export function AdminLimitsTab() {
                   >
                     <table className="w-full min-w-[520px] text-sm">
                       <thead>
-                        <tr className="border-b bg-[var(--app-bg-subtle)]/50 text-left text-xs text-[var(--text-muted)]">
+                        <tr className="border-b bg-subtle/50 text-left text-xs text-[var(--text-muted)]">
                           <th className="px-3 py-2">{t('common.table.type')}</th>
                           <th className="px-3 py-2">{t('limits.quantityLabel')}</th>
                           <th className="px-3 py-2">{t('limits.unitPriceLabel')}</th>
@@ -550,7 +550,7 @@ export function AdminLimitsTab() {
                           const key = String(a.addon_key)
                           const qty = Number(a.quantity) || 0
                           return (
-                            <tr key={String(a.id)} className="hover:bg-[var(--brand-ultra)]/30">
+                            <tr key={String(a.id)} className="hover:bg-brand-ultra/30">
                               <td className="px-3 py-2 font-medium">{addonLabel(key)}</td>
                               <td className="px-3 py-2">{qty}</td>
                               <td className="px-3 py-2 text-[var(--text-muted)]">
@@ -713,7 +713,7 @@ export function AdminLimitsTab() {
               </Select>
             </div>
             {planLimitKey && (
-              <div className="md:col-span-2 rounded-md bg-[var(--app-bg-subtle)]/80 px-3 py-2 text-sm">
+              <div className="md:col-span-2 rounded-md bg-subtle/80 px-3 py-2 text-sm">
                 <span className="text-[var(--text-muted)]">{t('limits.planDefaultLabel')} </span>
                 <strong>{formatLimitValue(planDefaultLimit)}</strong>
                 {existingPlanOverride && (
@@ -798,7 +798,7 @@ export function AdminLimitsTab() {
                 />
               </div>
               {tenantLimitKey && effectiveData?.resolved && (
-                <div className="md:col-span-2 rounded-md bg-[var(--app-bg-subtle)]/80 px-3 py-2 text-sm">
+                <div className="md:col-span-2 rounded-md bg-subtle/80 px-3 py-2 text-sm">
                   <span className="text-[var(--text-muted)]">
                     {t('limits.currentEffectiveLabel')}{' '}
                   </span>

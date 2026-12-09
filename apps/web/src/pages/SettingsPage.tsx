@@ -110,7 +110,7 @@ function LanguageSettingsPanel() {
 
 function SettingsField({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="rounded-lg border border-[var(--app-border)] bg-[var(--app-bg-subtle)]/40 px-3 py-2.5">
+    <div className="rounded-lg border border-[var(--app-border)] bg-subtle/40 px-3 py-2.5">
       <p className="text-[11px] font-medium uppercase tracking-wide text-[var(--text-muted)]">
         {label}
       </p>

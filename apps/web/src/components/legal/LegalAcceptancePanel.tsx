@@ -298,7 +298,7 @@ export function LegalAcceptancePanel({
         </ul>
 
         <div className="space-y-3">
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
+          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-brand-pale/40">
             <input
               type="checkbox"
               className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
@@ -320,7 +320,7 @@ export function LegalAcceptancePanel({
           </label>
 
           {!isConsumer && (
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-brand-pale/40">
               <input
                 type="checkbox"
                 className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
@@ -344,7 +344,7 @@ export function LegalAcceptancePanel({
           )}
 
           {variant === 'registration' && accountType && !isConsumer && (
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-brand-pale/40">
               <input
                 type="checkbox"
                 className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
@@ -364,7 +364,7 @@ export function LegalAcceptancePanel({
           )}
 
           {variant === 'registration' && !isConsumer && (
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-brand-pale/40">
               <input
                 type="checkbox"
                 className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
@@ -383,7 +383,7 @@ export function LegalAcceptancePanel({
             </label>
           )}
 
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border-2 border-[var(--brand)]/30 bg-[var(--brand-ultra)] p-3 has-[:checked]:border-[var(--brand)]">
+          <label className="flex cursor-pointer items-start gap-3 rounded-lg border-2 border-brand/30 bg-[var(--brand-ultra)] p-3 has-[:checked]:border-[var(--brand)]">
             <input
               type="checkbox"
               className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"

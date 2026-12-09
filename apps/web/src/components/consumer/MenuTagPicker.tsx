@@ -44,7 +44,7 @@ export function MenuTagPicker({
                   'rounded-full border px-2.5 py-1 text-xs transition-colors disabled:opacity-50',
                   active
                     ? 'border-amber-400 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-100'
-                    : 'border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--brand-mid)]/40'
+                    : 'border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-brand-mid/40'
                 )}
               >
                 {t(`menuTags.allergen.${tag}`)}
@@ -69,7 +69,7 @@ export function MenuTagPicker({
                   'rounded-full border px-2.5 py-1 text-xs transition-colors disabled:opacity-50',
                   active
                     ? 'border-emerald-400 bg-emerald-50 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-100'
-                    : 'border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--brand-mid)]/40'
+                    : 'border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-brand-mid/40'
                 )}
               >
                 {t(`menuTags.dietary.${tag}`)}

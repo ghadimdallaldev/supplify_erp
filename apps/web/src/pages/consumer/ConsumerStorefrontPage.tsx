@@ -255,7 +255,7 @@ export function ConsumerStorefrontPage() {
           <Button
             asChild
             size="lg"
-            className="consumer-pressable mt-5 h-12 w-full bg-[var(--brand-mid)] text-base hover:bg-[var(--brand)]"
+            className="consumer-pressable mt-5 h-12 w-full bg-[var(--brand-solid)] text-base hover:bg-[var(--brand-solid-hover)]"
           >
             <Link to={menuHref}>
               <ShoppingBag className="h-5 w-5" aria-hidden />

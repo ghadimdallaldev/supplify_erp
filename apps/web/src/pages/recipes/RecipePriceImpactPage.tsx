@@ -175,7 +175,7 @@ export function RecipePriceImpactPage() {
                         key={r.recipeId}
                         className={cn(
                           'rounded-lg border border-[var(--app-border)] p-3',
-                          r.status === 'WARNING' && 'bg-[var(--amber-pale)]/20'
+                          r.status === 'WARNING' && 'bg-amber-pale/20'
                         )}
                       >
                         <Link
@@ -270,7 +270,7 @@ export function RecipePriceImpactPage() {
                             key={r.recipeId}
                             className={cn(
                               'hover:bg-[var(--brand-ultra)]',
-                              r.status === 'WARNING' && 'bg-[var(--amber-pale)]/20'
+                              r.status === 'WARNING' && 'bg-amber-pale/20'
                             )}
                           >
                             <td className="px-4 py-3">

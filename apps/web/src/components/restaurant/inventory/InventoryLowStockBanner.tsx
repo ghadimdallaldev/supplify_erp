@@ -30,9 +30,7 @@ export function InventoryLowStockBanner({
     <div
       className={cn(
         'flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between',
-        urgent
-          ? 'border-[var(--red)]/30 bg-[var(--red-pale)]/50'
-          : 'border-[var(--amber-mid)]/30 bg-[var(--amber-pale)]/40',
+        urgent ? 'border-red/30 bg-red-pale/50' : 'border-amber-mid/30 bg-amber-pale/40',
         className
       )}
       role="status"

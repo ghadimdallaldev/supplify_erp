@@ -47,7 +47,7 @@ export function OverridesTable({
       <TableScroll aria-label={`${kind} limit overrides`} className="hidden lg:block">
         <table className="w-full min-w-[760px] text-sm">
           <thead>
-            <tr className="border-b bg-[var(--app-bg-subtle)]/50 text-start text-xs text-[var(--text-muted)]">
+            <tr className="border-b bg-subtle/50 text-start text-xs text-[var(--text-muted)]">
               {kind === 'plan' && (
                 <th className={cn('px-3 py-2', responsiveDataListClasses.columnSecondary)}>
                   {t('common.table.plan')}
@@ -72,7 +72,7 @@ export function OverridesTable({
           </thead>
           <tbody className="divide-y">
             {rows.map((row) => (
-              <tr key={String(row.id)} className="hover:bg-[var(--brand-ultra)]/30">
+              <tr key={String(row.id)} className="hover:bg-brand-ultra/30">
                 {kind === 'plan' && (
                   <td
                     className={cn(

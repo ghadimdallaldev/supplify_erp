@@ -9,7 +9,7 @@ const toneStyles: Record<
   { container: string; title: string; description: string; icon: string }
 > = {
   amber: {
-    container: 'border-[var(--amber-mid)]/35 bg-[var(--amber-pale)] text-[var(--text)]',
+    container: 'border-amber-mid/35 bg-[var(--amber-pale)] text-[var(--text)]',
     title: 'text-[var(--text)]',
     description: 'text-[var(--text-mid)]',
     icon: 'text-[var(--amber)]',
@@ -21,7 +21,7 @@ const toneStyles: Record<
     icon: 'text-[var(--text-muted)]',
   },
   red: {
-    container: 'border-[var(--red)]/30 bg-[var(--red-pale)] text-[var(--text)]',
+    container: 'border-red/30 bg-[var(--red-pale)] text-[var(--text)]',
     title: 'text-[var(--text)]',
     description: 'text-[var(--text-mid)]',
     icon: 'text-[var(--red)]',

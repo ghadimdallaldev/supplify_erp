@@ -167,8 +167,8 @@ export function ChatConversationList({
                     onClick={() => onSelect(conv.id)}
                     className={cn(
                       'chat-list-item flex w-full gap-3 px-3 py-3 text-left',
-                      selected && 'bg-[var(--brand-pale)]/55',
-                      !selected && conv.is_pinned && 'bg-[var(--brand-ultra)]/80'
+                      selected && 'bg-brand-pale/55',
+                      !selected && conv.is_pinned && 'bg-brand-ultra/80'
                     )}
                   >
                     <ParticipantAvatar
@@ -220,7 +220,7 @@ export function ChatConversationList({
                         </span>
                       ) : null}
                       {unread ? (
-                        <span className="mt-1.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-[var(--brand-mid)] px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-white">
+                        <span className="mt-1.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-[var(--brand-solid)] px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-white">
                           {conv.unread_count}
                         </span>
                       ) : null}

@@ -35,7 +35,7 @@ type AuditLog = {
 }
 
 const ACTION_BADGE_TONES: Record<string, string> = {
-  subscription: 'bg-[var(--brand-pale)] text-[var(--brand)] border-[var(--brand)]/20',
+  subscription: 'bg-[var(--brand-pale)] text-[var(--brand)] border-brand/20',
   plan: 'bg-[var(--mint-pale)] text-[var(--mint)] border-[color-mix(in_srgb,var(--mint)_35%,transparent)]',
   impersonation: 'bg-[var(--app-bg-subtle)] text-[var(--text)] border-[var(--app-border-mid)]',
   override:
@@ -277,7 +277,7 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
             <TableScroll aria-label={t('audit.tableAriaLabel')} className="hidden lg:block">
               <table className="w-full min-w-[880px] text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                     <th className="px-4 py-3">{t('common.table.action')}</th>
                     <th
                       className={cn('hidden px-4 py-3', responsiveDataListClasses.columnSecondary)}
@@ -300,7 +300,7 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
                     return (
                       <Fragment key={log.id}>
                         <tr
-                          className="cursor-pointer transition-colors hover:bg-[var(--brand-ultra)]/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-mid)]"
+                          className="cursor-pointer transition-colors hover:bg-brand-ultra/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-mid)]"
                           role="button"
                           tabIndex={0}
                           aria-expanded={isExpanded}
@@ -353,7 +353,7 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
                           </td>
                         </tr>
                         {isExpanded && (
-                          <tr className="bg-[var(--app-bg-subtle)]/40">
+                          <tr className="bg-subtle/40">
                             <td colSpan={6} className="px-4 py-4">
                               <div className="grid grid-cols-1 gap-4 text-xs md:grid-cols-2">
                                 {log.action_description && (
@@ -393,7 +393,7 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
                                     </p>
                                     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                                       {log.old_value != null && (
-                                        <div className="rounded-lg border border-[color-mix(in_srgb,var(--red)_35%,transparent)] bg-[var(--red-pale)]/80 p-3">
+                                        <div className="rounded-lg border border-[color-mix(in_srgb,var(--red)_35%,transparent)] bg-red-pale/80 p-3">
                                           <p className="mb-1 font-semibold text-[var(--red)]">
                                             {t('common.table.before')}
                                           </p>
@@ -403,7 +403,7 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
                                         </div>
                                       )}
                                       {log.new_value != null && (
-                                        <div className="rounded-lg border border-[color-mix(in_srgb,var(--mint)_35%,transparent)] bg-[var(--mint-pale)]/80 p-3">
+                                        <div className="rounded-lg border border-[color-mix(in_srgb,var(--mint)_35%,transparent)] bg-mint-pale/80 p-3">
                                           <p className="mb-1 font-semibold text-[var(--mint)]">
                                             {t('common.table.after')}
                                           </p>

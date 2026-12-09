@@ -151,9 +151,7 @@ function RouteStopCard({
     <li
       data-testid={`fulfillment-route-stop-${stop.id}`}
       className={`rounded-xl border border-[var(--app-border)] p-4 sm:flex sm:flex-row sm:justify-between sm:gap-3 sm:p-3 ${
-        isNext
-          ? 'ring-1 ring-[var(--brand-mid)]/30 bg-[var(--brand-ultra)]/30'
-          : 'bg-[var(--surface)]'
+        isNext ? 'ring-1 ring-brand-mid/30 bg-brand-ultra/30' : 'bg-[var(--surface)]'
       }`}
     >
       <div className="min-w-0 flex-1">
@@ -163,7 +161,7 @@ function RouteStopCard({
               stop.status === 'DELIVERED'
                 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
                 : isNext
-                  ? 'bg-[var(--brand-mid)] text-white'
+                  ? 'bg-[var(--brand-solid)] text-white'
                   : 'bg-[var(--brand-ultra)] text-[var(--text-muted)]'
             }`}
           >

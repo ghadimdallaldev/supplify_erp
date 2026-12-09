@@ -259,7 +259,7 @@ export function AccountDeletionPage() {
               )}
 
               {status?.blockers?.length ? (
-                <div className="space-y-4 rounded-xl border border-[var(--amber-mid)]/35 bg-[var(--amber-pale)] p-4">
+                <div className="space-y-4 rounded-xl border border-amber-mid/35 bg-[var(--amber-pale)] p-4">
                   <div className="flex items-start gap-2">
                     <AlertTriangle
                       className="mt-0.5 size-4 shrink-0 text-[var(--amber)]"
@@ -327,7 +327,7 @@ export function AccountDeletionPage() {
               ) : null}
 
               {status?.canDelete ? (
-                <div className="space-y-3 rounded-xl border border-[var(--red)]/30 p-4">
+                <div className="space-y-3 rounded-xl border border-red/30 p-4">
                   <Label htmlFor="confirm-delete">{t('deletion.confirm')}</Label>
                   <Input
                     id="confirm-delete"

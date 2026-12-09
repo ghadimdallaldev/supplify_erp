@@ -166,7 +166,7 @@ export function RecipeDetailPage() {
             {recipe.alerts.map((alert) => (
               <div
                 key={alert.id}
-                className="rounded-lg border border-[var(--amber-mid)]/30 bg-[var(--amber-pale)]/40 px-3 py-2 text-sm text-[var(--text)]"
+                className="rounded-lg border border-amber-mid/30 bg-amber-pale/40 px-3 py-2 text-sm text-[var(--text)]"
               >
                 {alert.message}
               </div>
@@ -298,7 +298,7 @@ export function RecipeDetailPage() {
                       canViewCosts &&
                       (row.unitCost == null || row.missingPrice || Boolean(row.warnings?.length))
                     return (
-                      <tr key={idx} className={cn(missing && 'bg-[var(--red-pale)]/20')}>
+                      <tr key={idx} className={cn(missing && 'bg-red-pale/20')}>
                         <td className="px-4 py-4">
                           <p className="font-medium text-[var(--text)]">{row.displayName}</p>
                           {row.warnings?.map((w, i) => (

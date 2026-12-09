@@ -24,7 +24,7 @@ export function RecommendedBadge({ planCode, recommendedPlanCode, subtle }: Reco
       className={
         subtle
           ? 'text-xs font-medium bg-amber-100 text-amber-800 border-amber-200'
-          : 'text-xs font-medium bg-[var(--brand)] text-white'
+          : 'text-xs font-medium bg-[var(--brand-solid)] text-white'
       }
     >
       {subtle ? 'Best fit for you' : 'Recommended'}

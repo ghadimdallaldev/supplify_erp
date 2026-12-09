@@ -4,14 +4,14 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-[background-color,border-color,color,opacity] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none',
+  'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-[background-color,border-color,color,opacity] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mid/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none',
   {
     variants: {
       variant: {
         default:
-          'erp-pressable bg-[var(--brand)] text-white border border-[var(--brand)] shadow-none hover:bg-[var(--brand-mid)] hover:border-[var(--brand-mid)]',
+          'erp-pressable bg-[var(--brand-solid)] text-white border border-[var(--brand)] shadow-none hover:bg-[var(--brand-solid-hover)] hover:border-[var(--brand-mid)]',
         destructive:
-          'bg-[var(--red)] text-white border border-[var(--red)] shadow-none hover:opacity-90',
+          'bg-[var(--red-solid)] text-white border border-[var(--red)] shadow-none hover:opacity-90',
         outline:
           'border border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-mid)] hover:bg-[var(--app-bg-subtle)] hover:border-[var(--app-border-mid)] hover:text-[var(--text)]',
         secondary:

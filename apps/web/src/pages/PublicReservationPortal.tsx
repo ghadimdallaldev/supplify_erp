@@ -354,7 +354,7 @@ export function PublicReservationPortal() {
               variant="default"
               onClick={handleCheckAvailability}
               disabled={loadingAvailability}
-              className="consumer-pressable min-h-11 w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+              className="consumer-pressable min-h-11 w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
             >
               {loadingAvailability ? t('portal.checking') : t('portal.checkAvailability')}
             </Button>
@@ -412,7 +412,7 @@ export function PublicReservationPortal() {
             waitlistSlot &&
             totalCapacity != null &&
             form.partySize <= totalCapacity ? (
-              <div className="space-y-2 rounded-xl border border-[var(--amber-mid)]/30 bg-[var(--amber-pale)] p-3">
+              <div className="space-y-2 rounded-xl border border-amber-mid/30 bg-[var(--amber-pale)] p-3">
                 <p className="flex items-center gap-1.5 text-sm font-medium text-[var(--amber)]">
                   <Sparkles className="h-4 w-4" aria-hidden />
                   {t('portal.joinWaitlistTitle')}
@@ -424,7 +424,7 @@ export function PublicReservationPortal() {
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="consumer-pressable w-full border-[var(--amber-mid)]/40"
+                  className="consumer-pressable w-full border-amber-mid/40"
                   disabled={
                     joiningWaitlist || !form.customerName.trim() || !form.customerPhone.trim()
                   }
@@ -458,7 +458,7 @@ export function PublicReservationPortal() {
               className={cn(
                 'rounded-xl border px-3 py-2.5 text-sm',
                 selectedSlotDetails
-                  ? 'border-[var(--brand-light)]/40 bg-[var(--brand-pale)]/50 text-[var(--text)]'
+                  ? 'border-brand-light/40 bg-brand-pale/50 text-[var(--text)]'
                   : 'border-[var(--app-border)] bg-[var(--brand-ultra)] text-[var(--text-muted)]'
               )}
             >
@@ -618,7 +618,7 @@ export function PublicReservationPortal() {
             <Button
               type="submit"
               disabled={creatingReservation || !canConfirm}
-              className="consumer-pressable w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+              className="consumer-pressable w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
             >
               {creatingReservation ? t('portal.reserving') : t('portal.confirmReservation')}
             </Button>

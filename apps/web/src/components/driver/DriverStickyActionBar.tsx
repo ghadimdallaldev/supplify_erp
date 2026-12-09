@@ -28,7 +28,7 @@ export function DriverStickyActionBar({
 }: Props) {
   return (
     <div
-      className="driver-sticky-action-bar fixed inset-x-0 bottom-0 z-40 border-t border-[var(--app-border)] bg-[var(--surface)]/95 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-4px_24px_rgba(0,0,0,0.08)] backdrop-blur-sm sm:hidden"
+      className="driver-sticky-action-bar fixed inset-x-0 bottom-0 z-40 border-t border-[var(--app-border)] bg-surface/95 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-4px_24px_rgba(0,0,0,0.08)] backdrop-blur-sm sm:hidden"
       data-testid="driver-sticky-action-bar"
     >
       <div className="mx-auto max-w-lg">

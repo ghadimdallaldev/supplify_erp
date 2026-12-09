@@ -206,7 +206,10 @@ export function ConsumerReceiptPage() {
         <Button asChild variant="outline" className="flex-1">
           <Link to={`/order/${restaurantSlug}/track`}>{t('receipt.trackAnother')}</Link>
         </Button>
-        <Button asChild className="flex-1 bg-[var(--brand-mid)] hover:bg-[var(--brand)]">
+        <Button
+          asChild
+          className="flex-1 bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
+        >
           <Link to={`/order/${restaurantSlug}`}>{t('common.backToStore')}</Link>
         </Button>
       </div>

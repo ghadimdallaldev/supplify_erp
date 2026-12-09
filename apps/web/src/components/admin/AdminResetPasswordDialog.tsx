@@ -157,7 +157,7 @@ export function AdminResetPasswordDialog({
                 <Copy className="h-4 w-4" />
               </Button>
             </div>
-            <p className="text-xs text-[var(--amber)]/80">{t('resetPassword.shareSecurely')}</p>
+            <p className="text-xs text-amber/80">{t('resetPassword.shareSecurely')}</p>
           </div>
         )}
 

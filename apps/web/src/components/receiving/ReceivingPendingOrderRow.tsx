@@ -79,7 +79,7 @@ export function ReceivingPendingOrderRow({
   return (
     <article
       data-testid={`receiving-pending-order-${order.id}`}
-      className="px-4 py-4 transition-colors hover:bg-[var(--brand-ultra)]/50 sm:px-5"
+      className="px-4 py-4 transition-colors hover:bg-brand-ultra/50 sm:px-5"
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1">

@@ -35,7 +35,7 @@ export function CategoryIconBadge({
         categoryTint(tintKey ?? iconKey)
       )}
     >
-      <Icon weight="duotone" className={size === 'md' ? 'h-6 w-6' : 'h-4 w-4'} />
+      <Icon className={size === 'md' ? 'size-5' : 'size-4'} />
     </span>
   )
 }

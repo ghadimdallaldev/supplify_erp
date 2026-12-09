@@ -501,7 +501,7 @@ export function SuppliersPage() {
                         </CardTitle>
                         <CardStatusBadges className="shrink-0 max-w-[45%] justify-end">
                           {isNew && (
-                            <Badge className="bg-[var(--mint)] text-white flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
+                            <Badge className="bg-[var(--mint-solid)] text-white flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
                               <Sparkles className="h-3 w-3 shrink-0" />
                               {t('list.badges.new')}
                             </Badge>
@@ -512,13 +512,13 @@ export function SuppliersPage() {
                             </Badge>
                           )}
                           {supplier.has_store_deal && supplier.store_deal_label && (
-                            <Badge className="bg-[var(--red)] text-white flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
+                            <Badge className="bg-[var(--red-solid)] text-white flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
                               <Tag className="h-3 w-3 shrink-0" />
                               {supplier.store_deal_label}
                             </Badge>
                           )}
                           {isRestaurant && supplier.is_followed && (
-                            <Badge className="bg-[var(--brand)] text-white flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
+                            <Badge className="bg-[var(--brand-solid)] text-white flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
                               <Heart className="h-3 w-3 fill-current shrink-0" />
                               {t('list.badges.following')}
                             </Badge>
@@ -545,7 +545,7 @@ export function SuppliersPage() {
                       </p>
                     </div>
                     {supplier.avg_price > 0 && (
-                      <div className="bg-[var(--mint-pale)] rounded-lg p-3 border border-[var(--mint)]/25">
+                      <div className="bg-[var(--mint-pale)] rounded-lg p-3 border border-mint/25">
                         <div className="flex items-center gap-2 mb-1">
                           <TrendingUp className="h-4 w-4 text-[var(--mint)]" />
                           <span className="text-xs font-medium text-[var(--mint)]">
@@ -707,13 +707,13 @@ export function SuppliersPage() {
                           </Badge>
                         )}
                         {supplier.has_store_deal && supplier.store_deal_label && (
-                          <Badge className="bg-[var(--red)] text-white text-xs flex items-center gap-1">
+                          <Badge className="bg-[var(--red-solid)] text-white text-xs flex items-center gap-1">
                             <Tag className="h-3 w-3 shrink-0" />
                             {supplier.store_deal_label}
                           </Badge>
                         )}
                         {isRestaurant && supplier.is_followed && (
-                          <Badge className="bg-[var(--brand)] text-white">
+                          <Badge className="bg-[var(--brand-solid)] text-white">
                             <Heart className="h-3 w-3 mr-1 fill-current" />
                             {t('list.badges.following')}
                           </Badge>

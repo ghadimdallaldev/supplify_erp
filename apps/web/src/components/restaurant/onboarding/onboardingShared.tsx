@@ -237,7 +237,7 @@ export function PreferenceToggleRow({
   disabled?: boolean
 }) {
   return (
-    <div className="flex items-start justify-between gap-3 px-4 py-3 transition-colors hover:bg-[var(--brand-ultra)]/50 sm:px-5">
+    <div className="flex items-start justify-between gap-3 px-4 py-3 transition-colors hover:bg-brand-ultra/50 sm:px-5">
       <div className="flex min-w-0 gap-3">
         <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-mid)]" aria-hidden />
         <div className="min-w-0">

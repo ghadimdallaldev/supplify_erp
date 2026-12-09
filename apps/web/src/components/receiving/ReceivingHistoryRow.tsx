@@ -24,7 +24,7 @@ export function ReceivingHistoryRow({ report }: { report: ReceivingReport }) {
   return (
     <article
       data-testid={`receiving-history-${report.id}`}
-      className="px-4 py-4 transition-colors hover:bg-[var(--brand-ultra)]/50 sm:px-5"
+      className="px-4 py-4 transition-colors hover:bg-brand-ultra/50 sm:px-5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">

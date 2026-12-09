@@ -1,4 +1,4 @@
-import { Suspense, lazy, type ReactNode } from 'react'
+import { Suspense, type ReactNode } from 'react'
 import { lazyNamedPage, lazyPage } from './i18n/lazyPage'
 import { installRoutePreloading } from './lib/routePreload'
 import {

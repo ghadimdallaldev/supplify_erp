@@ -823,7 +823,7 @@ export function QuickListsPage() {
                     </div>
                     <CardStatusBadges className="shrink-0 max-w-[45%] justify-end">
                       {list.is_scheduled && list.status === 'ACTIVE' && (
-                        <Badge className="bg-[var(--mint)] text-white flex items-center gap-1 text-[10px] px-1.5 py-0">
+                        <Badge className="bg-[var(--mint-solid)] text-white flex items-center gap-1 text-[10px] px-1.5 py-0">
                           <Clock className="h-3 w-3 shrink-0" />
                           {t('quickLists.statusScheduled')}
                         </Badge>

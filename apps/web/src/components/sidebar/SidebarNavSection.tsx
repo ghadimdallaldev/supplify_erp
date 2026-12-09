@@ -135,7 +135,7 @@ function SidebarNavLink({
       data-testid={item.testId || `nav-${label.toLowerCase().replace(/\s+/g, '-')}`}
       className={cn(
         'sidebar-nav-item relative mb-0.5 flex min-h-10 items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] no-underline lg:min-h-9',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)]/30 focus-visible:ring-offset-1',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mid/30 focus-visible:ring-offset-1',
         isActive ? 'font-semibold text-[var(--text)]' : 'font-medium text-[var(--text-muted)]'
       )}
     >
@@ -172,7 +172,7 @@ function SidebarNavLink({
           className={cn(
             'workspace-nav-badge min-w-[18px] rounded-md px-1.5 py-px text-center text-[10px] font-semibold',
             orderUsageBadge.atLimit
-              ? 'bg-[var(--red)] text-white'
+              ? 'bg-[var(--red-solid)] text-white'
               : orderUsageBadge.nearLimit
                 ? 'bg-[var(--amber-mid)] text-black'
                 : 'bg-[var(--brand-ultra)] text-[var(--text-muted)]'
@@ -201,7 +201,7 @@ function NavCountBadge({
       title={title}
       className={cn(
         'workspace-nav-badge min-w-[18px] rounded-md px-1.5 py-px text-center text-[10px] font-semibold',
-        variant === 'red' ? 'bg-[var(--red)] text-white' : 'bg-[var(--amber-mid)] text-black'
+        variant === 'red' ? 'bg-[var(--red-solid)] text-white' : 'bg-[var(--amber-mid)] text-black'
       )}
     >
       {count > cap ? `${cap}+` : count}

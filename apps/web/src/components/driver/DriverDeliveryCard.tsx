@@ -48,12 +48,10 @@ export function DriverDeliveryCard({
     <article
       data-testid={`driver-delivery-${order.orderId}`}
       className={`overflow-hidden rounded-2xl border bg-[var(--surface)] shadow-sm ${
-        isNext
-          ? 'border-[var(--brand-mid)] ring-2 ring-[var(--brand-mid)]/20'
-          : 'border-[var(--app-border)]'
+        isNext ? 'border-[var(--brand-mid)] ring-2 ring-brand-mid/20' : 'border-[var(--app-border)]'
       }`}
     >
-      <div className="border-b border-[var(--app-border)] bg-[var(--brand-ultra)]/40 px-4 py-3">
+      <div className="border-b border-[var(--app-border)] bg-brand-ultra/40 px-4 py-3">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 space-y-1">
             {isNext ? (

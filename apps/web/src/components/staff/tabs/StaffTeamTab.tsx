@@ -150,7 +150,7 @@ function StaffMemberRow({
             ) : (
               <Button
                 size="sm"
-                className="erp-pressable pwa-touch-target w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)] sm:w-auto"
+                className="erp-pressable pwa-touch-target w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)] sm:w-auto"
                 onClick={() => onCheckIn(member)}
                 disabled={rowClockLoading}
               >
@@ -379,7 +379,7 @@ export function StaffTeamTab() {
             <DialogTrigger asChild>
               <Button
                 size="sm"
-                className="erp-pressable pwa-touch-target w-full shrink-0 bg-[var(--brand-mid)] hover:bg-[var(--brand)] sm:w-auto"
+                className="erp-pressable pwa-touch-target w-full shrink-0 bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)] sm:w-auto"
               >
                 <Plus className="mr-1.5 h-4 w-4" aria-hidden />
                 {t('team.addStaff')}

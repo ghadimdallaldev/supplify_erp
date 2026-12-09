@@ -289,7 +289,7 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
                 >
                   <table className="w-full min-w-[480px] text-sm">
                     <thead>
-                      <tr className="border-b border-[var(--app-border)] bg-[var(--red-pale)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--red)]">
+                      <tr className="border-b border-[var(--app-border)] bg-red-pale/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--red)]">
                         <th className="px-4 py-3">{t('common.table.tenant')}</th>
                         <th
                           className={cn(
@@ -306,7 +306,7 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
                       {overdueTenants.map((tenant, i) => (
                         <tr
                           key={`${tenant.tenantId}-${tenant.tenantType}-${i}`}
-                          className="transition-colors hover:bg-[var(--brand-ultra)]/35"
+                          className="transition-colors hover:bg-brand-ultra/35"
                         >
                           <td className="px-4 py-3.5">
                             <span className="text-xs text-[var(--text)]" title={tenant.tenantId}>
@@ -357,7 +357,7 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
           )}
 
           {(financeData?.overdue ?? 0) > 0 && overdueTenants.length === 0 && (
-            <div className="mt-4 flex items-start gap-2 rounded-lg border border-[var(--amber-pale)] bg-[var(--amber-pale)]/40 px-3 py-2 text-xs text-[var(--amber)]">
+            <div className="mt-4 flex items-start gap-2 rounded-lg border border-[var(--amber-pale)] bg-amber-pale/40 px-3 py-2 text-xs text-[var(--amber)]">
               <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span>
                 {t('finance.overdueBreakdownUnavailable', {

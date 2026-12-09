@@ -263,11 +263,11 @@ export function ReservationsPage() {
           description={t('page.waitlistQueue.description')}
         >
           {!waitlistAutoPromoEnabled ? (
-            <p className="mb-4 rounded-xl border border-[var(--amber)]/25 bg-[var(--amber-pale)] px-3 py-2 text-xs text-[var(--text)]">
+            <p className="mb-4 rounded-xl border border-amber/25 bg-[var(--amber-pale)] px-3 py-2 text-xs text-[var(--text)]">
               {t('page.waitlistQueue.autoPromoDisabled')}
             </p>
           ) : (
-            <p className="mb-4 rounded-xl border border-[var(--mint)]/25 bg-[var(--mint-pale)]/50 px-3 py-2 text-xs text-[var(--text)]">
+            <p className="mb-4 rounded-xl border border-mint/25 bg-mint-pale/50 px-3 py-2 text-xs text-[var(--text)]">
               {t('page.waitlistQueue.autoPromoEnabled')}
             </p>
           )}
@@ -287,7 +287,7 @@ export function ReservationsPage() {
               {(waitlistData?.waitlist || []).map((entry: Record<string, unknown>) => (
                 <li
                   key={String(entry.id)}
-                  className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[var(--brand-ultra)]/50 sm:px-5"
+                  className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-brand-ultra/50 sm:px-5"
                 >
                   <div>
                     <p className="font-medium">{String(entry.customer_name)}</p>
@@ -421,7 +421,7 @@ export function ReservationsPage() {
                         {guestIntel?.repeatGuests?.length ?? 0}
                       </p>
                     </div>
-                    <div className="rounded-2xl border border-[var(--amber-mid)]/35 bg-[var(--amber-pale)] p-4">
+                    <div className="rounded-2xl border border-amber-mid/35 bg-[var(--amber-pale)] p-4">
                       <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--amber)]">
                         <Star className="h-4 w-4" />
                         {t('page.guestIntelligence.vipGuests')}
@@ -467,7 +467,7 @@ export function ReservationsPage() {
                     </p>
                   )}
 
-                  <div className="rounded-2xl border border-dashed border-[var(--mint)]/35 bg-[var(--mint-pale)] p-4 text-xs text-[var(--mint)]">
+                  <div className="rounded-2xl border border-dashed border-mint/35 bg-[var(--mint-pale)] p-4 text-xs text-[var(--mint)]">
                     {t('page.guestIntelligence.confirmationsNote')}
                   </div>
                 </>

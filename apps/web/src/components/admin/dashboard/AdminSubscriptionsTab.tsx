@@ -404,7 +404,7 @@ export function AdminSubscriptionsTab({ active, onOpenChangePlan }: AdminSubscri
             >
               <table className="w-full min-w-[880px] text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                     <th className="px-4 py-3">{t('common.table.tenant')}</th>
                     <th className="px-4 py-3">{t('common.table.plan')}</th>
                     <th className="px-4 py-3">{t('common.table.status')}</th>
@@ -423,7 +423,7 @@ export function AdminSubscriptionsTab({ active, onOpenChangePlan }: AdminSubscri
                 </thead>
                 <tbody className="divide-y divide-[var(--app-border)]">
                   {filteredSubscriptions.map((sub) => (
-                    <tr key={sub.id} className="transition-colors hover:bg-[var(--brand-ultra)]/35">
+                    <tr key={sub.id} className="transition-colors hover:bg-brand-ultra/35">
                       <td className="px-4 py-3.5">
                         <div className="min-w-0">
                           <p className="truncate font-medium text-[var(--text)]">

@@ -226,7 +226,7 @@ export function LegalHubPage() {
                   <li key={doc.slug}>
                     <Link
                       to={`/legal/${doc.slug}`}
-                      className="consumer-pressable group flex h-full min-w-0 items-start gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--brand)]/40 hover:bg-[var(--brand-ultra)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]"
+                      className="consumer-pressable group flex h-full min-w-0 items-start gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4 transition-colors hover:border-brand/40 hover:bg-[var(--brand-ultra)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]"
                     >
                       <FileText
                         className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-mid)]"

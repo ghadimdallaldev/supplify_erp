@@ -101,7 +101,7 @@ export function InvoiceDetailDialog(props: any) {
         </DialogHeader>
 
         {isErrorDetail && (
-          <div role="alert" className="space-y-3 rounded-lg border border-[var(--red)]/30 p-4">
+          <div role="alert" className="space-y-3 rounded-lg border border-red/30 p-4">
             <p>
               {t('detail.loadFailed', {
                 defaultValue: 'Unable to load this invoice. Please try again.',
@@ -353,7 +353,7 @@ export function InvoiceDetailDialog(props: any) {
                     </Card>
                   ))}
                   {canRecordPayments && remainingBalance > 0 && (
-                    <div className="border-2 border-[var(--amber-mid)]/40 rounded-lg p-4 bg-[var(--amber-pale)]">
+                    <div className="border-2 border-amber-mid/40 rounded-lg p-4 bg-[var(--amber-pale)]">
                       <div className="flex justify-between items-center">
                         <div>
                           <p className="font-medium text-[var(--amber)]">

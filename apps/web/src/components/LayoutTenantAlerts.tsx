@@ -19,7 +19,7 @@ type AlertSlot = {
 }
 
 const bannerStackClass =
-  'mx-3 flex min-h-0 flex-col gap-1.5 border-b border-[var(--app-border)]/30 pb-2 pt-2 sm:mx-6'
+  'mx-3 flex min-h-0 flex-col gap-1.5 border-b border-line/30 pb-2 pt-2 sm:mx-6'
 
 type LayoutTenantAlertsProps = {
   showOfflineBanner?: boolean

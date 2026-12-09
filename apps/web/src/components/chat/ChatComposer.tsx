@@ -184,7 +184,7 @@ export function ChatComposer({
       ) : null}
 
       {(selectedFiles.length > 0 || selectedOrder) && (
-        <div className="space-y-2 border-b border-[var(--app-border)] bg-[var(--brand-ultra)]/60 px-4 py-3">
+        <div className="space-y-2 border-b border-[var(--app-border)] bg-brand-ultra/60 px-4 py-3">
           {selectedFiles.map((file, index) => (
             <div
               key={`${file.name}-${index}`}
@@ -260,7 +260,7 @@ export function ChatComposer({
           </div>
         ) : null}
 
-        <div className="flex items-end gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)]/50 p-1.5 focus-within:border-[var(--brand-light)] focus-within:ring-2 focus-within:ring-[var(--brand-light)]/25">
+        <div className="flex items-end gap-2 rounded-xl border border-[var(--app-border)] bg-brand-ultra/50 p-1.5 focus-within:border-[var(--brand-light)] focus-within:ring-2 focus-within:ring-brand-light/25">
           <div className="flex shrink-0 gap-0.5 pb-0.5 pl-0.5">
             <input
               ref={fileInputRef}
@@ -337,7 +337,7 @@ export function ChatComposer({
             onClick={onSend}
             disabled={!canSendNow}
             size="sm"
-            className="erp-pressable mb-0.5 mr-0.5 h-8 shrink-0 bg-[var(--brand-mid)] px-3 hover:bg-[var(--brand)]"
+            className="erp-pressable mb-0.5 mr-0.5 h-8 shrink-0 bg-[var(--brand-solid)] px-3 hover:bg-[var(--brand-solid-hover)]"
           >
             <Send className="h-4 w-4" />
             <span className="sr-only">{t('composer.sendAria')}</span>

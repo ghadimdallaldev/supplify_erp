@@ -41,17 +41,17 @@ interface CalendarViewProps {
 }
 
 const statusThemeMap: Record<string, string> = {
-  completed: 'border-[var(--mint)]/60 bg-[var(--mint-pale)] text-[var(--mint)]',
-  pending: 'border-[var(--amber-mid)]/60 bg-[var(--amber-pale)] text-[var(--amber)]',
-  in_transit: 'border-[var(--brand-mid)]/60 bg-[var(--brand-ultra)] text-[var(--brand-mid)]',
-  cancelled: 'border-[var(--red)]/60 bg-[var(--red-pale)] text-[var(--red)]',
+  completed: 'border-mint/60 bg-[var(--mint-pale)] text-[var(--mint)]',
+  pending: 'border-amber-mid/60 bg-[var(--amber-pale)] text-[var(--amber)]',
+  in_transit: 'border-brand-mid/60 bg-[var(--brand-ultra)] text-[var(--brand-mid)]',
+  cancelled: 'border-red/60 bg-[var(--red-pale)] text-[var(--red)]',
 }
 
 const statusDotMap: Record<string, string> = {
-  completed: 'bg-[var(--mint)] shadow-[var(--mint)]/40',
-  pending: 'bg-[var(--amber-mid)] shadow-[var(--amber-mid)]/40',
-  in_transit: 'bg-[var(--brand-mid)] shadow-[var(--brand-mid)]/40',
-  cancelled: 'bg-[var(--red)] shadow-[var(--red)]/40',
+  completed: 'bg-[var(--mint)] shadow-mint/40',
+  pending: 'bg-[var(--amber-mid)] shadow-amber-mid/40',
+  in_transit: 'bg-[var(--brand-mid)] shadow-brand-mid/40',
+  cancelled: 'bg-[var(--red)] shadow-red/40',
 }
 
 const viewOptionKeys: Array<{ labelKey: string; value: CalendarViewType }> = [
@@ -383,7 +383,7 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
           {canCreateOrders && (
             <Button
               onClick={handleCreateOrder}
-              className="bg-[var(--brand)] text-white hover:bg-[var(--brand)]/90"
+              className="bg-[var(--brand-solid)] text-white hover:bg-[var(--brand-solid-hover)]"
               size="sm"
             >
               + {createOrderLabel}

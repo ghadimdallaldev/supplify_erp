@@ -50,7 +50,7 @@ export function ReservationAssignmentsSummary({
 
   if (!rows.length) {
     return (
-      <Card className="border-dashed border-[var(--app-border)] bg-[var(--brand-ultra)]/50">
+      <Card className="border-dashed border-[var(--app-border)] bg-brand-ultra/50">
         <CardContent className="py-4 text-sm text-[var(--text-muted)]">
           <Trans
             i18nKey="assignments.empty"
@@ -77,7 +77,7 @@ export function ReservationAssignmentsSummary({
         {assigned.map((row) => (
           <div
             key={row.id}
-            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--mint)]/30 bg-[var(--mint-pale)] px-3 py-2 text-sm"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-mint/30 bg-[var(--mint-pale)] px-3 py-2 text-sm"
           >
             <div>
               <span className="font-semibold text-[var(--text)]">{row.name}</span>

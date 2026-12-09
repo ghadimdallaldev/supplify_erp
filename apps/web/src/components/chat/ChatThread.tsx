@@ -56,7 +56,7 @@ export function ChatThread({
   }
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col bg-[var(--brand-ultra)]/40">
+    <div className="relative flex min-h-0 flex-1 flex-col bg-brand-ultra/40">
       <div
         ref={messagesContainerRef}
         className="chat-thread-scroll min-h-0 flex-1 space-y-1 overflow-y-auto px-4 py-4 sm:px-5"

@@ -191,7 +191,7 @@ export function PublicReservationManage() {
       className="pb-12"
     >
       {waitlistAccepted && (
-        <div className="mx-auto mb-5 max-w-3xl rounded-xl border border-[var(--mint-light)]/40 bg-[var(--mint-pale)] px-4 py-3 text-sm text-[var(--mint)]">
+        <div className="mx-auto mb-5 max-w-3xl rounded-xl border border-mint-light/40 bg-[var(--mint-pale)] px-4 py-3 text-sm text-[var(--mint)]">
           {t('manage.waitlistAcceptedBanner')}
         </div>
       )}
@@ -316,7 +316,7 @@ export function PublicReservationManage() {
 
             <Button
               type="submit"
-              className="consumer-pressable w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+              className="consumer-pressable w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
               disabled={rescheduling || !rescheduleSlot}
             >
               {rescheduling ? t('manage.updating') : t('manage.confirmNewTime')}

@@ -418,7 +418,7 @@ export function CartPage() {
                     toast.dismiss(id)
                     navigate('/app/settings')
                   }}
-                  className="px-3 py-1 text-sm font-medium text-white bg-[var(--brand)] rounded-md hover:bg-[var(--brand)]/90 erp-pressable"
+                  className="px-3 py-1 text-sm font-medium text-white bg-[var(--brand-solid)] rounded-md hover:bg-[var(--brand-solid-hover)] erp-pressable"
                 >
                   {t('toast.viewPlans')}
                 </button>
@@ -639,7 +639,7 @@ export function CartPage() {
                 </h2>
                 {supplierOrderCount > 1 && (
                   <div
-                    className="rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)]/40 p-3 space-y-2 text-sm"
+                    className="rounded-lg border border-[var(--app-border)] bg-brand-ultra/40 p-3 space-y-2 text-sm"
                     data-testid="cart-multi-supplier-preview"
                   >
                     <p className="font-medium text-[var(--text)]">
@@ -752,7 +752,7 @@ export function CartPage() {
         </div>
 
         <div
-          className="cart-checkout-bar fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-[var(--app-border)] bg-[var(--surface)]/95 px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] backdrop-blur-sm lg:hidden"
+          className="cart-checkout-bar fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-[var(--app-border)] bg-surface/95 px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] backdrop-blur-sm lg:hidden"
           data-testid="cart-mobile-checkout-bar"
         >
           <div className="flex items-center justify-between gap-3">

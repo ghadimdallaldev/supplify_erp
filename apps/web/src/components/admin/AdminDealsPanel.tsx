@@ -280,7 +280,7 @@ export function AdminDealsPanel() {
                 className={cn(
                   'rounded-full px-3 py-1 text-xs font-medium border transition-colors',
                   statusFilter === value
-                    ? 'bg-[var(--brand)] text-white border-[var(--brand)]'
+                    ? 'bg-[var(--brand-solid)] text-white border-[var(--brand)]'
                     : 'bg-[var(--surface)] text-[var(--text-muted)] border-[var(--app-border)] hover:border-[var(--brand-mid)] hover:text-[var(--text)]'
                 )}
               >
@@ -393,7 +393,7 @@ export function AdminDealsPanel() {
               >
                 <table className="w-full min-w-[720px] text-sm">
                   <thead>
-                    <tr className="border-b bg-[var(--app-bg-subtle)]/80 text-left text-xs">
+                    <tr className="border-b bg-subtle/80 text-left text-xs">
                       <th className="w-8 px-2 py-2.5" aria-label={t('common.expandRowAriaLabel')} />
                       <DealSortableHeader
                         label={t('common.table.deal')}
@@ -464,9 +464,7 @@ export function AdminDealsPanel() {
                           <tr
                             className={cn(
                               'transition-colors',
-                              isExpanded
-                                ? 'bg-[var(--brand-ultra)]/50'
-                                : 'hover:bg-[var(--brand-ultra)]/30'
+                              isExpanded ? 'bg-brand-ultra/50' : 'hover:bg-brand-ultra/30'
                             )}
                           >
                             <td className="px-2 py-2.5">
@@ -562,7 +560,7 @@ export function AdminDealsPanel() {
                             </td>
                           </tr>
                           {isExpanded && (
-                            <tr className="bg-[var(--app-bg-subtle)]/40">
+                            <tr className="bg-subtle/40">
                               <td
                                 colSpan={10}
                                 className="px-4 py-3 text-xs text-[var(--text-muted)]"
@@ -649,7 +647,7 @@ export function AdminDealsPanel() {
                             <tr>
                               <td
                                 colSpan={10}
-                                className="px-3 py-3 bg-[var(--amber-pale)]/80 border-t border-[color-mix(in_srgb,var(--amber)_35%,transparent)]"
+                                className="px-3 py-3 bg-amber-pale/80 border-t border-[color-mix(in_srgb,var(--amber)_35%,transparent)]"
                               >
                                 <div className="flex flex-wrap gap-2 items-end">
                                   <div className="flex-1 min-w-[12rem]">
@@ -688,7 +686,7 @@ export function AdminDealsPanel() {
                   </tbody>
                 </table>
               </TableScroll>
-              <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 border-t bg-[var(--app-bg-subtle)]/30 text-xs text-[var(--text-muted)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 border-t bg-subtle/30 text-xs text-[var(--text-muted)]">
                 <p>
                   Showing {(safePage - 1) * pageSize + 1}–
                   {Math.min(safePage * pageSize, sortedDeals.length)} of {sortedDeals.length} deal

@@ -276,7 +276,7 @@ export function OrderSheet({
             </div>
             <Button
               type="button"
-              className="consumer-pressable w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+              className="consumer-pressable w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
               onClick={handleAdd}
               disabled={!canAdd}
             >

@@ -31,7 +31,7 @@ export function ImpersonationBanner() {
 
   return (
     <div
-      className="sticky top-0 z-50 border-b border-[var(--amber-mid)]/35"
+      className="sticky top-0 z-50 border-b border-amber-mid/35"
       role="status"
       aria-live="polite"
     >

@@ -46,7 +46,7 @@ export function FloatingCartBar({
         <Button
           onClick={onCheckout}
           disabled={checkoutDisabled}
-          className="consumer-pressable shrink-0 bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+          className="consumer-pressable shrink-0 bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
         >
           <ShoppingCart className="mr-2 h-4 w-4" />
           {t('cartBar.checkout')}

@@ -39,7 +39,7 @@ export function MyContractPriceRow({ row }: { row: MyContractPriceRowData }) {
   return (
     <article
       data-testid={`contract-price-row-${row.id}`}
-      className="px-4 py-4 transition-colors hover:bg-[var(--brand-ultra)]/50 sm:px-5"
+      className="px-4 py-4 transition-colors hover:bg-brand-ultra/50 sm:px-5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
@@ -99,7 +99,7 @@ export function MyContractPriceTableRow({ row }: { row: MyContractPriceRowData }
   return (
     <tr
       data-testid={`contract-price-row-${row.id}`}
-      className="border-b border-[var(--app-border)] transition-colors hover:bg-[var(--brand-ultra)]/50"
+      className="border-b border-[var(--app-border)] transition-colors hover:bg-brand-ultra/50"
     >
       <td className="px-4 py-3 text-sm text-[var(--text)]">{String(row.supplier_name)}</td>
       <td className="px-4 py-3">
@@ -187,7 +187,7 @@ export function SupplierPriceFilter({
         className={cn(
           'shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition-colors',
           !selectedSupplierId
-            ? 'bg-[var(--brand-mid)] text-white'
+            ? 'bg-[var(--brand-solid)] text-white'
             : 'text-[var(--text-mid)] hover:bg-[var(--brand-ultra)] hover:text-[var(--text)]'
         )}
       >
@@ -206,7 +206,7 @@ export function SupplierPriceFilter({
             className={cn(
               'shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition-colors',
               active
-                ? 'bg-[var(--brand-mid)] text-white'
+                ? 'bg-[var(--brand-solid)] text-white'
                 : 'text-[var(--text-mid)] hover:bg-[var(--brand-ultra)] hover:text-[var(--text)]'
             )}
           >

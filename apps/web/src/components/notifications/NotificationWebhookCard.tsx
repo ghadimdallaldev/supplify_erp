@@ -33,7 +33,7 @@ export function NotificationChannelPlanNotice() {
   const hasAll = planValue === 'email_whatsapp_webhook'
 
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-bg-subtle)]/40 p-4">
+    <div className="flex items-start gap-3 rounded-xl border border-[var(--app-border)] bg-subtle/40 p-4">
       <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)]" />
       <div className="text-sm text-[var(--text-mid)]">
         <p>
@@ -110,7 +110,7 @@ export function NotificationWebhookCard() {
       </CardHeader>
       <CardContent className="space-y-4">
         {!allowed ? (
-          <div className="flex items-start gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-bg-subtle)]/40 p-4">
+          <div className="flex items-start gap-3 rounded-xl border border-[var(--app-border)] bg-subtle/40 p-4">
             <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)]" />
             <p className="text-sm text-[var(--text-mid)]">
               Outbound webhooks are available on Scale. Upgrade to deliver notifications to your own

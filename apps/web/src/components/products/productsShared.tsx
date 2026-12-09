@@ -87,7 +87,7 @@ function ProductTableSkeleton() {
     <TableScroll aria-label="Loading products">
       <table className="w-full min-w-[640px] border-collapse">
         <thead>
-          <tr className="border-b border-[var(--app-border)] bg-[var(--brand-ultra)]/80">
+          <tr className="border-b border-[var(--app-border)] bg-brand-ultra/80">
             {Array.from({ length: 6 }).map((_, i) => (
               <th key={i} className="px-4 py-3">
                 <Skeleton className="h-4 w-16" />

@@ -196,7 +196,7 @@ export function AdminTenantUsageTable({
           >
             <table className="w-full min-w-[960px] text-sm">
               <thead>
-                <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-start text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-start text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                   <th className="px-4 py-3">{t('common.supplier')}</th>
                   <th className="px-4 py-3">{t('common.table.plan')}</th>
                   <th className="px-4 py-3">{t('common.table.products')}</th>
@@ -209,7 +209,7 @@ export function AdminTenantUsageTable({
               </thead>
               <tbody className="divide-y divide-[var(--app-border)]">
                 {filteredSuppliers.map((s) => (
-                  <tr key={s.id} className="transition-colors hover:bg-[var(--brand-ultra)]/35">
+                  <tr key={s.id} className="transition-colors hover:bg-brand-ultra/35">
                     <td className="px-4 py-3.5 font-medium text-[var(--text)]">{s.name}</td>
                     <td className="px-4 py-3.5 text-sm text-[var(--text-mid)]">{s.planLabel}</td>
                     <td className="px-4 py-3.5">
@@ -303,7 +303,7 @@ export function AdminTenantUsageTable({
           >
             <table className="w-full min-w-[960px] text-sm">
               <thead>
-                <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-start text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-start text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                   <th className="px-4 py-3">{t('common.restaurant')}</th>
                   <th className="px-4 py-3">{t('common.table.plan')}</th>
                   <th className="px-4 py-3">{t('common.table.ordersToday')}</th>
@@ -317,7 +317,7 @@ export function AdminTenantUsageTable({
               </thead>
               <tbody className="divide-y divide-[var(--app-border)]">
                 {filteredRestaurants.map((r) => (
-                  <tr key={r.id} className="transition-colors hover:bg-[var(--brand-ultra)]/35">
+                  <tr key={r.id} className="transition-colors hover:bg-brand-ultra/35">
                     <td className="px-4 py-3.5 font-medium text-[var(--text)]">{r.name}</td>
                     <td className="px-4 py-3.5 text-sm text-[var(--text-mid)]">{r.planLabel}</td>
                     <td className="px-4 py-3.5">

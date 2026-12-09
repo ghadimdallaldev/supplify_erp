@@ -92,7 +92,7 @@ export function QuoteRequestsPage() {
             return (
               <li
                 key={req.id}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3.5 focus-within:bg-[var(--brand-ultra)]/50 sm:grid-cols-[minmax(0,1fr)_7rem_auto] sm:gap-4 sm:px-5"
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3.5 focus-within:bg-brand-ultra/50 sm:grid-cols-[minmax(0,1fr)_7rem_auto] sm:gap-4 sm:px-5"
               >
                 <div className="min-w-0">
                   <h2 className="text-sm font-semibold leading-snug text-[var(--text)]">{title}</h2>

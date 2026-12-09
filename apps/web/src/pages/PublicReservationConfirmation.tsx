@@ -130,7 +130,7 @@ export function PublicReservationConfirmation() {
             <>
               <Button
                 asChild
-                className="consumer-pressable w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+                className="consumer-pressable w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
               >
                 <Link to={manageHref}>{t('confirmation.manageOrCancel')}</Link>
               </Button>

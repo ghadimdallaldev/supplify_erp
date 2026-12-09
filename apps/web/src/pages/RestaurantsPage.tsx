@@ -438,13 +438,13 @@ export function RestaurantsPage() {
                 <CardHeader className="pb-3 space-y-2">
                   <CardStatusBadges>
                     {isActive && (
-                      <Badge className="bg-[var(--mint)] text-white flex items-center gap-1">
+                      <Badge className="bg-[var(--mint-solid)] text-white flex items-center gap-1">
                         <Clock className="h-3 w-3 shrink-0" />
                         {t('list.badges.active')}
                       </Badge>
                     )}
                     {isNew && (
-                      <Badge className="bg-[var(--brand)] text-white flex items-center gap-1">
+                      <Badge className="bg-[var(--brand-solid)] text-white flex items-center gap-1">
                         <Sparkles className="h-3 w-3 shrink-0" />
                         {t('list.badges.new')}
                       </Badge>
@@ -645,13 +645,13 @@ export function RestaurantsPage() {
                           return (
                             <>
                               {isActive && (
-                                <Badge className="bg-[var(--mint)] text-white">
+                                <Badge className="bg-[var(--mint-solid)] text-white">
                                   <Clock className="h-3 w-3 mr-1" />
                                   {t('list.badges.active')}
                                 </Badge>
                               )}
                               {isNew && (
-                                <Badge className="bg-[var(--brand)] text-white">
+                                <Badge className="bg-[var(--brand-solid)] text-white">
                                   <Sparkles className="h-3 w-3 mr-1" />
                                   {t('list.badges.new')}
                                 </Badge>

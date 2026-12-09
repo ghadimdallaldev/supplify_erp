@@ -136,7 +136,7 @@ export function InvoicePaymentDialog(props: any) {
             {/* Full Payment Mode */}
             {paymentMode === 'full' && (
               <div className="space-y-4">
-                <div className="bg-[var(--mint-pale)] border border-[var(--mint)]/35 rounded-lg p-4">
+                <div className="bg-[var(--mint-pale)] border border-mint/35 rounded-lg p-4">
                   <p className="text-sm text-[var(--mint)]">
                     <CheckCircle className="h-4 w-4 inline mr-2" />
                     {t('payment.fullBalanceNote')} <strong>{money(remainingBalance)}</strong>
@@ -468,7 +468,7 @@ export function InvoicePaymentDialog(props: any) {
 
             {/* Payment Summary */}
             {(paymentAmount > 0 || creditAmount > 0) && (
-              <Card className="bg-[var(--mint-pale)] border-[var(--mint)]/35">
+              <Card className="bg-[var(--mint-pale)] border-mint/35">
                 <CardContent className="pt-4">
                   <div className="space-y-2">
                     {paymentAmount > 0 && (

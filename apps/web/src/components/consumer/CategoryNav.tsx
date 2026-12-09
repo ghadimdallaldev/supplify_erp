@@ -34,7 +34,7 @@ export function CategoryNav({
       ref={navRef}
       className={cn(
         sticky &&
-          'sticky top-[73px] z-30 bg-[var(--surface)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--surface)]/80',
+          'sticky top-[73px] z-30 bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80',
         '-mx-4 border-b border-[var(--app-border)] px-4 py-2.5',
         className
       )}
@@ -57,7 +57,7 @@ export function CategoryNav({
               className={cn(
                 'consumer-category-pill shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium',
                 active
-                  ? 'bg-[var(--brand-mid)] text-white'
+                  ? 'bg-[var(--brand-solid)] text-white'
                   : 'text-[var(--text-mid)] hover:bg-[var(--brand-ultra)] hover:text-[var(--text)]'
               )}
             >

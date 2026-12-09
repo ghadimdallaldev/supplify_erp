@@ -283,7 +283,7 @@ export function ConsumerMenuPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('menu.searchPlaceholder')}
-            className="h-11 rounded-xl border-[var(--app-border)] bg-[var(--surface)] ps-9 pe-11 shadow-none focus-visible:ring-[var(--brand-mid)]/25"
+            className="h-11 rounded-xl border-[var(--app-border)] bg-[var(--surface)] ps-9 pe-11 shadow-none focus-visible:ring-brand-mid/25"
             aria-label={t('menu.searchAria')}
           />
           {searchQuery && (

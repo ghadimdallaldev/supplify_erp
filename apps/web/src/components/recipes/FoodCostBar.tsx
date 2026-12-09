@@ -67,7 +67,7 @@ export const FoodCostBar = memo(function FoodCostBar({
         />
         {target != null && target > 0 ? (
           <div
-            className="absolute top-0 h-full w-0.5 bg-[var(--text-muted)]/50"
+            className="absolute top-0 h-full w-0.5 bg-ink-muted/50"
             style={{ left: `${Math.min(100, (target / Math.max(target * 1.5, target)) * 100)}%` }}
             aria-hidden
           />

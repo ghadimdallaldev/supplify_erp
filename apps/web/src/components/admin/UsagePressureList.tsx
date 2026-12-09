@@ -21,8 +21,8 @@ function tenantInitials(name: string): string {
 
 function tenantTypeTone(type: 'SUPPLIER' | 'RESTAURANT'): string {
   return type === 'SUPPLIER'
-    ? 'border-[var(--brand-light)]/40 bg-[var(--brand-pale)] text-[var(--brand)]'
-    : 'border-[var(--mint-light)]/50 bg-[var(--mint-pale)] text-[var(--mint)]'
+    ? 'border-brand-light/40 bg-[var(--brand-pale)] text-[var(--brand)]'
+    : 'border-mint-light/50 bg-[var(--mint-pale)] text-[var(--mint)]'
 }
 
 export function UsagePressureList({
@@ -53,7 +53,7 @@ export function UsagePressureList({
     <TableScroll aria-label={t('usage.pressureTableAriaLabel')}>
       <table className="w-full min-w-[720px] text-sm" data-testid="admin-usage-pressure-list">
         <thead>
-          <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+          <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
             <th className="px-4 py-3">{t('common.table.tenant')}</th>
             <th className="px-4 py-3">Type</th>
             <th className="hidden px-4 py-3 sm:table-cell">{t('common.table.plan')}</th>
@@ -68,7 +68,7 @@ export function UsagePressureList({
             return (
               <tr
                 key={`${entry.tenantType}-${entry.id}`}
-                className="transition-colors hover:bg-[var(--brand-ultra)]/35"
+                className="transition-colors hover:bg-brand-ultra/35"
               >
                 <td className="px-4 py-3.5">
                   <div className="flex items-center gap-3">

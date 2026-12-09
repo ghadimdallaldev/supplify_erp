@@ -83,7 +83,7 @@ export function FulfillmentRoutesTab({ warehouseId: _warehouseId }: Props) {
                   <article
                     key={route.id}
                     className={`rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4 ${
-                      selectedId === route.id ? 'ring-2 ring-[var(--brand-mid)]/30' : ''
+                      selectedId === route.id ? 'ring-2 ring-brand-mid/30' : ''
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">

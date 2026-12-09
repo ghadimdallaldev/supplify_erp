@@ -71,7 +71,7 @@ export function DispatchOrderRow({
   return (
     <article
       data-testid={`dispatch-order-${order.id}`}
-      className="p-3 transition-colors hover:bg-[var(--brand-ultra)]/50 sm:p-4"
+      className="p-3 transition-colors hover:bg-brand-ultra/50 sm:p-4"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         {selectable && (

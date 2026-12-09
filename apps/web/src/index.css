@@ -1,70 +1,681 @@
-/* Fonts are loaded via <link rel="preconnect"> + <link rel="stylesheet"> in
-   index.html (parallel, non-blocking) rather than a render-blocking CSS @import. */
+/* Supplify web — tokens, materials and global styles. The system is specified in
+   DESIGN.md at the repo root; keep the two in step. Fonts are self-hosted and imported
+   in main.tsx (@fontsource-variable/*). */
 
-@layer components {
-  .sidebar-nav-item {
-    transition:
-      background-color 0.15s ease,
-      color 0.15s ease;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ————————————————————————————————————————————————————————————————————————
+   1. Tokens
+   ———————————————————————————————————————————————————————————————————————— */
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* Tenant accent as OKLCH channels. TenantBrandingProvider overrides these three;
+       every brand tone below is derived and clamped so AA holds in both themes. */
+    --brand-l: 0.52;
+    --brand-c: 0.2;
+    --brand-h: 287;
+
+    /* Neutrals — cool steel, hue 285, chroma ≤ 0.014 */
+    --bg: oklch(0.972 0.004 285);
+    --surface: oklch(1 0 0);
+    --surface-mid: oklch(0.955 0.005 285);
+    --surface-muted: oklch(0.966 0.004 285);
+    --app-bg-subtle: oklch(0.978 0.003 285);
+    --brand-ultra: oklch(0.973 0.005 285);
+    --app-border: oklch(0.915 0.006 285);
+    --app-border-mid: oklch(0.865 0.008 285);
+    --text: oklch(0.21 0.014 285);
+    --text-mid: oklch(0.39 0.014 285);
+    --text-muted: oklch(0.5 0.012 285);
+    --text-faint: oklch(0.63 0.01 285);
+
+    --on-brand: oklch(0.99 0 0);
+
+    /* Semantic — `X` is text-safe on surfaces, `X-solid` carries white text,
+       `X-mid` is for fills and bars, `X-pale` is a tinted background. */
+    --mint: oklch(0.5 0.12 160);
+    --mint-solid: var(--mint);
+    --mint-dark: oklch(0.42 0.1 160);
+    --mint-mid: oklch(0.63 0.14 160);
+    --mint-light: oklch(0.8 0.1 160);
+    --mint-pale: oklch(0.955 0.035 160);
+    --amber: oklch(0.55 0.13 62);
+    --amber-solid: var(--amber);
+    --amber-mid: oklch(0.77 0.15 72);
+    --amber-pale: oklch(0.963 0.04 85);
+    --red: oklch(0.53 0.19 27);
+    --red-solid: var(--red);
+    --red-mid: oklch(0.63 0.2 27);
+    --red-pale: oklch(0.956 0.025 25);
+    --info: oklch(0.5 0.14 250);
+    --info-mid: oklch(0.63 0.14 250);
+    --info-pale: oklch(0.956 0.025 250);
+
+    /* Aliases for names used in components that never had a definition */
+    --app-bg: var(--bg);
+    --app-surface: var(--surface);
+    --app-surface-muted: var(--surface-muted);
+    --app-muted: var(--surface-mid);
+    --text-primary: var(--text);
+    --text-strong: var(--text);
+    --brand-deep: var(--brand-mid);
+    --danger: var(--red-solid);
+    --warning-bg: var(--amber-pale);
+    --warning-border: color-mix(in oklab, var(--amber-mid) 45%, var(--surface));
+    --workspace-sidebar: var(--surface);
+    --sidebar-section: var(--text-muted);
+    --lead-text-color: var(--text-mid);
+
+    /* shadcn names, now full colors (Tailwind reads them through color-mix) */
+    --background: var(--bg);
+    --foreground: var(--text);
+    --card: var(--surface);
+    --card-foreground: var(--text);
+    --popover: var(--surface);
+    --popover-foreground: var(--text);
+    --secondary: var(--surface-mid);
+    --secondary-foreground: var(--text);
+    --primary-foreground: var(--on-brand);
+    --muted: var(--surface-mid);
+    --muted-foreground: var(--text-muted);
+    --accent: var(--surface-mid);
+    --accent-foreground: var(--text);
+    --destructive: var(--red-solid);
+    --destructive-foreground: var(--on-brand);
+    --border: var(--app-border);
+    --input: var(--app-border-mid);
+    --radius: 0.625rem;
+
+    /* Status tones — order, fulfillment and invoice badges map onto these */
+    --tone-neutral-fg: var(--text-mid);
+    --tone-neutral-bg: var(--surface-mid);
+    --tone-info-fg: var(--info);
+    --tone-info-bg: var(--info-pale);
+    --tone-success-fg: var(--mint);
+    --tone-success-bg: var(--mint-pale);
+    --tone-warning-fg: var(--amber);
+    --tone-warning-bg: var(--amber-pale);
+    --tone-danger-fg: var(--red);
+    --tone-danger-bg: var(--red-pale);
+    --status-draft: var(--tone-neutral-fg);
+    --status-pending: var(--tone-warning-fg);
+    --status-confirmed: var(--tone-info-fg);
+    --status-preparing: var(--tone-brand-fg);
+    --status-in-transit: var(--tone-info-fg);
+    --status-delivered: var(--tone-success-fg);
+    --status-cancelled: var(--text-muted);
+    --status-disputed: var(--tone-danger-fg);
+    --status-paid: var(--tone-success-fg);
+    --status-overdue: var(--tone-danger-fg);
+
+    /* Charts — one hue family plus restrained support colors, never a rainbow */
+    --chart-2: oklch(0.7 0.09 250);
+    --chart-3: var(--mint-mid);
+    --chart-4: var(--amber-mid);
+    --chart-5: oklch(0.72 0.02 285);
+    --chart-grid: var(--app-border);
+    --chart-axis: var(--text-muted);
+
+    /* Elevation for solid surfaces */
+    --shadow-xs: 0 1px 2px oklch(0.25 0.03 285 / 0.05);
+    --shadow-sm: 0 1px 3px oklch(0.25 0.03 285 / 0.07), 0 1px 2px -1px oklch(0.25 0.03 285 / 0.05);
+    --shadow-md:
+      0 6px 16px -6px oklch(0.25 0.03 285 / 0.14), 0 2px 4px -2px oklch(0.25 0.03 285 / 0.06);
+    --shadow-lg:
+      0 16px 40px -12px oklch(0.25 0.03 285 / 0.2), 0 4px 10px -4px oklch(0.25 0.03 285 / 0.08);
+    --shadow-xl:
+      0 28px 70px -18px oklch(0.2 0.04 285 / 0.3), 0 8px 20px -8px oklch(0.2 0.04 285 / 0.12);
+
+    /* Glass — floating and chrome layers only. thin: top bar, sidebar, sticky headers.
+       regular: popovers, menus, toasts, floating bars. thick: dialogs, sheets, palette. */
+    --glass-saturate: 180%;
+    --glass-border: oklch(0.25 0.02 285 / 0.1);
+    --glass-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.75);
+    --glass-solid-bg: var(--surface);
+    --glass-thin-bg: oklch(0.985 0.003 285 / 0.78);
+    --glass-thin-blur: 20px;
+    --glass-thin-shadow: 0 0 0 0 transparent;
+    --glass-regular-bg: oklch(0.995 0.002 285 / 0.82);
+    --glass-regular-blur: 24px;
+    --glass-regular-shadow:
+      0 12px 32px -10px oklch(0.25 0.03 285 / 0.2), 0 2px 6px -2px oklch(0.25 0.03 285 / 0.08);
+    --glass-thick-bg: oklch(0.995 0.002 285 / 0.86);
+    --glass-thick-blur: 40px;
+    --glass-thick-shadow:
+      0 30px 80px -20px oklch(0.2 0.04 285 / 0.35), 0 10px 24px -10px oklch(0.2 0.04 285 / 0.14);
+    --scrim: oklch(0.2 0.02 285 / 0.32);
+
+    /* Ambient canvas — static, low chroma, sits behind the shell so glass has
+       something to refract. The noise tile breaks up gradient banding. */
+    --canvas-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --canvas-ambient:
+      radial-gradient(64rem 36rem at 0% -12%, oklch(0.925 0.032 290 / 0.6), transparent 70%),
+      radial-gradient(56rem 34rem at 100% -8%, oklch(0.94 0.024 235 / 0.55), transparent 65%),
+      radial-gradient(48rem 32rem at 70% 112%, oklch(0.955 0.018 190 / 0.4), transparent 65%);
+
+    /* Type */
+    --font-sans:
+      'Geist Variable', 'Noto Sans Arabic Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    --tracking-scale: 1;
+    --leading-scale: 1;
+
+    /* Layout contract — single source for page width & padding */
+    --content-padding-x-mobile: 1rem;
+    --content-padding-x-tablet: 1rem;
+    --content-padding-x-desktop: 1.5rem;
+    --content-padding-x-wide: 2rem;
+    --content-padding-x: var(--content-padding-x-mobile);
+    --content-padding-y: 1.25rem;
+    --content-max-focused: 960px;
+    --content-max: 1280px;
+    --content-max-wide: 1440px;
+    --dialog-margin-x: 1.5rem;
+    --dialog-max-height: min(92dvh, calc(100vh - 2rem));
+    --dialog-sm: 480px;
+    --dialog-md: 640px;
+    --dialog-lg: 896px;
+    --dialog-xl: 1024px;
+    --dialog-wide: 1320px;
+    --drawer-default: 28rem;
+    --drawer-wide: 36rem;
+    --lead-text-size: 0.9375rem;
+    --sidebar-w: 16rem;
+    --topbar-h: 3.5rem;
+
+    /* Motion — 150–250ms. The springs are sampled damped springs (damping 0.75 and
+       0.9); exits are faster than entrances. See DESIGN.md › Motion. */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-spring: linear(
+      0,
+      0.0537,
+      0.1783,
+      0.332,
+      0.4876,
+      0.6289,
+      0.7479,
+      0.8423,
+      0.9129,
+      0.9627,
+      0.9954,
+      1.015,
+      1.0249,
+      1.0283,
+      1.0274,
+      1.0242,
+      1.02,
+      1.0155,
+      1.0114,
+      1.0079,
+      1.005,
+      1.0029,
+      1.0013,
+      1.0003,
+      1
+    );
+    --ease-spring-soft: linear(
+      0,
+      0.0574,
+      0.1836,
+      0.3316,
+      0.4752,
+      0.6019,
+      0.7069,
+      0.7902,
+      0.8539,
+      0.9011,
+      0.9352,
+      0.959,
+      0.9753,
+      0.9861,
+      0.993,
+      0.9972,
+      0.9996,
+      1.0008,
+      1.0014,
+      1.0012,
+      1
+    );
+    --duration-press: 140ms;
+    --duration-exit: 140ms;
+    --duration-ui: 180ms;
+    --duration-popover: 220ms;
+    --duration-drawer: 250ms;
   }
-  .sidebar-nav-item::before {
+
+  @media (min-width: 1280px) {
+    :root {
+      --content-padding-x-tablet: 1.25rem;
+      --content-padding-y: 1.5rem;
+      --lead-text-size: 1rem;
+    }
+  }
+
+  /* Dark is its own palette, not an inversion: deep cool steel, lighter text-safe
+     accents, solids that keep white text at AA, glass that reads as smoked. */
+  .dark {
+    color-scheme: dark;
+
+    --bg: oklch(0.155 0.006 285);
+    --surface: oklch(0.195 0.007 285);
+    --surface-mid: oklch(0.24 0.008 285);
+    --surface-muted: oklch(0.215 0.007 285);
+    --app-bg-subtle: oklch(0.175 0.006 285);
+    --brand-ultra: oklch(0.222 0.008 285);
+    --app-border: oklch(0.275 0.008 285);
+    --app-border-mid: oklch(0.335 0.01 285);
+    --text: oklch(0.955 0.004 285);
+    --text-mid: oklch(0.8 0.008 285);
+    --text-muted: oklch(0.68 0.01 285);
+    --text-faint: oklch(0.55 0.01 285);
+
+    --mint: oklch(0.77 0.13 160);
+    --mint-solid: oklch(0.5 0.11 160);
+    --mint-dark: oklch(0.83 0.1 160);
+    --mint-mid: oklch(0.68 0.14 160);
+    --mint-light: oklch(0.5 0.09 160);
+    --mint-pale: oklch(0.27 0.045 160);
+    --amber: oklch(0.81 0.13 75);
+    --amber-solid: oklch(0.55 0.12 62);
+    --amber-mid: oklch(0.75 0.14 70);
+    --amber-pale: oklch(0.28 0.05 70);
+    --red: oklch(0.73 0.15 25);
+    --red-solid: oklch(0.53 0.18 27);
+    --red-mid: oklch(0.66 0.18 25);
+    --red-pale: oklch(0.28 0.06 25);
+    --info: oklch(0.77 0.11 250);
+    --info-mid: oklch(0.66 0.13 250);
+    --info-pale: oklch(0.27 0.05 250);
+
+    --chart-2: oklch(0.7 0.1 250);
+    --chart-5: oklch(0.55 0.02 285);
+
+    --shadow-xs: 0 1px 2px oklch(0 0 0 / 0.3);
+    --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.35), 0 1px 2px -1px oklch(0 0 0 / 0.3);
+    --shadow-md: 0 8px 20px -8px oklch(0 0 0 / 0.5), 0 2px 4px -2px oklch(0 0 0 / 0.3);
+    --shadow-lg: 0 18px 44px -12px oklch(0 0 0 / 0.6), 0 4px 10px -4px oklch(0 0 0 / 0.35);
+    --shadow-xl: 0 30px 80px -18px oklch(0 0 0 / 0.7), 0 8px 24px -8px oklch(0 0 0 / 0.4);
+
+    --glass-border: oklch(1 0 0 / 0.09);
+    --glass-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.07);
+    --glass-thin-bg: oklch(0.2 0.008 285 / 0.74);
+    --glass-regular-bg: oklch(0.225 0.009 285 / 0.8);
+    --glass-regular-shadow:
+      0 16px 40px -12px oklch(0 0 0 / 0.55), 0 2px 8px -2px oklch(0 0 0 / 0.3);
+    --glass-thick-bg: oklch(0.235 0.01 285 / 0.86);
+    --glass-thick-shadow:
+      0 32px 90px -20px oklch(0 0 0 / 0.7), 0 10px 30px -10px oklch(0 0 0 / 0.4);
+    --scrim: oklch(0.08 0.01 285 / 0.55);
+
+    --canvas-ambient:
+      radial-gradient(64rem 36rem at 0% -12%, oklch(0.27 0.05 290 / 0.55), transparent 70%),
+      radial-gradient(56rem 34rem at 100% -8%, oklch(0.25 0.035 240 / 0.45), transparent 65%),
+      radial-gradient(48rem 32rem at 70% 112%, oklch(0.22 0.02 190 / 0.35), transparent 65%);
+  }
+
+  /* Brand tones, derived from the seed channels. Re-declared on `.brand-scope` so a
+     subtree that sets its own --brand-l/c/h (public supplier catalog) recomputes them.
+     Light: fills stay ≤ L 0.55 so white text holds AA. Dark: text tones go light,
+     solids stay ≤ L 0.57. */
+  :root,
+  .brand-scope {
+    --brand-c-safe: min(var(--brand-c), 0.24);
+    --brand: oklch(clamp(0.4, var(--brand-l), 0.55) var(--brand-c-safe) var(--brand-h));
+    --brand-mid: oklch(
+      calc(clamp(0.4, var(--brand-l), 0.55) - 0.05) var(--brand-c-safe) var(--brand-h)
+    );
+    --brand-solid: var(--brand);
+    --brand-solid-hover: var(--brand-mid);
+    --brand-light: oklch(0.62 calc(var(--brand-c-safe) * 0.75) var(--brand-h));
+    --brand-pale: oklch(0.95 calc(var(--brand-c-safe) * 0.14) var(--brand-h));
+    --brand-action: var(--brand);
+    --primary: var(--brand-solid);
+    --ring: var(--brand-light);
+    --tone-brand-fg: var(--brand-mid);
+    --tone-brand-bg: var(--brand-pale);
+    --chart-1: var(--brand);
+  }
+
+  .dark,
+  .dark .brand-scope {
+    --brand: oklch(0.66 calc(var(--brand-c-safe) * 0.85) var(--brand-h));
+    --brand-mid: oklch(0.78 calc(var(--brand-c-safe) * 0.6) var(--brand-h));
+    --brand-solid: oklch(clamp(0.46, var(--brand-l), 0.54) var(--brand-c-safe) var(--brand-h));
+    --brand-solid-hover: oklch(
+      calc(clamp(0.46, var(--brand-l), 0.54) + 0.03) var(--brand-c-safe) var(--brand-h)
+    );
+    --brand-light: oklch(0.7 calc(var(--brand-c-safe) * 0.7) var(--brand-h));
+    --brand-pale: oklch(0.29 calc(var(--brand-c-safe) * 0.35) var(--brand-h));
+    --brand-action: oklch(0.8 calc(var(--brand-c-safe) * 0.55) var(--brand-h));
+  }
+
+  :root:lang(ar) {
+    --font-sans:
+      'Noto Sans Arabic Variable', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+    --tracking-scale: 0;
+    --leading-scale: 1.18;
+  }
+
+  /* Browsers without OKLCH (pre-2023) get the light palette in sRGB. */
+  @supports not (color: oklch(0 0 0)) {
+    :root,
+    .dark {
+      color-scheme: light;
+      --bg: #f5f5f8;
+      --surface: #ffffff;
+      --surface-mid: #efeef3;
+      --surface-muted: #f2f2f6;
+      --app-bg-subtle: #f7f7fa;
+      --brand-ultra: #f5f4f9;
+      --app-border: #e3e2e9;
+      --app-border-mid: #d4d3dc;
+      --text: #1b1a22;
+      --text-mid: #46444f;
+      --text-muted: #63616c;
+      --text-faint: #898791;
+      --brand: #6243c9;
+      --brand-mid: #5333b5;
+      --brand-solid: #6243c9;
+      --brand-solid-hover: #5333b5;
+      --brand-light: #8a73d8;
+      --brand-pale: #eeeaf9;
+      --brand-action: #6243c9;
+      --mint: #0f7a55;
+      --mint-solid: #0f7a55;
+      --mint-mid: #19a172;
+      --mint-pale: #e0f6ec;
+      --amber: #a35a0a;
+      --amber-solid: #a35a0a;
+      --amber-mid: #eba631;
+      --amber-pale: #fdf3d9;
+      --red: #c22f2a;
+      --red-solid: #c22f2a;
+      --red-mid: #e0493f;
+      --red-pale: #fde9e7;
+      --info: #2160a8;
+      --info-mid: #3d82d0;
+      --info-pale: #e7f0fb;
+      --glass-thin-bg: #fafafc;
+      --glass-regular-bg: #ffffff;
+      --glass-thick-bg: #ffffff;
+    }
+  }
+}
+
+/* ————————————————————————————————————————————————————————————————————————
+   2. Base elements
+   ———————————————————————————————————————————————————————————————————————— */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    height: 100%;
+    background-color: var(--bg);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply text-foreground overflow-x-hidden;
+    min-height: 100dvh;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    font-family: var(--font-sans);
+    line-height: calc(1.5 * var(--leading-scale));
+    font-variant-numeric: tabular-nums;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
     content: '';
-    position: absolute;
-    inset-block: 6px;
-    inset-inline-start: 0;
-    width: 3px;
-    border-radius: 9999px;
-    background: transparent;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--canvas-grain), var(--canvas-ambient), var(--bg);
   }
-  .sidebar-nav-item[data-active='true'] {
-    background: var(--brand-pale);
-    color: var(--text);
-    font-weight: 600;
+
+  #root {
+    min-height: 100dvh;
+    width: 100%;
   }
-  .sidebar-nav-item[data-active='true']::before {
-    background: var(--brand-action);
+
+  :where(h1, h2, h3, h4) {
+    text-wrap: balance;
   }
-  @media (hover: hover) and (pointer: fine) {
-    .sidebar-nav-item:not([data-active='true']):hover {
-      background: var(--app-bg-subtle);
-      color: var(--text);
-    }
-    .sidebar-nav-item[data-active='true']:hover {
-      background: var(--brand-pale);
-      color: var(--text);
-    }
+
+  :where(code, kbd, samp, pre) {
+    font-family: var(--font-mono);
   }
-  .sidebar-nav-item:focus-visible {
-    outline: 2px solid var(--brand-light);
+
+  /* Visible focus everywhere; component ring utilities override this. */
+  :where(
+    a,
+    button,
+    summary,
+    input,
+    select,
+    textarea,
+    [role='button'],
+    [role='tab'],
+    [role='menuitem'],
+    [role='option'],
+    [tabindex]:not([tabindex='-1'])
+  ):focus-visible {
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .sidebar-nav-item:hover {
-      transform: none;
+
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 22%, transparent);
+    color: var(--text);
+  }
+
+  ::placeholder {
+    color: var(--text-faint);
+    opacity: 1;
+  }
+
+  @media (pointer: fine) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--app-border-mid) transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--app-border-mid);
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-faint);
+      background-clip: content-box;
     }
   }
 
+  @media (display-mode: standalone) {
+    body {
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    body::before {
+      background: var(--bg);
+    }
+    :root {
+      --app-border: var(--app-border-mid);
+      --text-muted: var(--text-mid);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ————————————————————————————————————————————————————————————————————————
+   3. Materials (utilities, so variants like md:glass-thin work)
+   ———————————————————————————————————————————————————————————————————————— */
+@layer utilities {
+  .glass-thin {
+    --glass-bg: var(--glass-thin-bg);
+    --glass-blur: var(--glass-thin-blur);
+    --glass-shadow: var(--glass-thin-shadow);
+  }
+
+  .glass-regular {
+    --glass-bg: var(--glass-regular-bg);
+    --glass-blur: var(--glass-regular-blur);
+    --glass-shadow: var(--glass-regular-shadow);
+  }
+
+  .glass-thick {
+    --glass-bg: var(--glass-thick-bg);
+    --glass-blur: var(--glass-thick-blur);
+    --glass-shadow: var(--glass-thick-shadow);
+  }
+
+  .glass-thin,
+  .glass-regular,
+  .glass-thick {
+    background-color: var(--glass-bg);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-highlight), var(--glass-shadow);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  }
+
+  /* Never blur inside blur: a nested glass layer falls back to the solid surface. */
+  :is(.glass-thin, .glass-regular, .glass-thick) :is(.glass-thin, .glass-regular, .glass-thick) {
+    background-color: var(--glass-solid-bg);
+    backdrop-filter: none;
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    .glass-thin,
+    .glass-regular,
+    .glass-thick {
+      background-color: var(--glass-solid-bg);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-thin,
+    .glass-regular,
+    .glass-thick {
+      background-color: var(--glass-solid-bg);
+      backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .glass-thin,
+    .glass-regular,
+    .glass-thick {
+      background-color: var(--glass-solid-bg);
+      border-color: var(--app-border-mid);
+      backdrop-filter: none;
+    }
+  }
+
+  /* Order IDs, SKUs, references and amounts */
+  .font-mono,
+  .num {
+    font-feature-settings:
+      'tnum' 1,
+      'zero' 1;
+  }
+
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums slashed-zero;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ————————————————————————————————————————————————————————————————————————
+   4. Workspace shell (tenant app)
+   ———————————————————————————————————————————————————————————————————————— */
+@layer components {
   .workspace-sidebar {
-    background: var(--workspace-sidebar);
     padding-block-end: env(safe-area-inset-bottom);
+  }
+
+  .sidebar-nav-item {
+    transition:
+      background-color 150ms var(--ease-out),
+      color 150ms var(--ease-out),
+      box-shadow 150ms var(--ease-out);
+  }
+
+  /* Active: one surface step up plus a hairline, not a colored bar. */
+  .sidebar-nav-item[data-active='true'] {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 500;
+    box-shadow:
+      0 0 0 1px var(--glass-border),
+      var(--shadow-xs);
+  }
+
+  .sidebar-nav-item[data-active='true'] > svg {
+    color: var(--brand-action);
+  }
+
+  .dark .sidebar-nav-item[data-active='true'] {
+    background: color-mix(in oklab, var(--text) 9%, transparent);
+    box-shadow:
+      0 0 0 1px var(--glass-border),
+      var(--glass-highlight);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sidebar-nav-item:not([data-active='true']):hover {
+      background: color-mix(in oklab, var(--text) 5%, transparent);
+      color: var(--text);
+    }
+  }
+
+  .sidebar-nav-item:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
   }
 
   .workspace-topbar {
     position: sticky;
     inset-block-start: 0;
     z-index: 30;
-    background: var(--surface);
-  }
-
-  @supports (backdrop-filter: blur(8px)) {
-    .workspace-topbar {
-      background: color-mix(in srgb, var(--surface) 90%, transparent);
-      backdrop-filter: blur(12px) saturate(140%);
-    }
   }
 
   .workspace-nav-backdrop {
-    background: rgb(27 21 48 / 0.44);
+    background: var(--scrim);
   }
 
   .workspace-sidebar-toggle svg:dir(rtl) {
@@ -72,25 +683,32 @@
   }
 
   .workspace-command-trigger {
-    background: var(--app-bg-subtle);
+    background: color-mix(in oklab, var(--surface) 70%, transparent);
     border-color: var(--app-border);
+    transition:
+      background-color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out);
   }
 
   .workspace-command-trigger:hover {
-    background: var(--surface-mid);
+    background: var(--surface);
     border-color: var(--app-border-mid);
   }
 
   .workspace-keycap,
   .workspace-command-hints kbd {
+    display: inline-grid;
+    min-width: 1.25rem;
+    place-items: center;
     border: 1px solid var(--app-border);
+    border-block-end-width: 2px;
     border-radius: 0.3125rem;
     background: var(--surface);
     color: var(--text-muted);
-    padding: 0.125rem 0.3125rem;
-    font-family: inherit;
+    padding: 0.0625rem 0.3125rem;
+    font-family: var(--font-mono);
     font-size: 0.6875rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.2;
     white-space: nowrap;
   }
@@ -104,15 +722,14 @@
     flex-shrink: 0;
     border-radius: 0.5rem;
     color: var(--text-muted);
+    transition:
+      background-color 150ms var(--ease-out),
+      color 150ms var(--ease-out);
   }
 
   .workspace-header-icon:hover {
-    background: var(--surface-mid);
+    background: color-mix(in oklab, var(--text) 6%, transparent);
     color: var(--text);
-  }
-
-  .workspace-command-dialog {
-    box-shadow: 0 28px 80px rgb(28 18 54 / 0.26);
   }
 
   .command-item-icon {
@@ -122,17 +739,23 @@
     flex: none;
     place-items: center;
     border-radius: 0.4375rem;
-    background: var(--app-bg-subtle);
-    color: var(--brand-action);
+    border: 1px solid var(--glass-border);
+    background: color-mix(in oklab, var(--surface) 60%, transparent);
+    color: var(--text-muted);
+  }
+
+  [cmdk-item][data-selected='true'] .command-item-icon {
+    border-color: transparent;
+    background: var(--brand-solid);
+    color: var(--on-brand);
   }
 
   .workspace-command-hints {
     align-items: center;
-    gap: 0.875rem;
+    gap: 1rem;
     flex-shrink: 0;
-    padding: 0.5625rem 1rem;
-    border-block-start: 1px solid var(--app-border);
-    background: var(--app-bg-subtle);
+    padding: 0.625rem 1rem;
+    border-block-start: 1px solid var(--glass-border);
     color: var(--text-muted);
     font-size: 0.75rem;
   }
@@ -140,7 +763,7 @@
   .workspace-command-hints span {
     display: inline-flex;
     align-items: center;
-    gap: 0.3125rem;
+    gap: 0.375rem;
   }
 
   .workspace-notifications-list {
@@ -151,23 +774,6 @@
     );
   }
 
-  @keyframes notifications-appear {
-    from {
-      scale: 0.98;
-      opacity: 0;
-    }
-    to {
-      scale: 1;
-      opacity: 1;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .workspace-notifications[data-state='open'] {
-      animation: notifications-appear 150ms var(--ease-out) both;
-    }
-  }
-
   .workspace-data-table[data-density='compact'] :is(th, td) {
     padding-block: 0.375rem;
   }
@@ -176,6 +782,7 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Sheets slide from their edge on a soft spring; RTL mirrors the axis. */
   .workspace-sheet {
     --sheet-x: 0%;
     --sheet-y: 0%;
@@ -219,11 +826,11 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .workspace-sheet[data-state='open'] {
-      animation: open-workspace-sheet var(--duration-drawer) var(--ease-drawer) both;
+      animation: open-workspace-sheet 320ms var(--ease-spring-soft) both;
     }
 
     .workspace-sheet[data-state='closed'] {
-      animation: close-workspace-sheet 160ms var(--ease-out) both;
+      animation: close-workspace-sheet 180ms var(--ease-out) both;
     }
   }
 
@@ -233,23 +840,11 @@
     padding: 1px;
   }
 
-  @media (max-width: 1023px) {
-    body:has(.cart-checkout-bar) .workspace-assistant-fab {
-      inset-block-end: calc(10rem + env(safe-area-inset-bottom));
-    }
-  }
-
   .assistant-copy-icons > * {
     grid-area: 1 / 1;
     transition:
       translate 180ms var(--ease-out),
       opacity 150ms var(--ease-out);
-  }
-
-  @media (max-width: 639px) {
-    body:has(.driver-sticky-action-bar) .workspace-assistant-fab {
-      inset-block-end: calc(6.5rem + env(safe-area-inset-bottom));
-    }
   }
 
   .assistant-copy-icons > :last-child {
@@ -267,9 +862,15 @@
     opacity: 1;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .assistant-copy-icons > * {
-      transition: none;
+  @media (max-width: 1023px) {
+    body:has(.cart-checkout-bar) .workspace-assistant-fab {
+      inset-block-end: calc(10rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  @media (max-width: 639px) {
+    body:has(.driver-sticky-action-bar) .workspace-assistant-fab {
+      inset-block-end: calc(6.5rem + env(safe-area-inset-bottom));
     }
   }
 
@@ -283,27 +884,21 @@
     position: absolute;
     inset: 0 auto auto 0;
     pointer-events: none;
-    border: 1px solid var(--app-border-mid);
+    border: 1px solid var(--app-border);
     border-radius: 0.375rem;
     background: var(--surface);
-    box-shadow: 0 1px 2px rgb(40 28 65 / 0.08);
+    box-shadow: var(--shadow-xs);
   }
 
   .workspace-segmented-tabs[data-indicator-ready='true'] .workspace-segmented-indicator {
     display: block;
-    transition: translate 190ms var(--ease-out);
+    transition: translate 220ms var(--ease-spring);
   }
 
   .workspace-segmented-tabs[data-indicator-ready='true'] [role='tab'][data-state='active'] {
     border-color: transparent;
     background: transparent;
     box-shadow: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .workspace-segmented-tabs[data-indicator-ready='true'] .workspace-segmented-indicator {
-      transition: none;
-    }
   }
 
   @media (min-width: 1024px) {
@@ -357,198 +952,47 @@
     }
   }
 
-  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-    .workspace-topbar,
-    .admin-topbar {
-      background: var(--surface);
-      backdrop-filter: none;
-    }
-  }
-}
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  :root {
-    /* shadcn / Tailwind — cool neutral shell + violet accents */
-    --background: 252 33% 98%;
-    --foreground: 244 23% 16%;
-    --card: 0 0% 100%;
-    --card-foreground: 266 69% 14%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 266 69% 14%;
-    --primary: 253 58% 55%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 35% 96%;
-    --secondary-foreground: 266 45% 28%;
-    --muted: 210 30% 96%;
-    --muted-foreground: 258 18% 46%;
-    --accent: 262 55% 97%;
-    --accent-foreground: 266 69% 14%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 258 90% 60%;
-    --radius: 0.5rem;
-
-    /* Supplify brand tokens (hex) */
-    --brand: #6549ce;
-    --brand-mid: #5640b9;
-    --brand-light: #9583e0;
-    --brand-pale: #eeeaf9;
-    --brand-action: var(--brand);
-    /* Row hovers / subtle fills — neutral, not lavender */
-    --brand-ultra: #f8f7fc;
-    --mint: #059669;
-    --mint-mid: #10b981;
-    --mint-light: #6ee7b7;
-    --mint-pale: #d1fae5;
-    --amber: #d97706;
-    --amber-mid: #f59e0b;
-    --amber-pale: #fef3c7;
-    --red: #dc2626;
-    --red-pale: #fee2e2;
-    --bg: #f8f7fc;
-    --surface: #ffffff;
-    --app-border: #e6e3ee;
-    --app-border-mid: #dcd8e6;
-    --text: #27243a;
-    --text-mid: #48435d;
-    --text-muted: #686477;
-    --app-bg-subtle: #f8f7fc;
-    --surface-mid: #f0edf6;
-    --workspace-sidebar: #fdfcff;
-    --sidebar-section: #c4b5fd;
-
-    /* Layout contract — single source for page width & padding */
-    --content-padding-x-mobile: 1rem;
-    --content-padding-x-tablet: 1rem;
-    --content-padding-x-desktop: 1.5rem;
-    --content-padding-x-wide: 2rem;
-    --content-padding-x: var(--content-padding-x-mobile);
-    --content-padding-y: 1.25rem;
-    --content-max-focused: 960px;
-    --content-max: 1280px;
-    --content-max-wide: 1440px;
-    --dialog-margin-x: 1.5rem;
-    --dialog-max-height: min(92dvh, calc(100vh - 2rem));
-    --dialog-sm: 480px;
-    --dialog-md: 640px;
-    --dialog-lg: 896px;
-    --dialog-xl: 1024px;
-    --dialog-wide: 1320px;
-    --drawer-default: 28rem;
-    --drawer-wide: 36rem;
-    --lead-text-size: 0.9375rem;
-    --lead-text-color: var(--text-mid);
-
-    /* ERP motion tokens (Emil design-eng) */
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-    --duration-press: 160ms;
-    --duration-ui: 200ms;
-    --duration-drawer: 240ms;
-  }
-
-  @media (min-width: 1280px) {
-    :root {
-      --content-padding-x-tablet: 1.25rem;
-      --content-padding-y: 1.5rem;
-      --lead-text-size: 1rem;
+  /* Popover entrances: origin-aware spring in, quick fade out. */
+  @keyframes popover-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
     }
   }
 
-  .dark {
-    --background: 266 35% 10%;
-    --foreground: 266 40% 96%;
-    --card: 266 32% 12%;
-    --card-foreground: 266 40% 96%;
-    --popover: 266 32% 12%;
-    --popover-foreground: 266 40% 96%;
-    --primary: 258 90% 66%;
-    --primary-foreground: 266 69% 10%;
-    --secondary: 266 25% 18%;
-    --secondary-foreground: 266 40% 96%;
-    --muted: 266 25% 18%;
-    --muted-foreground: 266 20% 70%;
-    --accent: 266 30% 20%;
-    --accent-foreground: 266 40% 96%;
-    --destructive: 0 62% 45%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 266 22% 22%;
-    --input: 266 22% 22%;
-    --ring: 258 90% 66%;
-    /* On dark surfaces the muted text must go LIGHTER, not darker. #b1a8c4 is
-       ~7.8:1 on the dark card/bg (the light-theme #74638f would be unreadable). */
-    --text-muted: #b1a8c4;
+  @keyframes popover-out {
+    to {
+      opacity: 0;
+      scale: 0.98;
+    }
+  }
 
-    /* Supplify hex tokens — the admin shell and most ERP surfaces read these
-       directly, so they must flip too or dark mode only recolours shadcn bits. */
-    --brand: #7c3aed;
-    --brand-mid: #8b5cf6;
-    --brand-light: #a78bfa;
-    --brand-pale: #2b1f57;
-    --brand-action: #c7baff;
-    --brand-ultra: #1c1733;
-    --mint: #34d399;
-    --mint-mid: #10b981;
-    --mint-light: #6ee7b7;
-    --mint-pale: #0f3b2e;
-    --amber: #fbbf24;
-    --amber-mid: #f59e0b;
-    --amber-pale: #3d2c0a;
-    --red: #f87171;
-    --red-pale: #3f1515;
-    --bg: #0f0b1e;
-    --surface: #17122a;
-    --surface-mid: #1f1936;
-    --workspace-sidebar: var(--surface);
-    --app-bg-subtle: #1b1530;
-    --app-border: #2a2342;
-    --app-border-mid: #3b3358;
-    --text: #f1edfa;
-    --text-mid: #c3b9dc;
-    --lead-text-color: var(--text-mid);
-    --sidebar-section: #6d5aa8;
-    color-scheme: dark;
+  @media (prefers-reduced-motion: no-preference) {
+    .popover-motion[data-state='open'],
+    .workspace-notifications[data-state='open'] {
+      animation: popover-in var(--duration-popover) var(--ease-spring) both;
+    }
+
+    .popover-motion[data-state='closed'] {
+      animation: popover-out var(--duration-exit) var(--ease-out) both;
+    }
+  }
+
+  .popover-motion {
+    transform-origin: var(
+      --radix-popover-content-transform-origin,
+      var(
+        --radix-dropdown-menu-content-transform-origin,
+        var(--radix-select-content-transform-origin, center)
+      )
+    );
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    height: 100%;
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    @apply bg-background text-foreground overflow-x-hidden;
-    font-family: 'Inter', system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-    min-height: 100dvh;
-    padding-left: env(safe-area-inset-left);
-    padding-right: env(safe-area-inset-right);
-  }
-
-  #root {
-    min-height: 100dvh;
-    width: 100%;
-  }
-
-  /* —— Admin shell (platform console) ——
-     Layout: sticky icon-rail sidebar (collapsible on desktop, drawer on mobile),
-     sticky translucent top bar, scrollable content column. All colours come from
-     the token layer so the shell flips cleanly with `.dark`. */
+/* ————————————————————————————————————————————————————————————————————————
+   5. Admin shell (platform console)
+   ———————————————————————————————————————————————————————————————————————— */
+@layer components {
   :root {
     --admin-sidebar-w: 15rem;
     --admin-sidebar-w-lg: 13.5rem;
@@ -562,7 +1006,6 @@
     max-width: 100%;
     min-height: 100dvh;
     overflow-x: hidden;
-    background: var(--bg);
   }
 
   .admin-skip-link {
@@ -572,10 +1015,10 @@
     z-index: 100;
     padding: 0.5rem 0.75rem;
     border-radius: 0.375rem;
-    background: var(--brand);
-    color: #fff;
+    background: var(--brand-solid);
+    color: var(--on-brand);
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
     transform: translateY(-200%);
     transition: transform 150ms var(--ease-out);
@@ -583,7 +1026,7 @@
 
   .admin-skip-link:focus-visible {
     transform: translateY(0);
-    outline: 2px solid var(--brand-light);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 
@@ -592,19 +1035,17 @@
     inset: 0;
     z-index: 40;
     border: none;
-    background: rgb(15 23 42 / 0.5);
-    backdrop-filter: blur(2px);
+    background: var(--scrim);
     cursor: pointer;
     animation: admin-fade-in 160ms var(--ease-out);
   }
 
-  /* —— Sidebar —— */
   .admin-sidebar {
     display: flex;
     flex-direction: column;
     width: min(86dvw, var(--admin-sidebar-w));
     max-width: var(--admin-sidebar-w);
-    border-inline-end: 1px solid var(--app-border);
+    border-inline-end: 1px solid var(--glass-border);
     background: var(--surface);
     position: fixed;
     inset-block: 0;
@@ -612,7 +1053,7 @@
     z-index: 50;
     transform: translateX(-100%);
     transition:
-      transform 220ms var(--ease-drawer),
+      transform 250ms var(--ease-drawer),
       width 200ms var(--ease-out);
     padding-bottom: env(safe-area-inset-bottom);
   }
@@ -623,7 +1064,7 @@
 
   .admin-sidebar-open {
     transform: translateX(0);
-    box-shadow: 0 24px 48px -12px rgb(15 23 42 / 0.35);
+    box-shadow: var(--shadow-xl);
   }
 
   @media (min-width: 1024px) {
@@ -634,7 +1075,9 @@
       width: var(--admin-sidebar-w-lg);
       max-width: none;
       transform: translateX(0);
-      box-shadow: none;
+      box-shadow: var(--glass-highlight);
+      background: var(--glass-thin-bg);
+      backdrop-filter: blur(var(--glass-thin-blur)) saturate(var(--glass-saturate));
     }
 
     .admin-sidebar-closed {
@@ -674,10 +1117,6 @@
       padding-inline: 0;
     }
 
-    .admin-sidebar-collapsed .admin-sidebar-link::before {
-      inset-inline-start: -0.625rem;
-    }
-
     .admin-sidebar-collapsed .admin-sidebar-group + .admin-sidebar-group {
       margin-top: 0.5rem;
       padding-top: 0.5rem;
@@ -705,6 +1144,14 @@
     }
   }
 
+  @media (min-width: 1024px) and (prefers-reduced-transparency: reduce),
+    (min-width: 1024px) and (prefers-contrast: more) {
+    .admin-sidebar {
+      background: var(--surface);
+      backdrop-filter: none;
+    }
+  }
+
   @media (min-width: 1280px) {
     .admin-sidebar:not(.admin-sidebar-collapsed) {
       width: var(--admin-sidebar-w);
@@ -718,7 +1165,7 @@
     gap: 0.5rem;
     min-height: var(--admin-topbar-h);
     padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--app-border);
+    border-bottom: 1px solid var(--glass-border);
   }
 
   .admin-sidebar-brand-mark {
@@ -728,22 +1175,19 @@
     align-items: center;
     justify-content: center;
     border-radius: 0.5rem;
-    background: linear-gradient(135deg, var(--brand), var(--brand-mid));
-    color: #fff;
+    background: var(--brand-solid);
+    color: var(--on-brand);
     font-size: 0.8125rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
+    font-weight: 600;
   }
 
   .admin-sidebar-brand-badge {
-    font-size: 0.625rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 0.6875rem;
+    font-weight: 500;
     color: var(--brand-mid);
     background: var(--brand-pale);
     border-radius: 0.25rem;
-    padding: 0.125rem 0.375rem;
+    padding: 0.0625rem 0.375rem;
   }
 
   .admin-sidebar-portals {
@@ -751,41 +1195,67 @@
     flex-direction: column;
     gap: 0.125rem;
     padding: 0.625rem 0.5rem;
-    border-bottom: 1px solid var(--app-border);
+    border-bottom: 1px solid var(--glass-border);
   }
 
-  .admin-sidebar-portal-link {
+  .admin-sidebar-portal-link,
+  .admin-sidebar-link {
     position: relative;
     display: flex;
+    width: 100%;
     align-items: center;
     gap: 0.625rem;
     min-height: 2.25rem;
     padding: 0.375rem 0.625rem;
+    border: none;
     border-radius: 0.5rem;
+    background: transparent;
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: 450;
     color: var(--text-mid);
+    text-align: start;
     text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
     transition:
-      background-color 150ms ease,
-      color 150ms ease;
+      background-color 150ms var(--ease-out),
+      color 150ms var(--ease-out),
+      box-shadow 150ms var(--ease-out);
   }
 
-  .admin-sidebar-portal-link:hover {
-    background: var(--app-bg-subtle);
+  .admin-sidebar-portal-link:hover,
+  .admin-sidebar-link:hover {
+    background: color-mix(in oklab, var(--text) 5%, transparent);
     color: var(--text);
   }
 
-  .admin-sidebar-portal-link-active {
-    background: var(--brand-pale);
-    color: var(--brand);
-    font-weight: 600;
+  .admin-sidebar-portal-link-active,
+  .admin-sidebar-link-active,
+  .admin-sidebar-portal-link-active:hover,
+  .admin-sidebar-link-active:hover {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 500;
+    box-shadow:
+      0 0 0 1px var(--glass-border),
+      var(--shadow-xs);
+  }
+
+  .dark :is(.admin-sidebar-portal-link-active, .admin-sidebar-link-active) {
+    background: color-mix(in oklab, var(--text) 9%, transparent);
+    box-shadow:
+      0 0 0 1px var(--glass-border),
+      var(--glass-highlight);
+  }
+
+  :is(.admin-sidebar-portal-link-active, .admin-sidebar-link-active) > svg {
+    color: var(--brand-action);
   }
 
   .admin-sidebar-portal-link:focus-visible,
   .admin-sidebar-link:focus-visible,
   .admin-sidebar-collapse-btn:focus-visible {
-    outline: 2px solid var(--brand-light);
+    outline: 2px solid var(--ring);
     outline-offset: -2px;
   }
 
@@ -801,12 +1271,11 @@
     margin-top: 1rem;
   }
 
-  .admin-sidebar-group-label {
+  .admin-sidebar-group-label,
+  .admin-sidebar-group-summary {
     padding: 0 0.625rem 0.375rem;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
     color: var(--text-muted);
   }
 
@@ -819,14 +1288,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    padding: 0 0.625rem 0.375rem;
     cursor: pointer;
     list-style: none;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-muted);
     border-radius: 0.25rem;
   }
 
@@ -839,7 +1302,7 @@
   }
 
   .admin-sidebar-group-chevron {
-    transition: transform 150ms ease;
+    transition: transform 150ms var(--ease-out);
   }
 
   .admin-sidebar-details[open] .admin-sidebar-group-chevron {
@@ -855,55 +1318,6 @@
     gap: 0.125rem;
   }
 
-  .admin-sidebar-link {
-    position: relative;
-    display: flex;
-    width: 100%;
-    align-items: center;
-    gap: 0.625rem;
-    min-height: 2.375rem;
-    padding: 0.5rem 0.625rem;
-    border: none;
-    border-radius: 0.5rem;
-    background: transparent;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--text-mid);
-    text-align: start;
-    text-decoration: none;
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      background-color 150ms ease,
-      color 150ms ease;
-  }
-
-  .admin-sidebar-link::before {
-    content: '';
-    position: absolute;
-    inset-block: 0.5rem;
-    inset-inline-start: -0.5rem;
-    width: 3px;
-    border-radius: 9999px;
-    background: transparent;
-    transition: background-color 150ms ease;
-  }
-
-  .admin-sidebar-link:hover {
-    background: var(--app-bg-subtle);
-    color: var(--text);
-  }
-
-  .admin-sidebar-link-active {
-    background: var(--brand-pale);
-    color: var(--brand);
-    font-weight: 600;
-  }
-
-  .admin-sidebar-link-active::before {
-    background: var(--brand);
-  }
-
   .admin-sidebar-label {
     min-width: 0;
     overflow: hidden;
@@ -916,7 +1330,7 @@
     flex-direction: column;
     gap: 0.25rem;
     padding: 0.5rem;
-    border-top: 1px solid var(--app-border);
+    border-top: 1px solid var(--glass-border);
   }
 
   .admin-sidebar-collapse-btn {
@@ -930,16 +1344,16 @@
     border-radius: 0.5rem;
     background: transparent;
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 450;
     color: var(--text-muted);
     cursor: pointer;
     transition:
-      background-color 150ms ease,
-      color 150ms ease;
+      background-color 150ms var(--ease-out),
+      color 150ms var(--ease-out);
   }
 
   .admin-sidebar-collapse-btn:hover {
-    background: var(--app-bg-subtle);
+    background: color-mix(in oklab, var(--text) 5%, transparent);
     color: var(--text);
   }
 
@@ -953,7 +1367,6 @@
     }
   }
 
-  /* —— Main column —— */
   .admin-shell-main {
     display: flex;
     width: 100%;
@@ -974,13 +1387,19 @@
     min-height: var(--admin-topbar-h);
     padding: 0 1rem;
     padding-top: env(safe-area-inset-top);
-    border-bottom: 1px solid var(--app-border);
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    backdrop-filter: saturate(160%) blur(10px);
-    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    background: var(--glass-thin-bg);
+    backdrop-filter: blur(var(--glass-thin-blur)) saturate(var(--glass-saturate));
   }
 
-  @supports not (background: color-mix(in srgb, red 50%, blue)) {
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .admin-topbar {
+      background: var(--surface);
+      backdrop-filter: none;
+    }
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
     .admin-topbar {
       background: var(--surface);
     }
@@ -998,7 +1417,7 @@
     align-items: center;
     gap: 0.375rem;
     min-width: 0;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     color: var(--text-muted);
   }
 
@@ -1013,7 +1432,7 @@
   }
 
   .admin-topbar-crumb-sep {
-    opacity: 0.6;
+    color: var(--text-faint);
   }
 
   .admin-topbar-icon-btn {
@@ -1025,25 +1444,23 @@
     border: 1px solid transparent;
     border-radius: 0.5rem;
     background: transparent;
-    color: var(--text-mid);
+    color: var(--text-muted);
     cursor: pointer;
     touch-action: manipulation;
     transition:
-      background-color 150ms ease,
-      border-color 150ms ease,
-      color 150ms ease;
+      background-color 150ms var(--ease-out),
+      color 150ms var(--ease-out);
   }
 
   .admin-topbar-icon-btn:hover {
-    background: var(--app-bg-subtle);
-    border-color: var(--app-border);
+    background: color-mix(in oklab, var(--text) 6%, transparent);
     color: var(--text);
   }
 
   .admin-topbar-icon-btn:focus-visible,
   .admin-topbar-search:focus-visible,
   .admin-topbar-avatar:focus-visible {
-    outline: 2px solid var(--brand-light);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 
@@ -1055,13 +1472,13 @@
     padding: 0 0.625rem;
     border: 1px solid var(--app-border);
     border-radius: 0.5rem;
-    background: var(--app-bg-subtle);
-    font-size: 0.75rem;
-    color: var(--text-mid);
+    background: color-mix(in oklab, var(--surface) 70%, transparent);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
     cursor: pointer;
     transition:
-      border-color 150ms ease,
-      background-color 150ms ease;
+      border-color 150ms var(--ease-out),
+      background-color 150ms var(--ease-out);
   }
 
   .admin-topbar-search:hover {
@@ -1071,12 +1488,13 @@
 
   .admin-topbar-kbd {
     margin-inline-start: auto;
-    border-radius: 0.25rem;
+    border-radius: 0.3125rem;
     border: 1px solid var(--app-border);
+    border-block-end-width: 2px;
     background: var(--surface);
-    padding: 0.125rem 0.375rem;
-    font-family: inherit;
-    font-size: 0.625rem;
+    padding: 0.0625rem 0.3125rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
     font-weight: 500;
     color: var(--text-muted);
   }
@@ -1087,22 +1505,22 @@
     width: 2rem;
     align-items: center;
     justify-content: center;
-    border: 2px solid var(--surface);
+    border: none;
     border-radius: 9999px;
-    background: linear-gradient(135deg, var(--brand), var(--mint-mid));
-    box-shadow: 0 0 0 1px var(--app-border);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    color: #fff;
+    background: var(--surface-mid);
+    box-shadow: inset 0 0 0 1px var(--app-border);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-mid);
     cursor: pointer;
-    transition:
-      box-shadow 150ms ease,
-      opacity 150ms ease;
+    transition: box-shadow 150ms var(--ease-out);
   }
 
   .admin-topbar-avatar:hover,
   .admin-topbar-avatar[data-state='open'] {
-    box-shadow: 0 0 0 2px var(--brand-light);
+    box-shadow:
+      inset 0 0 0 1px var(--app-border),
+      0 0 0 2px var(--ring);
   }
 
   .admin-user-menu-item {
@@ -1110,24 +1528,24 @@
     width: 100%;
     align-items: center;
     gap: 0.625rem;
-    min-height: 2.375rem;
-    padding: 0.5rem 0.625rem;
+    min-height: 2.25rem;
+    padding: 0.375rem 0.625rem;
     border: none;
-    border-radius: 0.5rem;
+    border-radius: 0.375rem;
     background: transparent;
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: 450;
     color: var(--text-mid);
     text-align: start;
     text-decoration: none;
     cursor: pointer;
     transition:
-      background-color 150ms ease,
-      color 150ms ease;
+      background-color 120ms var(--ease-out),
+      color 120ms var(--ease-out);
   }
 
   .admin-user-menu-item:hover {
-    background: var(--app-bg-subtle);
+    background: color-mix(in oklab, var(--text) 6%, transparent);
     color: var(--text);
   }
 
@@ -1151,19 +1569,12 @@
     from {
       opacity: 0;
     }
-    to {
-      opacity: 1;
-    }
   }
 
   @keyframes admin-panel-enter {
     from {
       opacity: 0;
-      transform: translateY(6px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
+      transform: translateY(4px);
     }
   }
 
@@ -1189,28 +1600,27 @@
   @media (min-width: 768px) {
     .admin-settings-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
     }
   }
 
   .admin-collapsible-section {
     overflow: hidden;
     border: 1px solid var(--app-border);
-    border-radius: 0.5rem;
+    border-radius: 0.75rem;
     background: var(--surface);
-    box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+    box-shadow: var(--shadow-xs);
   }
 
   .admin-collapsible-summary {
     display: flex;
-    min-height: 3.75rem;
+    min-height: 3.5rem;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
     padding: 0.75rem 1rem;
     cursor: pointer;
     list-style: none;
-    background: var(--app-bg-subtle);
+    transition: background-color 150ms var(--ease-out);
   }
 
   .admin-collapsible-summary::-webkit-details-marker {
@@ -1222,13 +1632,13 @@
   }
 
   .admin-collapsible-summary:focus-visible {
-    outline: 2px solid var(--brand-mid);
+    outline: 2px solid var(--ring);
     outline-offset: -2px;
   }
 
   .admin-collapsible-chevron {
     color: var(--text-muted);
-    transition: transform 150ms ease;
+    transition: transform 150ms var(--ease-out);
   }
 
   .admin-collapsible-section[open] .admin-collapsible-chevron {
@@ -1249,6 +1659,7 @@
       padding: 1.25rem;
     }
   }
+
   .admin-tab-panel {
     display: flex;
     flex-direction: column;
@@ -1258,7 +1669,7 @@
 
   /* Re-keyed per tab so each section eases in; reduced-motion users get a cut. */
   .admin-tab-panel-enter {
-    animation: admin-panel-enter 220ms var(--ease-out) both;
+    animation: admin-panel-enter 200ms var(--ease-out) both;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1302,76 +1713,25 @@
   html[data-admin-compact='true'] .admin-page-shell .sm\:p-6 {
     padding: 1rem;
   }
-
-  .driver-sticky-action-bar {
-    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-  }
-
-  /* Branded text selection */
-  ::selection {
-    background: var(--brand-pale);
-    color: var(--brand);
-  }
-
-  /* Refined, branded scrollbars (desktop pointer devices only) */
-  @media (pointer: fine) {
-    * {
-      scrollbar-width: thin;
-      scrollbar-color: var(--app-border-mid) transparent;
-    }
-    ::-webkit-scrollbar {
-      width: 10px;
-      height: 10px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--app-border-mid);
-      border-radius: 9999px;
-      border: 2px solid transparent;
-      background-clip: content-box;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--brand-light);
-      background-clip: content-box;
-    }
-  }
-
-  @media (display-mode: standalone) {
-    body {
-      -webkit-tap-highlight-color: transparent;
-    }
-  }
-
-  /* Respect users who prefer reduced motion */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
 }
 
+/* ————————————————————————————————————————————————————————————————————————
+   6. Shared app components
+   ———————————————————————————————————————————————————————————————————————— */
 @layer components {
+  /* FullCalendar adds these classes at runtime. */
   .fc .fc-scrollgrid {
-    border-radius: 0.5rem;
+    border-radius: 0.75rem;
     overflow: hidden;
   }
 
   .fc-theme-standard td,
   .fc-theme-standard th {
-    border-color: hsl(var(--border));
+    border-color: var(--app-border);
   }
 
   .fc .fc-daygrid-day.fc-day-today {
-    background: hsl(var(--primary) / 0.12);
+    background: color-mix(in oklab, var(--brand) 8%, transparent);
     position: relative;
   }
 
@@ -1380,54 +1740,51 @@
     position: absolute;
     inset: 4px;
     border-radius: 0.375rem;
-    border: 1px solid hsl(var(--primary) / 0.25);
+    border: 1px solid color-mix(in oklab, var(--brand) 25%, transparent);
     pointer-events: none;
   }
 
   .fc .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
-    color: hsl(var(--primary));
+    color: var(--brand-mid);
     font-weight: 600;
   }
 
   .fc .fc-list-event-dot {
-    border-color: hsl(var(--primary));
-    background: hsl(var(--primary));
+    border-color: var(--brand);
+    background: var(--brand);
   }
 
   .fc .supplify-calendar-event {
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
+    transition: box-shadow 150ms var(--ease-out);
   }
 
   .fc .supplify-calendar-event:hover {
-    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
   }
 
   .dashboard-kpi-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 0.5rem;
   }
 
   @media (min-width: 640px) {
     .dashboard-kpi-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 0.75rem;
     }
   }
 
   @media (min-width: 1280px) {
     .dashboard-kpi-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
+      gap: 1rem;
     }
   }
 
   .dashboard-content-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 1rem;
   }
 
   @media (min-width: 1024px) {
@@ -1439,7 +1796,7 @@
   @media (min-width: 1280px) {
     .dashboard-content-grid {
       grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
-      gap: 20px;
+      gap: 1.25rem;
     }
   }
 
@@ -1449,24 +1806,10 @@
     }
   }
 
-  .dashboard-page-header {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  @media (min-width: 640px) {
-    .dashboard-page-header {
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: flex-start;
-    }
-  }
-
   .dashboard-split-row {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 0.75rem;
   }
 
   @media (min-width: 640px) {
@@ -1479,31 +1822,30 @@
   }
 
   .legal-prose {
+    max-width: 68ch;
     font-size: 0.9375rem;
-    line-height: 1.75;
+    line-height: calc(1.7 * var(--leading-scale));
     color: var(--text);
   }
 
   .legal-prose h1 {
     font-size: 1.75rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    letter-spacing: calc(-0.022em * var(--tracking-scale));
+    line-height: 1.2;
     margin-bottom: 1rem;
-    color: var(--text);
   }
 
   .legal-prose h2 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-top: 2rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: calc(-0.014em * var(--tracking-scale));
+    margin-top: 2.25rem;
     margin-bottom: 0.75rem;
-    color: var(--text);
-    border-bottom: 1px solid var(--app-border);
-    padding-bottom: 0.35rem;
   }
 
   .legal-prose h3 {
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 600;
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
@@ -1511,31 +1853,35 @@
   }
 
   .legal-prose p {
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.875rem;
   }
 
   .legal-prose ul {
     list-style: disc;
-    padding-left: 1.5rem;
+    padding-inline-start: 1.5rem;
     margin-bottom: 1rem;
   }
 
   .legal-prose li {
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.375rem;
   }
 
   .legal-prose a {
     color: var(--brand-mid);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-decoration-color: color-mix(in oklab, var(--brand-mid) 40%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  .legal-prose a:hover {
+    text-decoration-color: currentColor;
   }
 
   .legal-prose .legal-bq {
-    border-left: 3px solid var(--brand-light);
-    padding-left: 1rem;
+    border-inline-start: 2px solid var(--app-border-mid);
+    padding-inline-start: 1rem;
     margin: 1rem 0;
-    color: var(--text-muted);
-    font-style: italic;
+    color: var(--text-mid);
   }
 
   @media print {
@@ -1545,7 +1891,6 @@
     }
   }
 
-  /* —— UI polish utilities (shared across pages) —— */
   .page-stack {
     display: flex;
     flex-direction: column;
@@ -1567,28 +1912,24 @@
   }
 
   .content-padding-x {
-    padding-left: var(--content-padding-x-mobile);
-    padding-right: var(--content-padding-x-mobile);
+    padding-inline: var(--content-padding-x-mobile);
   }
 
   @media (min-width: 640px) {
     .content-padding-x {
-      padding-left: var(--content-padding-x-tablet);
-      padding-right: var(--content-padding-x-tablet);
+      padding-inline: var(--content-padding-x-tablet);
     }
   }
 
   @media (min-width: 1024px) {
     .content-padding-x {
-      padding-left: var(--content-padding-x-desktop);
-      padding-right: var(--content-padding-x-desktop);
+      padding-inline: var(--content-padding-x-desktop);
     }
   }
 
   @media (min-width: 1280px) {
     .content-padding-x {
-      padding-left: var(--content-padding-x-wide);
-      padding-right: var(--content-padding-x-wide);
+      padding-inline: var(--content-padding-x-wide);
     }
   }
 
@@ -1603,17 +1944,21 @@
     }
   }
 
+  .table-scroll tbody tr {
+    transition: background-color 120ms var(--ease-out);
+  }
+
   .tabs-scroll {
     display: flex;
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
+    scrollbar-width: none;
   }
 
   .tabs-scroll::-webkit-scrollbar {
-    height: 4px;
+    display: none;
   }
 
   .touch-target {
@@ -1628,65 +1973,13 @@
     gap: 0.5rem;
   }
 
-  .section-label {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  /* —— Reusable entrance animations —— */
-  @keyframes supplify-fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes supplify-rise-in {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes supplify-scale-in {
-    from {
-      opacity: 0;
-      transform: scale(0.97);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
   @keyframes supplify-shimmer {
     100% {
       transform: translateX(100%);
     }
   }
 
-  .animate-fade-in {
-    animation: supplify-fade-in var(--duration-ui) var(--ease-out) both;
-  }
-
-  .animate-rise-in {
-    animation: supplify-rise-in 220ms var(--ease-out) both;
-  }
-
-  .animate-scale-in {
-    animation: supplify-scale-in 0.2s ease-out both;
-  }
-
-  /* Polished skeleton shimmer — overlays a moving highlight on muted blocks */
+  /* Skeleton shimmer — a slow, low-contrast sweep over muted blocks */
   .skeleton-shimmer {
     position: relative;
     overflow: hidden;
@@ -1697,39 +1990,32 @@
     position: absolute;
     inset: 0;
     transform: translateX(-100%);
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-    animation: supplify-shimmer 1.1s linear infinite;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--surface) 60%, transparent),
+      transparent
+    );
+    animation: supplify-shimmer 1.4s var(--ease-in-out) infinite;
   }
 
-  /* Subtle interactive lift for clickable rows/tiles */
-  .hover-lift {
-    transition:
-      transform 0.18s ease,
-      box-shadow 0.18s ease;
+  [dir='rtl'] .skeleton-shimmer::after {
+    animation-direction: reverse;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .hover-lift:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.12);
-    }
-  }
-
-  /* Dashboard KPI tile — CSS-only hover (no per-hover JS recalc) */
   .kpi-card {
-    transition:
-      transform 0.18s var(--ease-out),
-      box-shadow 0.18s var(--ease-out),
-      border-color 0.18s var(--ease-out);
+    transition: border-color 150ms var(--ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .kpi-card:hover {
-      border-color: var(--brand-light);
+    a.kpi-card:hover,
+    button.kpi-card:hover,
+    .kpi-card[data-interactive='true']:hover {
+      border-color: var(--app-border-mid);
     }
   }
 
-  /* ERP press feedback — shared across supplier/admin/staff shells */
+  /* Press feedback — shared across supplier/admin/staff shells */
   .erp-pressable {
     transition: transform var(--duration-press) var(--ease-out);
   }
@@ -1738,14 +2024,14 @@
     transform: scale(0.97);
   }
 
-  /* Zero-animation surfaces (command palette, keyboard shortcuts) */
+  /* Zero-animation surfaces (keyboard shortcuts) */
   .erp-instant,
   .erp-instant * {
     animation-duration: 0ms !important;
     transition-duration: 0ms !important;
   }
 
-  /* Skeleton → content crossfade (opacity only — blur forces expensive paint) */
+  /* Skeleton → content crossfade (opacity only) */
   .content-reveal {
     opacity: 1;
     transition: opacity var(--duration-ui) var(--ease-out);
@@ -1757,29 +2043,11 @@
     }
   }
 
-  /* Row hover transition only on explicit data tables (not every table in the app). */
-  .table-scroll tbody tr,
-  .data-table tbody tr {
-    transition: background-color 0.12s ease;
-  }
-
   /* Semantic z-index scale: dropdown 50 · sticky 100 · modal-backdrop 200 · modal 210 · toast 300 · tooltip 400 */
 
   @media (prefers-reduced-motion: reduce) {
-    .animate-fade-in,
-    .animate-rise-in,
-    .animate-scale-in,
-    .skeleton-shimmer::after,
-    .sidebar-nav-item {
+    .skeleton-shimmer::after {
       animation: none;
-      transform: none;
-    }
-    .sidebar-nav-item:not([data-active='true']):hover {
-      transform: none;
-    }
-    .hover-lift:hover,
-    .kpi-card:hover {
-      transform: none;
     }
     .erp-pressable:active {
       transform: none;
@@ -1796,24 +2064,24 @@
     width: 18px;
     height: 18px;
     border-radius: 9999px;
-    border: 2px solid #fff;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    border: 2px solid var(--surface);
+    box-shadow: var(--shadow-md);
   }
 
   .delivery-map-marker-driver-live {
-    background: #059669;
+    background: var(--mint-mid);
   }
 
   .delivery-map-marker-driver-stale {
-    background: #d97706;
+    background: var(--amber-mid);
   }
 
   .delivery-map-marker-driver-none {
-    background: #6b7280;
+    background: var(--text-faint);
   }
 
   .delivery-map-marker-destination {
-    background: #ea580c;
+    background: var(--brand-solid);
     width: 16px;
     height: 16px;
     border-radius: 4px;
@@ -1821,22 +2089,8 @@
   }
 
   /* B2C consumer menu — motion + press feedback */
-  .consumer-ease-out {
-    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .consumer-ease-drawer {
-    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
   .consumer-pressable {
-    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .consumer-pressable:hover {
-      transform: scale(1);
-    }
+    transition: transform 160ms var(--ease-out);
   }
 
   .consumer-pressable:active {
@@ -1847,8 +2101,8 @@
     transform: translateY(0);
     opacity: 1;
     transition:
-      transform 220ms cubic-bezier(0.32, 0.72, 0, 1),
-      opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);
+      transform 300ms var(--ease-spring-soft),
+      opacity 180ms var(--ease-out);
   }
 
   @starting-style {
@@ -1860,13 +2114,13 @@
 
   .consumer-menu-item {
     transition:
-      background-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
-      transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+      background-color 180ms var(--ease-out),
+      transform 160ms var(--ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .consumer-menu-item:hover {
-      background-color: color-mix(in srgb, var(--brand-pale) 35%, transparent);
+      background-color: var(--brand-ultra);
     }
   }
 
@@ -1876,8 +2130,8 @@
 
   .consumer-category-pill {
     transition:
-      background-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
-      color 180ms cubic-bezier(0.23, 1, 0.32, 1);
+      background-color 180ms var(--ease-out),
+      color 180ms var(--ease-out);
   }
 
   .consumer-menu-scroll {
@@ -1891,9 +2145,9 @@
 
   .public-slot {
     transition:
-      background-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
-      border-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
-      transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+      background-color 180ms var(--ease-out),
+      border-color 180ms var(--ease-out),
+      transform 160ms var(--ease-out);
   }
 
   /* PWA / mobile-first public shells (staff portal, consumer order, reservations) */
@@ -1925,6 +2179,10 @@
     touch-action: manipulation;
   }
 
+  .driver-sticky-action-bar {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .consumer-pressable:active,
     .consumer-menu-item:active {
@@ -1948,8 +2206,8 @@
   }
 
   .chat-bubble-out {
-    background: var(--brand-mid);
-    color: #fff;
+    background: var(--brand-solid);
+    color: var(--on-brand);
   }
 
   .chat-bubble-in {
@@ -1966,10 +2224,11 @@
 
   @media (hover: hover) and (pointer: fine) {
     .chat-list-item:hover {
-      background: color-mix(in srgb, var(--brand-pale) 35%, var(--surface));
+      background: var(--brand-ultra);
     }
   }
 
+  /* Typing indicator: live state, so it may pulse. */
   .chat-typing-dot {
     animation: chat-typing-pulse 1.2s var(--ease-out) infinite;
   }

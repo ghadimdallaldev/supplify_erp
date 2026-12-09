@@ -356,7 +356,7 @@ function ProductCatalogRowInner({
 
   return (
     <tr
-      className="transition-colors hover:bg-[var(--brand-ultra)]/50"
+      className="transition-colors hover:bg-brand-ultra/50"
       data-testid={`product-row-${product.id}`}
     >
       <td className={cn(cellClassName, isLastRow && 'border-b-0')}>

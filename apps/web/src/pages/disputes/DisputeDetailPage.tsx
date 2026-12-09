@@ -370,7 +370,7 @@ export function DisputeDetailPage() {
               <TableScroll aria-label={t('detail.lineItemsAriaLabel')} className="hidden lg:block">
                 <table className="w-full min-w-[480px] text-sm">
                   <thead>
-                    <tr className="border-b bg-[var(--brand-ultra)]/40 text-left text-[var(--text-muted)]">
+                    <tr className="border-b bg-brand-ultra/40 text-left text-[var(--text-muted)]">
                       <th className="px-4 py-3 pl-5 font-medium">{t('detail.product')}</th>
                       <th className="hidden px-4 py-3 font-medium lg:table-cell">
                         {t('detail.ordered')}

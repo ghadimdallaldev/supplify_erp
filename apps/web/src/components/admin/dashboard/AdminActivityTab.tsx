@@ -71,7 +71,7 @@ const EVENT_VISUAL_KEYS: Record<
 > = {
   order_placed: {
     icon: Package,
-    badgeClass: 'bg-[var(--brand-pale)] text-[var(--brand)] border-[var(--brand)]/20',
+    badgeClass: 'bg-[var(--brand-pale)] text-[var(--brand)] border-brand/20',
     labelKey: 'activity.badges.order',
   },
   order_confirmed: {
@@ -370,7 +370,7 @@ export function AdminActivityTab({ active }: AdminActivityTabProps) {
                       return (
                         <li
                           key={`${event.event_type}-${event.id}-${idx}`}
-                          className="flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-[var(--brand-ultra)]/25 sm:gap-4"
+                          className="flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-brand-ultra/25 sm:gap-4"
                         >
                           <span
                             className={cn(

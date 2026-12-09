@@ -121,7 +121,7 @@ export function MenuItemCard({
         variant="secondary"
         disabled={addDisabled}
         className={cn(
-          'consumer-pressable shrink-0 self-center rounded-full bg-[var(--brand-pale)] text-[var(--brand-mid)] hover:bg-[var(--brand-mid)] hover:text-white disabled:opacity-50',
+          'consumer-pressable shrink-0 self-center rounded-full bg-[var(--brand-pale)] text-[var(--brand-mid)] hover:bg-[var(--brand-solid-hover)] hover:text-white disabled:opacity-50',
           preorderOnly ? 'min-h-11 gap-1 px-3' : 'h-11 w-11'
         )}
         onClick={() => onSelect(item)}

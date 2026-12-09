@@ -43,7 +43,7 @@ export function DeliveryEtaCard({
 
   return (
     <div
-      className="rounded-lg border border-[var(--app-border)] bg-[var(--app-surface-muted)]/40 px-3 py-2.5"
+      className="rounded-lg border border-[var(--app-border)] bg-surface-muted/40 px-3 py-2.5"
       data-testid={testId}
     >
       <p

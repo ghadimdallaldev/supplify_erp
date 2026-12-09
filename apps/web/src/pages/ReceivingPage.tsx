@@ -324,7 +324,7 @@ export function ReceivingPage() {
           <PageHeader title={receivingTitle} description={receivingDescription} />
 
           <div
-            className="rounded-xl border border-[var(--amber)]/25 bg-[var(--amber-pale)] px-4 py-3 text-sm text-[var(--text)]"
+            className="rounded-xl border border-amber/25 bg-[var(--amber-pale)] px-4 py-3 text-sm text-[var(--text)]"
             data-testid="receiving-delivered-hint"
           >
             <strong className="font-semibold">{t('receiving.deliveredHintTitle')}</strong>{' '}

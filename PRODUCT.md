@@ -22,16 +22,17 @@ glance, consistent, and fast.
 ## Brand Personality
 
 Confident, crisp, modern. Three words: **precise, calm, premium.** It should feel
-like a best-in-class product tool (Linear, Stripe, Vercel) — not enterprise
-software. Voice is direct and plain; the UI disappears into the task.
+like a best-in-class product tool (Linear, Vercel, Raycast, Arc, visionOS) — not
+enterprise software. Voice is direct and plain; the UI disappears into the task.
 
 ## Anti-references
 
 - Generic enterprise ERP dashboards (SAP/NetSuite/Odoo): dense gray chrome, tiny
   fonts, inconsistent page widths, weak hierarchy, everything the same visual weight.
 - "Bootstrap admin template" look: stock cards everywhere, timid typography.
-- Over-decoration: gradient text, glassmorphism, decorative motion, loud color on
-  inactive states.
+- Over-decoration: gradient text, decorative motion, loud color on inactive states.
+- Dribbble glass demos: frosted cards over purple-to-pink blobs, neon glows, animated
+  aurora behind data, text set over blur.
 
 ## Design Principles
 
@@ -44,6 +45,16 @@ software. Voice is direct and plain; the UI disappears into the task.
 4. **Restrained color.** Calm neutrals; the violet brand accent is reserved for
    primary actions, current selection, and state — not decoration.
 5. **Motion conveys state, not flair.** 150–250ms, reduced-motion honored.
+6. **Materials & depth.** Translucent glass is a material for floating and chrome
+   layers only: top bar, sidebar (subtle), command palette, popovers, menus, sheets,
+   dialogs, toasts, sticky table headers and floating action bars. Data surfaces —
+   tables, forms, KPI values, long text — stay solid; nobody reads order rows over
+   blur. Glass comes in three thicknesses (thin chrome, regular menus, thick
+   dialogs), is never stacked inside another blur, and always ships a solid
+   fallback for browsers without `backdrop-filter`, `prefers-reduced-transparency`
+   and `prefers-contrast: more`. It sits over a quiet, static, low-chroma canvas so
+   there is something to refract — no gradient blobs, neon glows or animated
+   backgrounds. Text on glass meets WCAG AA in both themes.
 
 ## Accessibility & Inclusion
 

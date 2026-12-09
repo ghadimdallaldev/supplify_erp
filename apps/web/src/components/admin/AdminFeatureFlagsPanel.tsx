@@ -438,7 +438,7 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
             >
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                     <th className="px-4 py-3">{t('features.table.feature')}</th>
                     <th className="px-4 py-3">{t('features.table.globalMode')}</th>
                     <th className="px-4 py-3 text-right">{t('common.table.actions')}</th>
@@ -446,10 +446,7 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
                 </thead>
                 <tbody className="divide-y divide-[var(--app-border)]">
                   {filteredGlobalFlags.map((flag) => (
-                    <tr
-                      key={flag.featureKey}
-                      className="transition-colors hover:bg-[var(--brand-ultra)]/35"
-                    >
+                    <tr key={flag.featureKey} className="transition-colors hover:bg-brand-ultra/35">
                       <td className="px-4 py-3.5">
                         <p className="font-medium text-[var(--text)]">
                           {featureDisplayLabel(t, flag.featureKey, flag.featureName)}
@@ -621,7 +618,7 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
             >
               <table className="w-full min-w-[720px] text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                     <th className="px-4 py-3">{t('features.table.feature')}</th>
                     <th className="px-4 py-3">{t('features.table.effective')}</th>
                     <th className="px-4 py-3">{t('features.table.source')}</th>
@@ -634,7 +631,7 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
                     return (
                       <tr
                         key={feature.featureKey}
-                        className="transition-colors hover:bg-[var(--brand-ultra)]/35"
+                        className="transition-colors hover:bg-brand-ultra/35"
                       >
                         <td className="px-4 py-3.5">
                           <p className="font-medium text-[var(--text)]">

@@ -327,7 +327,7 @@ export function PromotionsPage() {
 
         {!promotionGate.canCreate && promotionGate.limit != null ? (
           <div
-            className="rounded-xl border border-[var(--amber)]/25 bg-[var(--amber-pale)] px-4 py-3 text-sm text-[var(--text)]"
+            className="rounded-xl border border-amber/25 bg-[var(--amber-pale)] px-4 py-3 text-sm text-[var(--text)]"
             role="status"
           >
             {promotionGate.message || promotionCopy.value}

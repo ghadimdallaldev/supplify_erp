@@ -430,7 +430,7 @@ export function ConsumerCheckoutPage() {
       </div>
 
       {!isAuthenticated && preview?.programEnabled && (
-        <Card className="border-[var(--brand-pale)] bg-[var(--brand-pale)]/30">
+        <Card className="border-[var(--brand-pale)] bg-brand-pale/30">
           <CardContent className="flex flex-col gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-2">
               <Gift className="mt-0.5 h-5 w-5 text-[var(--brand-mid)]" />
@@ -836,7 +836,7 @@ export function ConsumerCheckoutPage() {
           <div className="sticky bottom-0 z-20 -mx-4 border-t border-[var(--app-border)] bg-[var(--surface)] px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:rounded-2xl sm:border sm:p-3">
             <Button
               type="submit"
-              className="consumer-pressable min-h-12 w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+              className="consumer-pressable min-h-12 w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
               disabled={
                 placing ||
                 (!unconfirmed &&

@@ -51,7 +51,7 @@ export function OrderStatusStepper({
                 <div
                   className={cn(
                     'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-semibold transition-colors',
-                    done && 'border-[var(--brand-mid)] bg-[var(--brand-mid)] text-white',
+                    done && 'border-[var(--brand-mid)] bg-[var(--brand-solid)] text-white',
                     active &&
                       'border-[var(--brand-mid)] bg-background text-[var(--brand-mid)] ring-2 ring-[var(--brand-pale)]',
                     upcoming && 'border-muted bg-background text-muted-foreground',

@@ -158,7 +158,7 @@ export function ReportPanel({
           <div className="space-y-5">
             <ReportSummaryStrip metrics={summaryMetrics} />
 
-            <div className="w-full min-h-[280px] rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)]/20 p-3 sm:p-4">
+            <div className="w-full min-h-[280px] rounded-xl border border-[var(--app-border)] bg-brand-ultra/20 p-3 sm:p-4">
               <ResponsiveContainer width="100%" height={280}>
                 {def.chart === 'line' ? (
                   <LineChart data={chartData}>

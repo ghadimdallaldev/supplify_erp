@@ -179,7 +179,7 @@ export function Header({
   return (
     <header
       data-testid="header"
-      className="workspace-topbar flex min-h-14 shrink-0 items-center gap-2 border-b border-[var(--app-border)] px-3 pt-[env(safe-area-inset-top)] sm:gap-3 sm:px-4 xl:px-6"
+      className="workspace-topbar glass-thin flex min-h-14 shrink-0 items-center gap-2 border-b px-3 pt-[env(safe-area-inset-top)] sm:gap-3 sm:px-4 xl:px-6"
     >
       {onOpenMobileNav && !isAdminPortalRoute && (
         <button

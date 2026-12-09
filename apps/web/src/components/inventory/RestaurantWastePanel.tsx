@@ -244,7 +244,7 @@ export function RestaurantWastePanel({
                   >
                     <div className="flex min-h-0 w-full flex-1 flex-col justify-end">
                       <div
-                        className="h-full min-h-[8px] w-full origin-bottom rounded-t bg-[var(--red)]/80 transition-transform duration-200 ease-linear"
+                        className="h-full min-h-[8px] w-full origin-bottom rounded-t bg-red/80 transition-transform duration-200 ease-linear"
                         style={{ transform: `scaleY(${height / 100})` }}
                         title={`${dateLabel}: ${formatCurrency(cost)}`}
                       />

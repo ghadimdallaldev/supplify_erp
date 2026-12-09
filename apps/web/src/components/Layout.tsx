@@ -359,7 +359,7 @@ export function Layout() {
     <TenantBrandingProvider>
       <TooltipProvider delayDuration={400} skipDelayDuration={0}>
         <BranchProvider>
-          <div className="min-h-screen min-h-[100dvh]" style={{ background: 'var(--bg)' }}>
+          <div className="min-h-screen min-h-[100dvh]">
             <ScrollToHash />
             <ImpersonationBanner />
             <UpgradeModal />

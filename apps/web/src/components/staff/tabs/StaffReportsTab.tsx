@@ -141,7 +141,7 @@ export function StaffReportsTab() {
           </div>
 
           {preview ? (
-            <div className="space-y-4 rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)]/30 p-4">
+            <div className="space-y-4 rounded-xl border border-[var(--app-border)] bg-brand-ultra/30 p-4">
               <div className="grid gap-3 sm:grid-cols-3">
                 <div>
                   <p className="text-xs text-[var(--text-muted)]">{t('reports.totalHours')}</p>

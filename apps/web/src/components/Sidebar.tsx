@@ -128,7 +128,7 @@ export function Sidebar({
       aria-label={t('sidebar.mainNavAriaLabel')}
       tabIndex={-1}
       className={[
-        'workspace-sidebar flex h-dvh shrink-0 flex-col border-e border-[var(--app-border)] font-sans',
+        'workspace-sidebar glass-thick lg:glass-thin flex h-dvh shrink-0 flex-col border-e font-sans',
         'fixed inset-y-0 start-0 z-50 w-[min(100vw-3rem,16rem)] lg:sticky lg:w-56 lg:translate-x-0 xl:w-[15rem]',
         'motion-safe:transition-transform motion-safe:duration-200',
         mobileOpen
@@ -229,7 +229,7 @@ export function Sidebar({
             className={cn(
               'workspace-sidebar-identity shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold',
               planCode === 'free'
-                ? 'border-[var(--amber-mid)]/40 bg-[var(--amber-pale)] text-[var(--amber)]'
+                ? 'border-amber-mid/40 bg-[var(--amber-pale)] text-[var(--amber)]'
                 : 'border-[var(--app-border)] bg-[var(--app-bg-subtle)] text-[var(--text-mid)]'
             )}
           >

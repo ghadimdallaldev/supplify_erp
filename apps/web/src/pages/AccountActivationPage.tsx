@@ -109,7 +109,7 @@ export function AccountActivationPage() {
           />
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)]/50 p-4 text-sm text-[var(--text-mid)]">
+          <div className="rounded-lg border border-[var(--app-border)] bg-brand-ultra/50 p-4 text-sm text-[var(--text-mid)]">
             <p className="flex items-start gap-2">
               <CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-mid)]" />
               {t('activation.paidPlanHint')}

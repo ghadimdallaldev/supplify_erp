@@ -357,7 +357,7 @@ export function DisputesPage() {
               >
                 <table className="w-full min-w-[640px] text-sm">
                   <thead>
-                    <tr className="border-b bg-[var(--brand-ultra)]/40 text-left text-[var(--text-muted)]">
+                    <tr className="border-b bg-brand-ultra/40 text-left text-[var(--text-muted)]">
                       <th className="px-4 py-3 pl-5 font-medium">{t('disputes.table.order')}</th>
                       {isSupplier && (
                         <th className="hidden px-4 py-3 font-medium xl:table-cell">

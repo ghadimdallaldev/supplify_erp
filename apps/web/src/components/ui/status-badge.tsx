@@ -73,7 +73,7 @@ const TONE_CLASSES: Record<StatusTone, string> = {
     'bg-[var(--red-pale)] text-[var(--red)] border-[color-mix(in_srgb,var(--red)_35%,transparent)]',
   info: 'bg-[var(--brand-ultra)] text-[var(--brand-mid)] border-[var(--app-border-mid)]',
   neutral: 'bg-[var(--app-bg-subtle)] text-[var(--text)] border-[var(--app-border)]',
-  muted: 'bg-[var(--app-border)]/40 text-[var(--text-muted)] border-[var(--app-border)]',
+  muted: 'bg-line/40 text-[var(--text-muted)] border-[var(--app-border)]',
 }
 
 const TONE_DOT_CLASSES: Record<StatusTone, string> = {

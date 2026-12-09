@@ -136,7 +136,7 @@ export function StaffAnnouncementsTab() {
         {announcementsLoading ? (
           <p className="text-sm text-[var(--text-mid)]">{t('announcements.loading')}</p>
         ) : announcements.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[var(--app-border)] bg-[var(--brand-ultra)]/40 p-6 text-center text-sm text-[var(--text-mid)]">
+          <div className="rounded-xl border border-dashed border-[var(--app-border)] bg-brand-ultra/40 p-6 text-center text-sm text-[var(--text-mid)]">
             <p>{t('announcements.empty')}</p>
           </div>
         ) : (
@@ -144,7 +144,7 @@ export function StaffAnnouncementsTab() {
             {announcements.map((announcement) => (
               <li
                 key={announcement.id}
-                className="space-y-2 px-4 py-4 transition-colors hover:bg-[var(--brand-ultra)]/50 sm:px-5"
+                className="space-y-2 px-4 py-4 transition-colors hover:bg-brand-ultra/50 sm:px-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>

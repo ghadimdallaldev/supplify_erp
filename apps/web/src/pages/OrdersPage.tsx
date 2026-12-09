@@ -264,7 +264,7 @@ export function OrdersPage() {
                     toast.dismiss(id)
                     navigate('/app/settings')
                   }}
-                  className="px-3 py-1 text-sm font-medium text-white bg-[var(--brand)] rounded-md hover:bg-[var(--brand)]/90 erp-pressable"
+                  className="px-3 py-1 text-sm font-medium text-white bg-[var(--brand-solid)] rounded-md hover:bg-[var(--brand-solid-hover)] erp-pressable"
                 >
                   {t('page.viewPlans')}
                 </button>

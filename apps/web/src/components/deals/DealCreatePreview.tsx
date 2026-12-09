@@ -41,7 +41,7 @@ export function DealCreatePreview({
 
   return (
     <div
-      className="rounded-lg border border-[var(--app-border)] bg-[var(--app-muted)]/40 p-3 space-y-2"
+      className="rounded-lg border border-[var(--app-border)] bg-surface-mid/40 p-3 space-y-2"
       data-testid="deal-create-preview"
     >
       <p className="text-xs font-medium text-[var(--text-muted)] uppercase tracking-wide">

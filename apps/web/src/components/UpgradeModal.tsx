@@ -497,7 +497,7 @@ export function UpgradeModal() {
                                   {planLabel}
                                 </span>
                                 {isCurrent && (
-                                  <span className="rounded-full bg-[var(--brand)] px-2 py-0.5 text-[10px] font-semibold text-white">
+                                  <span className="rounded-full bg-[var(--brand-solid)] px-2 py-0.5 text-[10px] font-semibold text-white">
                                     Your plan
                                   </span>
                                 )}

@@ -103,7 +103,7 @@ function StopDetails({ stop, highlight }: { stop: DeliveryRouteStop; highlight?:
           routeStopIsComplete(stop.status)
             ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
             : highlight
-              ? 'bg-[var(--brand-mid)] text-white'
+              ? 'bg-[var(--brand-solid)] text-white'
               : 'bg-[var(--brand-ultra)] text-[var(--text-muted)]'
         }`}
       >
@@ -170,7 +170,7 @@ export function DriverRoutePanel({
   return (
     <section
       data-testid="driver-active-route"
-      className="overflow-hidden rounded-2xl border border-[var(--brand-mid)]/30 bg-[var(--surface)] shadow-sm"
+      className="overflow-hidden rounded-2xl border border-brand-mid/30 bg-[var(--surface)] shadow-sm"
     >
       <div className="border-b border-[var(--app-border)] bg-gradient-to-r from-[var(--brand-ultra)] to-[var(--surface)] px-4 py-3">
         <p className="text-xs font-semibold uppercase tracking-wide text-[var(--brand-mid)]">
@@ -204,7 +204,7 @@ export function DriverRoutePanel({
         {nextStop ? (
           <div
             data-testid={`driver-route-stop-${nextStop.id}`}
-            className="rounded-xl border border-[var(--brand-mid)] bg-[var(--brand-ultra)]/50 p-3 ring-1 ring-[var(--brand-mid)]/20"
+            className="rounded-xl border border-[var(--brand-mid)] bg-brand-ultra/50 p-3 ring-1 ring-brand-mid/20"
           >
             <StopDetails stop={nextStop} highlight />
             {nextStop.addressLine ? (
@@ -311,7 +311,7 @@ export function DriverRoutePanel({
             {completedStops.map((stop) => (
               <div
                 key={stop.id}
-                className="rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)]/20 p-3 opacity-80"
+                className="rounded-xl border border-[var(--app-border)] bg-brand-ultra/20 p-3 opacity-80"
               >
                 <StopDetails stop={stop} />
               </div>

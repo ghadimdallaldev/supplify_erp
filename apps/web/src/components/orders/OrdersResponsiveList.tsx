@@ -332,7 +332,7 @@ export function OrdersResponsiveList({
                     </div>
                   )}
                   {isSupplier && order.status === 'DELIVERED' && (
-                    <div className="mt-2 rounded border border-[var(--amber-mid)]/35 bg-[var(--amber-pale)] p-2 text-xs text-[var(--amber)]">
+                    <div className="mt-2 rounded border border-amber-mid/35 bg-[var(--amber-pale)] p-2 text-xs text-[var(--amber)]">
                       {t('page.awaitingReceivingHint')}
                     </div>
                   )}
@@ -472,7 +472,7 @@ export function OrdersResponsiveList({
         </Card>
       )}
       tableHeader={
-        <thead className="bg-[var(--brand-ultra)]/80">
+        <thead className="bg-brand-ultra/80">
           <tr>
             <th className={thClass}>Order</th>
             <th className={cn(thClass, responsiveDataListClasses.columnSecondary)}>

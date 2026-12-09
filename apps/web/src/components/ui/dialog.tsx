@@ -100,7 +100,7 @@ const DialogContent = React.forwardRef<
         {...describedByProps}
       >
         {children}
-        <DialogPrimitive.Close className="absolute end-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--surface)] text-[var(--text-muted)] transition-colors hover:bg-[var(--brand-ultra)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-mid)]/40 focus:ring-offset-2 focus:ring-offset-[var(--surface)] disabled:pointer-events-none erp-pressable">
+        <DialogPrimitive.Close className="absolute end-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--surface)] text-[var(--text-muted)] transition-colors hover:bg-[var(--brand-ultra)] focus:outline-none focus:ring-2 focus:ring-brand-mid/40 focus:ring-offset-2 focus:ring-offset-[var(--surface)] disabled:pointer-events-none erp-pressable">
           <X className="h-4 w-4" />
           <span className="sr-only">{t('actions.close')}</span>
         </DialogPrimitive.Close>

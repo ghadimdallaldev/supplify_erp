@@ -20,7 +20,6 @@ import {
 } from '../../services/api/endpoints/recipes'
 import { formatPrice } from '../../utils/format'
 import { Skeleton } from '../../components/ui/skeleton'
-import { EmptyState } from '../../components/ui/empty-state'
 import { ensureNamespace } from '../../i18n'
 import { meetsIntelligenceTier } from '../../lib/planLimits'
 import { useGetEntitlementsQuery } from '../../services/api'
@@ -183,7 +182,7 @@ export function RecipeCostingDashboardPage() {
                   {alerts.slice(0, 5).map((alert, idx) => (
                     <div
                       key={String(alert.id ?? idx)}
-                      className="rounded-lg border border-[var(--amber-mid)]/30 bg-[var(--amber-pale)]/40 px-3 py-2 text-sm text-[var(--text)]"
+                      className="rounded-lg border border-amber-mid/30 bg-amber-pale/40 px-3 py-2 text-sm text-[var(--text)]"
                     >
                       {String(alert.message ?? alert.alertType ?? t('dashboard.alertFallback'))}
                     </div>

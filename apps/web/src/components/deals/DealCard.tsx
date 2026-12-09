@@ -223,7 +223,7 @@ export function DealCard({
   return (
     <div ref={cardRef} className="h-full">
       <Card
-        className={`${cardShellClass} h-full ${isSponsored ? 'border-[var(--brand)] ring-1 ring-[var(--brand)]/20' : ''}`}
+        className={`${cardShellClass} h-full ${isSponsored ? 'border-[var(--brand)] ring-1 ring-brand/20' : ''}`}
       >
         {deal.image_url ? (
           <img
@@ -297,8 +297,8 @@ export function DealCard({
 
 function DealBannerPlaceholderInner() {
   return (
-    <div className="w-full h-24 bg-gradient-to-br from-[var(--brand)]/15 to-[var(--app-muted)] flex items-center justify-center">
-      <Tag className="h-8 w-8 text-[var(--brand)]/40" />
+    <div className="w-full h-24 bg-gradient-to-br from-brand/15 to-[var(--app-muted)] flex items-center justify-center">
+      <Tag className="h-8 w-8 text-brand/40" />
     </div>
   )
 }

@@ -540,7 +540,7 @@ export function StaffSelfServiceDashboard({
               </div>
               <Button
                 type="submit"
-                className="consumer-pressable min-h-11 w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+                className="consumer-pressable min-h-11 w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
                 disabled={submittingSwap || !swapForm.shiftId}
               >
                 {submittingSwap
@@ -624,7 +624,7 @@ export function StaffSelfServiceDashboard({
               </div>
               <Button
                 type="submit"
-                className="consumer-pressable min-h-11 w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+                className="consumer-pressable min-h-11 w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
                 disabled={submittingPto}
               >
                 {submittingPto

@@ -54,7 +54,7 @@ export function SupplierDealRow({
   }, [])
 
   return (
-    <article className="group px-4 py-4 transition-colors hover:bg-[var(--brand-ultra)]/50 sm:px-5">
+    <article className="group px-4 py-4 transition-colors hover:bg-brand-ultra/50 sm:px-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="flex min-w-0 flex-1 gap-3">
           <div
@@ -223,7 +223,7 @@ export function DealsStatusFilter({
             className={cn(
               'shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition-colors',
               active
-                ? 'bg-[var(--brand-mid)] text-white'
+                ? 'bg-[var(--brand-solid)] text-white'
                 : 'text-[var(--text-mid)] hover:bg-[var(--brand-ultra)] hover:text-[var(--text)]'
             )}
           >

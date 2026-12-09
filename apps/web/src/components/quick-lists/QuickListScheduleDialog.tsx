@@ -121,7 +121,7 @@ export function QuickListScheduleDialog(props: any) {
                       key={day}
                       className={`flex items-center p-2 border rounded-md transition-colors ${
                         isSelected
-                          ? 'bg-[var(--brand)] text-white border-[var(--brand)] cursor-pointer'
+                          ? 'bg-[var(--brand-solid)] text-white border-[var(--brand)] cursor-pointer'
                           : isDisabled
                             ? 'bg-[var(--brand-ultra)] text-[var(--text-muted)] border-[var(--app-border)] cursor-not-allowed'
                             : 'bg-white border-[var(--app-border-mid)] hover:bg-[var(--brand-ultra)] cursor-pointer'

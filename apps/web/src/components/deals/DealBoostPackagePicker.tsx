@@ -74,15 +74,15 @@ export function DealBoostPackagePicker({
               onClick={() => onSelect(opt.pricing_key)}
               className={`text-start rounded-xl border-2 p-4 transition-colors disabled:opacity-60 ${
                 isSelected
-                  ? 'border-[var(--brand)] bg-[var(--brand)]/5'
-                  : 'border-[var(--app-border)] hover:border-[var(--brand)]/40'
+                  ? 'border-[var(--brand)] bg-brand/5'
+                  : 'border-[var(--app-border)] hover:border-brand/40'
               }`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex gap-3 min-w-0">
                   <div
                     className={`mt-0.5 rounded-lg p-2 shrink-0 ${
-                      isSelected ? 'bg-[var(--brand)]/15' : 'bg-[var(--surface-muted)]'
+                      isSelected ? 'bg-brand/15' : 'bg-[var(--surface-muted)]'
                     }`}
                   >
                     <Icon className="h-5 w-5" />

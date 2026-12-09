@@ -248,7 +248,7 @@ export function AdminUsersTab() {
             >
               <table className="w-full min-w-[720px] text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                     <th className="px-4 py-3">{t('common.table.user')}</th>
                     <th className="px-4 py-3">{t('common.table.role')}</th>
                     <th
@@ -266,10 +266,7 @@ export function AdminUsersTab() {
                 </thead>
                 <tbody className="divide-y divide-[var(--app-border)]">
                   {filteredUsers.map((user) => (
-                    <tr
-                      key={user.id}
-                      className="transition-colors hover:bg-[var(--brand-ultra)]/35"
-                    >
+                    <tr key={user.id} className="transition-colors hover:bg-brand-ultra/35">
                       <td className="px-4 py-3.5">
                         <div className="flex items-center gap-3">
                           <span

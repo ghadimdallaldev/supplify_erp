@@ -157,7 +157,7 @@ export function OnboardingNotificationsTab() {
                   {push.pushAvailable ? (
                     <div className="space-y-3">
                       {push.pushPermissionBlocked ? (
-                        <div className="rounded-xl border border-[var(--amber)]/25 bg-[var(--amber-pale)] p-4 text-xs text-[var(--text)]">
+                        <div className="rounded-xl border border-amber/25 bg-[var(--amber-pale)] p-4 text-xs text-[var(--text)]">
                           <p className="font-medium">
                             {t('settings:notifications.restaurantPanel.blockedTitle')}
                           </p>

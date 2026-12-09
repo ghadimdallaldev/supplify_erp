@@ -104,7 +104,7 @@ export function InvoiceListPanel({
                   <div
                     key={invoice.id}
                     className={`cursor-pointer rounded-lg border p-4 transition-shadow hover:shadow-md ${
-                      isOverdue ? 'border-[var(--red)]/30 bg-[var(--red-pale)]' : ''
+                      isOverdue ? 'border-red/30 bg-[var(--red-pale)]' : ''
                     }`}
                     onClick={() => onSelectInvoice(invoice)}
                     role="button"
@@ -209,7 +209,7 @@ export function InvoiceListPanel({
             <TableScroll aria-label={t('list.title')} className="hidden lg:block">
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
-                  <tr className="border-b bg-[var(--brand-ultra)]/40 text-left text-[var(--text-muted)]">
+                  <tr className="border-b bg-brand-ultra/40 text-left text-[var(--text-muted)]">
                     <th className="px-4 py-3 pl-5 font-medium">
                       {t('list.invoiceNumber', { defaultValue: 'Invoice' })}
                     </th>
@@ -240,7 +240,7 @@ export function InvoiceListPanel({
                       <tr
                         key={invoice.id}
                         className={`cursor-pointer border-b border-[var(--app-border)] transition-colors hover:bg-[var(--brand-ultra)] ${
-                          isOverdue ? 'bg-[var(--red-pale)]/40' : ''
+                          isOverdue ? 'bg-red-pale/40' : ''
                         }`}
                         onClick={() => onSelectInvoice(invoice)}
                       >

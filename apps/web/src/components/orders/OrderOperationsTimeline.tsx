@@ -41,13 +41,13 @@ function stateStyles(state: TimelineEventState) {
   switch (state) {
     case 'completed':
       return {
-        dot: 'bg-[var(--mint)] border-[var(--mint)] text-white',
+        dot: 'bg-[var(--mint-solid)] border-[var(--mint)] text-white',
         line: 'bg-[var(--mint)]',
         title: 'text-[var(--text)]',
       }
     case 'current':
       return {
-        dot: 'bg-[var(--brand)] border-[var(--brand)] text-white ring-4 ring-[var(--brand-ultra)]',
+        dot: 'bg-[var(--brand-solid)] border-[var(--brand)] text-white ring-4 ring-[var(--brand-ultra)]',
         line: 'bg-[var(--app-border)]',
         title: 'text-[var(--text)] font-semibold',
       }
