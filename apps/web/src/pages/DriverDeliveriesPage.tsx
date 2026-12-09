@@ -399,7 +399,7 @@ export function DriverDeliveriesPage() {
 
         {(gpsError || permissionDenied) && (
           <p
-            className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-base text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100"
+            className="rounded-xl border border-amber-mid/40 bg-amber-pale px-3 py-2 text-base text-amber dark:border-amber-mid dark:bg-amber-mid dark:text-amber"
             data-testid="driver-gps-error"
             role="alert"
           >
@@ -440,7 +440,7 @@ export function DriverDeliveriesPage() {
         )}
 
         {routeLoading && !activeRoute && (
-          <p className="text-sm text-[var(--text-muted)]" data-testid="driver-route-loading">
+          <p className="text-sm text-ink-muted" data-testid="driver-route-loading">
             {t('driverDeliveries.routeLoading')}
           </p>
         )}
@@ -464,12 +464,10 @@ export function DriverDeliveriesPage() {
               <div className="flex items-start gap-3">
                 <Route className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-mid)]" aria-hidden />
                 <div className="space-y-1">
-                  <p className="font-semibold text-[var(--text-primary)]">
+                  <p className="font-semibold text-ink">
                     {t('driverDeliveries.deliveriesToday', { count: standaloneEligibleCount })}
                   </p>
-                  <p className="text-sm text-[var(--text-muted)]">
-                    {t('driverDeliveries.buildRouteHint')}
-                  </p>
+                  <p className="text-sm text-ink-muted">{t('driverDeliveries.buildRouteHint')}</p>
                 </div>
               </div>
               <Button
@@ -480,7 +478,7 @@ export function DriverDeliveriesPage() {
                 onClick={handleBuildRoute}
               >
                 {buildingRoute ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />
+                  <Loader2 className="me-2 h-4 w-4 animate-spin" aria-hidden />
                 ) : null}
                 {t('driverDeliveries.buildMyRoute')}
               </Button>
@@ -504,7 +502,7 @@ export function DriverDeliveriesPage() {
         {activeOrders.length > 0 ? (
           <section className="space-y-3" data-testid="driver-standalone-deliveries">
             {activeRoute ? (
-              <h2 className="text-sm font-semibold text-[var(--text-muted)]">
+              <h2 className="text-sm font-semibold text-ink-muted">
                 {t('driverDeliveries.otherDeliveries')}
               </h2>
             ) : null}
@@ -526,7 +524,7 @@ export function DriverDeliveriesPage() {
           <section className="space-y-3" data-testid="driver-completed-deliveries">
             <Button
               variant="ghost"
-              className="h-auto w-full justify-between px-1 py-2 text-sm text-[var(--text-muted)]"
+              className="h-auto w-full justify-between px-1 py-2 text-sm text-ink-muted"
               aria-expanded={showCompleted}
               onClick={() => setShowCompleted((open) => !open)}
             >

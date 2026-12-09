@@ -47,19 +47,19 @@ export function FulfillmentTrackingTab() {
     <>
       <section
         data-testid="fulfillment-tracking-tab"
-        className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]"
+        className="overflow-hidden rounded-xl border border-line bg-surface"
       >
-        <header className="border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
+        <header className="border-b border-line px-4 py-4 sm:px-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
                 <Truck className="h-4 w-4 text-[var(--brand-mid)]" aria-hidden />
                 {t('tracking.title')}
               </h2>
-              <p className="mt-0.5 text-xs text-[var(--text-mid)]">{t('tracking.subtitle')}</p>
+              <p className="mt-0.5 text-xs text-ink-mid">{t('tracking.subtitle')}</p>
             </div>
             <div
-              className="flex rounded-lg border border-[var(--app-border)] bg-[var(--bg)] p-0.5"
+              className="flex rounded-lg border border-line bg-canvas p-0.5"
               data-testid="fulfillment-tracking-view-toggle"
             >
               <Button
@@ -96,7 +96,7 @@ export function FulfillmentTrackingTab() {
             </div>
           ) : isError ? (
             <div className="py-10 text-center" data-testid="tracking-error" role="alert">
-              <p className="text-sm text-[var(--text-muted)]">{t('tracking.loadFailed')}</p>
+              <p className="text-sm text-ink-muted">{t('tracking.loadFailed')}</p>
               <Button
                 type="button"
                 variant="outline"
@@ -109,11 +109,11 @@ export function FulfillmentTrackingTab() {
             </div>
           ) : orders.length === 0 ? (
             <div
-              className="rounded-xl border border-dashed border-[var(--app-border)] bg-[var(--brand-ultra)] py-12 text-center"
+              className="rounded-xl border border-dashed border-line bg-brand-ultra py-12 text-center"
               data-testid="tracking-empty"
             >
-              <Truck className="mx-auto mb-3 h-9 w-9 text-[var(--text-muted)]" aria-hidden />
-              <p className="text-sm text-[var(--text-mid)]">{t('tracking.empty')}</p>
+              <Truck className="mx-auto mb-3 h-9 w-9 text-ink-muted" aria-hidden />
+              <p className="text-sm text-ink-mid">{t('tracking.empty')}</p>
             </div>
           ) : viewMode === 'map' ? (
             <LazyActiveDeliveriesMap orders={orders} onSelectOrder={setTrackingOrderId} />
@@ -121,17 +121,14 @@ export function FulfillmentTrackingTab() {
             <>
               <div className="space-y-3 lg:hidden" data-testid="tracking-cards">
                 {orders.map((o) => (
-                  <article
-                    key={o.orderId}
-                    className="rounded-xl border border-[var(--app-border)] p-4 space-y-3"
-                  >
+                  <article key={o.orderId} className="rounded-xl border border-line p-4 space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="font-mono text-xs text-[var(--text-muted)]">
+                        <p className="font-mono text-xs text-ink-muted">
                           {formatOrderRef(o.orderId)}
                         </p>
                         <p className="font-medium">{o.restaurantName}</p>
-                        <p className="text-sm text-[var(--text-muted)]">
+                        <p className="text-sm text-ink-muted">
                           {o.driverName || t('tracking.table.unassigned')}
                         </p>
                       </div>
@@ -139,26 +136,16 @@ export function FulfillmentTrackingTab() {
                     </div>
                     <div className="grid grid-cols-2 gap-2 text-sm">
                       <div>
-                        <p className="text-xs text-[var(--text-muted)]">
-                          {t('tracking.table.area')}
-                        </p>
+                        <p className="text-xs text-ink-muted">{t('tracking.table.area')}</p>
                         <p>{o.deliveryArea?.trim() || t('tracking.table.areaNotSet')}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-[var(--text-muted)]">
-                          {t('tracking.table.scheduled')}
-                        </p>
+                        <p className="text-xs text-ink-muted">{t('tracking.table.scheduled')}</p>
                         <p>{formatScheduledAt(o.scheduledDeliveryDate ?? o.scheduledAt)}</p>
                       </div>
                       <div className="col-span-2">
-                        <p className="text-xs text-[var(--text-muted)]">
-                          {t('tracking.table.gps')}
-                        </p>
-                        <p
-                          className={
-                            o.tracking?.isStale ? 'text-amber-700 dark:text-amber-400' : ''
-                          }
-                        >
+                        <p className="text-xs text-ink-muted">{t('tracking.table.gps')}</p>
+                        <p className={o.tracking?.isStale ? 'text-amber dark:text-amber' : ''}>
                           {getGpsStatusLabel(o.tracking)}
                         </p>
                       </div>
@@ -171,7 +158,7 @@ export function FulfillmentTrackingTab() {
                       data-testid={`tracking-view-${o.orderId}`}
                       onClick={() => setTrackingOrderId(o.orderId)}
                     >
-                      <Navigation className="mr-1 h-3.5 w-3.5" aria-hidden />
+                      <Navigation className="me-1 h-3.5 w-3.5" aria-hidden />
                       {t('tracking.table.viewTracking')}
                     </Button>
                   </article>
@@ -180,7 +167,7 @@ export function FulfillmentTrackingTab() {
               <TableScroll aria-label={t('tracking.title')} className="hidden lg:block">
                 <table className="w-full min-w-[720px] text-sm" data-testid="tracking-table">
                   <thead>
-                    <tr className="border-b text-left text-[var(--text-muted)]">
+                    <tr className="border-b text-start text-ink-muted">
                       <th className="p-2 font-medium">{t('tracking.table.order')}</th>
                       <th
                         className={cn('p-2 font-medium', responsiveDataListClasses.columnSecondary)}
@@ -212,15 +199,12 @@ export function FulfillmentTrackingTab() {
                       >
                         {t('tracking.table.status')}
                       </th>
-                      <th className="p-2 font-medium text-right">{t('tracking.table.action')}</th>
+                      <th className="p-2 font-medium text-end">{t('tracking.table.action')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {orders.map((o) => (
-                      <tr
-                        key={o.orderId}
-                        className="border-b border-[var(--app-border)] hover:bg-[var(--brand-ultra)]"
-                      >
+                      <tr key={o.orderId} className="border-b border-line hover:bg-brand-ultra">
                         <td className="p-2 font-mono text-xs">{formatOrderRef(o.orderId)}</td>
                         <td className={cn('p-2', responsiveDataListClasses.columnSecondary)}>
                           {o.restaurantName}
@@ -230,7 +214,7 @@ export function FulfillmentTrackingTab() {
                         </td>
                         <td
                           className={cn(
-                            'p-2 text-[var(--text-muted)]',
+                            'p-2 text-ink-muted',
                             responsiveDataListClasses.columnTertiary
                           )}
                         >
@@ -238,7 +222,7 @@ export function FulfillmentTrackingTab() {
                         </td>
                         <td
                           className={cn(
-                            'p-2 text-[var(--text-muted)]',
+                            'p-2 text-ink-muted',
                             responsiveDataListClasses.columnTertiary
                           )}
                         >
@@ -246,16 +230,12 @@ export function FulfillmentTrackingTab() {
                         </td>
                         <td
                           className={cn(
-                            'p-2 text-[var(--text-muted)]',
+                            'p-2 text-ink-muted',
                             responsiveDataListClasses.columnTertiary
                           )}
                           data-testid="tracking-gps-status"
                         >
-                          <span
-                            className={
-                              o.tracking?.isStale ? 'text-amber-700 dark:text-amber-400' : ''
-                            }
-                          >
+                          <span className={o.tracking?.isStale ? 'text-amber dark:text-amber' : ''}>
                             {getGpsStatusLabel(o.tracking)}
                           </span>
                         </td>
@@ -264,7 +244,7 @@ export function FulfillmentTrackingTab() {
                             {formatDeliveryStatus(o.deliveryStatus)}
                           </Badge>
                         </td>
-                        <td className="p-2 text-right">
+                        <td className="p-2 text-end">
                           <Button
                             type="button"
                             variant="outline"

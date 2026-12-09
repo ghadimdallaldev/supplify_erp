@@ -121,7 +121,7 @@ export function SupplierRunSheetPage() {
                   variant="ghost"
                   size="sm"
                   onClick={() => setDate(todayIsoDate())}
-                  className="text-[var(--text-muted)]"
+                  className="text-ink-muted"
                 >
                   <RotateCcw className="me-1 h-3.5 w-3.5" aria-hidden />
                   {t('runSheet.today')}
@@ -144,7 +144,7 @@ export function SupplierRunSheetPage() {
 
         <div
           className={cn(
-            'flex flex-wrap items-center gap-2 rounded-lg bg-[var(--brand-pale)] px-3.5 py-2.5',
+            'flex flex-wrap items-center gap-2 rounded-lg bg-brand-pale px-3.5 py-2.5',
             'print:mb-4 print:border-0 print:bg-transparent print:px-0 print:py-0'
           )}
         >
@@ -152,20 +152,17 @@ export function SupplierRunSheetPage() {
             className="h-4 w-4 shrink-0 text-[var(--brand-mid)] print:hidden"
             aria-hidden
           />
-          <p
-            className="text-sm font-semibold text-[var(--text)]"
-            data-testid="run-sheet-print-date"
-          >
+          <p className="text-sm font-semibold text-ink" data-testid="run-sheet-print-date">
             {formattedDate}
             {!isToday && sheet && (
-              <span className="ms-2 font-normal text-[var(--text-muted)] print:hidden">
+              <span className="ms-2 font-normal text-ink-muted print:hidden">
                 {t('runSheet.viewingOtherDay')}
               </span>
             )}
           </p>
           <Link
             to="/app/command-center"
-            className="ms-auto text-xs font-medium text-[var(--brand)] underline-offset-4 hover:underline focus-visible:underline print:hidden"
+            className="ms-auto text-xs font-medium text-brand underline-offset-4 hover:underline focus-visible:underline print:hidden"
           >
             {t('runSheet.commandCenter')}
           </Link>
@@ -175,12 +172,12 @@ export function SupplierRunSheetPage() {
           <RunSheetLoadingSkeleton />
         ) : isError || !sheet ? (
           <div
-            className="rounded-xl border border-dashed border-[var(--app-border)] bg-[var(--app-bg-subtle)] p-8 text-center"
+            className="rounded-xl border border-dashed border-line bg-subtle p-8 text-center"
             data-testid="run-sheet-error"
             role="alert"
           >
             <AlertTriangle className="mx-auto mb-2 h-5 w-5 text-[var(--brand-mid)]" aria-hidden />
-            <p className="text-sm text-[var(--text-muted)]">{t('runSheet.error')}</p>
+            <p className="text-sm text-ink-muted">{t('runSheet.error')}</p>
             <Button className="mt-3" variant="outline" size="sm" onClick={() => refetch()}>
               {t('runSheet.retry')}
             </Button>
@@ -189,7 +186,7 @@ export function SupplierRunSheetPage() {
           <div className="space-y-6 print:space-y-4">
             {priorities.length > 0 && (
               <section
-                className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5 print:break-inside-avoid"
+                className="rounded-xl border border-line bg-surface p-3.5 print:break-inside-avoid"
                 data-testid="run-sheet-priorities"
               >
                 <SectionHeading icon={ClipboardList} title={t('runSheet.priorities')} />
@@ -200,12 +197,12 @@ export function SupplierRunSheetPage() {
                         <Link
                           to={item.href}
                           data-testid={`run-sheet-priority-${item.id}`}
-                          className="flex items-center justify-between gap-2 rounded-[10px] border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2.5 text-[13px] font-semibold text-[var(--text)] no-underline transition-colors hover:border-[var(--brand-light)] hover:bg-brand-ultra/30 print:pointer-events-none"
+                          className="flex items-center justify-between gap-2 rounded-[10px] border border-line bg-surface px-3 py-2.5 text-[13px] font-semibold text-ink no-underline transition-colors hover:border-brand-light hover:bg-brand-ultra/30 print:pointer-events-none"
                         >
                           {item.title}
                           <ArrowRight
                             size={14}
-                            className="text-[var(--text-muted)] shrink-0 print:hidden"
+                            className="text-ink-muted shrink-0 print:hidden"
                             aria-hidden
                           />
                         </Link>
@@ -277,7 +274,7 @@ export function SupplierRunSheetPage() {
                   action={
                     <Link
                       to="/app/fulfillment?tab=picklists"
-                      className="text-xs font-medium text-[var(--brand)] no-underline hover:underline print:hidden"
+                      className="text-xs font-medium text-brand no-underline hover:underline print:hidden"
                     >
                       {t('runSheet.pickQueue.pickLists')}
                     </Link>
@@ -300,14 +297,14 @@ export function SupplierRunSheetPage() {
                                   <StatusBadge status={o.pickListStatus} />
                                 ) : null}
                                 {scheduled ? (
-                                  <span className="text-[var(--text-muted)]">{scheduled}</span>
+                                  <span className="text-ink-muted">{scheduled}</span>
                                 ) : null}
                               </>
                             }
                             action={
                               <Link
                                 to={`/app/orders/${o.orderId}?tab=picking`}
-                                className="text-xs font-medium text-[var(--brand)] no-underline hover:underline print:hidden"
+                                className="text-xs font-medium text-brand no-underline hover:underline print:hidden"
                               >
                                 {t('runSheet.pickQueue.open')}
                               </Link>
@@ -328,7 +325,7 @@ export function SupplierRunSheetPage() {
                   action={
                     <Link
                       to="/app/fulfillment"
-                      className="text-xs font-medium text-[var(--brand)] no-underline hover:underline print:hidden"
+                      className="text-xs font-medium text-brand no-underline hover:underline print:hidden"
                     >
                       {t('runSheet.deliveries.fulfillment')}
                     </Link>
@@ -348,7 +345,7 @@ export function SupplierRunSheetPage() {
                                 {t('runSheet.deliveries.stops', { count: g.orderCount ?? 0 })}
                               </span>
                               {(g.pending ?? 0) > 0 && (
-                                <span className="text-amber-700">
+                                <span className="text-amber">
                                   {t('runSheet.deliveries.pending', { count: g.pending })}
                                 </span>
                               )}
@@ -375,7 +372,7 @@ export function SupplierRunSheetPage() {
                       {t('runSheet.receivables.title', {
                         count: sheet.receivablesDueToday.summary.count,
                       })}
-                      <span className="font-normal text-[var(--text-muted)]">
+                      <span className="font-normal text-ink-muted">
                         {' '}
                         ·{' '}
                         {formatRunSheetTotal(
@@ -421,7 +418,7 @@ export function SupplierRunSheetPage() {
                           primary={
                             <>
                               {inv.restaurantName}
-                              <span className="font-normal text-[var(--text-muted)]">
+                              <span className="font-normal text-ink-muted">
                                 · {inv.invoiceNumber || inv.id.slice(0, 8)}
                               </span>
                             </>
@@ -462,22 +459,22 @@ export function SupplierRunSheetPage() {
 
             {(sheet.shortages?.preview?.length ?? 0) > 0 && (
               <section
-                className="rounded-xl border border-amber-200/80 bg-amber-50/60 p-3.5 space-y-2 print:break-inside-avoid"
+                className="rounded-xl border border-amber-mid/80 bg-amber-pale/60 p-3.5 space-y-2 print:break-inside-avoid"
                 data-testid="run-sheet-shortages"
               >
                 <SectionHeading
                   icon={AlertTriangle}
                   title={t('runSheet.shortages.title', { count: sheet.shortages.count })}
-                  className="text-amber-950"
-                  iconClassName="text-amber-700"
+                  className="text-amber"
+                  iconClassName="text-amber"
                 />
-                <ul className="divide-y divide-amber-200/60 text-sm text-amber-950">
+                <ul className="divide-y divide-amber-mid/60 text-sm text-amber">
                   {sheet.shortages.preview.slice(0, 5).map((s) => (
                     <li key={s.id} className="py-2 first:pt-0">
                       <span className="font-medium">{s.restaurantName}</span>
-                      <span className="text-amber-900/80">
+                      <span className="text-amber/80">
                         {' '}
-                        — {s.productName} <span className="text-amber-800/70">({s.issueType})</span>
+                        — {s.productName} <span className="text-amber/70">({s.issueType})</span>
                       </span>
                     </li>
                   ))}
@@ -597,10 +594,7 @@ function RunSheetPanel({
 }) {
   return (
     <section
-      className={cn(
-        'rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5',
-        className
-      )}
+      className={cn('rounded-xl border border-line bg-surface p-3.5', className)}
       data-testid={testId}
     >
       {title ? <SectionHeading icon={ClipboardList} title={title} /> : null}
@@ -623,7 +617,7 @@ function RunSheetRow({
       <div className="min-w-0 flex-1">
         <div className="font-medium text-[var(--text)]">{primary}</div>
         {secondary ? (
-          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-muted)]">
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-muted">
             {secondary}
           </div>
         ) : null}
@@ -635,7 +629,7 @@ function RunSheetRow({
 
 function InlineEmpty({ message, icon: Icon }: { message: string; icon: typeof Package }) {
   return (
-    <p className="flex items-center gap-2 rounded-lg border border-dashed border-[var(--app-border)] bg-[var(--app-bg-subtle)] px-3 py-4 text-sm text-[var(--text-muted)]">
+    <p className="flex items-center gap-2 rounded-lg border border-dashed border-line bg-subtle px-3 py-4 text-sm text-ink-muted">
       <Icon className="h-4 w-4 shrink-0 opacity-60" aria-hidden />
       {message}
     </p>
@@ -662,18 +656,18 @@ function KpiTile({
       to={href}
       data-testid={testId}
       className={cn(
-        'group flex min-h-20 min-w-0 flex-col justify-between gap-2 rounded-lg border bg-[var(--surface)] p-3 no-underline transition-colors',
-        'hover:border-[var(--brand-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)] print:pointer-events-none',
-        highlight ? 'border-amber-200/80 bg-amber-50/30' : 'border-[var(--app-border)]'
+        'group flex min-h-20 min-w-0 flex-col justify-between gap-2 rounded-lg border bg-surface p-3 no-underline transition-colors',
+        'hover:border-brand-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-mid print:pointer-events-none',
+        highlight ? 'border-amber-mid/80 bg-amber-pale/30' : 'border-[var(--app-border)]'
       )}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="text-xs font-semibold text-[var(--text-muted)]">{label}</span>
+        <span className="text-xs font-semibold text-ink-muted">{label}</span>
         <Icon
           size={16}
           className={cn(
             'shrink-0 transition-colors',
-            highlight ? 'text-amber-700' : 'text-[var(--brand)] group-hover:text-[var(--brand-mid)]'
+            highlight ? 'text-amber' : 'text-[var(--brand)] group-hover:text-[var(--brand-mid)]'
           )}
           aria-hidden
         />
@@ -681,7 +675,7 @@ function KpiTile({
       <span
         className={cn(
           'break-words text-lg font-semibold tabular-nums sm:text-xl',
-          highlight ? 'text-amber-950' : 'text-[var(--text)]'
+          highlight ? 'text-amber' : 'text-[var(--text)]'
         )}
       >
         {value}

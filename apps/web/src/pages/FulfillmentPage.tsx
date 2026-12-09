@@ -68,7 +68,7 @@ export function FulfillmentPage() {
         <PageHeader title={t('page.title')} description={t('page.description')} />
 
         {multiWarehouseActive && warehouses.length > 0 && (
-          <div className="flex max-w-sm items-center gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2">
+          <div className="flex max-w-sm items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2">
             <Warehouse className="h-4 w-4 shrink-0 text-[var(--brand-mid)]" aria-hidden />
             <div className="min-w-0 flex-1">
               <Label htmlFor="fulfillment-warehouse" className="sr-only">
@@ -117,7 +117,7 @@ export function FulfillmentPage() {
                   status="OVERDUE"
                   label={String(exceptionsResponse?.openCount)}
                   showDot={false}
-                  className="ml-0.5 min-h-5 min-w-[1.25rem] justify-center rounded-full px-1 py-0 text-[10px] leading-none"
+                  className="ms-0.5 min-h-5 min-w-[1.25rem] justify-center rounded-full px-1 py-0 text-[10px] leading-none"
                 />
               )}
             </TabsTrigger>

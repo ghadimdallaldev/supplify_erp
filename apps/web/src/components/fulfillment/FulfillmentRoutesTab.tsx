@@ -33,13 +33,13 @@ export function FulfillmentRoutesTab({ warehouseId: _warehouseId }: Props) {
 
   return (
     <div className="space-y-4" data-testid="fulfillment-routes-tab">
-      <section className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
-        <header className="border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
+      <section className="overflow-hidden rounded-xl border border-line bg-surface">
+        <header className="border-b border-line px-4 py-4 sm:px-5">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
             <MapPin className="h-4 w-4 text-[var(--brand-mid)]" aria-hidden />
             {t('routes.title')}
           </h2>
-          <p className="mt-0.5 text-xs text-[var(--text-mid)]">{t('routes.subtitle')}</p>
+          <p className="mt-0.5 text-xs text-ink-mid">{t('routes.subtitle')}</p>
         </header>
         <div className="p-4 sm:p-5">
           {isLoading ? (
@@ -50,7 +50,7 @@ export function FulfillmentRoutesTab({ warehouseId: _warehouseId }: Props) {
             </div>
           ) : isError ? (
             <div className="py-10 text-center" data-testid="routes-error" role="alert">
-              <p className="text-sm text-[var(--text-muted)]">{t('routes.loadFailed')}</p>
+              <p className="text-sm text-ink-muted">{t('routes.loadFailed')}</p>
               <Button
                 type="button"
                 variant="outline"
@@ -63,12 +63,12 @@ export function FulfillmentRoutesTab({ warehouseId: _warehouseId }: Props) {
             </div>
           ) : routes.length === 0 ? (
             <div
-              className="rounded-lg border border-dashed border-[var(--app-border)] bg-[var(--brand-ultra)] py-12 px-4 text-center"
+              className="rounded-lg border border-dashed border-line bg-brand-ultra py-12 px-4 text-center"
               data-testid="routes-empty"
             >
-              <MapPin className="mx-auto mb-3 h-10 w-10 text-[var(--text-muted)]" />
+              <MapPin className="mx-auto mb-3 h-10 w-10 text-ink-muted" />
               <p className="font-medium text-[var(--text)]">{t('routes.emptyTitle')}</p>
-              <p className="mt-2 text-sm text-[var(--text-muted)] max-w-md mx-auto">
+              <p className="mt-2 text-sm text-ink-muted max-w-md mx-auto">
                 {t('routes.emptyDescriptionBefore')}{' '}
                 <Link to="/app/fulfillment" className="text-[var(--brand-mid)] hover:underline">
                   {t('routes.emptyDescriptionLink')}
@@ -82,26 +82,26 @@ export function FulfillmentRoutesTab({ warehouseId: _warehouseId }: Props) {
                 {routes.map((route) => (
                   <article
                     key={route.id}
-                    className={`rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4 ${
+                    className={`rounded-xl border border-line bg-surface p-4 ${
                       selectedId === route.id ? 'ring-2 ring-brand-mid/30' : ''
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <p className="font-semibold text-[var(--text)]">{route.routeLabel}</p>
-                        <p className="text-sm text-[var(--text-muted)]">{route.driverName}</p>
+                        <p className="text-sm text-ink-muted">{route.driverName}</p>
                       </div>
                       <Badge variant={route.status === 'IN_PROGRESS' ? 'default' : 'secondary'}>
                         {route.status === 'PLANNED' ? t('routes.routePlanned') : route.status}
                       </Badge>
                     </div>
-                    <p className="mt-2 text-sm text-[var(--text-muted)]">
+                    <p className="mt-2 text-sm text-ink-muted">
                       {route.scheduledDate
                         ? new Date(route.scheduledDate).toLocaleDateString()
                         : '—'}
                       {route.area ? ` · ${route.area}` : ''}
                     </p>
-                    <p className="mt-1 text-sm text-[var(--text)]">
+                    <p className="mt-1 text-sm text-ink">
                       {t('routes.stopsSummary', {
                         stops: Array.isArray(route.stops) ? route.stops.length : route.stops,
                         done: route.completedStops,
@@ -121,7 +121,7 @@ export function FulfillmentRoutesTab({ warehouseId: _warehouseId }: Props) {
               <TableScroll aria-label={t('routes.title')} className="hidden lg:block">
                 <table className="w-full min-w-[720px] text-sm" data-testid="routes-table">
                   <thead>
-                    <tr className="border-b text-left text-[var(--text-muted)]">
+                    <tr className="border-b text-start text-ink-muted">
                       <th className="p-2 font-medium">{t('routes.table.route')}</th>
                       <th
                         className={cn('p-2 font-medium', responsiveDataListClasses.columnSecondary)}
@@ -153,14 +153,14 @@ export function FulfillmentRoutesTab({ warehouseId: _warehouseId }: Props) {
                       >
                         {t('routes.table.status')}
                       </th>
-                      <th className="p-2 font-medium text-right">{t('routes.table.action')}</th>
+                      <th className="p-2 font-medium text-end">{t('routes.table.action')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {routes.map((route) => (
                       <tr
                         key={route.id}
-                        className={`border-b border-[var(--app-border)] hover:bg-[var(--brand-ultra)] ${
+                        className={`border-b border-line hover:bg-brand-ultra ${
                           selectedId === route.id ? 'bg-[var(--brand-ultra)]' : ''
                         }`}
                       >
@@ -180,7 +180,7 @@ export function FulfillmentRoutesTab({ warehouseId: _warehouseId }: Props) {
                         </td>
                         <td
                           className={cn(
-                            'p-2 text-[var(--text-muted)]',
+                            'p-2 text-ink-muted',
                             responsiveDataListClasses.columnTertiary
                           )}
                         >
@@ -196,7 +196,7 @@ export function FulfillmentRoutesTab({ warehouseId: _warehouseId }: Props) {
                         </td>
                         <td
                           className={cn(
-                            'p-2 text-xs text-[var(--text-muted)]',
+                            'p-2 text-xs text-ink-muted',
                             responsiveDataListClasses.columnTertiary
                           )}
                         >
@@ -213,7 +213,7 @@ export function FulfillmentRoutesTab({ warehouseId: _warehouseId }: Props) {
                             {route.status}
                           </Badge>
                         </td>
-                        <td className="p-2 text-right">
+                        <td className="p-2 text-end">
                           <Button
                             size="sm"
                             variant="outline"
@@ -241,11 +241,11 @@ export function FulfillmentRoutesTab({ warehouseId: _warehouseId }: Props) {
       )}
       {selectedId && detailError && !detailLoading && (
         <div
-          className="rounded-xl border border-[var(--app-border)] py-8 text-center"
+          className="rounded-xl border border-line py-8 text-center"
           data-testid="routes-detail-error"
           role="alert"
         >
-          <p className="text-sm text-[var(--text-muted)]">{t('routes.detailLoadFailed')}</p>
+          <p className="text-sm text-ink-muted">{t('routes.detailLoadFailed')}</p>
           <Button
             type="button"
             variant="outline"

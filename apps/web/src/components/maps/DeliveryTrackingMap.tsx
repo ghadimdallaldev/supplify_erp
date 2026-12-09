@@ -89,7 +89,7 @@ export function DeliveryTrackingMap({
 
   if (!hasDriver && !hasDestination) {
     return (
-      <p className="text-sm text-[var(--text-muted)]" data-testid="delivery-tracking-map-empty">
+      <p className="text-sm text-ink-muted" data-testid="delivery-tracking-map-empty">
         {t('tracking.map.noGpsLocation')}
       </p>
     )
@@ -104,10 +104,10 @@ export function DeliveryTrackingMap({
 
   return (
     <div className={`space-y-2 ${className}`} data-testid="delivery-tracking-map">
-      <div className="relative overflow-hidden rounded-lg border border-[var(--app-border)]">
+      <div className="relative overflow-hidden rounded-lg border border-line">
         {live && (
           <span
-            className="absolute start-2 top-2 z-[500] inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white shadow"
+            className="absolute start-2 top-2 z-[500] inline-flex items-center gap-1 rounded-full bg-mint-solid px-2 py-0.5 text-[10px] font-semibold text-on-brand shadow"
             data-testid="delivery-tracking-map-live"
           >
             <Radio className="h-3 w-3" aria-hidden />
@@ -139,13 +139,13 @@ export function DeliveryTrackingMap({
         >
           {hasDriver ? (
             <span className="rounded bg-white/90 px-1.5 py-0.5 shadow dark:bg-black/70">
-              <span className="inline-block h-2 w-2 rounded-full bg-emerald-500 align-middle me-1" />
+              <span className="inline-block h-2 w-2 rounded-full bg-mint-mid align-middle me-1" />
               {t('tracking.map.driver')}
             </span>
           ) : null}
           {hasDestination ? (
             <span className="rounded bg-white/90 px-1.5 py-0.5 shadow dark:bg-black/70">
-              <span className="inline-block h-2 w-2 rounded-full bg-orange-500 align-middle me-1" />
+              <span className="inline-block h-2 w-2 rounded-full bg-amber-mid align-middle me-1" />
               {deliveryLocationLabel}
             </span>
           ) : null}
@@ -153,19 +153,13 @@ export function DeliveryTrackingMap({
       </div>
 
       {!hasDriver && hasDestination ? (
-        <p
-          className="text-sm text-[var(--text-muted)]"
-          data-testid="delivery-tracking-map-waiting-gps"
-        >
+        <p className="text-sm text-ink-muted" data-testid="delivery-tracking-map-waiting-gps">
           {t('tracking.map.waitingForDriver')}
         </p>
       ) : null}
 
       {showDestinationPin && !hasDestination && hasDriver ? (
-        <p
-          className="text-sm text-[var(--text-muted)]"
-          data-testid="delivery-tracking-map-no-destination"
-        >
+        <p className="text-sm text-ink-muted" data-testid="delivery-tracking-map-no-destination">
           {t('tracking.map.deliveryLocationNotSet')}
         </p>
       ) : null}
@@ -176,14 +170,11 @@ export function DeliveryTrackingMap({
 
       {(liveStatusLine || recordedAt) && (
         <div
-          className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]"
+          className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted"
           data-testid="delivery-tracking-map-status-row"
         >
           {liveStatusLine ? (
-            <span
-              className="font-medium text-[var(--text-primary)]"
-              data-testid="delivery-tracking-map-status"
-            >
+            <span className="font-medium text-ink" data-testid="delivery-tracking-map-status">
               {liveStatusLine}
             </span>
           ) : (
@@ -203,7 +194,7 @@ export function DeliveryTrackingMap({
         href={mapsUrl}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] px-3 text-sm font-semibold text-[var(--brand-mid)] sm:w-auto sm:justify-start sm:border-0 sm:bg-transparent sm:px-0 sm:underline"
+        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3 text-sm font-semibold text-brand-mid sm:w-auto sm:justify-start sm:border-0 sm:bg-transparent sm:px-0 sm:underline"
         data-testid="delivery-tracking-map-open"
         aria-label={t('tracking.map.openInMapsAriaLabel')}
       >
@@ -214,10 +205,7 @@ export function DeliveryTrackingMap({
       </a>
 
       {showCoordinateDetails ? (
-        <details
-          className="text-xs text-[var(--text-muted)]"
-          data-testid="delivery-tracking-map-debug"
-        >
+        <details className="text-xs text-ink-muted" data-testid="delivery-tracking-map-debug">
           <summary className="cursor-pointer select-none font-medium">
             {t('tracking.map.debugDetails')}
           </summary>

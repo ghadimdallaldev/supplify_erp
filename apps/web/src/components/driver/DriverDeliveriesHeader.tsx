@@ -92,14 +92,14 @@ export function DriverDeliveriesHeader({
         <div className="flex flex-wrap items-center gap-2">
           {pendingLocationCount > 0 ? (
             <span
-              className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100"
+              className="inline-flex items-center rounded-full border border-amber-mid bg-amber-pale px-3 py-1.5 text-xs font-semibold text-amber dark:border-amber-mid dark:bg-amber-mid dark:text-amber"
               data-testid="driver-gps-pending-count"
             >
               {t('driverDeliveries.header.pendingLocations', { count: pendingLocationCount })}
             </span>
           ) : null}
           {lastSyncedAt ? (
-            <span className="text-xs text-[var(--text-muted)]">
+            <span className="text-xs text-ink-muted">
               {t('driverDeliveries.header.lastSync', {
                 time: formatDate(lastSyncedAt, { timeStyle: 'short' }),
               })}
@@ -109,10 +109,10 @@ export function DriverDeliveriesHeader({
             <span
               className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold ${
                 trackingActive
-                  ? 'bg-emerald-600 text-white'
+                  ? 'bg-mint-solid text-on-brand'
                   : permissionDenied || gpsError
-                    ? 'border border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100'
-                    : 'border border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-muted)]'
+                    ? 'border border-amber-mid bg-amber-pale text-amber dark:border-amber-mid dark:bg-amber-mid dark:text-amber'
+                    : 'border border-line bg-surface text-ink-muted'
               }`}
               data-testid="driver-gps-tracking-badge"
             >

@@ -96,7 +96,7 @@ export function ActiveDeliveriesMap({
   if (!orders.length) {
     return (
       <p
-        className="py-8 text-center text-sm text-[var(--text-muted)]"
+        className="py-8 text-center text-sm text-ink-muted"
         data-testid="active-deliveries-map-empty"
       >
         No active deliveries to show on the map.
@@ -110,25 +110,25 @@ export function ActiveDeliveriesMap({
         className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4"
         data-testid="active-deliveries-map-summary"
       >
-        <div className="rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)] px-3 py-2">
-          <p className="text-[var(--text-muted)]">Live GPS</p>
+        <div className="rounded-lg border border-line bg-brand-ultra px-3 py-2">
+          <p className="text-ink-muted">Live GPS</p>
           <p className="text-lg font-semibold">{summary.live}</p>
         </div>
-        <div className="rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)] px-3 py-2">
-          <p className="text-[var(--text-muted)]">Stale GPS</p>
+        <div className="rounded-lg border border-line bg-brand-ultra px-3 py-2">
+          <p className="text-ink-muted">Stale GPS</p>
           <p className="text-lg font-semibold">{summary.stale}</p>
         </div>
-        <div className="rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)] px-3 py-2">
-          <p className="text-[var(--text-muted)]">No GPS</p>
+        <div className="rounded-lg border border-line bg-brand-ultra px-3 py-2">
+          <p className="text-ink-muted">No GPS</p>
           <p className="text-lg font-semibold">{summary.noGps}</p>
         </div>
-        <div className="rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)] px-3 py-2">
-          <p className="text-[var(--text-muted)]">ETA available</p>
+        <div className="rounded-lg border border-line bg-brand-ultra px-3 py-2">
+          <p className="text-ink-muted">ETA available</p>
           <p className="text-lg font-semibold">{summary.etaAvailable}</p>
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-lg border border-[var(--app-border)]">
+      <div className="relative overflow-hidden rounded-lg border border-line">
         <Button
           type="button"
           size="sm"
@@ -150,37 +150,34 @@ export function ActiveDeliveriesMap({
           data-testid="active-deliveries-map-legend"
         >
           <span className="rounded bg-white/90 px-1.5 py-0.5 shadow dark:bg-black/70">
-            <span className="me-1 inline-block h-2 w-2 rounded-full bg-emerald-500 align-middle" />
+            <span className="me-1 inline-block h-2 w-2 rounded-full bg-mint-mid align-middle" />
             Live driver
           </span>
           <span className="rounded bg-white/90 px-1.5 py-0.5 shadow dark:bg-black/70">
-            <span className="me-1 inline-block h-2 w-2 rounded-full bg-amber-500 align-middle" />
+            <span className="me-1 inline-block h-2 w-2 rounded-full bg-amber-mid align-middle" />
             Stale driver
           </span>
           <span className="rounded bg-white/90 px-1.5 py-0.5 shadow dark:bg-black/70">
-            <span className="me-1 inline-block h-2 w-2 rounded-full bg-orange-500 align-middle" />
+            <span className="me-1 inline-block h-2 w-2 rounded-full bg-amber-mid align-middle" />
             Destination
           </span>
           <span className="rounded bg-white/90 px-1.5 py-0.5 shadow dark:bg-black/70">
-            <span className="me-1 inline-block h-2 w-2 rounded-full bg-gray-400 align-middle" />
+            <span className="me-1 inline-block h-2 w-2 rounded-full bg-line-strong align-middle" />
             No GPS
           </span>
         </div>
       </div>
 
-      <ul
-        className="space-y-1 text-xs text-[var(--text-muted)]"
-        data-testid="active-deliveries-map-list"
-      >
+      <ul className="space-y-1 text-xs text-ink-muted" data-testid="active-deliveries-map-list">
         {orders.map((o) => (
           <li key={o.orderId}>
             <button
               type="button"
-              className="w-full rounded-md px-2 py-1.5 text-left hover:bg-[var(--brand-ultra)]"
+              className="w-full rounded-md px-2 py-1.5 text-start hover:bg-brand-ultra"
               data-testid={`active-delivery-map-item-${o.orderId}`}
               onClick={() => onSelectOrder(o.orderId)}
             >
-              <span className="font-medium text-[var(--text-primary)]">
+              <span className="font-medium text-ink">
                 {o.restaurantName || formatOrderRef(o.orderId)}
               </span>
               {' · '}

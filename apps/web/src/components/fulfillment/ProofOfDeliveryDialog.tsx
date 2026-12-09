@@ -274,7 +274,7 @@ export function ProofOfDeliveryDialog({
                 size="sm"
                 onClick={() => fileInputRef.current?.click()}
               >
-                <Camera className="mr-2 h-4 w-4" />
+                <Camera className="me-2 h-4 w-4" />
                 {photoFile ? t('pod.dialog.changePhoto') : t('pod.dialog.addPhoto')}
               </Button>
               <input
@@ -289,7 +289,7 @@ export function ProofOfDeliveryDialog({
                 <img
                   src={photoPreview}
                   alt={t('pod.dialog.photoPreviewAlt')}
-                  className="h-24 w-24 rounded-lg border border-[var(--app-border)] object-cover"
+                  className="h-24 w-24 rounded-lg border border-line object-cover"
                 />
               )}
             </div>
@@ -299,7 +299,7 @@ export function ProofOfDeliveryDialog({
             <div className="flex items-center justify-between gap-2">
               <Label>{t('pod.dialog.recipientSignature')}</Label>
               <Button type="button" variant="ghost" size="sm" onClick={clearSignature}>
-                <Eraser className="mr-1 h-3 w-3" />
+                <Eraser className="me-1 h-3 w-3" />
                 {t('pod.dialog.clear')}
               </Button>
             </div>
@@ -307,7 +307,7 @@ export function ProofOfDeliveryDialog({
               ref={canvasRef}
               width={480}
               height={160}
-              className="mt-2 w-full rounded-lg border border-[var(--app-border)] touch-none bg-white"
+              className="mt-2 w-full rounded-lg border border-line touch-none bg-white"
               onMouseDown={startDrawing}
               onMouseMove={draw}
               onMouseUp={endDrawing}
@@ -339,7 +339,7 @@ export function ProofOfDeliveryDialog({
             />
           </div>
 
-          <label className="flex items-center gap-2 text-sm text-[var(--text-mid)]">
+          <label className="flex items-center gap-2 text-sm text-ink-mid">
             <input
               type="checkbox"
               checked={includeGps}
@@ -351,7 +351,7 @@ export function ProofOfDeliveryDialog({
         </div>
 
         {!hasProof && (
-          <p className="text-sm text-[var(--text-muted)]" data-testid="pod-proof-required">
+          <p className="text-sm text-ink-muted" data-testid="pod-proof-required">
             {t('pod.dialog.proofRequired')}
           </p>
         )}
@@ -361,7 +361,7 @@ export function ProofOfDeliveryDialog({
             {t('pod.dialog.skip')}
           </Button>
           <Button type="button" onClick={handleSubmit} disabled={inFlight || !hasProof}>
-            {inFlight && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {inFlight && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
             {t('pod.dialog.saveProof')}
           </Button>
         </DialogFooter>

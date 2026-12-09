@@ -145,36 +145,34 @@ export function DriversSettingsPanel() {
           <CardDescription>{t('drivers.description')}</CardDescription>
         </div>
         <Button type="button" size="sm" onClick={openCreate}>
-          <Plus className="h-4 w-4 mr-1" />
+          <Plus className="h-4 w-4 me-1" />
           {t('drivers.addDriver')}
         </Button>
       </CardHeader>
       <CardContent>
         {isLoading ? (
           <div className="flex justify-center py-8">
-            <Loader2 className="h-6 w-6 animate-spin text-[var(--text-muted)]" />
+            <Loader2 className="h-6 w-6 animate-spin text-ink-muted" />
           </div>
         ) : drivers.length === 0 ? (
-          <p className="text-sm text-[var(--text-muted)]">{t('drivers.empty')}</p>
+          <p className="text-sm text-ink-muted">{t('drivers.empty')}</p>
         ) : (
           <div className="space-y-3">
             {drivers.map((driver) => (
               <div
                 key={driver.id}
                 data-testid={`driver-row-${driver.id}`}
-                className="flex flex-col gap-2 rounded-lg border border-[var(--app-border)] p-3 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-2 rounded-lg border border-line p-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
                   <p className="font-semibold">{driver.full_name}</p>
-                  {driver.phone && (
-                    <p className="text-sm text-[var(--text-muted)]">{driver.phone}</p>
-                  )}
-                  <p className="text-xs text-[var(--text-muted)] mt-1">
+                  {driver.phone && <p className="text-sm text-ink-muted">{driver.phone}</p>}
+                  <p className="text-xs text-ink-muted mt-1">
                     {[driver.vehicle_type, driver.vehicle_plate].filter(Boolean).join(' · ')}
                   </p>
                   {driver.user_id ? (
                     <p
-                      className="text-xs text-[var(--mint)] mt-1 flex items-center gap-1"
+                      className="text-xs text-mint mt-1 flex items-center gap-1"
                       data-testid={`driver-linked-${driver.id}`}
                     >
                       <Link2 className="h-3 w-3" aria-hidden />
@@ -183,7 +181,7 @@ export function DriversSettingsPanel() {
                     </p>
                   ) : (
                     <p
-                      className="text-xs text-amber-700 mt-1"
+                      className="text-xs text-amber mt-1"
                       data-testid={`driver-unlinked-${driver.id}`}
                     >
                       {t('drivers.noLoginLinked')}
@@ -238,7 +236,7 @@ export function DriversSettingsPanel() {
                   ))}
                 </SelectTrigger>
               </Select>
-              <p className="text-xs text-[var(--text-muted)] mt-1">{t('drivers.linkHint')}</p>
+              <p className="text-xs text-ink-muted mt-1">{t('drivers.linkHint')}</p>
             </div>
             <div>
               <Label htmlFor="phone">{t('drivers.phone')}</Label>
@@ -304,7 +302,7 @@ export function DriversSettingsPanel() {
               {t('common:actions.cancel')}
             </Button>
             <Button onClick={handleSave} disabled={creating || updating}>
-              {(creating || updating) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {(creating || updating) && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
               {t('common:actions.save')}
             </Button>
           </DialogFooter>

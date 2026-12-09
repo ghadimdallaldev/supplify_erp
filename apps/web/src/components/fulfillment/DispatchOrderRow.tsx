@@ -89,7 +89,7 @@ export function DispatchOrderRow({
         )}
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <h4 className="truncate text-sm font-semibold text-[var(--text)]">
+            <h4 className="truncate text-sm font-semibold text-ink">
               {order.restaurant_name || t('dispatch.orderRow.restaurantFallback')}
             </h4>
             <Badge
@@ -140,7 +140,7 @@ export function DispatchOrderRow({
             ) : null}
           </div>
 
-          <p className="text-xs text-[var(--text-mid)]">
+          <p className="text-xs text-ink-mid">
             <Link
               to={`/app/orders/${order.id}`}
               className="font-medium text-[var(--brand-mid)] hover:underline"
@@ -156,7 +156,7 @@ export function DispatchOrderRow({
             {formatPrice(order.total_amount)}
           </p>
 
-          <div className="flex flex-col gap-1 text-xs text-[var(--text-mid)]">
+          <div className="flex flex-col gap-1 text-xs text-ink-mid">
             <p className="inline-flex items-start gap-1.5">
               <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--brand-mid)]" aria-hidden />
               <span>{areaLabel}</span>
@@ -171,7 +171,7 @@ export function DispatchOrderRow({
           </div>
 
           {showDriver && (
-            <div className="text-xs text-[var(--text-mid)]">
+            <div className="text-xs text-ink-mid">
               {driver && driverLabel ? (
                 <div className="space-y-1">
                   <p className="inline-flex min-w-0 max-w-full items-center gap-1 font-medium text-[var(--text)]">
@@ -208,7 +208,7 @@ export function DispatchOrderRow({
               data-testid={`dispatch-view-tracking-${order.id}`}
               onClick={() => onViewTracking(order.id)}
             >
-              <Navigation className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+              <Navigation className="me-1.5 h-3.5 w-3.5" aria-hidden />
               {t('dispatch.orderRow.trackDelivery')}
             </Button>
           )}
@@ -218,9 +218,7 @@ export function DispatchOrderRow({
         </div>
       </div>
 
-      {children ? (
-        <div className="mt-3 border-t border-[var(--app-border)] pt-3">{children}</div>
-      ) : null}
+      {children ? <div className="mt-3 border-t border-line pt-3">{children}</div> : null}
     </article>
   )
 }

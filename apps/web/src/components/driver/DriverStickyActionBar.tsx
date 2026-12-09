@@ -28,13 +28,13 @@ export function DriverStickyActionBar({
 }: Props) {
   return (
     <div
-      className="driver-sticky-action-bar fixed inset-x-0 bottom-0 z-40 border-t border-[var(--app-border)] bg-surface/95 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-4px_24px_rgba(0,0,0,0.08)] backdrop-blur-sm sm:hidden"
+      className="driver-sticky-action-bar glass-regular fixed inset-x-0 bottom-0 z-40 border-t px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 sm:hidden"
       data-testid="driver-sticky-action-bar"
     >
       <div className="mx-auto max-w-lg">
         {targetLabel ? (
           <p
-            className="mb-1.5 truncate text-center text-xs font-medium text-[var(--text-muted)]"
+            className="mb-1.5 truncate text-center text-xs font-medium text-ink-muted"
             data-testid="driver-sticky-action-target"
           >
             {targetLabel}
@@ -44,7 +44,7 @@ export function DriverStickyActionBar({
           <Button
             size="lg"
             className={`min-h-[48px] flex-1 text-base font-semibold ${
-              primarySuccess ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : ''
+              primarySuccess ? 'bg-mint-solid hover:bg-mint-solid text-on-brand' : ''
             }`}
             disabled={disabled}
             onClick={onPrimary}
@@ -56,7 +56,7 @@ export function DriverStickyActionBar({
             <Button
               size="lg"
               variant="outline"
-              className="min-h-[48px] shrink-0 basis-[38%] border-red-200 text-sm font-semibold text-red-700 dark:border-red-900 dark:text-red-300"
+              className="min-h-[48px] shrink-0 basis-[38%] border-red-mid/40 text-sm font-semibold text-red dark:border-red-mid dark:text-red"
               disabled={disabled}
               onClick={onProblem}
               aria-label={targetLabel ? `${problemLabel} — ${targetLabel}` : problemLabel}

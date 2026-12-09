@@ -59,7 +59,7 @@ export function DeliveryTrackingDrawer({ orderId, open, onOpenChange }: Props) {
           sheetSide === 'bottom' && 'max-h-[92dvh] rounded-t-xl'
         )}
       >
-        <SheetHeader className="shrink-0 text-left">
+        <SheetHeader className="shrink-0 text-start">
           <SheetTitle>{t('tracking.drawer.title')}</SheetTitle>
           <SheetDescription>
             {orderId
@@ -77,7 +77,7 @@ export function DeliveryTrackingDrawer({ orderId, open, onOpenChange }: Props) {
           )}
 
           {isError && (
-            <p className="text-sm text-[var(--text-muted)]" role="alert">
+            <p className="text-sm text-ink-muted" role="alert">
               {t('tracking.drawer.loadFailed')}
             </p>
           )}
@@ -86,17 +86,13 @@ export function DeliveryTrackingDrawer({ orderId, open, onOpenChange }: Props) {
             <div className="space-y-4">
               <div className="space-y-1 text-sm">
                 <p>
-                  <span className="text-[var(--text-muted)]">
-                    {t('tracking.drawer.restaurant')}{' '}
-                  </span>
+                  <span className="text-ink-muted">{t('tracking.drawer.restaurant')} </span>
                   {data.restaurantName || '—'}
                 </p>
                 {data.assignment && (
                   <>
                     <p>
-                      <span className="text-[var(--text-muted)]">
-                        {t('tracking.drawer.driver')}{' '}
-                      </span>
+                      <span className="text-ink-muted">{t('tracking.drawer.driver')} </span>
                       {data.assignment.driverName || '—'}
                       {data.assignment.driverPhone ? ` · ${data.assignment.driverPhone}` : ''}
                     </p>
@@ -114,15 +110,12 @@ export function DeliveryTrackingDrawer({ orderId, open, onOpenChange }: Props) {
                   </>
                 )}
                 {data.routeNumber && (
-                  <p className="text-xs text-[var(--text-muted)]">
+                  <p className="text-xs text-ink-muted">
                     {t('tracking.drawer.route', { number: data.routeNumber })}
                   </p>
                 )}
                 {destinationLabel ? (
-                  <p
-                    className="text-sm text-[var(--text-primary)]"
-                    data-testid="tracking-drawer-destination"
-                  >
+                  <p className="text-sm text-ink" data-testid="tracking-drawer-destination">
                     {destinationLabel}
                   </p>
                 ) : null}
