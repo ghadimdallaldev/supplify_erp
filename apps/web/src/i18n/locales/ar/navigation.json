@@ -102,6 +102,12 @@
     "notificationsEmptyHint": "ستظهر تحديثات الطلبات والتنبيهات هنا.",
     "logoutTitle": "{{name}} — انقر لتسجيل الخروج",
     "openUserMenu": "قائمة الحساب لـ {{name}}",
+    "theme": {
+      "label": "المظهر",
+      "light": "فاتح",
+      "dark": "داكن",
+      "system": "النظام"
+    },
     "logout": "تسجيل الخروج",
     "loggedOutSuccess": "تم تسجيل الخروج بنجاح",
     "logoutFailed": "فشل تسجيل الخروج",

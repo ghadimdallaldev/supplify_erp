@@ -25,9 +25,9 @@ function MobileNavBadge({ count, tone }: { count: number; tone: StatusTone }) {
   if (count <= 0) return null
 
   return (
-    <span className="absolute -end-1 -top-0.5 flex items-center gap-0.5 rounded-full border border-[var(--surface)] bg-[var(--surface)] px-1 py-px shadow-sm">
+    <span className="absolute -end-1 -top-0.5 flex items-center gap-0.5 rounded-full border border-surface bg-surface px-1 py-px shadow-sm">
       <StatusDot tone={tone} />
-      <span className="text-[9px] font-bold leading-none text-[var(--text)]">
+      <span className="font-mono text-2xs font-medium leading-none text-ink">
         {count > 9 ? '9+' : count}
       </span>
     </span>
@@ -97,7 +97,7 @@ export function SupplierMobileNav() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-line/40 bg-[var(--surface)] pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="glass-regular fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] lg:hidden"
       aria-label="Primary navigation"
     >
       <div className="flex items-stretch justify-around">
@@ -109,25 +109,18 @@ export function SupplierMobileNav() {
               key={item.href}
               to={item.href}
               data-testid={item.testId}
+              aria-current={active ? 'page' : undefined}
               className={cn(
-                'erp-pressable flex min-h-[44px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-2 py-2 text-[10px] font-medium touch-manipulation',
-                active
-                  ? 'text-[var(--brand)]'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-mid)]'
+                'erp-pressable flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-2 py-2 text-2xs font-medium touch-manipulation',
+                active ? 'text-brand' : 'text-ink-muted hover:text-ink-mid'
               )}
             >
               <span className="relative flex h-8 w-8 items-center justify-center">
                 {active ? (
-                  <span
-                    aria-hidden
-                    className="absolute inset-0 rounded-full bg-[var(--brand-pale)]"
-                  />
+                  <span aria-hidden className="absolute inset-0 rounded-full bg-brand-pale" />
                 ) : null}
                 <Icon
-                  className={cn(
-                    'relative h-5 w-5',
-                    active ? 'text-[var(--brand)]' : 'text-[var(--text-muted)]'
-                  )}
+                  className={cn('relative size-5', active ? 'text-brand' : 'text-ink-muted')}
                   aria-hidden
                 />
                 {item.badge ? (

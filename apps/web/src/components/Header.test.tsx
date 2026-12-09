@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { screen, fireEvent } from '@testing-library/react'
 import { Header } from './Header'
 import { renderWithProviders } from '../test/utils'
@@ -44,11 +44,32 @@ describe('Header', () => {
     vi.clearAllMocks()
   })
 
+  afterEach(() => {
+    localStorage.removeItem('supplify.theme')
+    document.documentElement.classList.remove('dark')
+  })
+
   it('should render header with content', () => {
     renderWithProviders(<Header />)
     expect(screen.getByTestId('header')).toBeInTheDocument()
     fireEvent.click(screen.getByTestId('user-menu-trigger'))
     expect(screen.getByTestId('logout-button')).toBeInTheDocument()
     expect(screen.getByTestId('language-switcher')).toBeInTheDocument()
+  })
+
+  it('updates and remembers the workspace appearance from the account menu', () => {
+    renderWithProviders(<Header />)
+    fireEvent.click(screen.getByTestId('user-menu-trigger'))
+    const dark = screen.getByRole('radio', { name: 'Dark' })
+    fireEvent.click(dark)
+    expect(dark).toBeChecked()
+    expect(document.documentElement).toHaveClass('dark')
+    expect(localStorage.getItem('supplify.theme')).toBe('dark')
+
+    const light = screen.getByRole('radio', { name: 'Light' })
+    fireEvent.click(light)
+    expect(light).toBeChecked()
+    expect(document.documentElement).not.toHaveClass('dark')
+    expect(localStorage.getItem('supplify.theme')).toBe('light')
   })
 })

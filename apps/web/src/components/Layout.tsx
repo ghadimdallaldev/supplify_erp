@@ -357,7 +357,7 @@ export function Layout() {
 
   return (
     <TenantBrandingProvider>
-      <TooltipProvider delayDuration={400} skipDelayDuration={0}>
+      <TooltipProvider delayDuration={350} skipDelayDuration={300}>
         <BranchProvider>
           <div className="min-h-screen min-h-[100dvh]">
             <ScrollToHash />

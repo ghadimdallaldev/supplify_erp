@@ -21,8 +21,8 @@ export function BranchSwitcher() {
 
   if (!isLoading && accounts.length <= 1 && activeAccount) {
     return (
-      <div className="flex max-w-[min(42vw,180px)] items-center gap-1.5 rounded-md border border-[var(--app-border)] bg-[var(--surface)] px-1.5 py-1 text-sm sm:max-w-[180px] sm:gap-2 sm:px-2">
-        <Building2 className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+      <div className="flex max-w-[min(42vw,180px)] items-center gap-1.5 rounded-md border border-line bg-surface px-1.5 py-1 text-sm sm:max-w-[180px] sm:gap-2 sm:px-2">
+        <Building2 className="size-4 shrink-0 text-ink-muted" />
         <span className="truncate">{activeAccount.name}</span>
       </div>
     )
@@ -33,13 +33,11 @@ export function BranchSwitcher() {
   }
 
   return (
-    <div className="flex max-w-[min(48vw,220px)] items-center gap-1.5 rounded-md border border-[var(--app-border)] bg-[var(--surface)] px-1.5 py-1 text-sm sm:max-w-none sm:gap-2 sm:px-2">
-      <Building2 className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
-      {(isLoading || isSwitching) && (
-        <Loader2 className="h-3 w-3 animate-spin text-[var(--text-muted)]" />
-      )}
+    <div className="flex max-w-[min(48vw,220px)] items-center gap-1.5 rounded-md border border-line bg-surface px-1.5 py-1 text-sm sm:max-w-none sm:gap-2 sm:px-2">
+      <Building2 className="size-4 shrink-0 text-ink-muted" />
+      {(isLoading || isSwitching) && <Loader2 className="h-3 w-3 animate-spin text-ink-muted" />}
       <select
-        className="min-w-0 max-w-[min(36vw,140px)] cursor-pointer truncate border-none bg-transparent text-sm outline-none sm:max-w-[180px]"
+        className="min-w-0 max-w-[min(36vw,140px)] cursor-pointer truncate border-none bg-transparent text-sm focus-visible:outline-ring sm:max-w-[180px]"
         value={activeAccountId ?? ''}
         onChange={(event) => {
           const nextId = event.target.value || null
@@ -58,7 +56,7 @@ export function BranchSwitcher() {
       {(isEffectiveSupplier || isEffectiveRestaurant) && isOrgScope && accounts.length > 1 && (
         <Link
           to="/app/org"
-          className="hidden text-xs text-[var(--brand)] whitespace-nowrap hover:underline sm:inline"
+          className="hidden text-xs text-brand whitespace-nowrap hover:underline sm:inline"
           title="Organization overview"
         >
           Manage

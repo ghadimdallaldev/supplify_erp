@@ -20,4 +20,6 @@ These runs use the isolated loopback web and API fixture. Scratch paths are rela
 | 5. Overlays                          | 18 focused tests passed. Reviewed 10 quick-list dialog and command palette captures in `tmp/ui-redesign/task-5`.                                                                                                                                                                                                       |
 | 6. Empty, loading and error states   | 27 focused tests passed. Reviewed five disputes empty-state captures in `tmp/ui-redesign/task-6`. The existing Open dispute action is above the empty list.                                                                                                                                                            |
 
+The workspace shell and theme phase passed 10 focused tests. Dashboard, orders and account menu captures are in `tmp/ui-redesign/task-7`. The account menu switched, followed the OS theme, persisted across reload and returned focus after Escape. The Arabic restaurant navigation fit at 375 px with 69 px-high targets. The dark Upgrade action measured 5.85:1.
+
 Mobile parity is recorded for both apps in the [parity log](../../../../../docs/mobile/MOBILE_FEATURE_PARITY.md).

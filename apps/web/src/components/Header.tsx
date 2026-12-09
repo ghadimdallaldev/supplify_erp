@@ -9,7 +9,18 @@ import {
 } from '../services/api'
 import { openBrowseUpgrade } from '../lib/openBrowseUpgrade'
 import { Button } from './ui/button'
-import { ChevronRight, TrendingUp, Settings, Menu, Search, LogOut } from 'lucide-react'
+import {
+  ChevronRight,
+  TrendingUp,
+  Settings,
+  Menu,
+  Search,
+  LogOut,
+  Sun,
+  Moon,
+  Monitor,
+  Plus,
+} from 'lucide-react'
 import { toast } from 'sonner'
 import { BranchSwitcher } from './BranchSwitcher'
 import { useNavigate, useLocation, Link } from 'react-router-dom'
@@ -19,9 +30,15 @@ import { CommandPalette } from './search/CommandPalette'
 import { resolveHeaderContextAction } from './headerContextAction'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover'
-import { Plus } from 'lucide-react'
 import { HeaderNotifications } from './HeaderNotifications'
 import { useWorkspaceNavigation } from './sidebar/useWorkspaceNavigation'
+import { useThemePreference } from '../lib/theme'
+
+const THEME_OPTIONS = [
+  { value: 'light', Icon: Sun },
+  { value: 'dark', Icon: Moon },
+  { value: 'system', Icon: Monitor },
+] as const
 
 const PAGE_NAMES: Record<string, string> = {
   '/app/dashboard': 'dashboard',
@@ -86,6 +103,7 @@ export function Header({
   const [logout] = useLogoutMutation()
   const [commandOpen, setCommandOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
+  const [theme, setTheme] = useThemePreference()
   const navigate = useNavigate()
   const [recordConversionEvent] = useRecordConversionEventMutation()
   const { data: entitlementsData } = useGetEntitlementsQuery(undefined, {
@@ -184,7 +202,7 @@ export function Header({
       {onOpenMobileNav && !isAdminPortalRoute && (
         <button
           type="button"
-          className="flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--app-bg-subtle)] hover:text-[var(--text)] lg:hidden"
+          className="workspace-header-icon lg:hidden"
           aria-label={t('openMenu')}
           aria-controls="workspace-sidebar"
           aria-expanded={mobileNavOpen}
@@ -198,29 +216,24 @@ export function Header({
         <div className="flex min-w-0 items-center gap-2 text-sm">
           {user?.workspace?.tenantName && (
             <>
-              <span className="hidden max-w-36 truncate font-medium text-[var(--text-muted)] xl:inline">
+              <span className="hidden max-w-36 truncate font-medium text-ink-muted xl:inline">
                 {user.workspace.tenantName}
               </span>
               <ChevronRight
                 size={13}
-                className="hidden shrink-0 text-[var(--text-muted)] xl:block rtl:rotate-180"
+                className="hidden shrink-0 text-ink-muted xl:block rtl:-scale-x-100"
                 aria-hidden
               />
             </>
           )}
-          <span className="truncate font-semibold text-[var(--text)]" aria-current="page">
+          <span className="truncate font-semibold text-ink" aria-current="page">
             {pageName}
           </span>
         </div>
         {location.pathname !== '/app/orders' && contextAction && contextActionLabel && (
-          <Button
-            asChild
-            size="sm"
-            className="hidden shrink-0 md:inline-flex"
-            style={{ background: 'var(--brand)', borderColor: 'var(--brand)', color: '#fff' }}
-          >
+          <Button asChild size="sm" className="hidden shrink-0 md:inline-flex">
             <Link to={contextAction.href} data-testid="header-context-action">
-              <Plus className="me-1.5" style={{ width: 14, height: 14 }} aria-hidden />
+              <Plus className="me-1.5 size-4" aria-hidden />
               {contextActionLabel}
             </Link>
           </Button>
@@ -240,27 +253,22 @@ export function Header({
               size="sm"
               onClick={handleNavUpgrade}
               className="relative hidden min-h-9 sm:inline-flex"
-              style={
-                hasUrgency
-                  ? { background: 'var(--brand)', borderColor: 'var(--brand)', color: '#fff' }
-                  : { borderColor: 'var(--app-border-mid)', color: 'var(--text-mid)' }
-              }
             >
-              <TrendingUp className="me-1" style={{ width: 14, height: 14 }} />
+              <TrendingUp className="me-1 size-4" />
               {hasUrgency ? t('header.upgrade') : t('header.plans')}
               {hasUrgency && (
-                <span className="absolute -top-0.5 -end-0.5 h-2 w-2 rounded-full border-2 border-[var(--surface)] bg-[var(--amber-mid)]" />
+                <span className="absolute -top-0.5 -end-0.5 h-2 w-2 rounded-full border-2 border-surface bg-amber-mid" />
               )}
             </Button>
             <button
               type="button"
-              className="relative flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--app-bg-subtle)] hover:text-[var(--text)] sm:hidden"
+              className="relative workspace-header-icon sm:hidden"
               aria-label={hasUrgency ? t('header.upgradePlan') : t('header.viewPlans')}
               onClick={handleNavUpgrade}
             >
-              <TrendingUp size={16} className={hasUrgency ? 'text-[var(--brand)]' : undefined} />
+              <TrendingUp size={16} className={hasUrgency ? 'text-brand' : undefined} />
               {hasUrgency && (
-                <span className="absolute end-1.5 top-1.5 h-2 w-2 rounded-full bg-[var(--amber-mid)]" />
+                <span className="absolute end-1.5 top-1.5 h-2 w-2 rounded-full bg-amber-mid" />
               )}
             </button>
           </>
@@ -269,12 +277,12 @@ export function Header({
         {/* Command palette */}
         <button
           type="button"
-          className="flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--app-bg-subtle)] hover:text-[var(--text)] md:hidden"
+          className="workspace-header-icon md:hidden"
           aria-label={t('header.openCommandPalette')}
           aria-haspopup="dialog"
           onClick={() => setCommandOpen(true)}
         >
-          <Search size={16} />
+          <Search className="size-4" />
         </button>
         <button
           type="button"
@@ -283,10 +291,8 @@ export function Header({
           aria-haspopup="dialog"
           onClick={() => setCommandOpen(true)}
         >
-          <Search size={15} className="shrink-0 text-[var(--text-muted)]" aria-hidden />
-          <span className="flex-1 text-xs text-[var(--text-muted)]">
-            {t('command.searchPages')}
-          </span>
+          <Search className="size-4 shrink-0 text-ink-muted" aria-hidden />
+          <span className="flex-1 text-xs text-ink-muted">{t('command.searchPages')}</span>
           <kbd className="workspace-keycap hidden lg:inline">
             {/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}
           </kbd>
@@ -306,7 +312,7 @@ export function Header({
             <button
               type="button"
               data-testid="user-menu-trigger"
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--app-border-mid)] bg-[var(--app-bg-subtle)] text-[11px] font-semibold text-[var(--text-mid)] transition-colors hover:bg-[var(--surface-mid)]"
+              className="flex size-10 shrink-0 items-center justify-center sm:size-8 rounded-md border border-line-strong bg-subtle text-2xs font-semibold text-ink-mid transition-colors hover:bg-surface-mid"
               aria-label={t('header.openUserMenu', {
                 name: user?.displayName || user?.email || '',
               })}
@@ -314,39 +320,72 @@ export function Header({
               {initials}
             </button>
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-56 p-0">
-            <div className="border-b border-[var(--app-border)] px-3 py-2.5">
-              <p className="truncate text-sm font-semibold text-[var(--text)]">
+          <PopoverContent
+            align="end"
+            className="max-h-[var(--radix-popover-content-available-height)] w-64 overflow-y-auto p-0"
+          >
+            <div className="border-b border-line px-3 py-2.5">
+              <p className="truncate text-sm font-semibold text-ink">
                 {user?.displayName || user?.email}
               </p>
               {user?.displayName && user?.email && (
-                <p className="truncate text-xs text-[var(--text-muted)]">{user.email}</p>
+                <p className="truncate text-xs text-ink-muted">{user.email}</p>
               )}
             </div>
             <div className="p-1">
               <button
                 type="button"
-                className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-[var(--text)] transition-colors hover:bg-[var(--app-bg-subtle)]"
+                className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-ink transition-colors hover:bg-subtle"
                 onClick={() => {
                   setUserMenuOpen(false)
                   navigate('/app/settings')
                 }}
               >
-                <Settings size={15} className="shrink-0 text-[var(--text-muted)]" />
+                <Settings size={15} className="shrink-0 text-ink-muted" />
                 {t('settings')}
               </button>
             </div>
-            <div className="border-t border-[var(--app-border)] px-3 py-2.5">
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-[var(--text-muted)]">
+            <fieldset
+              role="radiogroup"
+              aria-labelledby="account-theme-label"
+              className="min-w-0 border-t border-line px-3 py-2.5"
+            >
+              <span
+                id="account-theme-label"
+                className="mb-2 block text-xs font-medium text-ink-muted"
+              >
+                {t('header.theme.label')}
+              </span>
+              <div className="grid grid-cols-3 gap-1 rounded-lg border border-line bg-surface-mid p-1">
+                {THEME_OPTIONS.map(({ value, Icon }) => (
+                  <label key={value} className="min-w-0 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="account-theme"
+                      value={value}
+                      checked={theme === value}
+                      onChange={() => setTheme(value)}
+                      className="peer sr-only"
+                    />
+                    <span className="flex min-h-10 items-center justify-center gap-1 rounded-md border border-transparent px-1 text-xs font-medium text-ink-muted peer-checked:border-line peer-checked:bg-surface peer-checked:text-brand peer-focus-visible:ring-2 peer-focus-visible:ring-ring sm:min-h-8">
+                      <Icon className="size-3.5 shrink-0" />
+                      {t(`header.theme.${value}`)}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div className="border-t border-line px-3 py-2.5">
+              <p className="mb-2 text-xs font-medium text-ink-muted">
                 {t('language.switch', { ns: 'common' })}
               </p>
               <LanguageSwitcher compact />
             </div>
-            <div className="border-t border-[var(--app-border)] p-1">
+            <div className="border-t border-line p-1">
               <button
                 type="button"
                 data-testid="logout-button"
-                className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-[var(--red)] transition-colors hover:bg-[var(--app-bg-subtle)]"
+                className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-sm text-red transition-colors hover:bg-subtle"
                 onClick={() => {
                   setUserMenuOpen(false)
                   void handleLogout()
