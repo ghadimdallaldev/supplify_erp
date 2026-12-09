@@ -81,7 +81,7 @@ const SelectTrigger = React.forwardRef<
         onChange={handleChange}
         className={cn(
           fieldControlClass,
-          'flex h-10 cursor-pointer appearance-none py-2 ps-3 pe-10',
+          'field-select flex h-10 cursor-pointer appearance-none py-2 ps-3 pe-10',
           className
         )}
         {...props}
