@@ -13,7 +13,7 @@ export function DashboardLoading() {
       </div>
       <div className="dashboard-kpi-strip" style={{ ['--kpi-count' as string]: 4 }}>
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="dashboard-kpi grid gap-2">
+          <div key={i} className="dashboard-kpi grid gap-2 p-4">
             <Skeleton className="h-6 w-24 max-w-full" />
             <Skeleton className="h-3 w-20 max-w-full" />
             <Skeleton className="h-3 w-16 max-w-full" />

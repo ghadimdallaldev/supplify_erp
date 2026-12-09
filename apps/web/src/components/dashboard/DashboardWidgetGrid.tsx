@@ -754,27 +754,19 @@ export function DashboardWidgetGrid(props: any) {
             >
               <div className="grid grid-cols-2 gap-2 text-sm">
                 <div>
-                  <span className="text-[var(--text-muted)]">
-                    {t('widgets.customerGrowth.imported')}
-                  </span>
+                  <span className="text-ink-muted">{t('widgets.customerGrowth.imported')}</span>
                   <div className="font-semibold">{growthMetrics.importedCustomers}</div>
                 </div>
                 <div>
-                  <span className="text-[var(--text-muted)]">
-                    {t('widgets.customerGrowth.converted')}
-                  </span>
+                  <span className="text-ink-muted">{t('widgets.customerGrowth.converted')}</span>
                   <div className="font-semibold">{growthMetrics.convertedCustomers}</div>
                 </div>
                 <div>
-                  <span className="text-[var(--text-muted)]">
-                    {t('widgets.customerGrowth.invited')}
-                  </span>
+                  <span className="text-ink-muted">{t('widgets.customerGrowth.invited')}</span>
                   <div className="font-semibold">{growthMetrics.invitedCustomers}</div>
                 </div>
                 <div>
-                  <span className="text-[var(--text-muted)]">
-                    {t('widgets.customerGrowth.rewards')}
-                  </span>
+                  <span className="text-ink-muted">{t('widgets.customerGrowth.rewards')}</span>
                   <div className="font-semibold flex items-center gap-1">
                     <Users className="h-3 w-3" />
                     {t('widgets.customerGrowth.freeMonths', {

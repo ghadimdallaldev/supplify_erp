@@ -50,6 +50,7 @@ import { RequirePermission } from '../components/RequirePermission'
 import { PageHeader } from '../components/ui/page-header'
 import { PageShell } from '../components/ui/page-shell'
 import { EmptyState } from '../components/ui/empty-state'
+import { KpiCard as WorkspaceKpiCard } from '../components/ui/kpi-card'
 
 const OPS_QUICK_ACTION_KEYS = [
   {
@@ -185,7 +186,7 @@ const QUICK_ACTION_KEY_SETS = {
 function KpiCard({
   label,
   value,
-  icon: Icon,
+  icon,
   href,
   testId,
   extra,
@@ -197,50 +198,36 @@ function KpiCard({
   testId: string
   extra?: ReactNode
 }) {
-  const shellClass =
-    'flex h-full min-h-[94px] min-w-0 flex-col gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5'
-  const main = (
-    <>
-      <div className="flex items-start justify-between gap-2">
-        <span className="text-xs font-semibold text-[var(--text-muted)]">{label}</span>
-        <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[var(--app-bg-subtle)] text-[var(--brand-action)]">
-          <Icon size={15} aria-hidden />
-        </span>
-      </div>
-      <span className="break-words text-2xl font-semibold tracking-tight tabular-nums text-[var(--text)]">
-        {value}
-      </span>
-    </>
+  const card = (
+    <WorkspaceKpiCard
+      label={label}
+      value={value}
+      icon={icon}
+      tone="neutral"
+      size="sm"
+      className="h-full"
+      testId={!href && !extra ? testId : undefined}
+    />
   )
 
-  if (href && extra) {
-    return (
-      <div data-testid={testId} className={shellClass}>
-        <Link to={href} className="no-underline hover:opacity-90 transition-opacity block">
-          {main}
-        </Link>
-        {extra}
-      </div>
-    )
-  }
-
-  if (href) {
-    return (
-      <Link
-        to={href}
-        data-testid={testId}
-        className="no-underline hover:opacity-90 transition-opacity"
-      >
-        <div className={shellClass}>{main}</div>
-      </Link>
-    )
-  }
-
-  return (
-    <div data-testid={testId} className={shellClass}>
+  const main = href ? (
+    <Link
+      to={href}
+      data-testid={!extra ? testId : undefined}
+      className="block h-full min-w-0 rounded-lg no-underline"
+    >
+      {card}
+    </Link>
+  ) : (
+    card
+  )
+  return extra ? (
+    <div data-testid={testId} className="flex min-w-0 flex-col gap-2">
       {main}
       {extra}
     </div>
+  ) : (
+    main
   )
 }
 
@@ -380,12 +367,12 @@ export function SupplierCommandCenterPage() {
       <RequirePermission {...gateProps}>
         <div
           data-testid="supplier-command-center-error"
-          className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-6 text-center"
+          className="rounded-xl border border-line bg-surface p-6 text-center"
           role="alert"
         >
           <AlertTriangle size={32} className="text-[var(--brand)] mx-auto mb-3" />
           <p className="font-bold text-[var(--text)]">{t('commandCenter.error.title')}</p>
-          <p className="text-sm text-[var(--text-muted)] mt-2 max-w-md mx-auto">
+          <p className="text-sm text-ink-muted mt-2 max-w-md mx-auto">
             {(error as { data?: { error?: { message?: string } } })?.data?.error?.message ||
               t('commandCenter.error.description')}
           </p>
@@ -402,7 +389,7 @@ export function SupplierCommandCenterPage() {
       <PageShell data-testid="supplier-command-center-page">
         {persona.readOnly && (
           <p
-            className="rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)] px-3 py-2 text-xs text-[var(--text-muted)]"
+            className="rounded-lg border border-line bg-brand-ultra px-3 py-2 text-xs text-ink-muted"
             role="status"
           >
             {t('commandCenter.readOnlyBanner', { role: persona.roleLabel })}
@@ -425,7 +412,7 @@ export function SupplierCommandCenterPage() {
                 className="w-full sm:w-auto"
               >
                 <Link to="/app/dashboard">
-                  <BarChart3 className="h-4 w-4 mr-1.5" />
+                  <BarChart3 className="h-4 w-4 me-1.5" />
                   {t('commandCenter.analyticsDashboard')}
                 </Link>
               </Button>
@@ -434,7 +421,7 @@ export function SupplierCommandCenterPage() {
         />
 
         <nav
-          className="-mx-1 flex gap-2 overflow-x-auto overscroll-x-contain rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-2.5 sm:mx-0 sm:flex-wrap"
+          className="-mx-1 flex gap-2 overflow-x-auto overscroll-x-contain rounded-xl border border-line bg-surface p-2.5 sm:mx-0 sm:flex-wrap"
           aria-label={t('commandCenter.quickActionsAria')}
           data-testid="command-center-quick-actions"
         >
@@ -443,7 +430,7 @@ export function SupplierCommandCenterPage() {
               key={testId}
               to={href}
               data-testid={testId}
-              className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold text-[var(--text)] no-underline transition-colors hover:border-[var(--brand-light)] hover:bg-[var(--brand-ultra)] sm:shrink"
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink no-underline transition-colors hover:border-brand-light hover:bg-brand-ultra sm:shrink"
             >
               <Icon size={14} className="text-[var(--brand)]" />
               {label}
@@ -476,9 +463,9 @@ export function SupplierCommandCenterPage() {
                     previews?.deliveryGpsSummary ? (
                       <div
                         data-testid="delivery-gps-summary"
-                        className="mt-1 border-t border-[var(--app-border)] pt-2 text-xs"
+                        className="mt-1 border-t border-line pt-2 text-xs"
                       >
-                        <p className="mb-1.5 font-semibold text-[var(--text-muted)]">
+                        <p className="mb-1.5 font-semibold text-ink-muted">
                           {t('commandCenter.kpis.gpsToday')}
                         </p>
                         <div className="flex flex-wrap gap-x-3 gap-y-1 text-[var(--text)]">
@@ -489,7 +476,7 @@ export function SupplierCommandCenterPage() {
                             {t('commandCenter.kpis.live')}
                           </span>
                           <span>
-                            <span className="font-bold text-amber-600">
+                            <span className="font-bold text-amber">
                               {previews.deliveryGpsSummary.stale ?? 0}
                             </span>{' '}
                             {t('commandCenter.kpis.stale')}
@@ -547,25 +534,25 @@ export function SupplierCommandCenterPage() {
         {layout.showPriorities && (
           <section
             data-testid="todays-priorities"
-            className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5"
+            className="rounded-xl border border-line bg-surface p-3.5"
           >
-            <h2 className="mb-3 flex items-center gap-2 text-base font-semibold tracking-tight text-[var(--text)]">
+            <h2 className="mb-3 flex items-center gap-2 text-base font-semibold tracking-tight text-ink">
               <ClipboardList size={16} />
               {t('commandCenter.priorities.title')}
             </h2>
             {todaysPriorities.length === 0 ? (
               <div
                 data-testid="priorities-empty"
-                className="flex items-center gap-3 rounded-lg bg-[var(--app-bg-subtle)] px-3 py-4"
+                className="flex items-center gap-3 rounded-lg bg-subtle px-3 py-4"
               >
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--mint-pale)] text-[var(--mint)]">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-mint-pale text-mint">
                   <Check size={17} aria-hidden />
                 </span>
                 <div>
                   <p className="text-sm font-semibold">
                     {t('commandCenter.priorities.emptyTitle')}
                   </p>
-                  <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                  <p className="mt-0.5 text-xs text-ink-muted">
                     {t('commandCenter.priorities.emptyDescription')}
                   </p>
                 </div>
@@ -590,7 +577,7 @@ export function SupplierCommandCenterPage() {
                         : item.title}
                       <ArrowRight
                         size={14}
-                        className="shrink-0 text-[var(--text-muted)] rtl:rotate-180"
+                        className="shrink-0 text-ink-muted rtl:rotate-180"
                         aria-hidden
                       />
                     </Link>
@@ -624,7 +611,7 @@ export function SupplierCommandCenterPage() {
                     }) => (
                       <div
                         key={d.orderId}
-                        className="text-xs py-1 border-b border-[var(--app-border)] last:border-0"
+                        className="text-xs py-1 border-b border-line last:border-0"
                       >
                         <Link
                           to={`/app/orders/${d.orderId}`}
@@ -632,7 +619,7 @@ export function SupplierCommandCenterPage() {
                         >
                           {d.restaurantName}
                         </Link>
-                        <span className="text-[var(--text-muted)]">
+                        <span className="text-ink-muted">
                           {' '}
                           — {formatDeliveryStatus(d.deliveryStatus)}
                           {d.driverName ? ` · ${d.driverName}` : ''}
@@ -660,7 +647,7 @@ export function SupplierCommandCenterPage() {
                     ),
                   })}
                 </div>
-                <div className="text-xs text-[var(--text-muted)] mt-0.5">
+                <div className="text-xs text-ink-muted mt-0.5">
                   {t('commandCenter.previews.overdue', {
                     amount: formatReceivablesAmount(
                       previews?.receivables?.overdueTotal,
@@ -681,7 +668,7 @@ export function SupplierCommandCenterPage() {
                         <Link
                           key={d.restaurantId}
                           to={`/app/restaurants/${d.restaurantId}`}
-                          className="block text-xs mt-1.5 text-[var(--text)] hover:text-[var(--brand)]"
+                          className="block text-xs mt-1.5 text-ink hover:text-brand"
                           data-testid={`debtor-link-${d.restaurantId}`}
                         >
                           {d.restaurantName}: {formatCurrency(d.balanceDue)}
@@ -712,7 +699,7 @@ export function SupplierCommandCenterPage() {
                       <Link
                         key={p.productId}
                         to={`/app/products/${p.productId}`}
-                        className="block text-xs py-1 text-[var(--text)] hover:text-[var(--brand)]"
+                        className="block text-xs py-1 text-ink hover:text-brand"
                       >
                         {t('commandCenter.previews.left', { name: p.name, qty: p.availableQty })}
                       </Link>
@@ -746,13 +733,13 @@ export function SupplierCommandCenterPage() {
           <section
             id="reorder"
             data-testid="reorder-opportunities"
-            className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5"
+            className="rounded-xl border border-line bg-surface p-3.5"
           >
             <h2 className="text-[15px] font-extrabold mb-2.5 flex items-center gap-2 text-[var(--text)]">
               <Users size={16} />
               {t('commandCenter.reorder.title')}
               {(kpis?.customersDueReorder ?? 0) > 0 && (
-                <span className="text-xs font-normal text-[var(--text-muted)]">
+                <span className="text-xs font-normal text-ink-muted">
                   {t('commandCenter.reorder.due', { count: kpis!.customersDueReorder })}
                 </span>
               )}
@@ -783,7 +770,7 @@ export function SupplierCommandCenterPage() {
                       className="rounded-[10px] border border-[var(--app-border)] bg-[var(--surface)] p-3"
                     >
                       <div className="font-bold text-[13px]">{c.restaurantName}</div>
-                      <ul className="mt-2 text-xs text-[var(--text-muted)] space-y-1 list-disc pl-4">
+                      <ul className="mt-2 text-xs text-ink-muted space-y-1 list-disc ps-4">
                         <li>
                           {t('commandCenter.reorder.usuallyOrdersEvery', {
                             days: c.avgDaysBetween ?? '—',
@@ -835,10 +822,10 @@ export function SupplierCommandCenterPage() {
         {layout.showAtRisk && (atRiskData?.atRisk?.length ?? 0) > 0 && (
           <section
             data-testid="at-risk-expected-orders"
-            className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5"
+            className="rounded-xl border border-line bg-surface p-3.5"
           >
             <h2 className="text-[15px] font-extrabold mb-2.5 flex items-center gap-2 text-[var(--text)]">
-              <AlertTriangle size={16} className="text-amber-600" />
+              <AlertTriangle size={16} className="text-amber" />
               {t('commandCenter.atRisk.title')}
             </h2>
             <ul className="text-sm space-y-2">
@@ -849,7 +836,7 @@ export function SupplierCommandCenterPage() {
                   label: string
                   dayName: string
                 }) => (
-                  <li key={r.cadenceId} className="border-b border-[var(--app-border)] pb-2">
+                  <li key={r.cadenceId} className="border-b border-line pb-2">
                     {t('commandCenter.atRisk.item', {
                       restaurant: r.restaurantName,
                       label: r.label,
@@ -865,7 +852,7 @@ export function SupplierCommandCenterPage() {
         {layout.showBoostedDeals && (
           <section
             data-testid="preview-boosted-deals"
-            className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5"
+            className="rounded-xl border border-line bg-surface p-3.5"
           >
             <h2 className="text-[15px] font-extrabold mb-2 flex items-center gap-2">
               <Tag size={16} />
@@ -882,7 +869,7 @@ export function SupplierCommandCenterPage() {
                 </p>
                 <Link
                   to="/app/promotions"
-                  className="text-xs text-[var(--brand)] font-semibold mt-2 inline-block"
+                  className="text-xs text-brand font-semibold mt-2 inline-block"
                 >
                   {t('commandCenter.boostedDeals.manageDeals')}
                 </Link>
@@ -907,7 +894,7 @@ export function SupplierCommandCenterPage() {
           <Link
             to="/app/fulfillment"
             data-testid="preview-fulfillment-alerts"
-            className="text-[13px] flex items-center gap-2 text-amber-700 font-semibold"
+            className="text-[13px] flex items-center gap-2 text-amber font-semibold"
           >
             <Warehouse size={14} />
             {t('commandCenter.alerts.fulfillment', { count: kpis!.fulfillmentAlerts })}
@@ -938,10 +925,7 @@ function PreviewCard({
   viewAllLabel: string
 }) {
   return (
-    <div
-      data-testid={testId}
-      className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5"
-    >
+    <div data-testid={testId} className="rounded-xl border border-line bg-surface p-3.5">
       <div className="flex justify-between items-center mb-2">
         <span className="text-[13px] font-extrabold">{title}</span>
         <Link to={href} className="text-[11px] text-[var(--brand)] font-semibold no-underline">
@@ -954,5 +938,5 @@ function PreviewCard({
 }
 
 function EmptyInline({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <p className={`text-xs text-[var(--text-muted)] m-0 ${className}`}>{children}</p>
+  return <p className={`text-xs text-ink-muted m-0 ${className}`}>{children}</p>
 }
