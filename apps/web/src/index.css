@@ -131,8 +131,7 @@
     --shadow-xl:
       0 28px 70px -18px oklch(0.2 0.04 285 / 0.3), 0 8px 20px -8px oklch(0.2 0.04 285 / 0.12);
 
-    /* Glass — floating and chrome layers only. thin: top bar, sidebar, sticky headers.
-       regular: popovers, menus, toasts, floating bars. thick: dialogs, sheets, palette. */
+    /* Glass — thin chrome, regular menus and sticky headers, thick dialogs and sheets. */
     --glass-saturate: 180%;
     --glass-border: oklch(0.25 0.02 285 / 0.1);
     --glass-highlight: inset 0 1px 0 0 oklch(1 0 0 / 0.75);
@@ -554,7 +553,8 @@
     --glass-shadow: var(--glass-thin-shadow);
   }
 
-  .glass-regular {
+  .glass-regular,
+  [data-sticky-table] thead {
     --glass-bg: var(--glass-regular-bg);
     --glass-blur: var(--glass-regular-blur);
     --glass-shadow: var(--glass-regular-shadow);
@@ -568,7 +568,8 @@
 
   .glass-thin,
   .glass-regular,
-  .glass-thick {
+  .glass-thick,
+  [data-sticky-table] thead {
     background-color: var(--glass-bg);
     border-color: var(--glass-border);
     box-shadow: var(--glass-highlight), var(--glass-shadow);
@@ -576,7 +577,8 @@
   }
 
   /* Never blur inside blur: a nested glass layer falls back to the solid surface. */
-  :is(.glass-thin, .glass-regular, .glass-thick) :is(.glass-thin, .glass-regular, .glass-thick) {
+  :is(.glass-thin, .glass-regular, .glass-thick)
+    :is(.glass-thin, .glass-regular, .glass-thick, [data-sticky-table] thead) {
     background-color: var(--glass-solid-bg);
     backdrop-filter: none;
   }
@@ -584,7 +586,8 @@
   @supports not (backdrop-filter: blur(1px)) {
     .glass-thin,
     .glass-regular,
-    .glass-thick {
+    .glass-thick,
+    [data-sticky-table] thead {
       background-color: var(--glass-solid-bg);
     }
   }
@@ -592,7 +595,8 @@
   @media (prefers-reduced-transparency: reduce) {
     .glass-thin,
     .glass-regular,
-    .glass-thick {
+    .glass-thick,
+    [data-sticky-table] thead {
       background-color: var(--glass-solid-bg);
       backdrop-filter: none;
     }
@@ -601,7 +605,8 @@
   @media (prefers-contrast: more) {
     .glass-thin,
     .glass-regular,
-    .glass-thick {
+    .glass-thick,
+    [data-sticky-table] thead {
       background-color: var(--glass-solid-bg);
       border-color: var(--app-border-mid);
       backdrop-filter: none;
@@ -778,7 +783,21 @@
   }
 
   .workspace-data-table[data-density='compact'] :is(th, td) {
-    padding-block: 0.375rem;
+    padding-block: 0.5rem;
+  }
+
+  [data-sticky-table] thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+  }
+
+  [data-sticky-table] thead th {
+    background: transparent;
+  }
+
+  :is(.table-scroll, .workspace-data-table) thead {
+    border-block-end: 1px solid var(--app-border);
   }
 
   .workspace-data-table :is(td, th) {
@@ -895,7 +914,7 @@
 
   .workspace-segmented-tabs[data-indicator-ready='true'] .workspace-segmented-indicator {
     display: block;
-    transition: translate 220ms var(--ease-spring);
+    transition: translate var(--duration-popover) var(--ease-spring);
   }
 
   .workspace-segmented-tabs[data-indicator-ready='true'] [role='tab'][data-state='active'] {

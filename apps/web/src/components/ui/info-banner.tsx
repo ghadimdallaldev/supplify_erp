@@ -4,34 +4,11 @@ import { cn } from '../../lib/utils'
 
 export type InfoBannerTone = 'amber' | 'slate' | 'red' | 'neutral'
 
-const toneStyles: Record<
-  InfoBannerTone,
-  { container: string; title: string; description: string; icon: string }
-> = {
-  amber: {
-    container: 'border-amber-mid/35 bg-[var(--amber-pale)] text-[var(--text)]',
-    title: 'text-[var(--text)]',
-    description: 'text-[var(--text-mid)]',
-    icon: 'text-[var(--amber)]',
-  },
-  slate: {
-    container: 'border-[var(--app-border)] bg-[var(--app-bg-subtle)] text-[var(--text-mid)]',
-    title: 'text-[var(--text)]',
-    description: 'text-[var(--text-mid)]',
-    icon: 'text-[var(--text-muted)]',
-  },
-  red: {
-    container: 'border-red/30 bg-[var(--red-pale)] text-[var(--text)]',
-    title: 'text-[var(--text)]',
-    description: 'text-[var(--text-mid)]',
-    icon: 'text-[var(--red)]',
-  },
-  neutral: {
-    container: 'border-[var(--app-border)] bg-[var(--bg)] text-[var(--text-mid)]',
-    title: 'text-[var(--text)]',
-    description: 'text-[var(--text-mid)]',
-    icon: 'text-[var(--text-muted)]',
-  },
+const toneStyles: Record<InfoBannerTone, string> = {
+  amber: 'border-amber-mid/40 bg-amber-pale text-amber',
+  red: 'border-red-mid/40 bg-red-pale text-red',
+  slate: 'border-line bg-subtle text-ink-mid',
+  neutral: 'border-line bg-surface-mid text-ink-mid',
 }
 
 export function InfoBanner({
@@ -54,18 +31,16 @@ export function InfoBanner({
   const styles = toneStyles[tone]
   return (
     <div
-      className={cn('rounded-lg border px-4 py-3 text-sm', styles.container, className)}
+      className={cn('rounded-lg border px-4 py-3 text-sm', styles, className)}
       role="status"
       data-testid={testId}
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex gap-2">
-          {Icon ? (
-            <Icon className={cn('mt-0.5 h-4 w-4 shrink-0', styles.icon)} aria-hidden />
-          ) : null}
+          {Icon ? <Icon className="mt-0.5 size-4 shrink-0" aria-hidden /> : null}
           <div className="min-w-0">
-            <p className={cn('font-medium', styles.title)}>{title}</p>
-            {description ? <p className={cn('mt-1', styles.description)}>{description}</p> : null}
+            <div className="font-semibold">{title}</div>
+            {description ? <div className="mt-1 text-ink-mid">{description}</div> : null}
           </div>
         </div>
         {action ? <div className="shrink-0 self-start sm:ms-4">{action}</div> : null}

@@ -10,7 +10,7 @@ describe('PageShell maxWidth variants', () => {
       </PageShell>
     )
     const shell = container.querySelector('[data-testid="shell"]')
-    expect(shell?.className).toContain('max-w-[var(--content-max)]')
+    expect(shell).toHaveClass('max-w-content')
   })
 
   it('uses focused content max width', () => {

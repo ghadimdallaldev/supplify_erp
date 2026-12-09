@@ -29,12 +29,12 @@ export function TablePagination({
   return (
     <div
       className={cn(
-        'flex flex-col gap-3 border-t border-[var(--app-border)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between',
+        'flex flex-col gap-3 border-t border-line px-4 py-3 sm:flex-row sm:items-center sm:justify-between',
         className
       )}
       data-testid={testId}
     >
-      <p className="text-sm tabular-nums text-[var(--text-muted)]" aria-live="polite">
+      <p className="text-sm tabular-nums text-ink-muted" aria-live="polite">
         {summary}
       </p>
       <div className="flex items-center gap-2">
@@ -46,7 +46,7 @@ export function TablePagination({
           onClick={onPrev}
           data-testid={testId ? `${testId}-prev` : undefined}
         >
-          <ChevronLeft className="me-1 h-4 w-4 rtl:rotate-180" aria-hidden />
+          <ChevronLeft className="me-1 size-4 rtl:-scale-x-100" aria-hidden />
           {prevLabel}
         </Button>
         <Button
@@ -58,7 +58,7 @@ export function TablePagination({
           data-testid={testId ? `${testId}-next` : undefined}
         >
           {nextLabel}
-          <ChevronRight className="ms-1 h-4 w-4 rtl:rotate-180" aria-hidden />
+          <ChevronRight className="ms-1 size-4 rtl:-scale-x-100" aria-hidden />
         </Button>
       </div>
     </div>

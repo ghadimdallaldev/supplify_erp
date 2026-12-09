@@ -23,12 +23,12 @@ export function PageShell({
         ? 'max-w-[var(--content-max-wide)]'
         : maxWidth === 'full'
           ? 'max-w-none'
-          : 'max-w-[var(--content-max)]'
+          : 'max-w-content'
 
   return (
     <div
       className={cn(
-        'page-stack mx-auto w-full min-w-0 overflow-x-hidden',
+        'page-stack mx-auto w-full min-w-0',
         maxWidthClass,
         padding && 'content-padding-x',
         className
