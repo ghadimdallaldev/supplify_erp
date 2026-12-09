@@ -38,7 +38,7 @@ colors:
   ink: 'oklch(0.21 0.014 285)'
   ink-mid: 'oklch(0.39 0.014 285)'
   ink-muted: 'oklch(0.5 0.012 285)'
-  ink-faint: 'oklch(0.63 0.01 285)'
+  ink-faint: 'oklch(0.54 0.01 285)'
   chart-1: 'oklch(0.52 0.2 287)'
   chart-2: 'oklch(0.7 0.09 250)'
   chart-3: 'oklch(0.63 0.14 160)'
@@ -51,6 +51,7 @@ colors:
   glass-thick-bg: 'oklch(0.995 0.002 285 / 0.86)'
   glass-border: 'oklch(0.25 0.02 285 / 0.1)'
   scrim: 'oklch(0.2 0.02 285 / 0.32)'
+  control: 'oklch(0.63 0.008 285)'
 typography:
   2xs:
     fontFamily: "'Geist Variable', 'Noto Sans Arabic Variable', ui-sans-serif, system-ui, sans-serif"
@@ -239,7 +240,7 @@ Charts use `--chart-1` through `--chart-5` in order (tenant brand, blue, mint, a
 
 ### Neutral
 
-`canvas` and `subtle` provide the page background. Use `surface` for data and forms, `surface-mid` for hover and selected steps, and `surface-muted` for quiet groups. Use `line` for separators and `line-strong` for control boundaries, checking the latter against its actual background. Set primary copy in `ink`, secondary copy in `ink-mid` or `ink-muted`, and reserve `ink-faint` for cues whose contrast has been verified.
+`canvas` and `subtle` provide the page background. Use `surface` for data and forms, `surface-mid` for hover and selected steps, and `surface-muted` for quiet groups. Use `line` for separators, `line-strong` for stronger dividers and `control` for essential control outlines. Set primary copy in `ink`, secondary copy in `ink-mid` or `ink-muted`, and reserve `ink-faint` for cues whose contrast has been verified.
 
 ## Typography
 

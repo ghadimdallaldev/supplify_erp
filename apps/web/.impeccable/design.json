@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T13:53:17.347Z",
+  "generatedAt": "2026-12-09T14:00:11.090Z",
   "title": "Design System: Supplify ERP",
   "extensions": {
     "colorMeta": {
@@ -583,8 +583,8 @@
       "ink-faint": {
         "role": "neutral",
         "displayName": "Ink faint",
-        "canonical": "oklch(0.63 0.01 285)",
-        "dark": "oklch(0.55 0.01 285)",
+        "canonical": "oklch(0.54 0.01 285)",
+        "dark": "oklch(0.64 0.01 285)",
         "tonalRamp": [
           "oklch(0.15 0.0028 285)",
           "oklch(0.26 0.0052 285)",
@@ -787,6 +787,22 @@
           "oklch(0.84 0.0090 285)",
           "oklch(0.95 0.0040 285)"
         ]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Control",
+        "canonical": "oklch(0.63 0.008 285)",
+        "dark": "oklch(0.53 0.01 285)",
+        "tonalRamp": [
+          "oklch(0.15 0.0022 285)",
+          "oklch(0.26 0.0042 285)",
+          "oklch(0.37 0.0062 285)",
+          "oklch(0.49 0.0080 285)",
+          "oklch(0.6 0.0072 285)",
+          "oklch(0.72 0.0056 285)",
+          "oklch(0.84 0.0036 285)",
+          "oklch(0.95 0.0016 285)"
+        ]
       }
     },
     "typographyMeta": {
@@ -969,7 +985,7 @@
       "refersTo": "field",
       "description": "Solid text entry with a visible focus ring.",
       "html": "<input class=\"ds-field\" placeholder=\"Search products\" aria-label=\"Search products\">",
-      "css": ".ds-field{height:2.5rem;padding-inline:.75rem;border-radius:var(--radius);background:var(--surface);color:var(--text);border:1px solid var(--app-border-mid);font:400 .875rem var(--font-sans)}.ds-field::placeholder{color:var(--text-faint)}.ds-field:focus-visible{outline:2px solid var(--ring);outline-offset:2px}"
+      "css": ".ds-field{height:2.5rem;padding-inline:.75rem;border-radius:var(--radius);background:var(--surface);color:var(--text);border:1px solid var(--control-border);font:400 .875rem var(--font-sans)}.ds-field::placeholder{color:var(--text-faint)}.ds-field:focus-visible{outline:2px solid var(--ring);outline-offset:2px}"
     },
     {
       "name": "Navigation item",

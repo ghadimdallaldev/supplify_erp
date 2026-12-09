@@ -1,5 +1,9 @@
 Mobile parity audit — source of truth for this repo. Native Expo apps live only in the standalone sibling repositories: `C:/myProjects/supplify-mobile` (Android) and `C:/myProjects/supplify-mobile-ios` (iOS).
 
+## 2026-12-09 — Web glass redesign
+
+**Mobile skipped for Android (`supplify-mobile`) and iOS (`supplify-mobile-ios`).** The web design foundations and primitives change presentation and interaction styling with no API, auth, RBAC or client type contract change. The tokens in [DESIGN.md](../../DESIGN.md) can inform future native design-system work.
+
 ## 2026-12-08 — Keycloak theme cache busting
 
 **Mobile skipped, no client contract change.** Keycloak caches theme files for 30 days under a resources path that survives deploys, so devices kept the old sign-in CSS after the redesign. `theme.properties` now versions every style and script URL with `?v=20261208`. The Android Custom Tab and the iOS auth session load the hosted page like any browser, so both apps pick up the fresh CSS without an app change.

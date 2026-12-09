@@ -30,7 +30,7 @@ describe('Button Component', () => {
   it('should apply variant classes', () => {
     const { container } = render(<Button variant="destructive">Delete</Button>)
     const button = container.querySelector('button')
-    expect(button?.className).toMatch(/destructive|var\(--red\)/)
+    expect(button).toHaveClass('bg-red-solid', 'text-on-brand')
   })
 
   it('should apply size classes', () => {

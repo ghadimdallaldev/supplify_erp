@@ -21,7 +21,10 @@ const only = arg('only', '')
 const webOrigin = 'http://127.0.0.1:5180'
 const apiOrigin = 'http://127.0.0.1:3103'
 const fixture = JSON.parse(
-  fs.readFileSync(path.join(repo, 'tmp/qa-autonomous-backend/web-fixtures-retest.local.json'), 'utf8')
+  fs.readFileSync(
+    path.join(repo, 'tmp/qa-autonomous-backend/web-fixtures-retest.local.json'),
+    'utf8'
+  )
 )
 if (fixture.api !== apiOrigin || fixture.database !== 'web_e2e') {
   throw new Error('Unexpected QA fixture identity')
@@ -66,7 +69,11 @@ const SCREENS = [
   {
     id: 'order-detail',
     role: 'supplier',
-    path: async (page) => (await firstOrderHref(page)) ?? '/app/orders',
+    path: async (page) => {
+      const href = await firstOrderHref(page)
+      if (!href) throw new Error('The orders fixture did not render an order detail link')
+      return href
+    },
   },
   { id: 'fulfillment', role: 'supplier', path: '/app/fulfillment' },
   { id: 'products', role: 'supplier', path: '/app/products' },
@@ -76,10 +83,10 @@ const SCREENS = [
     id: 'command-palette',
     role: 'supplier',
     path: '/app/dashboard',
-    after: async (page) => {
+    after: async (page, locale) => {
       await page.keyboard.press('Control+k')
       await page.locator('[cmdk-input]').waitFor({ timeout: 5000 })
-      await page.keyboard.type('or')
+      await page.keyboard.insertText(locale === 'ar' ? 'طلب' : 'or')
       await page.waitForTimeout(300)
     },
   },
@@ -90,7 +97,7 @@ const SCREENS = [
     after: async (page) => {
       await page
         .locator('main button')
-        .filter({ hasText: /new|create|add/i })
+        .filter({ hasText: /new|create|add|جديد|إنشاء|إضافة/i })
         .first()
         .click({ timeout: 5000 })
       await page.locator('[role="dialog"]').first().waitFor({ timeout: 5000 })
@@ -117,13 +124,18 @@ try {
   const wanted = (id) => !only || only.split(',').includes(id)
   for (const screen of rtlOnly ? [] : SCREENS.filter((s) => wanted(s.id))) {
     for (const [vpName, viewport] of Object.entries(VIEWPORTS)) {
-      for (const theme of ['light', 'dark']) runs.push({ screen, vpName, viewport, theme, locale: 'en' })
+      for (const theme of ['light', 'dark'])
+        runs.push({ screen, vpName, viewport, theme, locale: 'en' })
     }
   }
-  const rtlIds = adhocPath ? [SCREENS[0].id] : ['dashboard', 'orders', 'login'].filter(wanted)
-  for (const id of rtlIds) {
-    const screen = SCREENS.find((s) => s.id === id)
-    runs.push({ screen, vpName: 'desktop', viewport: VIEWPORTS.desktop, theme: 'light', locale: 'ar' })
+  for (const screen of SCREENS.filter((s) => wanted(s.id))) {
+    runs.push({
+      screen,
+      vpName: 'desktop',
+      viewport: VIEWPORTS.desktop,
+      theme: 'light',
+      locale: 'ar',
+    })
   }
 
   for (const { screen, vpName, viewport, theme, locale } of runs) {
@@ -178,6 +190,8 @@ try {
       { theme, locale }
     )
     const page = await context.newPage()
+    const renderErrors = []
+    page.on('pageerror', (error) => renderErrors.push(error.message))
     const name = `${screen.id}--${vpName}--${theme}${locale === 'ar' ? '--rtl' : ''}.png`
     try {
       const target = typeof screen.path === 'function' ? await screen.path(page) : screen.path
@@ -185,9 +199,25 @@ try {
       await settle(page)
       // The pre-redesign app has no tenant theme preference; force the class so its dark
       // tokens are what gets captured. The redesigned app reads supplify.theme itself.
-      await page.evaluate((t) => document.documentElement.classList.toggle('dark', t === 'dark'), theme)
+      await page.evaluate(
+        (t) => document.documentElement.classList.toggle('dark', t === 'dark'),
+        theme
+      )
       await page.waitForTimeout(150)
-      if (screen.after) await screen.after(page)
+      if (screen.after) await screen.after(page, locale)
+      if (renderErrors.length) throw new Error(renderErrors.join('\n'))
+      if (await page.locator('#route-error-title').isVisible()) {
+        throw new Error('The route rendered an error page')
+      }
+      if (screen.role && !new URL(page.url()).pathname.startsWith('/app/')) {
+        throw new Error('The fixture user left the workspace route')
+      }
+      const direction = await page.evaluate(
+        () => getComputedStyle(document.documentElement).direction
+      )
+      if (direction !== (locale === 'ar' ? 'rtl' : 'ltr')) {
+        throw new Error(`The document rendered ${direction} for ${locale}`)
+      }
       await page.screenshot({ path: path.join(outDir, name) })
       results.push({ name, url: page.url(), ok: true })
       console.log('captured', name)
@@ -202,4 +232,5 @@ try {
 } finally {
   await browser.close()
   fs.writeFileSync(path.join(outDir, 'index.json'), JSON.stringify({ phase, results }, null, 2))
+  if (results.some(({ ok }) => !ok)) process.exitCode = 1
 }

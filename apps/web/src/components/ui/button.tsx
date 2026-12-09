@@ -4,27 +4,27 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-[background-color,border-color,color,opacity] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mid/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none',
+  'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-[background-color,border-color,color,opacity,scale] duration-ui ease-out active:scale-[0.98] active:duration-press focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 aria-busy:cursor-progress motion-reduce:transition-none motion-reduce:active:scale-100',
   {
     variants: {
       variant: {
         default:
-          'erp-pressable bg-[var(--brand-solid)] text-white border border-[var(--brand)] shadow-none hover:bg-[var(--brand-solid-hover)] hover:border-[var(--brand-mid)]',
+          'border border-transparent bg-brand-solid text-on-brand [@media(hover:hover)_and_(pointer:fine)]:hover:bg-brand-solid-hover',
         destructive:
-          'bg-[var(--red-solid)] text-white border border-[var(--red)] shadow-none hover:opacity-90',
+          'border border-transparent bg-red-solid text-on-brand [@media(hover:hover)_and_(pointer:fine)]:hover:bg-red-solid/90',
         outline:
-          'border border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-mid)] hover:bg-[var(--app-bg-subtle)] hover:border-[var(--app-border-mid)] hover:text-[var(--text)]',
+          'border border-control bg-surface text-ink-mid [@media(hover:hover)_and_(pointer:fine)]:hover:bg-surface-mid',
         secondary:
-          'bg-[var(--app-bg-subtle)] text-[var(--text-mid)] border border-[var(--app-border)] hover:bg-[var(--surface-mid)] hover:border-[var(--app-border-mid)]',
-        ghost: 'text-[var(--text)] hover:bg-[var(--app-bg-subtle)]',
-        link: 'text-[var(--brand-mid)] underline-offset-4 hover:underline',
+          'border border-line bg-subtle text-ink-mid [@media(hover:hover)_and_(pointer:fine)]:hover:bg-surface-mid',
+        ghost: 'text-ink [@media(hover:hover)_and_(pointer:fine)]:hover:bg-surface-mid',
+        link: 'text-brand underline-offset-4 [@media(hover:hover)_and_(pointer:fine)]:hover:underline',
       },
       size: {
         default: 'h-10 px-4 py-2',
-        sm: 'h-9 rounded-md px-3',
-        lg: 'h-11 rounded-md px-8',
-        touch: 'min-h-[44px] h-11 px-4 py-2.5 text-base sm:min-h-0 sm:h-10 sm:text-sm',
-        icon: 'h-10 w-10 min-h-[44px] min-w-[44px] sm:min-h-10 sm:min-w-10',
+        sm: 'h-10 px-3 sm:h-9',
+        lg: 'h-11 px-6',
+        touch: 'h-11 min-h-11 px-4 py-2.5 text-base sm:h-10 sm:min-h-0 sm:text-sm',
+        icon: 'size-11 min-h-11 min-w-11 sm:size-10 sm:min-h-10 sm:min-w-10',
       },
     },
     defaultVariants: {

@@ -73,6 +73,7 @@ export default {
       colors: {
         border: token('--border'),
         input: token('--input'),
+        control: token('--control-border'),
         ring: token('--ring'),
         background: token('--background'),
         foreground: token('--foreground'),
