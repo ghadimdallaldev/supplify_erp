@@ -1,0 +1,58 @@
+{
+  "rows": [
+    {
+      "file": "vendor-D6HP-qj-.js",
+      "raw": 613081,
+      "gzip": 187815
+    },
+    {
+      "file": "app-BAw2g8Pn.js",
+      "raw": 448595,
+      "gzip": 112585
+    },
+    {
+      "file": "react-vendor-CC-BBUpm.js",
+      "raw": 142657,
+      "gzip": 45606
+    },
+    {
+      "file": "ui-vendor-BGMPDf_f.js",
+      "raw": 141127,
+      "gzip": 31540
+    },
+    {
+      "file": "router-vendor-DmvAhW_c.js",
+      "raw": 92528,
+      "gzip": 31370
+    },
+    {
+      "file": "app-Bsy-N4Zl.css",
+      "raw": 144474,
+      "gzip": 26070
+    },
+    {
+      "file": "redux-vendor-CnKAfHLW.js",
+      "raw": 56037,
+      "gzip": 19104
+    },
+    {
+      "file": "query-vendor-BEMkS4wr.js",
+      "raw": 32885,
+      "gzip": 9870
+    },
+    {
+      "file": "vendor-CVXAapp1.css",
+      "raw": 14580,
+      "gzip": 3001
+    },
+    {
+      "file": "preload-helper-CS1eXPs2.js",
+      "raw": 1695,
+      "gzip": 881
+    }
+  ],
+  "totals": {
+    "js": 438771,
+    "css": 29071
+  }
+}
