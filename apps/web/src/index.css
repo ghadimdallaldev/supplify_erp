@@ -570,7 +570,8 @@
   .glass-regular,
   .glass-thick,
   [data-sticky-table] thead {
-    background-color: var(--glass-bg);
+    --glass-fill: var(--glass-bg);
+    background-color: var(--glass-fill);
     border-color: var(--glass-border);
     box-shadow: var(--glass-highlight), var(--glass-shadow);
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
@@ -579,7 +580,7 @@
   /* Never blur inside blur: a nested glass layer falls back to the solid surface. */
   :is(.glass-thin, .glass-regular, .glass-thick)
     :is(.glass-thin, .glass-regular, .glass-thick, [data-sticky-table] thead) {
-    background-color: var(--glass-solid-bg);
+    --glass-fill: var(--glass-solid-bg);
     backdrop-filter: none;
   }
 
@@ -588,7 +589,7 @@
     .glass-regular,
     .glass-thick,
     [data-sticky-table] thead {
-      background-color: var(--glass-solid-bg);
+      --glass-fill: var(--glass-solid-bg);
     }
   }
 
@@ -597,7 +598,7 @@
     .glass-regular,
     .glass-thick,
     [data-sticky-table] thead {
-      background-color: var(--glass-solid-bg);
+      --glass-fill: var(--glass-solid-bg);
       backdrop-filter: none;
     }
   }
@@ -607,7 +608,7 @@
     .glass-regular,
     .glass-thick,
     [data-sticky-table] thead {
-      background-color: var(--glass-solid-bg);
+      --glass-fill: var(--glass-solid-bg);
       border-color: var(--app-border-mid);
       backdrop-filter: none;
     }
@@ -804,6 +805,35 @@
     font-variant-numeric: tabular-nums;
   }
 
+  @keyframes open-dialog {
+    from {
+      opacity: 0;
+      scale: var(--dialog-enter-scale, 0.97);
+    }
+  }
+
+  @keyframes close-dialog {
+    to {
+      opacity: 0;
+      scale: var(--dialog-exit-scale, 0.98);
+    }
+  }
+
+  .dialog-motion[data-state='open'] {
+    animation: open-dialog var(--duration-popover) var(--ease-spring) both;
+  }
+
+  .dialog-motion[data-state='closed'] {
+    animation: close-dialog var(--duration-exit) var(--ease-out) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dialog-motion {
+      --dialog-enter-scale: 1;
+      --dialog-exit-scale: 1;
+    }
+  }
+
   /* Sheets slide from their edge on a soft spring; RTL mirrors the axis. */
   .workspace-sheet {
     --sheet-x: 0%;
@@ -848,11 +878,11 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .workspace-sheet[data-state='open'] {
-      animation: open-workspace-sheet 320ms var(--ease-spring-soft) both;
+      animation: open-workspace-sheet var(--duration-drawer) var(--ease-spring-soft) both;
     }
 
     .workspace-sheet[data-state='closed'] {
-      animation: close-workspace-sheet 180ms var(--ease-out) both;
+      animation: close-workspace-sheet var(--duration-exit) var(--ease-out) both;
     }
   }
 
