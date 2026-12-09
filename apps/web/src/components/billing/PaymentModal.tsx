@@ -203,7 +203,7 @@ export function PaymentModal() {
         </DialogHeader>
 
         <div className="mx-auto w-full max-w-xl space-y-4">
-          <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
+          <div className="flex items-center gap-2 rounded-lg border border-mint-mid/40 bg-mint-pale px-3 py-2 text-xs text-mint">
             <ShieldCheck className="h-4 w-4 shrink-0" />
             <span>
               Encrypted in transit (TLS). PCI-aligned: only the last 4 digits are kept on file.
@@ -211,7 +211,7 @@ export function PaymentModal() {
           </div>
 
           {billingStatus?.access?.inGracePeriod && (
-            <div className="flex gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+            <div className="flex gap-2 rounded-lg border border-amber-mid/40 bg-amber-pale px-3 py-2 text-sm text-amber">
               <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
               <span>
                 Payment overdue. Pay within{' '}
@@ -229,47 +229,42 @@ export function PaymentModal() {
                   onClick={() => setBillingCycle('MONTHLY')}
                   className={`rounded-lg border p-3 text-start transition-colors ${
                     billingCycle === 'MONTHLY'
-                      ? 'border-[var(--brand-mid)] bg-[var(--brand-ultra)] ring-1 ring-[var(--brand-mid)]'
+                      ? 'border-brand-mid bg-brand-ultra ring-1 ring-brand-mid'
                       : 'border-[var(--app-border)] hover:bg-[var(--bg)]'
                   }`}
                 >
-                  <p className="text-xs font-medium text-[var(--text-muted)]">Monthly</p>
+                  <p className="text-xs font-medium text-ink-muted">Monthly</p>
                   <p className="text-lg font-bold">{formatMoney(monthlyPrice)}</p>
-                  <p className="text-[10px] text-[var(--text-muted)]">Billed every month</p>
+                  <p className="text-[10px] text-ink-muted">Billed every month</p>
                 </button>
                 <button
                   type="button"
                   onClick={() => setBillingCycle('YEARLY')}
                   className={`rounded-lg border p-3 text-start transition-colors ${
                     billingCycle === 'YEARLY'
-                      ? 'border-[var(--brand-mid)] bg-[var(--brand-ultra)] ring-1 ring-[var(--brand-mid)]'
+                      ? 'border-brand-mid bg-brand-ultra ring-1 ring-brand-mid'
                       : 'border-[var(--app-border)] hover:bg-[var(--bg)]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <p className="text-xs font-medium text-[var(--text-muted)]">Yearly</p>
+                    <p className="text-xs font-medium text-ink-muted">Yearly</p>
                     {yearlySavings > 0 && (
-                      <Badge
-                        variant="outline"
-                        className="text-[10px] border-emerald-300 text-emerald-700"
-                      >
+                      <Badge variant="outline" className="text-[10px] border-mint-mid text-mint">
                         Save {formatMoney(yearlySavings)}
                       </Badge>
                     )}
                   </div>
                   <p className="text-lg font-bold">{formatMoney(yearlyPrice)}</p>
-                  <p className="text-[10px] text-[var(--text-muted)]">Auto-renews annually</p>
+                  <p className="text-[10px] text-ink-muted">Auto-renews annually</p>
                 </button>
               </div>
             </div>
           )}
 
           {isPayOverdue && billingStatus && billingStatus.amountDue > 0 && (
-            <div className="rounded-lg border border-[var(--app-border)] bg-[var(--bg)] p-3">
-              <p className="text-sm text-[var(--text-muted)]">Amount due</p>
-              <p className="text-2xl font-bold text-[var(--text)]">
-                {formatMoney(billingStatus.amountDue)}
-              </p>
+            <div className="rounded-lg border border-line bg-canvas p-3">
+              <p className="text-sm text-ink-muted">Amount due</p>
+              <p className="text-2xl font-bold text-ink">{formatMoney(billingStatus.amountDue)}</p>
             </div>
           )}
 
@@ -295,11 +290,11 @@ export function PaymentModal() {
                         setUseNewCard(false)
                       }}
                     />
-                    <CreditCard className="h-4 w-4 text-[var(--text-muted)]" />
+                    <CreditCard className="h-4 w-4 text-ink-muted" />
                     <span className="text-sm capitalize">
                       {m.brand || m.type} **** {m.last4}
                       {m.is_default && (
-                        <span className="ms-2 text-xs text-[var(--text-muted)]">(default)</span>
+                        <span className="ms-2 text-xs text-ink-muted">(default)</span>
                       )}
                     </span>
                   </label>
@@ -308,13 +303,13 @@ export function PaymentModal() {
             )}
             <button
               type="button"
-              className="text-sm font-medium text-[var(--brand-mid)] underline hover:no-underline"
+              className="text-sm font-medium text-brand-mid underline hover:no-underline"
               onClick={() => setUseNewCard(!showNewCard)}
             >
               {showNewCard ? 'Use saved card' : '+ Add new card'}
             </button>
             {showNewCard && (
-              <div className="space-y-3 rounded-lg border border-[var(--app-border)] p-3">
+              <div className="space-y-3 rounded-lg border border-line p-3">
                 <div>
                   <Label htmlFor="cardName">Name on card</Label>
                   <Input
@@ -369,7 +364,7 @@ export function PaymentModal() {
                     />
                   </div>
                 </div>
-                <p className="text-[10px] text-[var(--text-muted)] flex items-center gap-1">
+                <p className="text-[10px] text-ink-muted flex items-center gap-1">
                   <Lock className="h-3 w-3" />
                   CVV is not stored. It is sent only to the payment gateway during authorization.
                 </p>
@@ -393,7 +388,7 @@ export function PaymentModal() {
           )}
 
           {error && (
-            <p className="text-sm text-red-600 flex items-center gap-2">
+            <p className="text-sm text-red flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0" />
               {error}
             </p>

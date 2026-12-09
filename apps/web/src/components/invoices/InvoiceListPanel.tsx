@@ -50,7 +50,7 @@ export function InvoiceListPanel({
           <CardTitle>{t('list.title')}</CardTitle>
           <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
             <div className="flex min-w-0 flex-1 items-center gap-2 rounded-md border px-3 py-1.5">
-              <Search className="h-4 w-4 shrink-0 text-[var(--text-muted)]" aria-hidden />
+              <Search className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden />
               <input
                 type="text"
                 placeholder={t('list.searchPlaceholder')}
@@ -88,9 +88,9 @@ export function InvoiceListPanel({
       <CardContent className="min-w-0">
         {filteredInvoices.length === 0 ? (
           <div className="py-12 text-center">
-            <FileText className="mx-auto mb-4 h-16 w-16 text-[var(--text-muted)]" />
-            <p className="mb-2 text-lg font-semibold text-[var(--text)]">{t('list.emptyTitle')}</p>
-            <p className="text-[var(--text-muted)]">{t('list.emptyDescription')}</p>
+            <FileText className="mx-auto mb-4 h-16 w-16 text-ink-muted" />
+            <p className="mb-2 text-lg font-semibold text-ink">{t('list.emptyTitle')}</p>
+            <p className="text-ink-muted">{t('list.emptyDescription')}</p>
           </div>
         ) : (
           <>
@@ -104,7 +104,7 @@ export function InvoiceListPanel({
                   <div
                     key={invoice.id}
                     className={`cursor-pointer rounded-lg border p-4 transition-shadow hover:shadow-md ${
-                      isOverdue ? 'border-red/30 bg-[var(--red-pale)]' : ''
+                      isOverdue ? 'border-red/30 bg-red-pale' : ''
                     }`}
                     onClick={() => onSelectInvoice(invoice)}
                     role="button"
@@ -119,7 +119,9 @@ export function InvoiceListPanel({
                     <div className={splitRowClass}>
                       <div className="min-w-0 flex-1">
                         <div className="mb-2 flex flex-wrap items-center gap-2">
-                          <h3 className="font-semibold">{invoice.invoice_number}</h3>
+                          <h3 className="break-words font-mono font-semibold">
+                            {invoice.invoice_number}
+                          </h3>
                           <StatusBadge
                             status={invoice.status}
                             label={t(`list.statuses.${invoice.status}`, {
@@ -133,10 +135,10 @@ export function InvoiceListPanel({
                             />
                           )}
                         </div>
-                        <p className="text-sm font-medium text-[var(--text-muted)]">
+                        <p className="text-sm font-medium text-ink-muted">
                           {invoice.supplier_name}
                         </p>
-                        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--text-muted)]">
+                        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted">
                           <span>
                             {t('list.invoiceDate')}: {formatCalendarDate(invoice.invoice_date)}
                           </span>
@@ -145,8 +147,8 @@ export function InvoiceListPanel({
                           </span>
                         </div>
                       </div>
-                      <div className="shrink-0 text-start sm:text-end">
-                        <p className="text-lg font-semibold tabular-nums">
+                      <div className="min-w-0 text-start sm:text-end">
+                        <p className="break-words font-mono text-lg font-semibold">
                           {formatCurrency(invoice.total_amount, {
                             currency: invoice.currency || 'USD',
                           })}
@@ -155,7 +157,9 @@ export function InvoiceListPanel({
                           className={`text-sm ${remaining > 0 ? 'font-semibold text-[var(--red)]' : 'text-[var(--mint)]'}`}
                         >
                           {t('list.balance')}:{' '}
-                          {formatCurrency(remaining, { currency: invoice.currency || 'USD' })}
+                          <span className="font-mono">
+                            {formatCurrency(remaining, { currency: invoice.currency || 'USD' })}
+                          </span>
                         </p>
                       </div>
                     </div>
@@ -169,7 +173,7 @@ export function InvoiceListPanel({
                           onSelectInvoice(invoice)
                         }}
                       >
-                        <Eye className="mr-1 h-4 w-4 shrink-0" />
+                        <Eye className="me-1 h-4 w-4 shrink-0" />
                         {t('list.view', { defaultValue: 'View' })}
                       </Button>
                       {canRecordPayments && remaining > 0 && (
@@ -181,7 +185,7 @@ export function InvoiceListPanel({
                             onPayInvoice(invoice)
                           }}
                         >
-                          <CreditCard className="mr-1 h-4 w-4 shrink-0" />
+                          <CreditCard className="me-1 h-4 w-4 shrink-0" />
                           {t('list.pay')}
                         </Button>
                       )}
@@ -194,7 +198,7 @@ export function InvoiceListPanel({
                           onClick={(e) => e.stopPropagation()}
                         >
                           <Link to={`/app/orders/${invoice.order_id}`}>
-                            <Receipt className="mr-1 h-4 w-4 shrink-0" />
+                            <Receipt className="me-1 h-4 w-4 shrink-0" />
                             {t('list.orderLink', { id: invoice.order_id.slice(0, 8) })}
                           </Link>
                         </Button>
@@ -209,8 +213,8 @@ export function InvoiceListPanel({
             <TableScroll aria-label={t('list.title')} className="hidden lg:block">
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
-                  <tr className="border-b bg-brand-ultra/40 text-left text-[var(--text-muted)]">
-                    <th className="px-4 py-3 pl-5 font-medium">
+                  <tr className="border-b bg-brand-ultra/40 text-start text-ink-muted">
+                    <th className="px-4 py-3 ps-5 font-medium">
                       {t('list.invoiceNumber', { defaultValue: 'Invoice' })}
                     </th>
                     <th className="hidden px-4 py-3 font-medium lg:table-cell">
@@ -226,7 +230,7 @@ export function InvoiceListPanel({
                     <th className="px-4 py-3 font-medium text-end">
                       {t('list.total', { defaultValue: 'Total' })}
                     </th>
-                    <th className="px-4 py-3 pr-5 text-end font-medium">
+                    <th className="px-4 py-3 pe-5 text-end font-medium">
                       {t('list.actions', { defaultValue: 'Actions' })}
                     </th>
                   </tr>
@@ -239,12 +243,14 @@ export function InvoiceListPanel({
                     return (
                       <tr
                         key={invoice.id}
-                        className={`cursor-pointer border-b border-[var(--app-border)] transition-colors hover:bg-[var(--brand-ultra)] ${
+                        className={`cursor-pointer border-b border-line transition-colors hover:bg-brand-ultra ${
                           isOverdue ? 'bg-red-pale/40' : ''
                         }`}
                         onClick={() => onSelectInvoice(invoice)}
                       >
-                        <td className="px-4 py-3 pl-5 font-medium">{invoice.invoice_number}</td>
+                        <td className="px-4 py-3 ps-5 font-mono font-medium">
+                          {invoice.invoice_number}
+                        </td>
                         <td className="hidden max-w-[12rem] truncate px-4 py-3 lg:table-cell">
                           {invoice.supplier_name}
                         </td>
@@ -260,19 +266,19 @@ export function InvoiceListPanel({
                           {formatCalendarDate(invoice.due_date)}
                         </td>
                         <td
-                          className={`hidden px-4 py-3 text-end tabular-nums lg:table-cell ${
+                          className={`hidden px-4 py-3 text-end font-mono lg:table-cell ${
                             remaining > 0 ? 'font-semibold text-[var(--red)]' : 'text-[var(--mint)]'
                           }`}
                         >
                           {formatCurrency(remaining, { currency: invoice.currency || 'USD' })}
                         </td>
-                        <td className="px-4 py-3 text-end tabular-nums font-semibold">
+                        <td className="px-4 py-3 text-end font-mono font-semibold">
                           {formatCurrency(invoice.total_amount, {
                             currency: invoice.currency || 'USD',
                           })}
                         </td>
                         <td
-                          className="px-4 py-3 pr-5 text-end"
+                          className="px-4 py-3 pe-5 text-end"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <div className="flex flex-wrap justify-end gap-1.5">
@@ -284,7 +290,7 @@ export function InvoiceListPanel({
                               aria-label={t('list.view', { defaultValue: 'View invoice' })}
                               title={t('list.view', { defaultValue: 'View' })}
                             >
-                              <Eye className="h-4 w-4 xl:mr-1" />
+                              <Eye className="h-4 w-4 xl:me-1" />
                               <span className="hidden xl:inline">
                                 {t('list.view', { defaultValue: 'View' })}
                               </span>
@@ -297,7 +303,7 @@ export function InvoiceListPanel({
                                 aria-label={t('list.pay')}
                                 title={t('list.pay')}
                               >
-                                <CreditCard className="h-4 w-4 xl:mr-1" />
+                                <CreditCard className="h-4 w-4 xl:me-1" />
                                 <span className="hidden xl:inline">{t('list.pay')}</span>
                               </Button>
                             )}

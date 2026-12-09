@@ -115,7 +115,7 @@ export function BillingOverdueBanner() {
           <Button
             type="button"
             size="sm"
-            className="shrink-0 bg-amber-700 text-white hover:bg-amber-800"
+            className="shrink-0 bg-amber-solid text-on-brand hover:bg-amber-solid"
             onClick={() => openOverduePayment(dispatch)}
           >
             {t('billingOverdue.grace.cta')}
