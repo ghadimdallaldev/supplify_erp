@@ -41,27 +41,27 @@ function stateStyles(state: TimelineEventState) {
   switch (state) {
     case 'completed':
       return {
-        dot: 'bg-[var(--mint-solid)] border-[var(--mint)] text-white',
+        dot: 'bg-mint-solid border-mint text-on-brand',
         line: 'bg-[var(--mint)]',
         title: 'text-[var(--text)]',
       }
     case 'current':
       return {
-        dot: 'bg-[var(--brand-solid)] border-[var(--brand)] text-white ring-4 ring-[var(--brand-ultra)]',
+        dot: 'bg-brand-solid border-brand text-on-brand ring-4 ring-brand-ultra',
         line: 'bg-[var(--app-border)]',
         title: 'text-[var(--text)] font-semibold',
       }
     case 'skipped':
       return {
-        dot: 'bg-[var(--app-border)] border-[var(--app-border)] text-[var(--text-muted)]',
+        dot: 'bg-line border-line text-ink-muted',
         line: 'bg-[var(--app-border)]',
-        title: 'text-[var(--text-muted)] line-through',
+        title: 'text-ink-muted line-through',
       }
     default:
       return {
-        dot: 'bg-[var(--surface)] border-[var(--app-border)] text-[var(--text-muted)]',
+        dot: 'bg-surface border-line text-ink-muted',
         line: 'bg-[var(--app-border)]',
-        title: 'text-[var(--text-muted)]',
+        title: 'text-ink-muted',
       }
   }
 }
@@ -169,12 +169,10 @@ function TimelineStep({
               </Badge>
             )}
           </div>
-          {timeLabel && <p className="text-xs text-[var(--text-muted)] mt-0.5">{timeLabel}</p>}
+          {timeLabel && <p className="text-xs text-ink-muted mt-0.5">{timeLabel}</p>}
         </div>
 
-        {event.description && (
-          <p className="text-sm text-[var(--text-muted)] mt-1">{event.description}</p>
-        )}
+        {event.description && <p className="text-sm text-ink-muted mt-1">{event.description}</p>}
 
         {event.substitutions && event.substitutions.length > 0 && (
           <div>
@@ -188,16 +186,14 @@ function TimelineStep({
               {expanded ? t('timeline.hideDetails') : t('timeline.viewSubstitutionDetails')}
             </Button>
             {expanded && (
-              <div className="mt-2 space-y-2 rounded-lg border border-[var(--app-border)] p-3 text-sm">
+              <div className="mt-2 space-y-2 rounded-lg border border-line p-3 text-sm">
                 {event.substitutions.map((sub, idx) => (
                   <div key={idx} className="flex flex-wrap items-center gap-2">
-                    <span className="text-[var(--text-muted)] line-through">
-                      {sub.originalName}
-                    </span>
-                    <span className="text-[var(--text-muted)]">→</span>
+                    <span className="text-ink-muted line-through">{sub.originalName}</span>
+                    <span className="text-ink-muted">→</span>
                     <span className="font-medium">{sub.substituteName}</span>
                     {sub.quantity != null && (
-                      <span className="text-[var(--text-muted)]">
+                      <span className="text-ink-muted">
                         · {t('timeline.qty', { count: sub.quantity })}
                       </span>
                     )}
@@ -242,7 +238,7 @@ export function OrderOperationsTimeline({
         </CardHeader>
         <CardContent>
           {events.length === 0 ? (
-            <p className="text-sm text-[var(--text-muted)]">{t('timeline.noEvents')}</p>
+            <p className="text-sm text-ink-muted">{t('timeline.noEvents')}</p>
           ) : (
             <div className="mt-2">
               {events.map((event, index) => (
@@ -260,9 +256,7 @@ export function OrderOperationsTimeline({
 
       <Card className="h-fit xl:order-2">
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm uppercase tracking-wide text-[var(--text-muted)]">
-            {t('timeline.lifecycleTitle')}
-          </CardTitle>
+          <CardTitle className="text-sm text-ink-muted">{t('timeline.lifecycleTitle')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           {lifecycleKeys.map((key) => {
@@ -271,7 +265,7 @@ export function OrderOperationsTimeline({
               <div
                 key={key}
                 className={`flex items-center gap-2 text-sm ${
-                  hit ? 'text-[var(--text)]' : 'text-[var(--text-muted)]'
+                  hit ? 'text-[var(--text)]' : 'text-ink-muted'
                 }`}
               >
                 <span

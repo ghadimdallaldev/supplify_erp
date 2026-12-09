@@ -106,17 +106,14 @@ export function RestaurantOrderTrackingPanel({ orderId, orderStatus }: Props) {
         </div>
 
         <p
-          className="text-base text-[var(--text-muted)] leading-relaxed"
+          className="text-base text-ink-muted leading-relaxed"
           data-testid="restaurant-tracking-message"
         >
           {message}
         </p>
 
         {destinationLabel ? (
-          <p
-            className="text-sm text-[var(--text-primary)]"
-            data-testid="restaurant-tracking-destination"
-          >
+          <p className="text-sm text-ink" data-testid="restaurant-tracking-destination">
             {destinationLabel}
           </p>
         ) : null}
@@ -149,7 +146,7 @@ export function RestaurantOrderTrackingPanel({ orderId, orderStatus }: Props) {
             data-testid="restaurant-receive-order-cta"
           >
             <Link to={`/app/receiving?order=${orderId}`}>
-              <Package className="h-4 w-4 mr-2" aria-hidden />
+              <Package className="h-4 w-4 me-2" aria-hidden />
               {t('tracking.receiveOrder')}
             </Link>
           </Button>
