@@ -24,8 +24,9 @@ Command.displayName = CommandPrimitive.displayName
 const CommandDialog = ({
   children,
   title = 'Command palette',
+  instant = false,
   ...props
-}: DialogProps & { title?: string }) => {
+}: DialogProps & { title?: string; instant?: boolean }) => {
   const previousFocus = React.useRef<HTMLElement | null>(null)
 
   return (
@@ -33,7 +34,8 @@ const CommandDialog = ({
       <DialogContent
         size="md"
         scroll="split"
-        className="erp-instant workspace-command-dialog top-[min(18dvh,10rem)] max-h-[72dvh] translate-y-0 rounded-2xl p-0 data-[state=open]:animate-none data-[state=closed]:animate-none [&>button]:hidden"
+        className="workspace-command-dialog top-[max(0.75rem,env(safe-area-inset-top))] w-[calc(100vw-1.5rem)] max-w-screen-sm max-h-[82dvh] translate-y-0 rounded-xl p-0 sm:top-[min(18dvh,10rem)] sm:max-h-[72dvh] [&>button]:hidden"
+        data-instant={instant || undefined}
         onOpenAutoFocus={() => {
           previousFocus.current =
             document.activeElement instanceof HTMLElement ? document.activeElement : null
@@ -56,8 +58,8 @@ const CommandDialog = ({
 
 const CommandInput = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Input>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
->(({ className, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input> & { endHint?: React.ReactNode }
+>(({ className, endHint, ...props }, ref) => (
   <div
     className="flex shrink-0 items-center gap-3 border-b border-line px-4 focus-within:ring-2 focus-within:ring-inset focus-within:ring-ring"
     cmdk-input-wrapper=""
@@ -71,6 +73,7 @@ const CommandInput = React.forwardRef<
       )}
       {...props}
     />
+    {endHint}
   </div>
 ))
 CommandInput.displayName = CommandPrimitive.Input.displayName

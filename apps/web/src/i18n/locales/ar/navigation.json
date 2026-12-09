@@ -116,6 +116,8 @@
   "command": {
     "searchPages": "ابحث عن صفحة…",
     "noResults": "لا توجد نتائج.",
+    "noResultsFor": "لا توجد نتائج لـ «{{query}}»",
+    "tryAnotherSearch": "جرّب البحث باسم صفحة أخرى.",
     "navigate": "تنقل",
     "select": "فتح",
     "close": "إغلاق",

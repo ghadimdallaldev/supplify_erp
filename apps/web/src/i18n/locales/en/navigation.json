@@ -116,6 +116,8 @@
   "command": {
     "searchPages": "Find a page…",
     "noResults": "No results found.",
+    "noResultsFor": "No results for “{{query}}”",
+    "tryAnotherSearch": "Try a different page name.",
     "navigate": "Navigate",
     "select": "Open",
     "close": "Close",

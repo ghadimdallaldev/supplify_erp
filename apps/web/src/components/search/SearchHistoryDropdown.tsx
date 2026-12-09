@@ -82,7 +82,7 @@ export function SearchHistoryDropdown({
         <PopoverAnchor asChild>
           <div className="relative w-full">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+              className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted"
               aria-hidden
             />
             <Input
@@ -99,7 +99,7 @@ export function SearchHistoryDropdown({
                   setOpen(false)
                 }
               }}
-              className={cn('h-10 pl-10', inputClassName)}
+              className={cn('h-10 ps-10', inputClassName)}
               aria-label={ariaLabel}
               aria-expanded={showHistory}
               aria-haspopup="listbox"
@@ -114,16 +114,16 @@ export function SearchHistoryDropdown({
           onOpenAutoFocus={(event) => event.preventDefault()}
         >
           <div role="listbox" aria-label="Recent searches">
-            <div className="flex items-center justify-between border-b border-[var(--app-border)] px-3 py-2">
-              <span className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
-                <Clock className="h-3.5 w-3.5" aria-hidden />
+            <div className="flex items-center justify-between border-b border-line px-3 py-2">
+              <span className="flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+                <Clock className="size-3.5" aria-hidden />
                 Recent searches
               </span>
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="h-7 px-2 text-xs"
+                className="h-10 px-2 text-xs sm:h-8"
                 onClick={handleClearAll}
               >
                 Clear all
@@ -132,22 +132,22 @@ export function SearchHistoryDropdown({
             <ul className="max-h-56 overflow-y-auto py-1">
               {history.map((entry) => (
                 <li key={entry.id}>
-                  <div className="flex w-full items-center justify-between gap-2 px-3 py-2 hover:bg-[var(--bg)]">
+                  <div className="flex w-full items-center justify-between gap-2 px-3 hover:bg-surface-mid">
                     <button
                       type="button"
                       role="option"
-                      className="min-w-0 flex-1 truncate text-left text-sm"
+                      className="min-h-10 min-w-0 flex-1 truncate rounded-md text-start text-sm"
                       onClick={() => handleSelect(entry.query)}
                     >
                       {entry.query}
                     </button>
                     <button
                       type="button"
-                      className="shrink-0 rounded p-0.5 text-[var(--text-muted)] hover:text-[var(--text)]"
+                      className="grid size-10 shrink-0 place-items-center rounded-md text-ink-muted hover:text-ink sm:size-8"
                       aria-label={`Remove ${entry.query}`}
                       onClick={(e) => handleRemove(entry.query, e)}
                     >
-                      <X className="h-3.5 w-3.5" />
+                      <X className="size-4" />
                     </button>
                   </div>
                 </li>
