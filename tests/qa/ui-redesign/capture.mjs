@@ -4,6 +4,8 @@
 //   node scripts/qa/local-business-fixture.mjs serve-reuse          (API 127.0.0.1:3103)
 //   QA_WEB_PORT=5180 QA_API_URL=http://127.0.0.1:3103 node scripts/qa/start-web.mjs
 //   node tests/qa/ui-redesign/capture.mjs --phase before [--only dashboard,orders] [--out tmp/dir]
+//   [--rtl-only] captures only the Arabic runs of the selected screens.
+//   Ad-hoc page: --path /app/settings [--role supplier|restaurant|driver|none] [--id settings] --out tmp/dir
 import { chromium } from '@playwright/test'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -100,17 +102,26 @@ const SCREENS = [
   { id: 'login', role: null, path: '/login' },
 ]
 
+const adhocPath = arg('path', '')
+if (adhocPath) {
+  const role = arg('role', 'supplier')
+  const id = arg('id', adhocPath.replace(/^\/(app\/)?/, '').replace(/[^a-z0-9]+/gi, '-') || 'root')
+  SCREENS.splice(0, SCREENS.length, { id, role: role === 'none' ? null : role, path: adhocPath })
+}
+const rtlOnly = process.argv.includes('--rtl-only')
+
 const browser = await chromium.launch()
 const results = []
 try {
   const runs = []
   const wanted = (id) => !only || only.split(',').includes(id)
-  for (const screen of SCREENS.filter((s) => wanted(s.id))) {
+  for (const screen of rtlOnly ? [] : SCREENS.filter((s) => wanted(s.id))) {
     for (const [vpName, viewport] of Object.entries(VIEWPORTS)) {
       for (const theme of ['light', 'dark']) runs.push({ screen, vpName, viewport, theme, locale: 'en' })
     }
   }
-  for (const id of ['dashboard', 'orders', 'login'].filter(wanted)) {
+  const rtlIds = adhocPath ? [SCREENS[0].id] : ['dashboard', 'orders', 'login'].filter(wanted)
+  for (const id of rtlIds) {
     const screen = SCREENS.find((s) => s.id === id)
     runs.push({ screen, vpName: 'desktop', viewport: VIEWPORTS.desktop, theme: 'light', locale: 'ar' })
   }
