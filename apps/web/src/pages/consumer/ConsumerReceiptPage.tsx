@@ -94,7 +94,7 @@ export function ConsumerReceiptPage() {
   return (
     <PageShell className="space-y-4 p-4 pb-8">
       <div
-        className="rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] px-4 py-6 text-center"
+        className="rounded-2xl border border-line bg-surface px-4 py-6 text-center"
         aria-live="polite"
       >
         {cancelled ? (
@@ -105,7 +105,7 @@ export function ConsumerReceiptPage() {
             aria-hidden
           />
         )}
-        <h1 className="text-2xl font-semibold tracking-tight text-[var(--text)]">
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">
           {t(
             cancelled ? 'receipt.cancelled' : delivered ? 'receipt.delivered' : 'receipt.confirmed'
           )}
@@ -116,18 +116,14 @@ export function ConsumerReceiptPage() {
       </div>
 
       {showEarnBanner && (
-        <Card className="border-green-200 bg-green-50 dark:border-green-900 dark:bg-green-950/40">
+        <Card className="border-mint-mid/40 bg-mint-pale dark:border-mint-mid dark:bg-mint-mid/40">
           <CardContent className="flex items-center gap-3 pt-6">
-            <Gift className="h-8 w-8 shrink-0 text-green-700 dark:text-green-400" />
+            <Gift className="h-8 w-8 shrink-0 text-mint dark:text-mint" />
             <div>
-              <p className="font-medium text-green-900 dark:text-green-100">
+              <p className="font-medium text-mint dark:text-mint">
                 {t('receipt.pointsEarned', { points: pointsEarned })}
               </p>
-              <Button
-                asChild
-                variant="link"
-                className="mt-1 h-auto p-0 text-green-800 dark:text-green-300"
-              >
+              <Button asChild variant="link" className="mt-1 h-auto p-0 text-mint dark:text-mint">
                 <Link to={`/order/${restaurantSlug}/rewards`}>{t('receipt.viewRewards')}</Link>
               </Button>
             </div>
@@ -190,7 +186,7 @@ export function ConsumerReceiptPage() {
             </div>
           )}
           {loyalty && loyalty.discountAmount > 0 && (
-            <div className="flex justify-between text-green-700 dark:text-green-400">
+            <div className="flex justify-between text-mint dark:text-mint">
               <span>{t('checkout.rewardsDiscount')}</span>
               <span className="tabular-nums">{amount(-loyalty.discountAmount)}</span>
             </div>

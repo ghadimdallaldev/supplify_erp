@@ -28,13 +28,11 @@ export function MenuDietaryFilters({
   return (
     <div className={cn('space-y-2', className)}>
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-medium uppercase tracking-wide text-[var(--text-muted)]">
-          {t('menu.filtersTitle')}
-        </p>
+        <p className="text-xs font-medium text-ink-muted">{t('menu.filtersTitle')}</p>
         {hasFilters ? (
           <button
             type="button"
-            className="flex items-center gap-1 text-xs text-[var(--brand-mid)] hover:underline"
+            className="flex items-center gap-1 text-xs text-brand-mid hover:underline"
             onClick={() => {
               onExcludeAllergensChange([])
               onRequireDietaryChange([])
@@ -56,8 +54,8 @@ export function MenuDietaryFilters({
               className={cn(
                 'consumer-pressable shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
                 active
-                  ? 'border-emerald-500 bg-emerald-50 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-100'
-                  : 'border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-muted)]'
+                  ? 'border-mint-mid bg-mint-pale text-mint dark:border-mint-mid dark:bg-mint-mid/50 dark:text-mint'
+                  : 'border-line bg-surface text-ink-muted'
               )}
               aria-pressed={active}
             >
@@ -76,8 +74,8 @@ export function MenuDietaryFilters({
               className={cn(
                 'consumer-pressable shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
                 active
-                  ? 'border-amber-500 bg-amber-50 text-amber-950 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-100'
-                  : 'border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-muted)]'
+                  ? 'border-amber-mid bg-amber-pale text-amber dark:border-amber-mid dark:bg-amber-mid/50 dark:text-amber'
+                  : 'border-line bg-surface text-ink-muted'
               )}
               aria-pressed={active}
               aria-label={t('menu.excludeAllergenAria', {

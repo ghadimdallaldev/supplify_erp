@@ -181,6 +181,7 @@ try {
     await context.addInitScript(
       ({ theme, locale }) => {
         try {
+          localStorage.setItem('supplify.dev.client-state-reset-token', 'qa-isolated')
           localStorage.setItem('supplify.theme', theme)
           localStorage.setItem('supplify.locale', locale)
         } catch {

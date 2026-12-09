@@ -464,7 +464,7 @@ export function MenuAdminPage() {
                     if (ok) toast.success(t('menuAdmin.linkCopied'))
                   }}
                 >
-                  <Copy className="mr-2 h-4 w-4" />
+                  <Copy className="me-2 h-4 w-4" />
                   {t('common.copy')}
                 </Button>
               </div>
@@ -496,7 +496,7 @@ export function MenuAdminPage() {
                       }
                     }}
                   >
-                    <Download className="mr-2 h-4 w-4" />
+                    <Download className="me-2 h-4 w-4" />
                     {t('menuAdmin.downloadQr')}
                   </Button>
                   <Button
@@ -519,7 +519,7 @@ export function MenuAdminPage() {
                       }
                     }}
                   >
-                    <Share2 className="mr-2 h-4 w-4" />
+                    <Share2 className="me-2 h-4 w-4" />
                     {t('menuAdmin.shareLinkAction')}
                   </Button>
                 </div>
@@ -1084,7 +1084,7 @@ export function MenuAdminPage() {
                         <div key={category.id} className="overflow-hidden rounded-lg border">
                           <button
                             type="button"
-                            className="flex w-full items-center gap-2 bg-muted/30 px-3 py-2.5 text-left transition-colors hover:bg-muted/50"
+                            className="flex w-full items-center gap-2 bg-muted/30 px-3 py-2.5 text-start transition-colors hover:bg-muted/50"
                             onClick={() => toggleCategoryCollapsed(category.id)}
                             aria-expanded={!isCategoryCollapsed}
                           >
@@ -1115,7 +1115,7 @@ export function MenuAdminPage() {
                                       <div className="flex items-center justify-between gap-2">
                                         <button
                                           type="button"
-                                          className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                                          className="flex min-w-0 flex-1 items-center gap-2 text-start"
                                           onClick={() => toggleItemExpanded(item.id)}
                                         >
                                           <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
@@ -1124,7 +1124,7 @@ export function MenuAdminPage() {
                                             {formatPrice(Number(item.base_price))}
                                           </span>
                                           {!item.is_available ? (
-                                            <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-muted-foreground">
+                                            <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
                                               {t('common.off')}
                                             </span>
                                           ) : null}
@@ -1316,7 +1316,7 @@ export function MenuAdminPage() {
 
                                         {(item.modifierGroups?.length ?? 0) > 0 && (
                                           <div className="mt-3 space-y-2 border-t pt-3">
-                                            <p className="text-xs font-medium uppercase text-muted-foreground">
+                                            <p className="text-xs font-medium text-muted-foreground">
                                               {t('common.modifiers')}
                                             </p>
                                             {item.modifierGroups!.map((group) => (
@@ -1328,7 +1328,7 @@ export function MenuAdminPage() {
                                                   <span className="font-medium">
                                                     {group.name}
                                                     {group.is_required && ' *'}
-                                                    <span className="ml-1 text-xs text-muted-foreground">
+                                                    <span className="ms-1 text-xs text-muted-foreground">
                                                       ({group.min_selections}–{group.max_selections}
                                                       )
                                                     </span>
@@ -1348,7 +1348,7 @@ export function MenuAdminPage() {
                                                     <Trash2 className="h-3 w-3" />
                                                   </Button>
                                                 </div>
-                                                <ul className="mt-1 space-y-1 pl-2">
+                                                <ul className="mt-1 space-y-1 ps-2">
                                                   {group.options.map((option) => (
                                                     <li
                                                       key={option.id}

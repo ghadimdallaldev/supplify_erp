@@ -60,17 +60,17 @@ export function StaffSelfServiceLogin() {
           >
             {t('portal.signIn.emailPassword')}
           </Button>
-          <p className="text-center text-xs text-[var(--text-muted)]">
+          <p className="text-center text-xs text-ink-muted">
             {t('portal.signIn.emailPasswordHint')}
           </p>
         </div>
 
         <div className="relative py-1">
           <div className="absolute inset-0 flex items-center">
-            <span className="w-full border-t border-[var(--app-border)]" />
+            <span className="w-full border-t border-line" />
           </div>
           <div className="relative flex justify-center">
-            <span className="bg-[var(--surface)] px-3 text-xs text-[var(--text-muted)]">
+            <span className="bg-surface px-3 text-xs text-ink-muted">
               {t('portal.signIn.orMagicLink')}
             </span>
           </div>

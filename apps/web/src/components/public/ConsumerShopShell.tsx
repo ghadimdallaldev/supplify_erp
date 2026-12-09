@@ -19,8 +19,8 @@ function ShopNavigation({ compact = false }: { compact?: boolean }) {
       aria-label={t('shop.navigation')}
       className={cn(
         compact
-          ? 'fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-[var(--app-border)] bg-[var(--surface)] px-1 pt-1 pwa-safe-bottom md:hidden'
-          : 'ms-auto hidden min-w-0 items-center gap-1 rounded-full border border-[var(--app-border)] bg-[var(--app-bg)] p-1 md:flex'
+          ? 'fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-line bg-surface px-1 pt-1 pwa-safe-bottom md:hidden'
+          : 'ms-auto hidden min-w-0 items-center gap-1 rounded-full border border-line bg-canvas p-1 md:flex'
       )}
     >
       {links.map(({ to, label, icon: Icon, ...routing }) => (
@@ -30,7 +30,7 @@ function ShopNavigation({ compact = false }: { compact?: boolean }) {
           end={'end' in routing}
           className={({ isActive }) =>
             cn(
-              'consumer-pressable flex min-w-0 items-center justify-center gap-1.5 rounded-full font-medium text-[var(--text-mid)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]',
+              'consumer-pressable flex min-w-0 items-center justify-center gap-1.5 rounded-full font-medium text-ink-mid focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-mid',
               compact ? 'min-h-14 flex-col p-2 text-center text-xs' : 'min-h-10 px-3.5 text-sm',
               isActive && 'bg-[var(--brand-pale)] text-[var(--brand)]'
             )
@@ -48,17 +48,14 @@ export function ConsumerShopShell() {
   const user = useAppSelector((state) => state.auth.user)
   const { t } = useTranslation('public')
   return (
-    <div className="min-h-dvh bg-[#f7f4ed]">
-      <header className="sticky top-0 z-40 border-b border-[var(--app-border)] bg-[var(--surface)] pwa-safe-top">
+    <div className="min-h-dvh bg-canvas">
+      <header className="sticky top-0 z-40 border-b border-line bg-surface pwa-safe-top">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link
             to="/shop"
-            className="flex items-center gap-2 text-base font-semibold tracking-tight text-[var(--brand)]"
+            className="flex items-center gap-2 text-base font-semibold tracking-tight text-brand"
           >
-            <span
-              className="grid size-9 place-items-center rounded-xl bg-[var(--brand-pale)]"
-              aria-hidden
-            >
+            <span className="grid size-9 place-items-center rounded-xl bg-brand-pale" aria-hidden>
               <ShoppingBag size={18} />
             </span>
             {t('shop.name')}

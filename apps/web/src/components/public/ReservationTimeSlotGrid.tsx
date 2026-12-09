@@ -50,13 +50,13 @@ export function ReservationTimeSlotGrid({
             aria-pressed={selected}
             onClick={() => onSelect(slot.startTime)}
             className={cn(
-              'public-slot consumer-pressable flex min-h-[58px] min-w-0 flex-col rounded-xl border px-3 py-2.5 text-start text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]',
+              'public-slot consumer-pressable flex min-h-[58px] min-w-0 flex-col rounded-xl border px-3 py-2.5 text-start text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-mid',
               selected &&
                 'border-[var(--brand-mid)] bg-[var(--brand-pale)] text-[var(--brand-mid)]',
               !selected &&
                 slot.isAvailable &&
                 'border-[var(--app-border)] hover:border-[var(--brand-light)] hover:bg-[var(--brand-ultra)]',
-              !slot.isAvailable && 'border-[var(--app-border)] text-[var(--text-muted)] opacity-60'
+              !slot.isAvailable && 'border-line text-ink-muted opacity-60'
             )}
           >
             <span className="flex w-full items-center justify-between gap-1 font-semibold tabular-nums">
@@ -65,7 +65,7 @@ export function ReservationTimeSlotGrid({
             </span>
             <span
               className={cn(
-                slot.status === 'past' && 'text-[var(--text-muted)]',
+                slot.status === 'past' && 'text-ink-muted',
                 !slot.isAvailable && slot.status !== 'past' && 'font-medium text-[var(--red)]'
               )}
             >

@@ -33,7 +33,7 @@ export function MenuItemTagBadges({
           variant="secondary"
           className={cn(
             badgeClass,
-            'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-100'
+            'border-mint-mid/40 bg-mint-pale text-mint dark:border-mint-mid dark:bg-mint-mid/50 dark:text-mint'
           )}
         >
           {t(`menuTags.dietary.${tag as MenuDietaryTag}`, { defaultValue: tag })}
@@ -45,7 +45,7 @@ export function MenuItemTagBadges({
           variant="outline"
           className={cn(
             badgeClass,
-            'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100'
+            'border-amber-mid bg-amber-pale text-amber dark:border-amber-mid dark:bg-amber-mid/40 dark:text-amber'
           )}
         >
           {t(`menuTags.allergen.${tag as MenuAllergen}`, { defaultValue: tag })}

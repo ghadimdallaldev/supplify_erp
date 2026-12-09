@@ -255,7 +255,7 @@ export function ConsumerMenuPage() {
         <Alert
           className={
             orderingStatus.mode === 'PREORDER_ONLY'
-              ? 'border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/40'
+              ? 'border-amber-mid/40 bg-amber-pale dark:border-amber-mid dark:bg-amber-mid/40'
               : undefined
           }
           variant={orderingStatus.mode === 'CLOSED' ? 'destructive' : 'default'}
@@ -265,9 +265,9 @@ export function ConsumerMenuPage() {
         </Alert>
       )}
 
-      <div className="space-y-2 rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] p-3 sm:p-4">
+      <div className="space-y-2 rounded-2xl border border-line bg-surface p-3 sm:p-4">
         {!isLoading && totalItems > 0 && (
-          <p role="status" className="text-sm text-[var(--text-muted)]">
+          <p role="status" className="text-sm text-ink-muted">
             {t('menu.itemCount', { count: totalItems })}
             {!searchQuery && filteredCategories.length > 1
               ? ` · ${t('menu.categoryCount', { count: filteredCategories.length })}`
@@ -276,20 +276,20 @@ export function ConsumerMenuPage() {
         )}
         <div className="relative">
           <Search
-            className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+            className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
             aria-hidden
           />
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('menu.searchPlaceholder')}
-            className="h-11 rounded-xl border-[var(--app-border)] bg-[var(--surface)] ps-9 pe-11 shadow-none focus-visible:ring-brand-mid/25"
+            className="h-11 rounded-xl border-line bg-surface ps-9 pe-11 shadow-none focus-visible:ring-brand-mid/25"
             aria-label={t('menu.searchAria')}
           />
           {searchQuery && (
             <button
               type="button"
-              className="consumer-pressable absolute end-1 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-[var(--text-muted)] hover:bg-[var(--brand-ultra)] hover:text-[var(--text)]"
+              className="consumer-pressable absolute end-1 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-ink-muted hover:bg-brand-ultra hover:text-ink"
               onClick={() => setSearchQuery('')}
               aria-label={t('menu.clearSearch')}
             >
@@ -331,7 +331,7 @@ export function ConsumerMenuPage() {
           className="space-y-2"
           aria-label={t('menu.chefPicks', { defaultValue: 'Chef picks' })}
         >
-          <h2 className="text-sm font-semibold tracking-wide text-[var(--text)]">
+          <h2 className="text-sm font-semibold tracking-wide text-ink">
             {t('menu.chefPicks', { defaultValue: 'Chef picks' })}
           </h2>
           <div className="flex gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -354,7 +354,7 @@ export function ConsumerMenuPage() {
         <div className="space-y-6">
           <Skeleton className="h-9 w-48 rounded-lg" />
           {[0, 1, 2].map((i) => (
-            <div key={i} className="flex gap-3 border-b border-[var(--app-border)] pb-3.5">
+            <div key={i} className="flex gap-3 border-b border-line pb-3.5">
               <Skeleton className="h-[72px] w-[72px] shrink-0 rounded-xl" />
               <div className="flex flex-1 flex-col gap-2 py-1">
                 <Skeleton className="h-4 w-3/5" />
@@ -376,20 +376,20 @@ export function ConsumerMenuPage() {
           id={`category-${category.id}`}
           aria-labelledby={`category-heading-${category.id}`}
         >
-          <div className="mb-2 flex items-baseline justify-between gap-3 border-b border-[var(--app-border)] pb-2">
+          <div className="mb-2 flex items-baseline justify-between gap-3 border-b border-line pb-2">
             <div className="min-w-0">
               <h2
                 id={`category-heading-${category.id}`}
-                className="text-base font-semibold text-[var(--text)]"
+                className="text-base font-semibold text-ink"
               >
                 {category.name}
               </h2>
               {category.description && (
-                <p className="mt-0.5 text-sm text-[var(--text-muted)]">{category.description}</p>
+                <p className="mt-0.5 text-sm text-ink-muted">{category.description}</p>
               )}
             </div>
             {category.items.length > 0 && (
-              <span className="shrink-0 text-xs tabular-nums text-[var(--text-muted)]">
+              <span className="shrink-0 text-xs tabular-nums text-ink-muted">
                 {category.items.length}
               </span>
             )}
@@ -404,7 +404,7 @@ export function ConsumerMenuPage() {
               />
             ))}
             {!category.items.length && (
-              <p className="py-4 text-sm text-[var(--text-muted)]">{t('menu.noItemsInCategory')}</p>
+              <p className="py-4 text-sm text-ink-muted">{t('menu.noItemsInCategory')}</p>
             )}
           </div>
         </section>
@@ -412,10 +412,10 @@ export function ConsumerMenuPage() {
 
       {!isLoading && !isError && !filteredCategories.length && (
         <div className="space-y-4 py-12 text-center">
-          <p className="text-base font-medium text-[var(--text)]">
+          <p className="text-base font-medium text-ink">
             {searchQuery ? t('menu.empty.noMatches') : t('menu.empty.comingSoon')}
           </p>
-          <p className="mx-auto max-w-sm text-sm text-[var(--text-muted)]">
+          <p className="mx-auto max-w-sm text-sm text-ink-muted">
             {searchQuery
               ? t('menu.empty.noMatchesDescription', { query: searchQuery })
               : t('menu.empty.unpublished')}
@@ -426,7 +426,7 @@ export function ConsumerMenuPage() {
             </Button>
           )}
           {!searchQuery && (
-            <p className="mx-auto max-w-md text-xs text-[var(--text-muted)]">
+            <p className="mx-auto max-w-md text-xs text-ink-muted">
               {t('menu.empty.ownerHint')}{' '}
               <code className="rounded bg-[var(--brand-ultra)] px-1 py-0.5 font-mono text-[11px]">
                 {t('menu.empty.seedScript')}
