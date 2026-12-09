@@ -17,6 +17,8 @@ import type { ReservationAnalyticsResponse } from '../../types'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card'
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs'
 import { Badge } from '../ui/badge'
+import { chartTheme } from '../../lib/chartTheme'
+import { ChartTooltipContent } from '../ui/chart-tooltip'
 
 const ChartXAxis = XAxis as unknown as ComponentType<any>
 const ChartYAxis = YAxis as unknown as ComponentType<any>
@@ -153,60 +155,53 @@ export function ReservationAnalyticsPanel({
         </Tabs>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="rounded-lg border bg-[var(--brand-ultra)] px-3 py-2">
-            <p className="text-[10px] uppercase tracking-wide text-[var(--text-muted)]">
-              {t('analytics.stats.totalCovers')}
-            </p>
-            <p className="text-lg font-bold text-[var(--text)]">{totals.covers}</p>
+          <div className="rounded-lg border bg-brand-ultra px-3 py-2">
+            <p className="text-[10px] text-ink-muted">{t('analytics.stats.totalCovers')}</p>
+            <p className="text-lg font-bold text-ink">{totals.covers}</p>
           </div>
           <div className="rounded-lg border px-3 py-2">
-            <p className="text-[10px] uppercase tracking-wide text-[var(--text-muted)]">
-              {t('analytics.stats.confirmed')}
-            </p>
-            <p className="text-lg font-bold text-emerald-700">{totals.confirmed}</p>
+            <p className="text-[10px] text-ink-muted">{t('analytics.stats.confirmed')}</p>
+            <p className="text-lg font-bold text-mint">{totals.confirmed}</p>
           </div>
           <div className="rounded-lg border px-3 py-2">
-            <p className="text-[10px] uppercase tracking-wide text-[var(--text-muted)]">
-              {t('analytics.stats.cancelled')}
-            </p>
-            <p className="text-lg font-bold text-rose-700">{totals.cancelled}</p>
+            <p className="text-[10px] text-ink-muted">{t('analytics.stats.cancelled')}</p>
+            <p className="text-lg font-bold text-red">{totals.cancelled}</p>
           </div>
           <div className="rounded-lg border px-3 py-2">
-            <p className="text-[10px] uppercase tracking-wide text-[var(--text-muted)]">
-              {t('analytics.stats.waitlisted')}
-            </p>
-            <p className="text-lg font-bold text-amber-700">{totals.waitlisted}</p>
+            <p className="text-[10px] text-ink-muted">{t('analytics.stats.waitlisted')}</p>
+            <p className="text-lg font-bold text-amber">{totals.waitlisted}</p>
           </div>
         </div>
 
         <div>
-          <p className="text-xs text-[var(--text-muted)] mb-2">{rangeHint}</p>
+          <p className="text-xs text-ink-muted mb-2">{rangeHint}</p>
           <div className="h-52">
             {chartData.length === 0 ? (
-              <div className="h-full flex items-center justify-center rounded-lg border border-dashed text-sm text-[var(--text-muted)]">
+              <div className="h-full flex items-center justify-center rounded-lg border border-dashed text-sm text-ink-muted">
                 {t('analytics.chart.emptyReservations')}
               </div>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="coversGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#7c3aed" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#7c3aed" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#ede8f5" />
+                  <CartesianGrid strokeDasharray="3 3" stroke={chartTheme.grid} />
                   <ChartXAxis
                     dataKey="label"
                     type="category"
-                    tick={{ fontSize: 11 }}
+                    tick={chartTheme.tick}
+                    axisLine={{ stroke: chartTheme.axis }}
                     interval={activeRange === 'month' ? 'preserveStartEnd' : 0}
                     angle={activeRange === 'month' ? -35 : 0}
                     textAnchor={activeRange === 'month' ? 'end' : 'middle'}
                     height={activeRange === 'month' ? 48 : 28}
                   />
-                  <ChartYAxis width={36} allowDecimals={false} tick={{ fontSize: 11 }} />
+                  <ChartYAxis
+                    width={36}
+                    allowDecimals={false}
+                    tick={chartTheme.tick}
+                    axisLine={{ stroke: chartTheme.axis }}
+                  />
                   <ChartTooltip
+                    content={<ChartTooltipContent />}
                     labelFormatter={(_, payload) => {
                       const row = payload?.[0]?.payload as ChartPoint | undefined
                       if (!row) return ''
@@ -218,15 +213,16 @@ export function ReservationAnalyticsPanel({
                     type="monotone"
                     dataKey="total_covers"
                     name={t('analytics.chart.covers')}
-                    stroke="#7c3aed"
-                    fill="url(#coversGradient)"
+                    stroke={chartTheme.series[0]}
+                    fill={chartTheme.series[0]}
+                    fillOpacity={0.12}
                     strokeWidth={2}
                   />
                   <ChartArea
                     type="monotone"
                     dataKey="cancelled"
                     name={t('analytics.chart.cancelled')}
-                    stroke="#e11d48"
+                    stroke={chartTheme.series[1]}
                     fill="none"
                     strokeWidth={1.5}
                     strokeDasharray="4 4"
@@ -238,25 +234,32 @@ export function ReservationAnalyticsPanel({
         </div>
 
         <div>
-          <p className="text-xs text-[var(--text-muted)] mb-2">
-            {t('analytics.chart.waitlistByStatus')}
-          </p>
+          <p className="text-xs text-ink-muted mb-2">{t('analytics.chart.waitlistByStatus')}</p>
           <div className="h-44">
             {waitlistData.length === 0 ? (
-              <div className="h-full flex items-center justify-center rounded-lg border border-dashed text-sm text-[var(--text-muted)]">
+              <div className="h-full flex items-center justify-center rounded-lg border border-dashed text-sm text-ink-muted">
                 {t('analytics.chart.emptyWaitlist')}
               </div>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={waitlistData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#ede8f5" />
-                  <ChartXAxis dataKey="status" tick={{ fontSize: 11 }} />
-                  <ChartYAxis allowDecimals={false} width={32} tick={{ fontSize: 11 }} />
-                  <ChartTooltip />
+                  <CartesianGrid strokeDasharray="3 3" stroke={chartTheme.grid} />
+                  <ChartXAxis
+                    dataKey="status"
+                    tick={chartTheme.tick}
+                    axisLine={{ stroke: chartTheme.axis }}
+                  />
+                  <ChartYAxis
+                    allowDecimals={false}
+                    width={32}
+                    tick={chartTheme.tick}
+                    axisLine={{ stroke: chartTheme.axis }}
+                  />
+                  <ChartTooltip content={<ChartTooltipContent />} cursor={chartTheme.cursor} />
                   <ChartBar
                     dataKey="total"
                     name={t('analytics.chart.guests')}
-                    fill="#f59e0b"
+                    fill={chartTheme.series[3]}
                     radius={[6, 6, 0, 0]}
                   />
                 </BarChart>
