@@ -87,17 +87,17 @@ export function SupplierFulfillmentIssuePanel({
 
   return (
     <div
-      className="mt-4 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5"
+      className="mt-4 rounded-xl border border-line bg-surface p-3.5"
       data-testid="supplier-fulfillment-issue-panel"
     >
       <h3 className="text-sm font-extrabold mb-1 flex items-center gap-2">
-        <AlertTriangle className="h-4 w-4 text-amber-600" />
+        <AlertTriangle className="h-4 w-4 text-amber" />
         {t('fulfillmentIssue.title')}
       </h3>
-      <p className="text-xs text-[var(--text-muted)] mb-3">{t('fulfillmentIssue.description')}</p>
+      <p className="text-xs text-ink-muted mb-3">{t('fulfillmentIssue.description')}</p>
 
       {issues.length > 0 && (
-        <div className="mb-3 text-xs bg-amber-50 border border-amber-200 rounded-md px-2 py-1.5">
+        <div className="mb-3 text-xs bg-amber-pale border border-amber-mid/40 rounded-md px-2 py-1.5">
           {t('fulfillmentIssue.openIssues', { count: issues.length })}
         </div>
       )}
@@ -177,7 +177,7 @@ export function SupplierFulfillmentIssuePanel({
             data-testid="open-fulfillment-chat-btn"
             onClick={() => runAction('chat')}
           >
-            <MessageSquare className="h-3.5 w-3.5 mr-1" />
+            <MessageSquare className="h-3.5 w-3.5 me-1" />
             {t('fulfillmentIssue.openChat')}
           </Button>
         </div>

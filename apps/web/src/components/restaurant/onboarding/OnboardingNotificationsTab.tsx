@@ -96,9 +96,9 @@ export function OnboardingNotificationsTab() {
           footer={
             <Button onClick={handleSaveNotifications} disabled={isSavingNotificationPrefs}>
               {isSavingNotificationPrefs ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="me-2 h-4 w-4 animate-spin" />
               ) : (
-                <Save className="mr-2 h-4 w-4" />
+                <Save className="me-2 h-4 w-4" />
               )}
               {isSavingNotificationPrefs
                 ? t('settings:notifications.saving')
@@ -107,8 +107,8 @@ export function OnboardingNotificationsTab() {
           }
         >
           <div className="-mx-4 -mt-4 sm:-mx-5">
-            <div className="border-b border-[var(--app-border)] px-4 py-3 sm:px-5">
-              <p className="text-xs font-semibold text-[var(--text-mid)]">
+            <div className="border-b border-line px-4 py-3 sm:px-5">
+              <p className="text-xs font-semibold text-ink-mid">
                 {t('settings:notifications.restaurantPanel.channels')}
               </p>
             </div>
@@ -125,8 +125,8 @@ export function OnboardingNotificationsTab() {
               ))}
             </div>
 
-            <div className="border-y border-[var(--app-border)] px-4 py-3 sm:px-5">
-              <p className="text-xs font-semibold text-[var(--text-mid)]">
+            <div className="border-y border-line px-4 py-3 sm:px-5">
+              <p className="text-xs font-semibold text-ink-mid">
                 {t('settings:notifications.restaurantPanel.types')}
               </p>
             </div>
@@ -145,11 +145,11 @@ export function OnboardingNotificationsTab() {
 
             {pushNotificationsEnabled ? (
               <>
-                <div className="border-b border-t border-[var(--app-border)] px-4 py-3 sm:px-5">
-                  <p className="text-xs font-semibold text-[var(--text-mid)]">
+                <div className="border-b border-t border-line px-4 py-3 sm:px-5">
+                  <p className="text-xs font-semibold text-ink-mid">
                     {t('settings:notifications.restaurantPanel.pushTitle')}
                   </p>
-                  <p className="mt-0.5 text-xs text-[var(--text-mid)]">
+                  <p className="mt-0.5 text-xs text-ink-mid">
                     {t('settings:notifications.restaurantPanel.pushHint')}
                   </p>
                 </div>
@@ -157,20 +157,20 @@ export function OnboardingNotificationsTab() {
                   {push.pushAvailable ? (
                     <div className="space-y-3">
                       {push.pushPermissionBlocked ? (
-                        <div className="rounded-xl border border-amber/25 bg-[var(--amber-pale)] p-4 text-xs text-[var(--text)]">
+                        <div className="rounded-xl border border-amber/25 bg-amber-pale p-4 text-xs text-ink">
                           <p className="font-medium">
                             {t('settings:notifications.restaurantPanel.blockedTitle')}
                           </p>
                           <p className="mt-1">{push.pushPermissionBlockedReason}</p>
-                          <ol className="mt-2 list-decimal space-y-1 pl-4">
+                          <ol className="mt-2 list-decimal space-y-1 ps-4">
                             <li>{t('settings:notifications.restaurantPanel.blockedStep1')}</li>
                             <li>{t('settings:notifications.restaurantPanel.blockedStep2')}</li>
                             <li>{t('settings:notifications.restaurantPanel.blockedStep3')}</li>
                           </ol>
                         </div>
                       ) : null}
-                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--app-border)] px-4 py-3">
-                        <span className="text-sm font-medium text-[var(--text)]">
+                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line px-4 py-3">
+                        <span className="text-sm font-medium text-ink">
                           {t('settings:notifications.restaurantPanel.enable')}
                         </span>
                         <Button
@@ -202,7 +202,7 @@ export function OnboardingNotificationsTab() {
                       </div>
                     </div>
                   ) : (
-                    <p className="text-xs text-[var(--text-mid)]">
+                    <p className="text-xs text-ink-mid">
                       {push.pushUnavailableReason ||
                         t('settings:notifications.restaurantPanel.unavailable')}
                     </p>
@@ -210,7 +210,7 @@ export function OnboardingNotificationsTab() {
                 </div>
               </>
             ) : (
-              <p className="border-t border-[var(--app-border)] px-4 py-4 text-xs text-[var(--text-mid)] sm:px-5">
+              <p className="border-t border-line px-4 py-4 text-xs text-ink-mid sm:px-5">
                 {t('settings:notifications.restaurantPanel.notOnPlan')}
               </p>
             )}

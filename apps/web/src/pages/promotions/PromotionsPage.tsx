@@ -316,7 +316,7 @@ export function PromotionsPage() {
           actions={
             !persona.readOnly ? (
               <Button onClick={() => setShowCreate(true)} disabled={!promotionGate.canCreate}>
-                <Plus className="h-4 w-4 mr-2" />
+                <Plus className="h-4 w-4 me-2" />
                 {promotionGate.canCreate ? copy.newButton : t('promotions.dealLimitReached')}
               </Button>
             ) : undefined
@@ -327,13 +327,13 @@ export function PromotionsPage() {
 
         {!promotionGate.canCreate && promotionGate.limit != null ? (
           <div
-            className="rounded-xl border border-amber/25 bg-[var(--amber-pale)] px-4 py-3 text-sm text-[var(--text)]"
+            className="rounded-xl border border-amber/25 bg-amber-pale px-4 py-3 text-sm text-ink"
             role="status"
           >
             {promotionGate.message || promotionCopy.value}
           </div>
         ) : promotionGate.limit != null ? (
-          <p className="text-sm text-[var(--text-mid)]">
+          <p className="text-sm text-ink-mid">
             {t('promotions.activeDealsOnPlan')}{' '}
             <span className="font-medium tabular-nums text-[var(--text)]">
               {promotionGate.current}/{promotionGate.limit}
@@ -341,12 +341,12 @@ export function PromotionsPage() {
           </p>
         ) : null}
 
-        <section className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
-          <div className="flex flex-col gap-4 border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
+        <section className="overflow-hidden rounded-xl border border-line bg-surface">
+          <div className="flex flex-col gap-4 border-b border-line px-4 py-4 sm:px-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <h2 className="text-sm font-semibold text-[var(--text)]">{copy.listTitle}</h2>
+              <h2 className="text-sm font-semibold text-ink">{copy.listTitle}</h2>
               {!isLoading && promotions.length > 0 ? (
-                <p className="text-xs text-[var(--text-muted)] tabular-nums">
+                <p className="text-xs text-ink-muted tabular-nums">
                   {t('promotions.dealCount', { count: promotions.length })}
                 </p>
               ) : null}
@@ -385,7 +385,7 @@ export function PromotionsPage() {
                 action={
                   !persona.readOnly && promotionGate.canCreate ? (
                     <Button onClick={() => setShowCreate(true)}>
-                      <Plus className="h-4 w-4 mr-2" />
+                      <Plus className="h-4 w-4 me-2" />
                       {t('promotions.newButton')}
                     </Button>
                   ) : undefined
@@ -466,7 +466,7 @@ export function PromotionsPage() {
             <div className="space-y-3">
               <div>
                 <Label>{t('promotions.storeWidePresets')}</Label>
-                <p className="mt-1 text-xs text-[var(--text-muted)]">
+                <p className="mt-1 text-xs text-ink-muted">
                   {t('promotions.storeWidePresetsHint')}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -519,9 +519,7 @@ export function PromotionsPage() {
                   </SelectTrigger>
                 </Select>
                 {getDealTypeHelperText(form.type) ? (
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">
-                    {getDealTypeHelperText(form.type)}
-                  </p>
+                  <p className="mt-1 text-xs text-ink-muted">{getDealTypeHelperText(form.type)}</p>
                 ) : null}
               </div>
               {form.type === 'percentage_discount' || form.type === 'fixed_discount' ? (
@@ -583,9 +581,7 @@ export function PromotionsPage() {
                   </SelectTrigger>
                 </Select>
                 {getCtaHelperText(form.ctaType) ? (
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">
-                    {getCtaHelperText(form.ctaType)}
-                  </p>
+                  <p className="mt-1 text-xs text-ink-muted">{getCtaHelperText(form.ctaType)}</p>
                 ) : null}
               </div>
               {form.ctaType === 'use_coupon' ? (
@@ -595,9 +591,7 @@ export function PromotionsPage() {
                     value={form.couponCode}
                     onChange={(e) => setForm((f) => ({ ...f, couponCode: e.target.value }))}
                   />
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">
-                    {t('promotions.couponFieldHelper')}
-                  </p>
+                  <p className="mt-1 text-xs text-ink-muted">{t('promotions.couponFieldHelper')}</p>
                 </div>
               ) : null}
               <div>
@@ -608,7 +602,7 @@ export function PromotionsPage() {
               </div>
               <div className="border-t pt-3">
                 <Label className="text-base font-semibold">{t('promotions.boostThisDeal')}</Label>
-                <p className="text-xs text-[var(--text-muted)] mb-2">{t('promotions.boostHint')}</p>
+                <p className="text-xs text-ink-muted mb-2">{t('promotions.boostHint')}</p>
                 <Label className="text-sm font-medium">{t('promotions.boostPackage')}</Label>
                 <div className="mt-2">
                   <DealBoostPackagePicker
@@ -619,13 +613,11 @@ export function PromotionsPage() {
               </div>
               <div>
                 <Label className="text-base font-semibold">{t('promotions.dealSchedule')}</Label>
-                <p className="mt-1 text-xs text-[var(--text-muted)]">
-                  {t('promotions.dealScheduleHelper')}
-                </p>
+                <p className="mt-1 text-xs text-ink-muted">{t('promotions.dealScheduleHelper')}</p>
                 <div className="mt-2 space-y-3">
                   <div>
                     <Label>{t('promotions.starts')}</Label>
-                    <p className="text-xs text-[var(--text-muted)]">{t('promotions.startsHint')}</p>
+                    <p className="text-xs text-ink-muted">{t('promotions.startsHint')}</p>
                     <Input
                       type="datetime-local"
                       value={form.startsAt}
@@ -635,7 +627,7 @@ export function PromotionsPage() {
                   </div>
                   <div>
                     <Label>{t('promotions.endsOptional')}</Label>
-                    <p className="text-xs text-[var(--text-muted)]">{t('promotions.endsHint')}</p>
+                    <p className="text-xs text-ink-muted">{t('promotions.endsHint')}</p>
                     <Input
                       type="datetime-local"
                       value={form.endsAt}
@@ -665,7 +657,7 @@ export function PromotionsPage() {
                 {t('promotions.saveDraft')}
               </Button>
               <Button onClick={handleCreateAndSubmit} disabled={creating || !createPricingKey}>
-                <Send className="h-4 w-4 mr-2" />
+                <Send className="h-4 w-4 me-2" />
                 {t('promotions.submitForApproval')}
               </Button>
             </DialogFooter>

@@ -204,7 +204,7 @@ export function SupplierProfileTab() {
 
   if (isLoadingSupplier) {
     return (
-      <div className="flex items-center gap-3 text-sm text-[var(--text-muted)] py-8">
+      <div className="flex items-center gap-3 text-sm text-ink-muted py-8">
         <Loader2 className="h-4 w-4 animate-spin" />
         {t('profile.loading')}
       </div>
@@ -240,25 +240,23 @@ export function SupplierProfileTab() {
             <Input readOnly value={catalogLink ?? ''} className="font-mono text-sm" />
             <div className="flex gap-2 shrink-0">
               <Button type="button" variant="outline" size="sm" onClick={handleCopyCatalogLink}>
-                <Copy className="h-4 w-4 mr-1" />
+                <Copy className="h-4 w-4 me-1" />
                 {t('profile.catalogLink.copy')}
               </Button>
               {catalogLink && (
                 <Button type="button" variant="outline" size="sm" asChild>
                   <a href={catalogLink} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="h-4 w-4 mr-1" />
+                    <ExternalLink className="h-4 w-4 me-1" />
                     {t('profile.catalogLink.preview')}
                   </a>
                 </Button>
               )}
             </div>
           </div>
-          <div className="flex items-center justify-between rounded-lg border border-[var(--app-border)] p-3">
+          <div className="flex items-center justify-between rounded-lg border border-line p-3">
             <div>
               <p className="text-sm font-medium">{t('profile.catalogLink.publicEnabled')}</p>
-              <p className="text-xs text-[var(--text-muted)]">
-                {t('profile.catalogLink.publicEnabledHint')}
-              </p>
+              <p className="text-xs text-ink-muted">{t('profile.catalogLink.publicEnabledHint')}</p>
             </div>
             <Button
               type="button"
@@ -376,7 +374,7 @@ export function SupplierProfileTab() {
             </div>
           )}
           {publicSalesData?.config.validationErrors.length ? (
-            <div className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+            <div className="rounded-md border border-amber-mid bg-amber-pale p-3 text-sm text-amber">
               {publicSalesData.config.validationErrors.map((message) => (
                 <p key={message}>{message}</p>
               ))}
@@ -386,7 +384,7 @@ export function SupplierProfileTab() {
             disabled={!can('SETTINGS_EDIT') || isSavingPublicSales}
             onClick={() => void savePublicSales()}
           >
-            {isSavingPublicSales && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Save public
+            {isSavingPublicSales && <Loader2 className="me-2 h-4 w-4 animate-spin" />}Save public
             sales
           </Button>
         </CardContent>
@@ -446,7 +444,7 @@ export function SupplierProfileTab() {
             <div className="space-y-2">
               <Label htmlFor="contact_email">{t('profile.fields.contactEmail')}</Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[var(--text-muted)]" />
+                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-ink-muted" />
                 <Input
                   id="contact_email"
                   type="email"
@@ -455,21 +453,21 @@ export function SupplierProfileTab() {
                     setProfileForm({ ...profileForm, contact_email: e.target.value })
                   }
                   placeholder={t('profile.placeholders.contactEmail')}
-                  className="pl-10"
+                  className="ps-10"
                 />
               </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="phone">{t('profile.fields.phone')}</Label>
               <div className="relative">
-                <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[var(--text-muted)]" />
+                <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-ink-muted" />
                 <Input
                   id="phone"
                   type="tel"
                   value={profileForm.phone}
                   onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
                   placeholder={t('profile.placeholders.phone')}
-                  className="pl-10"
+                  className="ps-10"
                 />
               </div>
             </div>
@@ -541,12 +539,12 @@ export function SupplierProfileTab() {
           >
             {isUpdating ? (
               <>
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                <Loader2 className="h-4 w-4 me-2 animate-spin" />
                 {t('profile.saving')}
               </>
             ) : (
               <>
-                <Save className="h-4 w-4 mr-2" />
+                <Save className="h-4 w-4 me-2" />
                 {t('profile.saveChanges')}
               </>
             )}

@@ -81,9 +81,7 @@ export function DisputeDetailPage() {
       <PageShell className="space-y-4" data-testid="dispute-detail-page">
         <PageHeader title={t('detail.title')} />
         <Card>
-          <CardContent className="py-8 text-sm text-[var(--text-muted)]">
-            {t('detail.notOnPlan')}
-          </CardContent>
+          <CardContent className="py-8 text-sm text-ink-muted">{t('detail.notOnPlan')}</CardContent>
         </Card>
       </PageShell>
     )
@@ -107,7 +105,7 @@ export function DisputeDetailPage() {
           breadcrumb={
             <Button variant="outline" size="sm" asChild>
               <Link to="/app/disputes">
-                <ArrowLeft className="h-4 w-4 mr-2" />
+                <ArrowLeft className="h-4 w-4 me-2" />
                 {t('detail.backToDisputes')}
               </Link>
             </Button>
@@ -201,7 +199,7 @@ export function DisputeDetailPage() {
           breadcrumb={
             <Button variant="outline" size="sm" asChild>
               <Link to="/app/disputes">
-                <ArrowLeft className="h-4 w-4 mr-2" />
+                <ArrowLeft className="h-4 w-4 me-2" />
                 {t('detail.backToDisputes')}
               </Link>
             </Button>
@@ -245,12 +243,12 @@ export function DisputeDetailPage() {
           </Card>
         )}
         {replacementOrderId && (
-          <Card className="border-sky-300 bg-sky-50/50 dark:border-sky-800 dark:bg-sky-950/20">
+          <Card className="border-info-mid bg-info-pale/50 dark:border-info-mid dark:bg-info-mid/20">
             <CardHeader>
               <CardTitle className="text-base">{t('detail.replacementTitle')}</CardTitle>
             </CardHeader>
             <CardContent className="flex flex-wrap items-center justify-between gap-3 text-sm">
-              <p className="text-[var(--text-muted)]">{t('detail.replacementDescription')}</p>
+              <p className="text-ink-muted">{t('detail.replacementDescription')}</p>
               <Button size="sm" asChild>
                 <Link to={`/app/orders/${replacementOrderId}`}>
                   {t('detail.viewReplacementOrder', {
@@ -269,11 +267,11 @@ export function DisputeDetailPage() {
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <div className="flex justify-between gap-4">
-                <span className="text-[var(--text-muted)]">{t('detail.status')}</span>
+                <span className="text-ink-muted">{t('detail.status')}</span>
                 <Badge variant={statusBadge(status)}>{status}</Badge>
               </div>
               <div className="flex justify-between gap-4">
-                <span className="text-[var(--text-muted)]">{t('detail.order')}</span>
+                <span className="text-ink-muted">{t('detail.order')}</span>
                 {orderId ? (
                   <Link
                     to={`/app/orders/${orderId}`}
@@ -287,25 +285,25 @@ export function DisputeDetailPage() {
               </div>
               {isSupplier && (
                 <div className="flex justify-between gap-4">
-                  <span className="text-[var(--text-muted)]">{t('detail.restaurant')}</span>
+                  <span className="text-ink-muted">{t('detail.restaurant')}</span>
                   <span>{String(dispute.restaurantName ?? dispute.restaurant_name ?? '—')}</span>
                 </div>
               )}
               {!isSupplier && (
                 <div className="flex justify-between gap-4">
-                  <span className="text-[var(--text-muted)]">{t('detail.supplier')}</span>
+                  <span className="text-ink-muted">{t('detail.supplier')}</span>
                   <span>{String(dispute.supplierName ?? dispute.supplier_name ?? '—')}</span>
                 </div>
               )}
               {disputedAmount != null && Number(disputedAmount) > 0 && (
                 <div className="flex justify-between gap-4">
-                  <span className="text-[var(--text-muted)]">{t('detail.disputedAmount')}</span>
+                  <span className="text-ink-muted">{t('detail.disputedAmount')}</span>
                   <span>${formatPrice(Number(disputedAmount))}</span>
                 </div>
               )}
               {dispute.orderStatus != null && (
                 <div className="flex justify-between gap-4">
-                  <span className="text-[var(--text-muted)]">{t('detail.orderStatus')}</span>
+                  <span className="text-ink-muted">{t('detail.orderStatus')}</span>
                   <span>
                     {String(dispute.orderStatus ?? dispute.order_status).replace(/_/g, ' ')}
                   </span>
@@ -322,9 +320,7 @@ export function DisputeDetailPage() {
               <p className="text-sm whitespace-pre-wrap">{String(dispute.description || '—')}</p>
               {dispute.resolutionNotes != null || dispute.resolution_notes != null ? (
                 <div className="mt-4 pt-4 border-t">
-                  <p className="text-xs text-[var(--text-muted)] mb-1">
-                    {t('detail.resolutionNotes')}
-                  </p>
+                  <p className="text-xs text-ink-muted mb-1">{t('detail.resolutionNotes')}</p>
                   <p className="text-sm whitespace-pre-wrap">
                     {String(dispute.resolutionNotes ?? dispute.resolution_notes)}
                   </p>
@@ -342,14 +338,11 @@ export function DisputeDetailPage() {
             <CardContent className="space-y-3 p-4 sm:p-6 sm:pt-0">
               <div className="space-y-2 lg:hidden">
                 {items.map((item) => (
-                  <div
-                    key={String(item.id)}
-                    className="rounded-lg border border-[var(--app-border)] p-3 text-sm"
-                  >
+                  <div key={String(item.id)} className="rounded-lg border border-line p-3 text-sm">
                     <p className="font-medium">
                       {String(item.product_name ?? item.productName ?? '—')}
                     </p>
-                    <div className="mt-2 grid grid-cols-2 gap-2 text-xs text-[var(--text-muted)]">
+                    <div className="mt-2 grid grid-cols-2 gap-2 text-xs text-ink-muted">
                       <span>
                         {t('detail.orderedQty', {
                           qty: String(item.quantity_ordered ?? item.quantityOrdered ?? '—'),
@@ -361,7 +354,7 @@ export function DisputeDetailPage() {
                         })}
                       </span>
                     </div>
-                    <p className="mt-2 text-xs text-[var(--text-muted)]">
+                    <p className="mt-2 text-xs text-ink-muted">
                       {String(item.issue_description ?? item.issueDescription ?? '—')}
                     </p>
                   </div>
@@ -370,28 +363,28 @@ export function DisputeDetailPage() {
               <TableScroll aria-label={t('detail.lineItemsAriaLabel')} className="hidden lg:block">
                 <table className="w-full min-w-[480px] text-sm">
                   <thead>
-                    <tr className="border-b bg-brand-ultra/40 text-left text-[var(--text-muted)]">
-                      <th className="px-4 py-3 pl-5 font-medium">{t('detail.product')}</th>
+                    <tr className="border-b bg-brand-ultra/40 text-start text-ink-muted">
+                      <th className="px-4 py-3 ps-5 font-medium">{t('detail.product')}</th>
                       <th className="hidden px-4 py-3 font-medium lg:table-cell">
                         {t('detail.ordered')}
                       </th>
                       <th className="hidden px-4 py-3 font-medium lg:table-cell">
                         {t('detail.received')}
                       </th>
-                      <th className="hidden px-4 py-3 pr-5 font-medium xl:table-cell">
+                      <th className="hidden px-4 py-3 pe-5 font-medium xl:table-cell">
                         {t('detail.issue')}
                       </th>
                     </tr>
                   </thead>
                   <tbody>
                     {items.map((item) => (
-                      <tr key={String(item.id)} className="border-b border-[var(--app-border)]">
-                        <td className="px-4 py-3 pl-5">
+                      <tr key={String(item.id)} className="border-b border-line">
+                        <td className="px-4 py-3 ps-5">
                           <div>
                             <p className="font-medium">
                               {String(item.product_name ?? item.productName ?? '—')}
                             </p>
-                            <p className="mt-0.5 text-xs text-[var(--text-muted)] xl:hidden">
+                            <p className="mt-0.5 text-xs text-ink-muted xl:hidden">
                               {t('detail.orderedQty', {
                                 qty: String(item.quantity_ordered ?? item.quantityOrdered ?? '—'),
                               })}{' '}
@@ -408,7 +401,7 @@ export function DisputeDetailPage() {
                         <td className="hidden px-4 py-3 tabular-nums lg:table-cell">
                           {String(item.quantity_received ?? item.quantityReceived ?? '—')}
                         </td>
-                        <td className="hidden px-4 py-3 pr-5 text-[var(--text-muted)] xl:table-cell">
+                        <td className="hidden px-4 py-3 pe-5 text-ink-muted xl:table-cell">
                           {String(item.issue_description ?? item.issueDescription ?? '—')}
                         </td>
                       </tr>

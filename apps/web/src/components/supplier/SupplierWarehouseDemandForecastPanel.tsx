@@ -27,17 +27,17 @@ export function SupplierWarehouseDemandForecastPanel() {
   if (!allowed) return null
   return (
     <section
-      className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5"
+      className="rounded-xl border border-line bg-surface p-3.5"
       data-testid="supplier-warehouse-demand-forecast"
     >
       <h2 className="text-[15px] font-extrabold text-[var(--text)]">
         {t('commandCenter.warehouseForecast.title')}
       </h2>
-      <p className="mt-1 text-xs text-[var(--text-muted)]">
+      <p className="mt-1 text-xs text-ink-muted">
         {t('commandCenter.warehouseForecast.description', { horizon: data?.horizonDays ?? 14 })}
       </p>
       {isLoading ? (
-        <p className="mt-3 text-xs text-[var(--text-muted)]">
+        <p className="mt-3 text-xs text-ink-muted">
           {t('commandCenter.warehouseForecast.loading')}
         </p>
       ) : data?.forecasts?.length ? (
@@ -45,12 +45,12 @@ export function SupplierWarehouseDemandForecastPanel() {
           {data.forecasts.map((f) => (
             <li
               key={`${f.warehouseId}:${f.productId}`}
-              className="rounded-lg border border-[var(--app-border)] p-2.5"
+              className="rounded-lg border border-line p-2.5"
             >
-              <p className="text-sm font-semibold text-[var(--text)]">
+              <p className="text-sm font-semibold text-ink">
                 {f.warehouseName} — {f.productName}
               </p>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">
+              <p className="mt-1 text-xs text-ink-muted">
                 {t('commandCenter.warehouseForecast.item', {
                   quantity: f.projectedDemandQty,
                   horizon: data.horizonDays,

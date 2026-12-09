@@ -30,28 +30,25 @@ export function SupplierWarehousePerformancePanel() {
 
   return (
     <section
-      className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5"
+      className="rounded-xl border border-line bg-surface p-3.5"
       data-testid="supplier-warehouse-performance"
     >
       <h2 className="text-[15px] font-extrabold text-[var(--text)]">
         {t('commandCenter.warehousePerformance.title')}
       </h2>
-      <p className="mt-1 text-xs text-[var(--text-muted)]">
+      <p className="mt-1 text-xs text-ink-muted">
         {t('commandCenter.warehousePerformance.description', { days: data?.windowDays ?? 30 })}
       </p>
       {isLoading ? (
-        <p className="mt-3 text-xs text-[var(--text-muted)]">
+        <p className="mt-3 text-xs text-ink-muted">
           {t('commandCenter.warehousePerformance.loading')}
         </p>
       ) : data?.warehouses?.length ? (
         <ul className="mt-3 list-none space-y-2 p-0">
           {data.warehouses.map((warehouse) => (
-            <li
-              key={warehouse.warehouseId}
-              className="rounded-lg border border-[var(--app-border)] p-2.5"
-            >
-              <p className="text-sm font-semibold text-[var(--text)]">{warehouse.warehouseName}</p>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">
+            <li key={warehouse.warehouseId} className="rounded-lg border border-line p-2.5">
+              <p className="text-sm font-semibold text-ink">{warehouse.warehouseName}</p>
+              <p className="mt-1 text-xs text-ink-muted">
                 {t('commandCenter.warehousePerformance.item', {
                   assignments: warehouse.assignmentCount,
                   delivered: warehouse.deliveredCount,

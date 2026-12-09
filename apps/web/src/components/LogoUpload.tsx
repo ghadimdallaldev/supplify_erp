@@ -127,7 +127,7 @@ export function LogoUpload({
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
         <div className="relative">
           <div
-            className={`${previewClassName} rounded-lg border-2 border-[var(--app-border-mid)] flex items-center justify-center bg-[var(--brand-ultra)] overflow-hidden`}
+            className={`${previewClassName} rounded-lg border-2 border-line-strong flex items-center justify-center bg-brand-ultra overflow-hidden`}
           >
             {preview ? (
               <img
@@ -136,7 +136,7 @@ export function LogoUpload({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <ImageIcon className="w-12 h-12 text-[var(--text-muted)]" />
+              <ImageIcon className="w-12 h-12 text-ink-muted" />
             )}
           </div>
           {isUploading && (
@@ -154,7 +154,7 @@ export function LogoUpload({
               disabled={isUploading}
               className="w-full sm:w-auto"
             >
-              <Upload className="h-4 w-4 mr-2" />
+              <Upload className="h-4 w-4 me-2" />
               {currentLogo ? changeLabel : uploadLabel}
             </Button>
             {currentLogo && (
@@ -165,12 +165,12 @@ export function LogoUpload({
                 disabled={isUploading}
                 className="w-full sm:w-auto"
               >
-                <X className="h-4 w-4 mr-2" />
+                <X className="h-4 w-4 me-2" />
                 {removeLabel}
               </Button>
             )}
           </div>
-          <p className="text-sm text-[var(--text-muted)]">{helperText}</p>
+          <p className="text-sm text-ink-muted">{helperText}</p>
         </div>
       </div>
       <input

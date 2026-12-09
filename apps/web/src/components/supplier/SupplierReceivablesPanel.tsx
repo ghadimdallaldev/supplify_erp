@@ -7,6 +7,7 @@ import {
 } from '../../services/api/endpoints/finance'
 import { Skeleton } from '../ui/skeleton'
 import { Button } from '../ui/button'
+import { SummaryMetric } from '../ui/app-panel'
 import { formatCurrency, formatPrice } from '../../utils/format'
 
 function labeledMoney(amount: number, currency?: string | null) {
@@ -38,10 +39,10 @@ function statusBadge(
   t: (key: string) => string
 ): { label: string; className: string } {
   if (status === 'PARTIALLY_PAID')
-    return { label: t('receivables.status.partial'), className: 'bg-amber-100 text-amber-800' }
+    return { label: t('receivables.status.partial'), className: 'bg-amber-pale text-amber' }
   if (isOverdue || status === 'OVERDUE')
-    return { label: t('receivables.status.overdue'), className: 'bg-red-100 text-red-800' }
-  return { label: t('receivables.status.unpaid'), className: 'bg-slate-100 text-slate-700' }
+    return { label: t('receivables.status.overdue'), className: 'bg-red-pale text-red' }
+  return { label: t('receivables.status.unpaid'), className: 'bg-surface-mid text-ink-mid' }
 }
 
 export function SupplierReceivablesPanel() {
@@ -63,11 +64,11 @@ export function SupplierReceivablesPanel() {
     return (
       <div
         data-testid="supplier-receivables-error"
-        className="rounded-xl border border-[var(--app-border)] p-4 mb-4 text-center"
+        className="rounded-xl border border-line p-4 mb-4 text-center"
         role="alert"
       >
         <AlertTriangle className="h-5 w-5 mx-auto text-[var(--brand)] mb-2" />
-        <p className="text-sm text-[var(--text-muted)]">{t('receivables.loadError')}</p>
+        <p className="text-sm text-ink-muted">{t('receivables.loadError')}</p>
         <Button size="sm" variant="outline" className="mt-2" onClick={() => refetch()}>
           {t('common:actions.retry')}
         </Button>
@@ -90,7 +91,7 @@ export function SupplierReceivablesPanel() {
     return (
       <div
         data-testid="supplier-receivables-empty"
-        className="rounded-xl border border-dashed border-[var(--app-border)] px-4 py-5 mb-4 text-sm text-[var(--text-muted)]"
+        className="rounded-xl border border-dashed border-line px-4 py-5 mb-4 text-sm text-ink-muted"
       >
         {t('receivables.empty')}
       </div>
@@ -117,7 +118,7 @@ export function SupplierReceivablesPanel() {
   return (
     <div data-testid="supplier-receivables-panel" className="mb-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-bold text-[var(--text)]">{t('receivables.title')}</h3>
+        <h3 className="text-sm font-bold text-ink">{t('receivables.title')}</h3>
         {hasOverdue && (
           <Button
             size="sm"
@@ -126,7 +127,7 @@ export function SupplierReceivablesPanel() {
             disabled={remindingOverdue}
             onClick={() => handleBulkRemindOverdue()}
           >
-            <Bell className="h-3.5 w-3.5 mr-1.5" />
+            <Bell className="h-3.5 w-3.5 me-1.5" />
             {remindingOverdue ? t('receivables.sending') : t('receivables.remindOverdue')}
           </Button>
         )}
@@ -157,7 +158,7 @@ export function SupplierReceivablesPanel() {
 
       <div
         data-testid="receivables-aging"
-        className="rounded-lg bg-[var(--brand-pale)] border border-[var(--brand-light)] px-3 py-2 text-xs"
+        className="rounded-lg border border-line bg-surface-muted px-3 py-2 text-xs text-ink-mid"
       >
         <span className="font-bold text-[var(--text)]">{t('receivables.aging')} </span>
         {AGING_BUCKET_KEYS.map((key, i) => (
@@ -177,11 +178,9 @@ export function SupplierReceivablesPanel() {
       {topDebtors.length > 0 && (
         <div
           data-testid="receivables-top-debtors"
-          className="rounded-lg border border-[var(--app-border)] px-3 py-2"
+          className="rounded-lg border border-line px-3 py-2"
         >
-          <div className="text-xs font-bold text-[var(--text-muted)] mb-2">
-            {t('receivables.topDebtors')}
-          </div>
+          <div className="text-xs font-bold text-ink-muted mb-2">{t('receivables.topDebtors')}</div>
           <ul className="space-y-1.5">
             {topDebtors
               .slice(0, 5)
@@ -202,7 +201,7 @@ export function SupplierReceivablesPanel() {
                       className="font-medium text-[var(--text)] hover:text-[var(--brand)]"
                     >
                       {debtor.restaurantName}
-                      <span className="text-[var(--text-muted)] ml-1">
+                      <span className="text-ink-muted ms-1">
                         {labeledMoney(debtor.balanceDue, debtor.currency)}
                       </span>
                     </Link>
@@ -226,10 +225,10 @@ export function SupplierReceivablesPanel() {
       )}
 
       {invoices.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border border-[var(--app-border)]">
+        <div className="overflow-x-auto rounded-lg border border-line">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[var(--brand-ultra)] text-left text-[var(--text-muted)]">
+              <tr className="bg-brand-ultra text-start text-ink-muted">
                 <th className="px-3 py-2 font-semibold">{t('receivables.table.invoice')}</th>
                 <th className="px-3 py-2 font-semibold">{t('receivables.table.restaurant')}</th>
                 <th className="px-3 py-2 font-semibold">{t('receivables.table.due')}</th>
@@ -254,7 +253,7 @@ export function SupplierReceivablesPanel() {
                   }) => {
                     const badge = statusBadge(inv.status, inv.isOverdue, t)
                     return (
-                      <tr key={inv.id} className="border-t border-[var(--app-border)]">
+                      <tr key={inv.id} className="border-t border-line">
                         <td className="px-3 py-2">
                           <Link
                             to={`/app/invoices?invoice=${inv.id}`}
@@ -271,7 +270,7 @@ export function SupplierReceivablesPanel() {
                             {inv.restaurantName}
                           </Link>
                         </td>
-                        <td className="px-3 py-2 text-[var(--text-muted)]">{inv.dueDate}</td>
+                        <td className="px-3 py-2 text-ink-muted">{inv.dueDate}</td>
                         <td className="px-3 py-2 font-semibold">
                           {labeledMoney(inv.balanceDue, inv.currency)}
                         </td>
@@ -296,12 +295,8 @@ export function SupplierReceivablesPanel() {
 
 function Stat({ label, value, testId }: { label: string; value: string; testId: string }) {
   return (
-    <div
-      data-testid={testId}
-      className="rounded-lg bg-[var(--brand-pale)] border border-[var(--brand-light)] p-3"
-    >
-      <div className="text-[11px] text-[var(--text-muted)] font-semibold">{label}</div>
-      <div className="text-lg font-extrabold mt-1">{value}</div>
+    <div data-testid={testId} className="min-w-0 overflow-hidden rounded-lg border border-line">
+      <SummaryMetric label={label} value={value} />
     </div>
   )
 }

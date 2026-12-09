@@ -123,7 +123,7 @@ export function SupplierReviewModal({
                   </SelectContent>
                 </SelectTrigger>
               </Select>
-              <p className="text-xs text-[var(--text-muted)] mt-1">
+              <p className="text-xs text-ink-muted mt-1">
                 Only delivered orders without an existing review are shown.
               </p>
             </div>

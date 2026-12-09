@@ -40,10 +40,10 @@ function formatMoneyTotal(
 
 function statusBadge(status: string, isOverdue: boolean) {
   if (status === 'PARTIALLY_PAID')
-    return { label: 'Partial', className: 'bg-amber-100 text-amber-800' }
+    return { label: 'Partial', className: 'bg-amber-pale text-amber' }
   if (isOverdue || status === 'OVERDUE')
-    return { label: 'Overdue', className: 'bg-red-100 text-red-800' }
-  return { label: 'Unpaid', className: 'bg-slate-100 text-slate-700' }
+    return { label: 'Overdue', className: 'bg-red-pale text-red' }
+  return { label: 'Unpaid', className: 'bg-surface-mid text-ink-mid' }
 }
 
 export function RestaurantPayablesPanel() {
@@ -62,11 +62,11 @@ export function RestaurantPayablesPanel() {
     return (
       <div
         data-testid="restaurant-payables-error"
-        className="rounded-xl border border-[var(--app-border)] p-4 mb-4 text-center"
+        className="rounded-xl border border-line p-4 mb-4 text-center"
         role="alert"
       >
         <AlertTriangle className="h-5 w-5 mx-auto text-[var(--brand)] mb-2" />
-        <p className="text-sm text-[var(--text-muted)]">Could not load payables.</p>
+        <p className="text-sm text-ink-muted">Could not load payables.</p>
         <Button size="sm" variant="outline" className="mt-2" onClick={() => refetch()}>
           Retry
         </Button>
@@ -83,7 +83,7 @@ export function RestaurantPayablesPanel() {
     return (
       <div
         data-testid="restaurant-payables-empty"
-        className="rounded-xl border border-dashed border-[var(--app-border)] px-4 py-5 mb-4 text-sm text-[var(--text-muted)]"
+        className="rounded-xl border border-dashed border-line px-4 py-5 mb-4 text-sm text-ink-muted"
       >
         No open payables — you&apos;re caught up with supplier invoices.
       </div>
@@ -92,7 +92,7 @@ export function RestaurantPayablesPanel() {
 
   return (
     <div data-testid="restaurant-payables-panel" className="mb-4 space-y-3">
-      <h3 className="text-sm font-bold text-[var(--text)]">Open payables</h3>
+      <h3 className="text-sm font-bold text-ink">Open payables</h3>
 
       <div className="grid gap-3 grid-cols-2 sm:grid-cols-4">
         <Stat
@@ -119,7 +119,7 @@ export function RestaurantPayablesPanel() {
 
       <div
         data-testid="payables-aging"
-        className="rounded-lg bg-[var(--brand-pale)] border border-[var(--brand-light)] px-3 py-2 text-xs"
+        className="rounded-lg bg-brand-pale border border-brand-light px-3 py-2 text-xs"
       >
         <span className="font-bold text-[var(--text)]">Aging: </span>
         {Object.entries(AGING_LABELS).map(([key, label], i) => (
@@ -139,9 +139,9 @@ export function RestaurantPayablesPanel() {
       {topCreditors.length > 0 && (
         <div
           data-testid="payables-top-creditors"
-          className="rounded-lg border border-[var(--app-border)] px-3 py-2"
+          className="rounded-lg border border-line px-3 py-2"
         >
-          <div className="text-xs font-bold text-[var(--text-muted)] mb-2">Top suppliers owed</div>
+          <div className="text-xs font-bold text-ink-muted mb-2">Top suppliers owed</div>
           <ul className="space-y-1.5">
             {topCreditors
               .slice(0, 5)
@@ -163,7 +163,7 @@ export function RestaurantPayablesPanel() {
                     >
                       {creditor.supplierName}
                     </Link>
-                    <span className="text-[var(--text-muted)]">
+                    <span className="text-ink-muted">
                       {labeledMoney(creditor.balanceDue, creditor.currency)} ·{' '}
                       {creditor.invoiceCount} invoice
                       {creditor.invoiceCount !== 1 ? 's' : ''}
@@ -176,10 +176,10 @@ export function RestaurantPayablesPanel() {
       )}
 
       {invoices.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border border-[var(--app-border)]">
+        <div className="overflow-x-auto rounded-lg border border-line">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[var(--brand-ultra)] text-left text-[var(--text-muted)]">
+              <tr className="bg-brand-ultra text-start text-ink-muted">
                 <th className="px-3 py-2 font-semibold">Invoice</th>
                 <th className="px-3 py-2 font-semibold">Supplier</th>
                 <th className="px-3 py-2 font-semibold">Due</th>
@@ -204,7 +204,7 @@ export function RestaurantPayablesPanel() {
                   }) => {
                     const badge = statusBadge(inv.status, inv.isOverdue)
                     return (
-                      <tr key={inv.id} className="border-t border-[var(--app-border)]">
+                      <tr key={inv.id} className="border-t border-line">
                         <td className="px-3 py-2 font-medium">{inv.invoiceNumber}</td>
                         <td className="px-3 py-2">
                           <Link
@@ -214,7 +214,7 @@ export function RestaurantPayablesPanel() {
                             {inv.supplierName}
                           </Link>
                         </td>
-                        <td className="px-3 py-2 text-[var(--text-muted)]">{inv.dueDate}</td>
+                        <td className="px-3 py-2 text-ink-muted">{inv.dueDate}</td>
                         <td className="px-3 py-2 font-semibold">
                           {labeledMoney(inv.balanceDue, inv.currency)}
                         </td>
@@ -239,11 +239,8 @@ export function RestaurantPayablesPanel() {
 
 function Stat({ label, value, testId }: { label: string; value: string; testId: string }) {
   return (
-    <div
-      data-testid={testId}
-      className="rounded-lg bg-[var(--brand-pale)] border border-[var(--brand-light)] p-3"
-    >
-      <div className="text-[11px] text-[var(--text-muted)] font-semibold">{label}</div>
+    <div data-testid={testId} className="rounded-lg bg-brand-pale border border-brand-light p-3">
+      <div className="text-[11px] text-ink-muted font-semibold">{label}</div>
       <div className="text-lg font-extrabold mt-1">{value}</div>
     </div>
   )

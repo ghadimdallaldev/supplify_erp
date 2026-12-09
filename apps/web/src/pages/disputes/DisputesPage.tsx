@@ -216,7 +216,7 @@ export function DisputesPage() {
       <PageShell className="space-y-4" data-testid="disputes-page">
         <PageHeader title={t('disputes.title')} />
         <AppPanel title={t('disputes.unavailableTitle')}>
-          <p className="text-sm text-[var(--text-mid)]">{t('disputes.unavailableDescription')}</p>
+          <p className="text-sm text-ink-mid">{t('disputes.unavailableDescription')}</p>
         </AppPanel>
       </PageShell>
     )
@@ -304,7 +304,7 @@ export function DisputesPage() {
         />
 
         <AppPanel title={isSupplier ? t('disputes.incomingTitle') : t('disputes.myDisputesTitle')}>
-          <div className="mb-4 flex flex-wrap items-center gap-2 rounded-lg bg-[var(--app-bg-subtle)] px-3 py-2">
+          <div className="mb-4 flex flex-wrap items-center gap-2 rounded-lg bg-subtle px-3 py-2">
             <Label htmlFor="dispute-status-filter">{t('disputes.statusFilter')}</Label>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
               <SelectTrigger
@@ -320,7 +320,7 @@ export function DisputesPage() {
             </Select>
           </div>
           {isLoading ? (
-            <div className="flex items-center justify-center py-10 text-[var(--text-muted)]">
+            <div className="flex items-center justify-center py-10 text-ink-muted">
               <Loader2 className="h-6 w-6 animate-spin text-[var(--brand-mid)]" />
             </div>
           ) : disputes.length === 0 ? (
@@ -357,8 +357,8 @@ export function DisputesPage() {
               >
                 <table className="w-full min-w-[640px] text-sm">
                   <thead>
-                    <tr className="border-b bg-brand-ultra/40 text-left text-[var(--text-muted)]">
-                      <th className="px-4 py-3 pl-5 font-medium">{t('disputes.table.order')}</th>
+                    <tr className="border-b bg-brand-ultra/40 text-start text-ink-muted">
+                      <th className="px-4 py-3 ps-5 font-medium">{t('disputes.table.order')}</th>
                       {isSupplier && (
                         <th className="hidden px-4 py-3 font-medium xl:table-cell">
                           {t('disputes.table.restaurant')}
@@ -371,7 +371,7 @@ export function DisputesPage() {
                       <th className="hidden px-4 py-3 font-medium lg:table-cell">
                         {t('disputes.table.amount')}
                       </th>
-                      <th className="px-4 py-3 pr-5 text-right font-medium">
+                      <th className="px-4 py-3 pe-5 text-end font-medium">
                         {t('disputes.table.actions')}
                       </th>
                     </tr>
@@ -382,20 +382,17 @@ export function DisputesPage() {
                       const orderId = dispute.orderId || dispute.order_id
                       const disputedAmount = dispute.disputedAmount ?? dispute.disputed_amount
                       return (
-                        <tr
-                          key={String(dispute.id)}
-                          className="border-b border-[var(--app-border)]"
-                        >
-                          <td className="px-4 py-3 pl-5">
+                        <tr key={String(dispute.id)} className="border-b border-line">
+                          <td className="px-4 py-3 ps-5">
                             {orderId ? (
                               <Link
                                 to={`/app/orders/${orderId}`}
-                                className="text-[var(--brand-mid)] hover:underline font-mono text-xs"
+                                className="text-brand-mid hover:underline font-mono text-xs"
                               >
                                 {formatOrderRef(orderId)}
                               </Link>
                             ) : (
-                              <span className="text-[var(--text-muted)]">—</span>
+                              <span className="text-ink-muted">—</span>
                             )}
                           </td>
                           {isSupplier && (
@@ -424,7 +421,7 @@ export function DisputesPage() {
                                 )
                               : '—'}
                           </td>
-                          <td className="px-4 py-3 pr-5 text-right">
+                          <td className="px-4 py-3 pe-5 text-end">
                             <div className="flex flex-wrap justify-end gap-1.5">
                               {isSupplier &&
                                 canManageSupplierDisputes &&
@@ -437,7 +434,7 @@ export function DisputesPage() {
                                     aria-label={t('disputes.actions.review')}
                                     title={t('disputes.actions.review')}
                                   >
-                                    <Eye className="h-4 w-4 xl:mr-1" />
+                                    <Eye className="h-4 w-4 xl:me-1" />
                                     <span className="hidden xl:inline">
                                       {t('disputes.actions.review')}
                                     </span>
@@ -455,7 +452,7 @@ export function DisputesPage() {
                                       aria-label={t('disputes.actions.resolve')}
                                       title={t('disputes.actions.resolve')}
                                     >
-                                      <Check className="h-4 w-4 xl:mr-1" />
+                                      <Check className="h-4 w-4 xl:me-1" />
                                       <span className="hidden xl:inline">
                                         {t('disputes.actions.resolve')}
                                       </span>
@@ -468,7 +465,7 @@ export function DisputesPage() {
                                       aria-label={t('disputes.actions.reject')}
                                       title={t('disputes.actions.reject')}
                                     >
-                                      <X className="h-4 w-4 xl:mr-1" />
+                                      <X className="h-4 w-4 xl:me-1" />
                                       <span className="hidden xl:inline">
                                         {t('disputes.actions.reject')}
                                       </span>
@@ -509,7 +506,7 @@ export function DisputesPage() {
             </DialogHeader>
             <div className="space-y-3">
               {(orderFromUrlIneligible || selectedOrderIneligible) && (
-                <p className="text-sm text-amber-700 dark:text-amber-400 rounded-md border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-3 py-2">
+                <p className="text-sm text-amber dark:text-amber rounded-md border border-amber-mid/40 dark:border-amber-mid bg-amber-pale dark:bg-amber-mid/40 px-3 py-2">
                   {t('disputes.eligibilityMessage')}
                 </p>
               )}
@@ -566,9 +563,7 @@ export function DisputesPage() {
                   </SelectTrigger>
                 </Select>
               </div>
-              <p className="text-sm text-[var(--text-muted)]">
-                {t('disputes.createDialog.lineItemsHint')}
-              </p>
+              <p className="text-sm text-ink-muted">{t('disputes.createDialog.lineItemsHint')}</p>
             </div>
             <DialogFooter className="gap-2">
               <Button

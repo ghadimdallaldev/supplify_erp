@@ -50,8 +50,8 @@ type ImportPreviewRow = {
 
 function MetricTile({ label, value }: { label: string; value: number | string }) {
   return (
-    <div className="rounded-lg border border-[var(--app-border)] p-3">
-      <p className="text-xs text-[var(--text-muted)]">{label}</p>
+    <div className="rounded-lg border border-line p-3">
+      <p className="text-xs text-ink-muted">{label}</p>
       <p className="text-xl font-semibold mt-1">{value}</p>
     </div>
   )
@@ -97,14 +97,14 @@ function SponsorshipFunnel({
           {stages.map((stage) => (
             <div
               key={stage.key}
-              className="rounded-lg border border-[var(--app-border)] p-3"
+              className="rounded-lg border border-line p-3"
               data-testid={`funnel-stage-${stage.key}`}
             >
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-ink-muted">
                 {t(`customerGrowth.funnel.stages.${stage.key}`)}
               </p>
               <p className="mt-1 text-xl font-semibold">{stage.value}</p>
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-ink-muted">
                 {t('customerGrowth.funnel.ofOffers', {
                   percent: Math.round((stage.value / funnel.offersCreated) * 100),
                 })}
@@ -362,11 +362,11 @@ export function SupplierCustomerGrowthPage() {
           <CardDescription>{t('customerGrowth.import.description')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)] p-3 text-xs text-[var(--text-mid)]">
+          <div className="rounded-lg border border-line bg-brand-ultra p-3 text-xs text-ink-mid">
             <p className="font-medium text-[var(--text)]">
               {t('customerGrowth.import.howItWorks')}
             </p>
-            <ol className="mt-1.5 list-decimal list-inside space-y-1 text-[var(--text-muted)]">
+            <ol className="mt-1.5 list-decimal list-inside space-y-1 text-ink-muted">
               <li>{t('customerGrowth.import.step1')}</li>
               <li>{t('customerGrowth.import.step2')}</li>
               <li>{t('customerGrowth.import.step3')}</li>
@@ -377,11 +377,11 @@ export function SupplierCustomerGrowthPage() {
             <p className="mt-1 font-mono text-[11px] leading-relaxed">
               {t('customerGrowth.import.csvColumnList')}
             </p>
-            <p className="mt-2 text-[var(--text-muted)]">{t('customerGrowth.import.csvHelp')}</p>
+            <p className="mt-2 text-ink-muted">{t('customerGrowth.import.csvHelp')}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="outline" size="sm" onClick={handleDownloadTemplate}>
-              <Download className="mr-1.5 h-4 w-4" aria-hidden />
+              <Download className="me-1.5 h-4 w-4" aria-hidden />
               {t('customerGrowth.import.downloadTemplate')}
             </Button>
           </div>
@@ -405,7 +405,7 @@ export function SupplierCustomerGrowthPage() {
           {importPreviewMeta && (
             <div
               data-testid="customer-import-preview-summary"
-              className="rounded-md border border-[var(--app-border)] px-3 py-2 text-sm"
+              className="rounded-md border border-line px-3 py-2 text-sm"
             >
               {t('customerGrowth.import.previewSummary', {
                 valid: importPreviewMeta.validCount,
@@ -421,14 +421,14 @@ export function SupplierCustomerGrowthPage() {
               <div className="border rounded-md overflow-x-auto max-h-48">
                 <table className="w-full text-sm" data-testid="customer-import-preview-table">
                   <thead>
-                    <tr className="bg-[var(--brand-ultra)] border-b">
-                      <th className="px-3 py-2 text-left">{t('customerGrowth.import.row')}</th>
-                      <th className="px-3 py-2 text-left">{t('customerGrowth.import.status')}</th>
-                      <th className="px-3 py-2 text-left">
+                    <tr className="bg-brand-ultra border-b">
+                      <th className="px-3 py-2 text-start">{t('customerGrowth.import.row')}</th>
+                      <th className="px-3 py-2 text-start">{t('customerGrowth.import.status')}</th>
+                      <th className="px-3 py-2 text-start">
                         {t('customerGrowth.import.restaurant')}
                       </th>
-                      <th className="px-3 py-2 text-left">{t('customerGrowth.import.email')}</th>
-                      <th className="px-3 py-2 text-left">{t('customerGrowth.import.issues')}</th>
+                      <th className="px-3 py-2 text-start">{t('customerGrowth.import.email')}</th>
+                      <th className="px-3 py-2 text-start">{t('customerGrowth.import.issues')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -438,14 +438,14 @@ export function SupplierCustomerGrowthPage() {
                         className={
                           row.status === 'valid'
                             ? 'border-b'
-                            : 'border-b bg-red-50/50 dark:bg-red-950/20'
+                            : 'border-b bg-red-pale/50 dark:bg-red-mid/20'
                         }
                       >
                         <td className="px-3 py-2">{row.rowNumber}</td>
                         <td className="px-3 py-2 font-medium">{row.status}</td>
                         <td className="px-3 py-2">{row.mapped?.restaurant_name ?? '—'}</td>
                         <td className="px-3 py-2">{row.mapped?.email ?? '—'}</td>
-                        <td className="px-3 py-2 text-xs text-[var(--red)]">
+                        <td className="px-3 py-2 text-xs text-red">
                           {(row.errors || []).map((e) => e.message).join('; ') || '—'}
                         </td>
                       </tr>
@@ -459,7 +459,7 @@ export function SupplierCustomerGrowthPage() {
           {previewRowsWithIssues.length > 0 &&
             importPreviewMeta &&
             importPreviewMeta.errorCount > 0 && (
-              <p className="text-sm text-[var(--red)]">
+              <p className="text-sm text-red">
                 {t('customerGrowth.import.rowsNeedAttention', {
                   count: importPreviewMeta.errorCount,
                 })}
@@ -476,7 +476,7 @@ export function SupplierCustomerGrowthPage() {
           </CardTitle>
           <CardDescription>{t('customerGrowth.prospects.description')}</CardDescription>
           {eligibleSponsorPlans.length > 0 && (
-            <div className="mt-3 space-y-2 rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)] p-3 text-sm">
+            <div className="mt-3 space-y-2 rounded-lg border border-line bg-brand-ultra p-3 text-sm">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-medium text-[var(--text)]">
                   {t('customerGrowth.prospects.defaultGiftPlan')}
@@ -498,14 +498,14 @@ export function SupplierCustomerGrowthPage() {
                   </SelectTrigger>
                 </Select>
                 {metrics?.sponsorshipLimit != null && (
-                  <span className="text-xs text-[var(--text-muted)]">
+                  <span className="text-xs text-ink-muted">
                     {t('customerGrowth.prospects.sponsorLimit', {
                       count: metrics.sponsorshipLimit,
                     })}
                   </span>
                 )}
               </div>
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-ink-muted">
                 You are offering to sponsor one billing month only. Future subscription charges are
                 the restaurant&apos;s responsibility. The restaurant must accept and select a plan;
                 you are charged only after acceptance.
@@ -541,12 +541,10 @@ export function SupplierCustomerGrowthPage() {
               }
             />
           ) : prospects.length === 0 ? (
-            <p className="text-sm text-[var(--text-muted)]">
-              {t('customerGrowth.prospects.empty')}
-            </p>
+            <p className="text-sm text-ink-muted">{t('customerGrowth.prospects.empty')}</p>
           ) : (
             <div className="space-y-3">
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-ink-muted">
                 {t('customerGrowth.prospects.actionsHelp', {
                   plan: SPONSORSHIP_PLAN_LABELS[sponsorPlanCode],
                 })}
@@ -554,22 +552,20 @@ export function SupplierCustomerGrowthPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="text-left text-[var(--text-muted)] border-b">
-                      <th className="py-2 pr-4">{t('customerGrowth.import.restaurant')}</th>
-                      <th className="py-2 pr-4">{t('customerGrowth.prospects.status')}</th>
+                    <tr className="text-start text-ink-muted border-b">
+                      <th className="py-2 pe-4">{t('customerGrowth.import.restaurant')}</th>
+                      <th className="py-2 pe-4">{t('customerGrowth.prospects.status')}</th>
                       <th className="py-2">{t('customerGrowth.prospects.actions')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {prospects.map((p) => (
-                      <tr key={p.id} className="border-b border-[var(--app-border)]">
-                        <td className="py-3 pr-4">
+                      <tr key={p.id} className="border-b border-line">
+                        <td className="py-3 pe-4">
                           <div className="font-medium">{p.name}</div>
-                          <div className="text-xs text-[var(--text-muted)]">
-                            {p.email || p.phone}
-                          </div>
+                          <div className="text-xs text-ink-muted">{p.email || p.phone}</div>
                         </td>
-                        <td className="py-3 pr-4">
+                        <td className="py-3 pe-4">
                           <Badge
                             variant={p.status === 'following' ? 'default' : 'outline'}
                             data-testid={`prospect-status-${p.id}`}
@@ -605,7 +601,7 @@ export function SupplierCustomerGrowthPage() {
                                   }
                                 }}
                               >
-                                <Link2 className="h-3 w-3 mr-1" />
+                                <Link2 className="h-3 w-3 me-1" />
                                 {t('customerGrowth.prospects.invite')}
                               </Button>
                             )}
@@ -633,7 +629,7 @@ export function SupplierCustomerGrowthPage() {
                                 }
                               }}
                             >
-                              <Gift className="h-3 w-3 mr-1" />
+                              <Gift className="h-3 w-3 me-1" />
                               {t('customerGrowth.prospects.sponsor')}
                             </Button>
                           </div>
@@ -661,33 +657,31 @@ export function SupplierCustomerGrowthPage() {
         </CardHeader>
         <CardContent>
           {(sponsorshipsData?.sponsorships || []).length === 0 ? (
-            <p className="text-sm text-[var(--text-muted)]">No sponsorships yet.</p>
+            <p className="text-sm text-ink-muted">No sponsorships yet.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[var(--text-muted)] border-b">
-                    <th className="py-2 pr-4">Prospect / restaurant</th>
-                    <th className="py-2 pr-4">Status</th>
-                    <th className="py-2 pr-4">Amount</th>
+                  <tr className="text-start text-ink-muted border-b">
+                    <th className="py-2 pe-4">Prospect / restaurant</th>
+                    <th className="py-2 pe-4">Status</th>
+                    <th className="py-2 pe-4">Amount</th>
                     <th className="py-2">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {(sponsorshipsData?.sponsorships || []).map((s) => (
-                    <tr key={s.id} className="border-b border-[var(--app-border)]">
-                      <td className="py-3 pr-4">
+                    <tr key={s.id} className="border-b border-line">
+                      <td className="py-3 pe-4">
                         {s.prospect_name || s.restaurant_id || s.prospect_id}
                       </td>
-                      <td className="py-3 pr-4">
+                      <td className="py-3 pe-4">
                         <Badge>{s.status}</Badge>
                         {s.failure_reason && (
-                          <span className="block text-xs text-[var(--red)] mt-1">
-                            {s.failure_reason}
-                          </span>
+                          <span className="block text-xs text-red mt-1">{s.failure_reason}</span>
                         )}
                       </td>
-                      <td className="py-3 pr-4">
+                      <td className="py-3 pe-4">
                         {s.sponsored_amount != null
                           ? formatCurrency(Number(s.sponsored_amount), {
                               currency: s.currency || 'USD',

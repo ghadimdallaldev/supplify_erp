@@ -15,17 +15,13 @@ export function LoyaltyPanel({
   footer?: ReactNode
 }) {
   return (
-    <section className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
-      <header className="border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
-        <h2 className="text-sm font-semibold text-[var(--text)]">{title}</h2>
-        {description ? (
-          <p className="mt-0.5 text-xs text-[var(--text-mid)]">{description}</p>
-        ) : null}
+    <section className="overflow-hidden rounded-xl border border-line bg-surface">
+      <header className="border-b border-line px-4 py-4 sm:px-5">
+        <h2 className="text-sm font-semibold text-ink">{title}</h2>
+        {description ? <p className="mt-0.5 text-xs text-ink-mid">{description}</p> : null}
       </header>
       <div className="p-4 sm:p-5">{children}</div>
-      {footer ? (
-        <div className="border-t border-[var(--app-border)] px-4 py-3 sm:px-5">{footer}</div>
-      ) : null}
+      {footer ? <div className="border-t border-line px-4 py-3 sm:px-5">{footer}</div> : null}
     </section>
   )
 }
@@ -46,35 +42,33 @@ export function LoyaltySummaryStrip({
   return (
     <section
       data-testid="loyalty-program-summary"
-      className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] px-4 py-3"
+      className="rounded-xl border border-line bg-surface px-4 py-3"
     >
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
         <div>
-          <p className="text-xs text-[var(--text-mid)]">Program</p>
-          <p className="mt-0.5 text-sm font-semibold text-[var(--text)]">{programName}</p>
+          <p className="text-xs text-ink-mid">Program</p>
+          <p className="mt-0.5 text-sm font-semibold text-ink">{programName}</p>
         </div>
         <div>
-          <p className="text-xs text-[var(--text-mid)]">Status</p>
+          <p className="text-xs text-ink-mid">Status</p>
           <p
             className={
-              enabled
-                ? 'mt-0.5 font-medium text-[var(--mint)]'
-                : 'mt-0.5 font-medium text-[var(--text-mid)]'
+              enabled ? 'mt-0.5 font-medium text-[var(--mint)]' : 'mt-0.5 font-medium text-ink-mid'
             }
           >
             {enabled ? 'Active' : 'Off'}
           </p>
         </div>
         <div>
-          <p className="text-xs text-[var(--text-mid)]">Earn rate</p>
+          <p className="text-xs text-ink-mid">Earn rate</p>
           <p className="mt-0.5 font-medium tabular-nums text-[var(--text)]">{earnRate}</p>
         </div>
         <div>
-          <p className="text-xs text-[var(--text-mid)]">Redeem value</p>
+          <p className="text-xs text-ink-mid">Redeem value</p>
           <p className="mt-0.5 font-medium tabular-nums text-[var(--text)]">{redeemValue}</p>
         </div>
         <div>
-          <p className="text-xs text-[var(--text-mid)]">Min redeem</p>
+          <p className="text-xs text-ink-mid">Min redeem</p>
           <p className="mt-0.5 font-medium tabular-nums text-[var(--text)]">{minRedeem}</p>
         </div>
       </div>
@@ -102,8 +96,8 @@ export function LoyaltyToggleRow({
       <div className="flex min-w-0 gap-3">
         <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-mid)]" aria-hidden />
         <div className="min-w-0">
-          <p className="text-sm font-medium text-[var(--text)]">{label}</p>
-          <p className="mt-0.5 text-xs text-[var(--text-mid)]">{description}</p>
+          <p className="text-sm font-medium text-ink">{label}</p>
+          <p className="mt-0.5 text-xs text-ink-mid">{description}</p>
         </div>
       </div>
       <Switch id={id} checked={checked} onCheckedChange={onCheckedChange} aria-label={label} />
@@ -115,7 +109,7 @@ export function LoyaltyFormLoading() {
   return (
     <div className="space-y-4">
       <Skeleton className="h-16 w-full rounded-xl" />
-      <section className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
+      <section className="overflow-hidden rounded-xl border border-line bg-surface">
         <div className="divide-y divide-[var(--app-border)]">
           {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="space-y-2 px-4 py-4 sm:px-5">

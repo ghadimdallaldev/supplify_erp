@@ -115,34 +115,34 @@ export function AddBranchModal({ open, onClose }: Props) {
               }}
             >
               <label className="block text-sm">
-                <span className="text-[var(--text-muted)]">Branch name</span>
+                <span className="text-ink-muted">Branch name</span>
                 <input
-                  className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-md border border-line px-3 py-2 text-sm"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
                 />
               </label>
               <label className="block text-sm">
-                <span className="text-[var(--text-muted)]">Address</span>
+                <span className="text-ink-muted">Address</span>
                 <input
-                  className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-md border border-line px-3 py-2 text-sm"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                 />
               </label>
               <label className="block text-sm">
-                <span className="text-[var(--text-muted)]">Phone</span>
+                <span className="text-ink-muted">Phone</span>
                 <input
-                  className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-md border border-line px-3 py-2 text-sm"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                 />
               </label>
               <label className="block text-sm">
-                <span className="text-[var(--text-muted)]">Branch code (optional)</span>
+                <span className="text-ink-muted">Branch code (optional)</span>
                 <input
-                  className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-md border border-line px-3 py-2 text-sm"
                   value={branchCode}
                   onChange={(e) => setBranchCode(e.target.value)}
                 />
@@ -155,32 +155,32 @@ export function AddBranchModal({ open, onClose }: Props) {
             <DialogHeader>
               <DialogTitle>Branch created — invite a manager</DialogTitle>
             </DialogHeader>
-            <p className="text-sm text-[var(--text-muted)]">
+            <p className="text-sm text-ink-muted">
               Share an invite link with your branch manager (no email is sent).
             </p>
             {!inviteUrl ? (
               <div className="space-y-3">
                 <label className="block text-sm">
-                  <span className="text-[var(--text-muted)]">Manager name</span>
+                  <span className="text-ink-muted">Manager name</span>
                   <input
-                    className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-md border border-line px-3 py-2 text-sm"
                     value={managerName}
                     onChange={(e) => setManagerName(e.target.value)}
                   />
                 </label>
                 <label className="block text-sm">
-                  <span className="text-[var(--text-muted)]">
+                  <span className="text-ink-muted">
                     Manager email (for your reference — no email will be sent)
                   </span>
                   <input
                     type="email"
-                    className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-md border border-line px-3 py-2 text-sm"
                     value={managerEmail}
                     onChange={(e) => setManagerEmail(e.target.value)}
                   />
                 </label>
                 <label className="block text-sm">
-                  <span className="text-[var(--text-muted)]">Role</span>
+                  <span className="text-ink-muted">Role</span>
                   <Select value={roleId} onValueChange={setRoleId}>
                     <SelectTrigger className="mt-1">
                       {(rolesData?.roles ?? []).map((role) => (
@@ -202,10 +202,8 @@ export function AddBranchModal({ open, onClose }: Props) {
               </div>
             ) : (
               <div className="space-y-3">
-                <div className="rounded-md border border-[var(--app-border)] p-3 space-y-2">
-                  <p className="text-xs text-[var(--text-muted)]">
-                    Invite link (expires in 7 days)
-                  </p>
+                <div className="rounded-md border border-line p-3 space-y-2">
+                  <p className="text-xs text-ink-muted">Invite link (expires in 7 days)</p>
                   <p className="text-sm break-all font-mono">{inviteUrl}</p>
                   <Button
                     type="button"
@@ -215,16 +213,16 @@ export function AddBranchModal({ open, onClose }: Props) {
                   >
                     {copied ? (
                       <>
-                        <Check className="h-4 w-4 mr-1" /> Copied!
+                        <Check className="h-4 w-4 me-1" /> Copied!
                       </>
                     ) : (
                       <>
-                        <Copy className="h-4 w-4 mr-1" /> Copy Link
+                        <Copy className="h-4 w-4 me-1" /> Copy Link
                       </>
                     )}
                   </Button>
                 </div>
-                <p className="text-xs text-[var(--text-muted)]">
+                <p className="text-xs text-ink-muted">
                   Share this link with your branch manager. Anyone with this link can create an
                   account for this branch.
                 </p>

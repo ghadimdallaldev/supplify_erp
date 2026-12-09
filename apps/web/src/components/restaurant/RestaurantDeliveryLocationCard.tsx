@@ -54,12 +54,12 @@ function DeliveryLocationFields({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <p className="text-sm text-[var(--text-muted)]">
+        <p className="text-sm text-ink-muted">
           This location is used for delivery ETA and driver navigation.
         </p>
         {coordinatesAvailable ? (
           <Badge variant="secondary" className="text-xs">
-            <CheckCircle2 className="mr-1 h-3 w-3" aria-hidden />
+            <CheckCircle2 className="me-1 h-3 w-3" aria-hidden />
             GPS saved
           </Badge>
         ) : null}
@@ -111,7 +111,7 @@ function DeliveryLocationFields({
         href="https://maps.google.com"
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 text-sm text-[var(--brand-mid)] hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm text-brand-mid hover:underline"
       >
         <ExternalLink className="h-4 w-4" aria-hidden />
         Paste coordinates from Google Maps (you can paste both into latitude)
@@ -216,7 +216,7 @@ export function RestaurantDeliveryLocationCard() {
   if (isLoading) {
     return (
       <Card data-testid="restaurant-delivery-location-loading">
-        <CardContent className="pt-6 text-sm text-[var(--text-muted)]">
+        <CardContent className="pt-6 text-sm text-ink-muted">
           Loading delivery location…
         </CardContent>
       </Card>
@@ -227,7 +227,7 @@ export function RestaurantDeliveryLocationCard() {
     return (
       <Card data-testid="restaurant-delivery-location-error">
         <CardContent className="pt-6 space-y-3">
-          <p className="text-sm text-amber-800 dark:text-amber-200">
+          <p className="text-sm text-amber dark:text-amber">
             Could not load delivery locations. If this persists, the API may need migration 0143
             (delivery coordinates) applied.
           </p>
@@ -269,28 +269,28 @@ export function RestaurantDeliveryLocationCard() {
         >
           {savingRestaurant ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="me-2 h-4 w-4 animate-spin" />
               Saving…
             </>
           ) : (
             <>
-              <Save className="mr-2 h-4 w-4" />
+              <Save className="me-2 h-4 w-4" />
               Save delivery location
             </>
           )}
         </Button>
 
         {branches.length > 0 ? (
-          <div className="space-y-4 border-t border-[var(--app-border)] pt-6">
+          <div className="space-y-4 border-t border-line pt-6">
             <h3 className="text-sm font-semibold">Operational branches</h3>
-            <p className="text-sm text-[var(--text-muted)]">
+            <p className="text-sm text-ink-muted">
               Orders tied to a branch use that branch&apos;s coordinates when set; otherwise the
               default location above is used.
             </p>
             {branches.map((branch) => (
               <div
                 key={branch.id}
-                className="space-y-3 rounded-lg border border-[var(--app-border)] p-4"
+                className="space-y-3 rounded-lg border border-line p-4"
                 data-testid={`branch-delivery-location-${branch.id}`}
               >
                 <p className="font-medium">{branch.name}</p>
