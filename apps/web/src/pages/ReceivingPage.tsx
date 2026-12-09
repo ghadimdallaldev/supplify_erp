@@ -192,7 +192,6 @@ export function ReceivingPage() {
 
       if (canShowDispute && discrepancyItems.length > 0 && supplierId) {
         toast(t('receiving.savedWithIssues', { count: discrepancyItems.length }), {
-          icon: '⚠️',
           duration: 7000,
         })
         setOpenDisputeContext({
@@ -324,7 +323,7 @@ export function ReceivingPage() {
           <PageHeader title={receivingTitle} description={receivingDescription} />
 
           <div
-            className="rounded-xl border border-amber/25 bg-[var(--amber-pale)] px-4 py-3 text-sm text-[var(--text)]"
+            className="rounded-xl border border-amber/25 bg-amber-pale px-4 py-3 text-sm text-ink"
             data-testid="receiving-delivered-hint"
           >
             <strong className="font-semibold">{t('receiving.deliveredHintTitle')}</strong>{' '}
@@ -350,7 +349,7 @@ export function ReceivingPage() {
                 <PackageCheck className="h-3.5 w-3.5 shrink-0" aria-hidden />
                 {t('receiving.tabs.pending')}
                 {pendingOrders.length > 0 ? (
-                  <Badge variant="destructive" className="ml-0.5">
+                  <Badge variant="destructive" className="ms-0.5">
                     {pendingOrders.length}
                   </Badge>
                 ) : null}

@@ -169,7 +169,7 @@ export function ReservationsPage() {
           description={reservationsDescription}
           actions={
             <div className="action-bar w-full sm:w-auto">
-              <div className="flex min-h-[44px] w-full items-center gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2 sm:w-auto">
+              <div className="flex min-h-[44px] w-full items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 sm:w-auto">
                 <CalendarDays className="h-4 w-4 shrink-0 text-[var(--brand-mid)]" />
                 <Input
                   type="date"
@@ -239,10 +239,7 @@ export function ReservationsPage() {
         />
 
         {boardLoading ? (
-          <div
-            className="space-y-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4"
-            aria-busy="true"
-          >
+          <div className="space-y-3 rounded-xl border border-line bg-surface p-4" aria-busy="true">
             <Skeleton className="h-10 w-full rounded-lg" />
             <Skeleton className="h-48 w-full rounded-xl" />
             <Skeleton className="h-32 w-full rounded-xl" />
@@ -263,16 +260,16 @@ export function ReservationsPage() {
           description={t('page.waitlistQueue.description')}
         >
           {!waitlistAutoPromoEnabled ? (
-            <p className="mb-4 rounded-xl border border-amber/25 bg-[var(--amber-pale)] px-3 py-2 text-xs text-[var(--text)]">
+            <p className="mb-4 rounded-xl border border-amber/25 bg-amber-pale px-3 py-2 text-xs text-ink">
               {t('page.waitlistQueue.autoPromoDisabled')}
             </p>
           ) : (
-            <p className="mb-4 rounded-xl border border-mint/25 bg-mint-pale/50 px-3 py-2 text-xs text-[var(--text)]">
+            <p className="mb-4 rounded-xl border border-mint/25 bg-mint-pale/50 px-3 py-2 text-xs text-ink">
               {t('page.waitlistQueue.autoPromoEnabled')}
             </p>
           )}
           {waitlistLoading ? (
-            <div className="flex items-center gap-2 py-6 text-sm text-[var(--text-muted)]">
+            <div className="flex items-center gap-2 py-6 text-sm text-ink-muted">
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
               {t('page.waitlistQueue.loading')}
             </div>
@@ -291,7 +288,7 @@ export function ReservationsPage() {
                 >
                   <div>
                     <p className="font-medium">{String(entry.customer_name)}</p>
-                    <p className="text-xs text-[var(--text-muted)]">
+                    <p className="text-xs text-ink-muted">
                       {t('page.waitlistQueue.guestsInQueue', {
                         count: Number(entry.party_size),
                         position: String(entry.position ?? '—'),
@@ -351,7 +348,7 @@ export function ReservationsPage() {
               description={t('page.bookingLinkDescription')}
             >
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-[var(--app-border)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--text-mid)]">
+                <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-ink-mid">
                   <Link2 className="h-4 w-4 shrink-0 text-[var(--brand-mid)]" aria-hidden />
                   <bdi className="min-w-0 break-all" dir="ltr">
                     {bookingLink}
@@ -394,39 +391,39 @@ export function ReservationsPage() {
               <CardTitle>{t('page.guestIntelligence.title')}</CardTitle>
               <CardDescription>{t('page.guestIntelligence.description')}</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4 text-sm text-[var(--text-muted)]">
+            <CardContent className="space-y-4 text-sm text-ink-muted">
               {guestIntelLoading ? (
-                <div className="flex items-center gap-2 text-[var(--text-muted)]">
+                <div className="flex items-center gap-2 text-ink-muted">
                   <Loader2 className="h-4 w-4 animate-spin" />
                   {t('page.guestIntelligence.loading')}
                 </div>
               ) : (
                 <>
                   <div className="grid gap-3 md:grid-cols-3">
-                    <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--brand-ultra)] p-4">
-                      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                    <div className="rounded-2xl border border-line bg-brand-ultra p-4">
+                      <p className="flex items-center gap-2 text-xs font-semibold text-ink-muted">
                         <Users className="h-4 w-4" />
                         {t('page.guestIntelligence.recentGuests')}
                       </p>
-                      <p className="mt-2 text-2xl font-semibold text-[var(--text)]">
+                      <p className="mt-2 text-2xl font-semibold text-ink">
                         {guestIntel?.recentGuests?.length ?? 0}
                       </p>
                     </div>
-                    <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--brand-ultra)] p-4">
-                      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                    <div className="rounded-2xl border border-line bg-brand-ultra p-4">
+                      <p className="flex items-center gap-2 text-xs font-semibold text-ink-muted">
                         <Sparkles className="h-4 w-4" />
                         {t('page.guestIntelligence.repeatGuests')}
                       </p>
-                      <p className="mt-2 text-2xl font-semibold text-[var(--text)]">
+                      <p className="mt-2 text-2xl font-semibold text-ink">
                         {guestIntel?.repeatGuests?.length ?? 0}
                       </p>
                     </div>
-                    <div className="rounded-2xl border border-amber-mid/35 bg-[var(--amber-pale)] p-4">
-                      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--amber)]">
+                    <div className="rounded-2xl border border-amber-mid/35 bg-amber-pale p-4">
+                      <p className="flex items-center gap-2 text-xs font-semibold text-amber">
                         <Star className="h-4 w-4" />
                         {t('page.guestIntelligence.vipGuests')}
                       </p>
-                      <p className="mt-2 text-2xl font-semibold text-[var(--text)]">
+                      <p className="mt-2 text-2xl font-semibold text-ink">
                         {guestIntel?.vipGuests?.length ?? 0}
                       </p>
                     </div>
@@ -440,13 +437,13 @@ export function ReservationsPage() {
                       {guestIntel?.followUps?.map((guest, index) => (
                         <div
                           key={`${guest.customer_name}-${index}`}
-                          className="flex flex-col gap-1 rounded-xl border border-[var(--app-border)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                          className="flex flex-col gap-1 rounded-xl border border-line px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
                         >
                           <div>
                             <p className="font-medium text-[var(--text)]">
                               {String(guest.customer_name)}
                             </p>
-                            <p className="text-xs text-[var(--text-muted)]">
+                            <p className="text-xs text-ink-muted">
                               {t('page.guestIntelligence.visitSummary', {
                                 count: Number(guest.visit_count),
                                 date: guest.last_visit
@@ -462,12 +459,10 @@ export function ReservationsPage() {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-[var(--text-muted)]">
-                      {t('page.guestIntelligence.emptyHint')}
-                    </p>
+                    <p className="text-ink-muted">{t('page.guestIntelligence.emptyHint')}</p>
                   )}
 
-                  <div className="rounded-2xl border border-dashed border-mint/35 bg-[var(--mint-pale)] p-4 text-xs text-[var(--mint)]">
+                  <div className="rounded-2xl border border-dashed border-mint/35 bg-mint-pale p-4 text-xs text-mint">
                     {t('page.guestIntelligence.confirmationsNote')}
                   </div>
                 </>

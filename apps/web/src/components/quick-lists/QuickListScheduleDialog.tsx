@@ -121,10 +121,10 @@ export function QuickListScheduleDialog(props: any) {
                       key={day}
                       className={`flex items-center p-2 border rounded-md transition-colors ${
                         isSelected
-                          ? 'bg-[var(--brand-solid)] text-white border-[var(--brand)] cursor-pointer'
+                          ? 'bg-brand-solid text-on-brand border-brand cursor-pointer'
                           : isDisabled
-                            ? 'bg-[var(--brand-ultra)] text-[var(--text-muted)] border-[var(--app-border)] cursor-not-allowed'
-                            : 'bg-white border-[var(--app-border-mid)] hover:bg-[var(--brand-ultra)] cursor-pointer'
+                            ? 'bg-brand-ultra text-ink-muted border-line cursor-not-allowed'
+                            : 'bg-white border-line-strong hover:bg-brand-ultra cursor-pointer'
                       }`}
                     >
                       <input
@@ -141,17 +141,17 @@ export function QuickListScheduleDialog(props: any) {
                 })}
               </div>
               {scheduleDays.length === 0 && (
-                <p className="text-sm text-[var(--red)] mt-1">
+                <p className="text-sm text-red mt-1">
                   {t('quickLists.scheduleDialog.selectAtLeastOne')}
                 </p>
               )}
               {scheduleFrequency === 'WEEKLY' && scheduleDays.length > 0 && (
-                <p className="text-sm text-[var(--text-muted)] mt-1">
+                <p className="text-sm text-ink-muted mt-1">
                   {t('quickLists.scheduleDialog.replaceSelection')}
                 </p>
               )}
               {scheduleFrequency === 'WEEKLY_3X' && scheduleDays.length >= 3 && (
-                <p className="text-sm text-[var(--text-muted)] mt-1">
+                <p className="text-sm text-ink-muted mt-1">
                   {t('quickLists.scheduleDialog.maxThreeSelected')}
                 </p>
               )}
@@ -182,7 +182,7 @@ export function QuickListScheduleDialog(props: any) {
           </div>
 
           {showSmartQuantities && (
-            <div className="flex items-start space-x-2 rounded-md border border-[var(--app-border)] p-3">
+            <div className="flex items-start space-x-2 rounded-md border border-line p-3">
               <input
                 type="checkbox"
                 id="useAiQuantities"
@@ -194,7 +194,7 @@ export function QuickListScheduleDialog(props: any) {
                 <Label htmlFor="useAiQuantities" className="cursor-pointer font-medium">
                   Smart quantities from usage forecast
                 </Label>
-                <p className="text-xs text-[var(--text-muted)] mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   When orders are auto-created, adjust line quantities using your inventory forecast
                   (Scale).
                 </p>
@@ -202,8 +202,8 @@ export function QuickListScheduleDialog(props: any) {
             </div>
           )}
 
-          <div className="bg-[var(--brand-ultra)] border border-[var(--app-border)] rounded-md p-4">
-            <p className="text-sm text-[var(--brand-mid)]">
+          <div className="bg-brand-ultra border border-line rounded-md p-4">
+            <p className="text-sm text-brand-mid">
               <strong>{t('quickLists.scheduleDialog.noteLabel')}</strong>{' '}
               {t('quickLists.scheduleDialog.note.body', {
                 action: autoCreateOrder
@@ -236,7 +236,7 @@ export function QuickListScheduleDialog(props: any) {
               scheduleDays.length === 0
             }
           >
-            <Repeat className="h-4 w-4 mr-2" />
+            <Repeat className="h-4 w-4 me-2" />
             {t('quickLists.scheduleDialog.schedule')}
           </Button>
         </DialogFooter>

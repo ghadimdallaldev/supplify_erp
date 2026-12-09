@@ -41,10 +41,10 @@ interface CalendarViewProps {
 }
 
 const statusThemeMap: Record<string, string> = {
-  completed: 'border-mint/60 bg-[var(--mint-pale)] text-[var(--mint)]',
-  pending: 'border-amber-mid/60 bg-[var(--amber-pale)] text-[var(--amber)]',
-  in_transit: 'border-brand-mid/60 bg-[var(--brand-ultra)] text-[var(--brand-mid)]',
-  cancelled: 'border-red/60 bg-[var(--red-pale)] text-[var(--red)]',
+  completed: 'border-mint/60 bg-mint-pale text-mint',
+  pending: 'border-amber-mid/60 bg-amber-pale text-amber',
+  in_transit: 'border-brand-mid/60 bg-brand-ultra text-brand-mid',
+  cancelled: 'border-red/60 bg-red-pale text-red',
 }
 
 const statusDotMap: Record<string, string> = {
@@ -228,27 +228,27 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
             <div
               className={`h-3.5 w-3.5 rounded-full shadow-sm transition-transform duration-150 [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-150 ${dotTheme}`}
             />
-            <div className="pointer-events-none absolute left-1/2 top-full z-30 hidden w-60 -translate-x-1/2 translate-y-2 rounded-md border border-[var(--app-border)] bg-[var(--surface)] p-3 text-xs text-[var(--text-mid)] shadow-xl group-hover:block">
-              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+            <div className="pointer-events-none absolute left-1/2 top-full z-30 hidden w-60 -translate-x-1/2 translate-y-2 rounded-md border border-line bg-surface p-3 text-xs text-ink-mid shadow-xl group-hover:block">
+              <p className="text-xs font-semibold text-ink-muted">
                 {event.type?.replace(/_/g, ' ') || t('eventCard.order')}
               </p>
-              <p className="mt-1 text-sm font-semibold text-[var(--text)]">{`#${event.orderId?.slice(0, 8) ?? content.event.id}`}</p>
+              <p className="mt-1 text-sm font-semibold text-ink">{`#${event.orderId?.slice(0, 8) ?? content.event.id}`}</p>
               {event.status && (
-                <p className="mt-1 capitalize text-[var(--text-muted)]">
+                <p className="mt-1 capitalize text-ink-muted">
                   {t('eventCard.status')}: {event.status.replace(/_/g, ' ').toLowerCase()}
                 </p>
               )}
-              <p className="mt-1 text-[var(--text-muted)]">
+              <p className="mt-1 text-ink-muted">
                 {t('eventCard.counterpart')}: {event.counterpartName}
               </p>
               <p className="mt-1 font-semibold text-[var(--text)]">{formattedAmount}</p>
               {event.branchName && (
-                <p className="mt-1 text-[var(--text-muted)]">
+                <p className="mt-1 text-ink-muted">
                   {t('eventCard.branch')}: {event.branchName}
                 </p>
               )}
               {event.categories?.length ? (
-                <p className="mt-1 text-[var(--text-muted)]">
+                <p className="mt-1 text-ink-muted">
                   {t('eventCard.categories')}: {event.categories.join(', ')}
                 </p>
               ) : null}
@@ -265,7 +265,7 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
       if (isCompactGrid) {
         return (
           <div
-            className={`supplify-calendar-event-compact group relative border-l-[3px] px-1.5 py-1 rounded-md ${statusTheme}`}
+            className={`supplify-calendar-event-compact group relative border-s-[3px] px-1.5 py-1 rounded-md ${statusTheme}`}
             title={`${orderRef} ${event.counterpartName ?? ''} ${formattedAmount}`}
           >
             <div className="flex items-center gap-1 min-w-0">
@@ -273,12 +273,10 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
                 {orderRef}
               </span>
               {statusLabel ? (
-                <span className="text-[9px] uppercase truncate text-[var(--text-muted)]">
-                  {statusLabel}
-                </span>
+                <span className="text-[9px] truncate text-ink-muted">{statusLabel}</span>
               ) : null}
             </div>
-            <p className="text-[10px] text-[var(--text-mid)] truncate leading-tight">
+            <p className="text-[10px] text-ink-mid truncate leading-tight">
               {event.counterpartName}
             </p>
           </div>
@@ -287,23 +285,23 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
 
       return (
         <div
-          className={`supplify-calendar-event group relative border-l-[3px] p-2 rounded-md shadow-sm transition-[box-shadow] duration-150 hover:shadow-md ${statusTheme}`}
+          className={`supplify-calendar-event group relative border-s-[3px] p-2 rounded-md shadow-sm transition-[box-shadow] duration-150 hover:shadow-md ${statusTheme}`}
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wide">
+            <span className="text-xs font-semibold">
               {event.type?.replace(/_/g, ' ') || t('eventCard.order')}
             </span>
             {event.status && (
-              <span className="text-[10px] rounded-full bg-white/70 px-2 py-0.5 font-medium text-[var(--text-mid)] shadow-sm">
+              <span className="text-[10px] rounded-full bg-white/70 px-2 py-0.5 font-medium text-ink-mid shadow-sm">
                 {statusLabel}
               </span>
             )}
           </div>
-          <div className="mt-1 text-sm font-semibold leading-tight text-[var(--text)] truncate">
+          <div className="mt-1 text-sm font-semibold leading-tight text-ink truncate">
             {orderRef}
           </div>
-          <div className="text-xs text-[var(--text-mid)] truncate">{event.counterpartName}</div>
-          <div className="mt-2 text-xs font-semibold text-[var(--text)]">{formattedAmount}</div>
+          <div className="text-xs text-ink-mid truncate">{event.counterpartName}</div>
+          <div className="mt-2 text-xs font-semibold text-ink">{formattedAmount}</div>
         </div>
       )
     },
@@ -343,14 +341,14 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
   )
 
   return (
-    <div className="rounded-md border border-[var(--app-border)] bg-[var(--surface)] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-5">
+    <div className="rounded-lg border border-line bg-surface p-4 shadow-xs sm:p-5">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <div className="flex items-center gap-2.5 text-[var(--text)]">
             <CalendarDays className="h-5 w-5 text-[var(--brand)]" aria-hidden />
             <div>
               <h2 className="text-lg font-semibold">{t('title')}</h2>
-              <p className="text-sm text-[var(--text-muted)]">
+              <p className="text-sm text-ink-muted">
                 {activeRole === 'RESTAURANT' ? t('subtitle.restaurant') : t('subtitle.supplier')}
               </p>
             </div>
@@ -383,7 +381,7 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
           {canCreateOrders && (
             <Button
               onClick={handleCreateOrder}
-              className="bg-[var(--brand-solid)] text-white hover:bg-[var(--brand-solid-hover)]"
+              className="bg-brand-solid text-on-brand hover:bg-brand-solid-hover"
               size="sm"
             >
               + {createOrderLabel}
@@ -462,10 +460,10 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
         </Select>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-[var(--text-muted)]">
+      <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-ink-muted">
         <Badge
           variant="outline"
-          className="flex items-center gap-1 border-dashed border-[var(--brand)] text-[var(--brand-mid)]"
+          className="flex items-center gap-1 border-dashed border-brand text-brand-mid"
         >
           <Filter className="h-3.5 w-3.5" />
           {t('filters.liveHint')}
@@ -473,42 +471,42 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
         <Button
           variant="ghost"
           size="sm"
-          className="text-[var(--text-muted)] hover:text-[var(--text)]"
+          className="text-ink-muted hover:text-ink"
           onClick={clearFilters}
           disabled={filtersDisabled}
         >
-          <RefreshCcw className="mr-1 h-3.5 w-3.5" />
+          <RefreshCcw className="me-1 h-3.5 w-3.5" />
           {t('filters.reset')}
         </Button>
         {isFetching && (
-          <span className="flex items-center gap-1 text-xs text-[var(--text-muted)]">
+          <span className="flex items-center gap-1 text-xs text-ink-muted">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
             {t('filters.updating')}
           </span>
         )}
       </div>
 
-      <div className="mt-5 overflow-hidden rounded-md border border-[var(--app-border)]">
+      <div className="mt-5 overflow-hidden rounded-md border border-line">
         {(entitlementsLoading || (isLoading && !calendarBlocked)) && (
-          <div className="flex h-64 items-center justify-center text-[var(--text-muted)]">
-            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+          <div className="flex h-64 items-center justify-center text-ink-muted">
+            <Loader2 className="me-2 h-5 w-5 animate-spin" />
             {t('state.loading')}
           </div>
         )}
 
         {!entitlementsLoading && calendarBlocked?.kind === 'plan' && (
           <div className="flex min-h-[280px] flex-col items-center justify-center gap-4 px-6 py-10 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-md bg-[var(--brand-ultra)] text-[var(--brand-mid)]">
+            <div className="flex h-14 w-14 items-center justify-center rounded-md bg-brand-ultra text-brand-mid">
               <Lock className="h-7 w-7" aria-hidden />
             </div>
             <div className="max-w-md space-y-2">
-              <p className="text-lg font-semibold text-[var(--text)]">
+              <p className="text-lg font-semibold text-ink">
                 {t('plan.lockedTitle', {
                   feature: FEATURE_KEY_LABELS.order_calendar,
                   planName,
                 })}
               </p>
-              <p className="text-sm text-[var(--text-muted)]">{t('plan.lockedDescription')}</p>
+              <p className="text-sm text-ink-muted">{t('plan.lockedDescription')}</p>
             </div>
             <Button
               type="button"
@@ -525,7 +523,7 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
           !isLoading &&
           !entitlementsLoading &&
           calendarBlocked?.kind === 'error' && (
-            <div className="flex min-h-[280px] flex-col items-center justify-center gap-4 px-6 py-10 text-center text-[var(--text-muted)]">
+            <div className="flex min-h-[280px] flex-col items-center justify-center gap-4 px-6 py-10 text-center text-ink-muted">
               <p>{calendarBlocked.message || t('state.loadError')}</p>
               <Button onClick={() => refetch()} size="sm">
                 {t('state.tryAgain')}
@@ -572,7 +570,7 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
       </div>
 
       <div className="mt-4 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+        <div className="flex items-center gap-2 text-sm text-ink-muted">
           <CalendarDays className="h-4 w-4" />
           <span>
             {t('state.showingEvents', {
@@ -588,12 +586,10 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
             onClick={() => setPage((prev) => Math.max(1, prev - 1))}
             disabled={page === 1}
           >
-            <ArrowLeft className="mr-1 h-4 w-4" />
+            <ArrowLeft className="me-1 h-4 w-4" />
             {t('state.previous')}
           </Button>
-          <span className="text-sm text-[var(--text-muted)]">
-            {t('state.pageOf', { page, totalPages })}
-          </span>
+          <span className="text-sm text-ink-muted">{t('state.pageOf', { page, totalPages })}</span>
           <Button
             variant="outline"
             size="sm"
@@ -601,7 +597,7 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
             disabled={page >= totalPages}
           >
             {t('state.next')}
-            <ArrowRight className="ml-1 h-4 w-4" />
+            <ArrowRight className="ms-1 h-4 w-4" />
           </Button>
         </div>
       </div>
@@ -615,8 +611,8 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
         <SheetContent side="right" className="overflow-y-auto p-6">
           {selectedEvent && (
             <>
-              <SheetHeader className="pr-8">
-                <SheetDescription className="text-xs uppercase tracking-wide">
+              <SheetHeader className="pe-8">
+                <SheetDescription className="text-xs">
                   {selectedEvent.type?.replace(/_/g, ' ')}
                 </SheetDescription>
                 <SheetTitle className="text-xl">
@@ -631,8 +627,8 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
                 )}
               </SheetHeader>
 
-              <div className="mt-6 space-y-4 text-sm text-[var(--text-muted)]">
-                <div className="flex items-center justify-between text-base font-semibold text-[var(--text)]">
+              <div className="mt-6 space-y-4 text-sm text-ink-muted">
+                <div className="flex items-center justify-between text-base font-semibold text-ink">
                   <span>{t('eventSheet.total')}</span>
                   <span>
                     {new Intl.NumberFormat(i18n.language || 'en', {
@@ -644,32 +640,26 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
                 </div>
                 <div className="grid gap-2">
                   <div className="flex justify-between">
-                    <span className="font-medium text-[var(--text-muted)]">
+                    <span className="font-medium text-ink-muted">
                       {t('eventSheet.counterpart')}
                     </span>
                     <span className="text-[var(--text)]">{selectedEvent.counterpartName}</span>
                   </div>
                   {selectedEvent.branchName && (
                     <div className="flex justify-between">
-                      <span className="font-medium text-[var(--text-muted)]">
-                        {t('eventSheet.branch')}
-                      </span>
+                      <span className="font-medium text-ink-muted">{t('eventSheet.branch')}</span>
                       <span className="text-[var(--text)]">{selectedEvent.branchName}</span>
                     </div>
                   )}
                   <div className="flex justify-between">
-                    <span className="font-medium text-[var(--text-muted)]">
-                      {t('eventSheet.scheduled')}
-                    </span>
+                    <span className="font-medium text-ink-muted">{t('eventSheet.scheduled')}</span>
                     <span className="text-[var(--text)]">
                       {selectedEvent.start ? format(new Date(selectedEvent.start), 'PPp') : '—'}
                     </span>
                   </div>
                   {selectedEvent.end && (
                     <div className="flex justify-between">
-                      <span className="font-medium text-[var(--text-muted)]">
-                        {t('eventSheet.ends')}
-                      </span>
+                      <span className="font-medium text-ink-muted">{t('eventSheet.ends')}</span>
                       <span className="text-[var(--text)]">
                         {format(new Date(selectedEvent.end), 'PPp')}
                       </span>
@@ -679,9 +669,7 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
 
                 {selectedEvent.categories?.length ? (
                   <div>
-                    <p className="font-medium text-[var(--text-muted)]">
-                      {t('eventSheet.categories')}
-                    </p>
+                    <p className="font-medium text-ink-muted">{t('eventSheet.categories')}</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {selectedEvent.categories.map((category) => (
                         <Badge key={category.id} variant="outline">
@@ -694,7 +682,7 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
 
                 {selectedEvent.supplierList?.length ? (
                   <div>
-                    <p className="font-medium text-[var(--text-muted)]">
+                    <p className="font-medium text-ink-muted">
                       {activeRole === 'SUPPLIER'
                         ? t('eventSheet.restaurantContacts')
                         : t('eventSheet.suppliersOnOrder')}
@@ -717,10 +705,8 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
                   </Button>
                 ) : null}
 
-                <div className="rounded-md bg-[var(--brand-ultra)] p-4 text-xs text-[var(--text-muted)]">
-                  <p className="font-semibold text-[var(--text-muted)]">
-                    {t('eventSheet.tipTitle')}
-                  </p>
+                <div className="rounded-md bg-brand-ultra p-4 text-xs text-ink-muted">
+                  <p className="font-semibold text-ink-muted">{t('eventSheet.tipTitle')}</p>
                   <p>{t('eventSheet.tipBody')}</p>
                 </div>
               </div>

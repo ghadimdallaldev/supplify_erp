@@ -50,10 +50,10 @@ function TeamSummaryStat({
   hint?: string
 }) {
   return (
-    <div className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] px-3 py-3 sm:px-4">
-      <p className="text-xs text-[var(--text-muted)]">{label}</p>
-      <p className="mt-0.5 text-xl font-semibold tabular-nums text-[var(--text)]">{value}</p>
-      {hint ? <p className="mt-0.5 text-[10px] text-[var(--text-muted)]">{hint}</p> : null}
+    <div className="rounded-xl border border-line bg-surface px-3 py-3 sm:px-4">
+      <p className="text-xs text-ink-muted">{label}</p>
+      <p className="mt-0.5 text-xl font-semibold tabular-nums text-ink">{value}</p>
+      {hint ? <p className="mt-0.5 text-[10px] text-ink-muted">{hint}</p> : null}
     </div>
   )
 }
@@ -83,7 +83,7 @@ function StaffMemberRow({
       <div className="flex flex-col gap-3">
         <div className="flex items-start gap-3">
           <div
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-[var(--text)]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-ink"
             style={{ backgroundColor: `color-mix(in srgb, ${accent} 18%, white)` }}
             aria-hidden
           >
@@ -103,15 +103,15 @@ function StaffMemberRow({
                 {isOnShift ? t('team.onShift') : t('team.offShift')}
               </Badge>
             </div>
-            <p className="mt-0.5 truncate text-sm text-[var(--text-mid)]">{member.role}</p>
-            <p className="mt-1 truncate text-xs text-[var(--text-muted)]">
+            <p className="mt-0.5 truncate text-sm text-ink-mid">{member.role}</p>
+            <p className="mt-1 truncate text-xs text-ink-muted">
               {member.email || t('team.noEmail')}
               {member.phone ? ` · ${member.phone}` : ''}
             </p>
           </div>
         </div>
 
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-[var(--text-muted)] sm:grid-cols-3">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-ink-muted sm:grid-cols-3">
           <div>
             <dt className="sr-only">{t('team.srOnlyWage')}</dt>
             <dd>
@@ -176,7 +176,7 @@ function TimeEntryRow({ entry }: { entry: StaffTimeEntry }) {
           <p className="font-medium text-[var(--text)]">
             {entry.staffName ?? t('shared.staffMember')}
           </p>
-          <p className="text-xs text-[var(--text-muted)]">{entry.role}</p>
+          <p className="text-xs text-ink-muted">{entry.role}</p>
         </div>
         <Badge
           variant="outline"
@@ -190,7 +190,7 @@ function TimeEntryRow({ entry }: { entry: StaffTimeEntry }) {
           {isOpen ? t('shared.open') : t('shared.closed')}
         </Badge>
       </div>
-      <p className="mt-2 text-xs text-[var(--text-muted)]">
+      <p className="mt-2 text-xs text-ink-muted">
         {t('team.timeEntryIn')} {format(new Date(entry.clockInAt), 'MMM d · p')}
         {entry.clockOutAt ? (
           <>
@@ -200,7 +200,7 @@ function TimeEntryRow({ entry }: { entry: StaffTimeEntry }) {
         ) : null}
       </p>
       {entry.breakMinutes ? (
-        <p className="mt-1 text-xs text-[var(--text-muted)]">
+        <p className="mt-1 text-xs text-ink-muted">
           {t('team.breakMinutes', { minutes: entry.breakMinutes })}
         </p>
       ) : null}
@@ -324,17 +324,13 @@ export function StaffTeamTab() {
   }
 
   const timeEntriesPanel = (
-    <section className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
-      <header className="border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
+    <section className="overflow-hidden rounded-xl border border-line bg-surface">
+      <header className="border-b border-line px-4 py-4 sm:px-5">
         <div className="flex items-start gap-2">
           <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-mid)]" aria-hidden />
           <div>
-            <h2 className="text-base font-semibold text-[var(--text)]">
-              {t('team.timeEntriesTitle')}
-            </h2>
-            <p className="mt-1 text-sm text-[var(--text-muted)]">
-              {t('team.timeEntriesDescription')}
-            </p>
+            <h2 className="text-base font-semibold text-ink">{t('team.timeEntriesTitle')}</h2>
+            <p className="mt-1 text-sm text-ink-muted">{t('team.timeEntriesDescription')}</p>
           </div>
         </div>
       </header>
@@ -361,17 +357,13 @@ export function StaffTeamTab() {
   )
 
   const teamDirectoryPanel = (
-    <section className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
-      <header className="flex flex-col gap-3 border-b border-[var(--app-border)] px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5">
+    <section className="overflow-hidden rounded-xl border border-line bg-surface">
+      <header className="flex flex-col gap-3 border-b border-line px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5">
         <div className="flex items-start gap-2">
           <Users className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-mid)]" aria-hidden />
           <div>
-            <h2 className="text-base font-semibold text-[var(--text)]">
-              {t('team.directoryTitle')}
-            </h2>
-            <p className="mt-1 text-sm text-[var(--text-muted)]">
-              {t('team.directoryDescription')}
-            </p>
+            <h2 className="text-base font-semibold text-ink">{t('team.directoryTitle')}</h2>
+            <p className="mt-1 text-sm text-ink-muted">{t('team.directoryDescription')}</p>
           </div>
         </div>
         {canWriteStaff ? (
@@ -381,7 +373,7 @@ export function StaffTeamTab() {
                 size="sm"
                 className="erp-pressable pwa-touch-target w-full shrink-0 bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)] sm:w-auto"
               >
-                <Plus className="mr-1.5 h-4 w-4" aria-hidden />
+                <Plus className="me-1.5 h-4 w-4" aria-hidden />
                 {t('team.addStaff')}
               </Button>
             </DialogTrigger>
@@ -432,7 +424,7 @@ export function StaffTeamTab() {
                       value={staffForm.email}
                       onChange={(event) => handleStaffInputChange('email', event.target.value)}
                     />
-                    <p className="mt-1 text-xs text-[var(--text-muted)]">{t('team.emailHint')}</p>
+                    <p className="mt-1 text-xs text-ink-muted">{t('team.emailHint')}</p>
                   </div>
                   <div>
                     <Label htmlFor="phone">{t('team.phone')}</Label>
@@ -527,7 +519,7 @@ export function StaffTeamTab() {
       {staffLoadError ? (
         <div className="flex flex-col items-center gap-3 px-4 py-10 text-center sm:px-5">
           <AlertCircle className="h-8 w-8 text-[var(--red)]" />
-          <p className="max-w-md text-sm text-[var(--text-muted)]">
+          <p className="max-w-md text-sm text-ink-muted">
             {getApiErrorMessage(staffLoadErrorDetail, t('team.loadFailed'))}
           </p>
           <Button
@@ -589,7 +581,7 @@ export function StaffTeamTab() {
         />
       </div>
 
-      <p className="flex items-center gap-2 text-xs text-[var(--text-muted)] sm:hidden">
+      <p className="flex items-center gap-2 text-xs text-ink-muted sm:hidden">
         <Smartphone className="h-3.5 w-3.5 shrink-0" aria-hidden />
         {t('team.mobileHint')}
       </p>

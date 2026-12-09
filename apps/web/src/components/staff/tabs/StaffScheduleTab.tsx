@@ -219,7 +219,7 @@ export function StaffScheduleTab() {
                     />
                   </div>
                 </div>
-                <p className="text-xs text-[var(--text-muted)]">{t('schedule.overnightHint')}</p>
+                <p className="text-xs text-ink-muted">{t('schedule.overnightHint')}</p>
                 <div>
                   <Label htmlFor="shiftNotes">{t('shared.notes')}</Label>
                   <Input
@@ -247,32 +247,32 @@ export function StaffScheduleTab() {
         </CardHeader>
         <CardContent>
           {shiftsLoading ? (
-            <p className="text-sm text-[var(--text-muted)]">{t('schedule.loadingSchedule')}</p>
+            <p className="text-sm text-ink-muted">{t('schedule.loadingSchedule')}</p>
           ) : upcomingShifts.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[var(--app-border-mid)] bg-[var(--brand-ultra)] p-6 text-center text-sm text-[var(--text-muted)]">
+            <div className="rounded-lg border border-dashed border-line-strong bg-brand-ultra p-6 text-center text-sm text-ink-muted">
               <p>{t('schedule.noUpcomingShifts')}</p>
             </div>
           ) : (
             <TableScroll aria-label={t('schedule.upcomingTitle')}>
-              <table className="min-w-[640px] w-full divide-y divide-[var(--app-border)] text-sm">
+              <table className="min-w-[640px] w-full divide-y divide-line text-sm">
                 <thead className="bg-[var(--brand-ultra)]">
                   <tr>
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('shared.date')}
                     </th>
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('schedule.staff')}
                     </th>
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('schedule.roleColumn')}
                     </th>
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('shared.time')}
                     </th>
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('shared.status')}
                     </th>
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('schedule.notesColumn')}
                     </th>
                   </tr>
@@ -280,7 +280,7 @@ export function StaffScheduleTab() {
                 <tbody className="divide-y divide-[var(--app-border)]">
                   {upcomingShifts.map((shift) => (
                     <tr key={shift.id}>
-                      <td className="whitespace-nowrap px-4 py-3 text-[var(--text-mid)]">
+                      <td className="whitespace-nowrap px-4 py-3 text-ink-mid">
                         {format(new Date(shift.shiftDate), 'EEE, MMM d')}
                       </td>
                       <td className="px-4 py-3">
@@ -289,14 +289,12 @@ export function StaffScheduleTab() {
                             {shift.staff?.name ?? t('shared.unassigned')}
                           </span>
                           {shift.staff?.role ? (
-                            <span className="text-xs text-[var(--text-muted)]">
-                              {shift.staff.role}
-                            </span>
+                            <span className="text-xs text-ink-muted">{shift.staff.role}</span>
                           ) : null}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-[var(--text-mid)]">{shift.role}</td>
-                      <td className="px-4 py-3 text-[var(--text-mid)]">
+                      <td className="px-4 py-3 text-ink-mid">{shift.role}</td>
+                      <td className="px-4 py-3 text-ink-mid">
                         {formatShiftClockRange(shift.startsAt, shift.endsAt)}
                       </td>
                       <td className="px-4 py-3">
@@ -304,7 +302,7 @@ export function StaffScheduleTab() {
                           {shift.status.toLowerCase()}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3 text-[var(--text-muted)]">
+                      <td className="px-4 py-3 text-ink-muted">
                         {shift.notes || t('shared.emDash')}
                       </td>
                     </tr>
@@ -323,23 +321,20 @@ export function StaffScheduleTab() {
         </CardHeader>
         <CardContent className="space-y-3">
           {swapsLoading ? (
-            <p className="text-sm text-[var(--text-muted)]">{t('schedule.loadingSwaps')}</p>
+            <p className="text-sm text-ink-muted">{t('schedule.loadingSwaps')}</p>
           ) : swaps.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[var(--app-border-mid)] bg-[var(--brand-ultra)] p-6 text-center text-sm text-[var(--text-muted)]">
+            <div className="rounded-lg border border-dashed border-line-strong bg-brand-ultra p-6 text-center text-sm text-ink-muted">
               <p>{t('schedule.noSwaps')}</p>
             </div>
           ) : (
             swaps.map((swap) => (
-              <div
-                key={swap.id}
-                className="rounded-xl border border-[var(--app-border)] bg-white p-4 shadow-sm"
-              >
+              <div key={swap.id} className="rounded-xl border border-line bg-white p-4 shadow-sm">
                 <div className={splitRowClass}>
                   <div>
-                    <p className="text-sm font-semibold text-[var(--text)]">
+                    <p className="text-sm font-semibold text-ink">
                       {swap.requester?.name} → {swap.cover?.name || t('schedule.waitingForCover')}
                     </p>
-                    <p className="text-xs text-[var(--text-muted)]">
+                    <p className="text-xs text-ink-muted">
                       {swap.shift?.role} ·{' '}
                       {swap.shift
                         ? format(new Date(swap.shift.startsAt), 'MMM d, p')
@@ -351,12 +346,12 @@ export function StaffScheduleTab() {
                   </Badge>
                 </div>
                 {swap.reason ? (
-                  <p className="mt-2 text-xs text-[var(--text-muted)]">
+                  <p className="mt-2 text-xs text-ink-muted">
                     {t('shared.reasonPrefix', { reason: swap.reason })}
                   </p>
                 ) : null}
                 {swap.managerNote ? (
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                  <p className="mt-1 text-xs text-ink-muted">
                     {t('shared.decisionNotePrefix', { note: swap.managerNote })}
                   </p>
                 ) : null}

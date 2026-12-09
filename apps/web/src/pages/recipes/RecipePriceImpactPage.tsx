@@ -48,7 +48,7 @@ export function RecipePriceImpactPage() {
               {canViewCosts && (
                 <Button variant="outline" asChild>
                   <a href={`${getApiBase()}/api/recipe-costing/price-impacts/export.csv`} download>
-                    <Download className="h-4 w-4 mr-2" />
+                    <Download className="h-4 w-4 me-2" />
                     {t('priceImpact.exportCsv')}
                   </a>
                 </Button>
@@ -154,11 +154,11 @@ export function RecipePriceImpactPage() {
                               {group.event.changePct.toFixed(1)}%
                             </span>
                           )}
-                          <span className="text-[var(--text-muted)]">{group.event.source}</span>
+                          <span className="text-ink-muted">{group.event.source}</span>
                         </CardDescription>
                       )}
                     </div>
-                    <p className="w-fit rounded-full bg-[var(--brand-ultra)] px-2.5 py-1 text-xs font-medium text-[var(--text-mid)]">
+                    <p className="w-fit rounded-full bg-brand-ultra px-2.5 py-1 text-xs font-medium text-ink-mid">
                       {t(
                         group.impactedRecipes.length === 1
                           ? 'priceImpact.recipeCount'
@@ -174,7 +174,7 @@ export function RecipePriceImpactPage() {
                       <article
                         key={r.recipeId}
                         className={cn(
-                          'rounded-lg border border-[var(--app-border)] p-3',
+                          'rounded-lg border border-line p-3',
                           r.status === 'WARNING' && 'bg-amber-pale/20'
                         )}
                       >
@@ -187,9 +187,7 @@ export function RecipePriceImpactPage() {
                         {canViewCosts && (
                           <div className="mt-2 grid grid-cols-2 gap-2 text-sm">
                             <div>
-                              <p className="text-xs text-[var(--text-muted)]">
-                                {t('table.oldCost')}
-                              </p>
+                              <p className="text-xs text-ink-muted">{t('table.oldCost')}</p>
                               <p className="tabular-nums">
                                 {r.oldCostPerPortion != null
                                   ? formatPrice(r.oldCostPerPortion)
@@ -197,9 +195,7 @@ export function RecipePriceImpactPage() {
                               </p>
                             </div>
                             <div>
-                              <p className="text-xs text-[var(--text-muted)]">
-                                {t('table.newCost')}
-                              </p>
+                              <p className="text-xs text-ink-muted">{t('table.newCost')}</p>
                               <p className="font-medium tabular-nums">
                                 {r.newCostPerPortion != null
                                   ? formatPrice(r.newCostPerPortion)
@@ -219,15 +215,15 @@ export function RecipePriceImpactPage() {
                     className="hidden lg:block border-0 rounded-none"
                   >
                     <table className="w-full min-w-[560px] text-sm">
-                      <thead className="bg-[var(--brand-ultra)] text-start [&_th]:text-start">
+                      <thead className="bg-brand-ultra text-start [&_th]:text-start">
                         <tr>
-                          <th className="px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]">
+                          <th className="px-4 py-3 text-xs font-medium text-ink-muted">
                             {t('table.recipe')}
                           </th>
                           {canViewCosts && (
                             <th
                               className={cn(
-                                'px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]',
+                                'px-4 py-3 text-xs font-medium text-ink-muted',
                                 responsiveDataListClasses.columnSecondary
                               )}
                             >
@@ -237,7 +233,7 @@ export function RecipePriceImpactPage() {
                           {canViewCosts && (
                             <th
                               className={cn(
-                                'px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]',
+                                'px-4 py-3 text-xs font-medium text-ink-muted',
                                 responsiveDataListClasses.columnSecondary
                               )}
                             >
@@ -247,7 +243,7 @@ export function RecipePriceImpactPage() {
                           {canViewCosts && (
                             <th
                               className={cn(
-                                'px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]',
+                                'px-4 py-3 text-xs font-medium text-ink-muted',
                                 responsiveDataListClasses.columnTertiary
                               )}
                             >
@@ -256,7 +252,7 @@ export function RecipePriceImpactPage() {
                           )}
                           <th
                             className={cn(
-                              'px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]',
+                              'px-4 py-3 text-xs font-medium text-ink-muted',
                               responsiveDataListClasses.columnSecondary
                             )}
                           >
@@ -320,7 +316,7 @@ export function RecipePriceImpactPage() {
                                     showLabels={false}
                                   />
                                   {r.newFoodCostPct != null && (
-                                    <p className="mt-1 text-xs tabular-nums text-[var(--text-muted)]">
+                                    <p className="mt-1 text-xs tabular-nums text-ink-muted">
                                       {r.newFoodCostPct.toFixed(1)}%
                                     </p>
                                   )}

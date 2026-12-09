@@ -129,14 +129,14 @@ export function ReservationCreateDrawer({
         <Button>{t('createDrawer.trigger')}</Button>
       </DialogTrigger>
       <DialogContent size="md" scroll="split">
-        <DialogHeader className="shrink-0 border-b border-[var(--app-border)] px-4 pb-3 pt-4 pe-14 sm:px-6 sm:pt-5 sm:pe-14">
+        <DialogHeader className="shrink-0 border-b border-line px-4 pb-3 pt-4 pe-14 sm:px-6 sm:pt-5 sm:pe-14">
           <DialogTitle>{t('createDrawer.title')}</DialogTitle>
           <DialogDescription>{t('createDrawer.description')}</DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="flex min-h-0 flex-col" aria-busy={isLoading}>
           <DialogBody className="space-y-5">
             <fieldset className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
-              <legend className="mb-2 text-xs font-semibold text-[var(--text-mid)]">
+              <legend className="mb-2 text-xs font-semibold text-ink-mid">
                 {t('createDrawer.guestDetails')}
               </legend>
               <div className="space-y-1.5">
@@ -201,8 +201,8 @@ export function ReservationCreateDrawer({
                 </Select>
               </div>
             </fieldset>
-            <fieldset className="grid min-w-0 grid-cols-2 gap-3 border-t border-[var(--app-border)] pt-2">
-              <legend className="pe-3 text-xs font-semibold text-[var(--text-mid)]">
+            <fieldset className="grid min-w-0 grid-cols-2 gap-3 border-t border-line pt-2">
+              <legend className="pe-3 text-xs font-semibold text-ink-mid">
                 {t('createDrawer.serviceDetails')}
               </legend>
               <div className="space-y-1.5">
@@ -267,8 +267,8 @@ export function ReservationCreateDrawer({
                 </Select>
               </div>
             </fieldset>
-            <fieldset className="grid min-w-0 gap-3 border-t border-[var(--app-border)] pt-2 sm:grid-cols-2">
-              <legend className="pe-3 text-xs font-semibold text-[var(--text-mid)]">
+            <fieldset className="grid min-w-0 gap-3 border-t border-line pt-2 sm:grid-cols-2">
+              <legend className="pe-3 text-xs font-semibold text-ink-mid">
                 {t('createDrawer.notes')}
               </legend>
               <div className="space-y-1.5">
@@ -315,7 +315,7 @@ export function ReservationCreateDrawer({
               </div>
             </fieldset>
           </DialogBody>
-          <DialogFooter className="shrink-0 border-t border-[var(--app-border)] bg-[var(--app-bg-subtle)] px-4 py-3 sm:border-t sm:px-6 sm:pt-3">
+          <DialogFooter className="shrink-0 border-t border-line bg-subtle px-4 py-3 sm:border-t sm:px-6 sm:pt-3">
             <Button variant="outline" type="button" onClick={() => setOpen(false)}>
               {t('common.cancel')}
             </Button>

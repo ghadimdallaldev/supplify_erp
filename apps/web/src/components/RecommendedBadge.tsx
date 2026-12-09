@@ -23,8 +23,8 @@ export function RecommendedBadge({ planCode, recommendedPlanCode, subtle }: Reco
       variant={subtle ? 'secondary' : 'default'}
       className={
         subtle
-          ? 'text-xs font-medium bg-amber-100 text-amber-800 border-amber-200'
-          : 'text-xs font-medium bg-[var(--brand-solid)] text-white'
+          ? 'text-xs font-medium bg-amber-pale text-amber border-amber-mid/40'
+          : 'text-xs font-medium bg-brand-solid text-on-brand'
       }
     >
       {subtle ? 'Best fit for you' : 'Recommended'}

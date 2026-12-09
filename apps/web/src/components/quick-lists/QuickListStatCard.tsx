@@ -24,19 +24,17 @@ export function QuickListStatCard({
       type={onClick ? 'button' : undefined}
       onClick={onClick}
       className={cn(
-        'flex w-full items-start justify-between gap-3 rounded-xl border bg-[var(--surface)] p-4 text-left shadow-sm transition',
-        'border-[var(--app-border-mid)]',
+        'flex w-full items-start justify-between gap-3 rounded-xl border bg-surface p-4 text-start shadow-sm transition',
+        'border-line-strong',
         onClick &&
-          'hover:border-[var(--brand-mid)] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)]',
-        active && 'border-[var(--brand-mid)] ring-2 ring-[var(--brand-pale)]'
+          'hover:border-brand-mid hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mid',
+        active && 'border-brand-mid ring-2 ring-brand-pale'
       )}
     >
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-medium uppercase tracking-wide text-[var(--text-muted)]">
-          {label}
-        </p>
-        <p className="mt-1 text-2xl font-bold tabular-nums text-[var(--text)]">{value}</p>
-        {hint && <p className="mt-1 text-xs text-[var(--text-muted)] line-clamp-2">{hint}</p>}
+        <p className="text-xs font-medium text-ink-muted">{label}</p>
+        <p className="mt-1 text-2xl font-bold tabular-nums text-ink">{value}</p>
+        {hint && <p className="mt-1 text-xs text-ink-muted line-clamp-2">{hint}</p>}
       </div>
       <div
         className={cn(

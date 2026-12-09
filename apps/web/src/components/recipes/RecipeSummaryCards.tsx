@@ -111,18 +111,14 @@ export function RecipeSummaryCards({
             <CardContent className="p-4 sm:pt-6">
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="truncate text-xs text-[var(--text-muted)] sm:text-sm">
-                    {card.label}
-                  </p>
+                  <p className="truncate text-xs text-ink-muted sm:text-sm">{card.label}</p>
                   <p
                     className={`text-xl font-bold sm:text-2xl ${card.valueClass ?? 'text-[var(--text)]'}`}
                   >
                     {card.value}
                   </p>
                   {card.sub ? (
-                    <p className="mt-0.5 text-[10px] text-[var(--text-muted)] sm:text-xs">
-                      {card.sub}
-                    </p>
+                    <p className="mt-0.5 text-[10px] text-ink-muted sm:text-xs">{card.sub}</p>
                   ) : null}
                 </div>
                 <span

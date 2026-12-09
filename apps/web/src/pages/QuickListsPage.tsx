@@ -562,10 +562,7 @@ export function QuickListsPage() {
         </div>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div
-              key={i}
-              className="space-y-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4"
-            >
+            <div key={i} className="space-y-3 rounded-xl border border-line bg-surface p-4">
               <div className="flex items-center justify-between gap-3">
                 <Skeleton className="h-5 w-36" />
                 <Skeleton className="h-6 w-14" />
@@ -596,7 +593,7 @@ export function QuickListsPage() {
         {quickListSchedulingEnabled &&
           scheduledQuickListGate.limit === 1 &&
           scheduledQuickListGate.canUse && (
-            <p className="text-sm text-[var(--text-muted)] rounded-lg border border-[var(--app-border)] px-4 py-3">
+            <p className="text-sm text-ink-muted rounded-lg border border-line px-4 py-3">
               {t('quickLists.freePlanHint')}
             </p>
           )}
@@ -620,7 +617,7 @@ export function QuickListsPage() {
               disabled={!quickListCreateGate.canUse}
               title={quickListCreateGate.message || undefined}
             >
-              <Plus className="h-4 w-4 mr-2" />
+              <Plus className="h-4 w-4 me-2" />
               {t('quickLists.createList')}
             </Button>
           }
@@ -678,17 +675,17 @@ export function QuickListsPage() {
         />
 
         {quickLists.length > 0 && (
-          <div className="flex flex-col gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3 sm:flex-row sm:items-center sm:p-4">
+          <div className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-3 sm:flex-row sm:items-center sm:p-4">
             <div className="relative min-w-0 flex-1">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
                 aria-hidden
               />
               <Input
                 placeholder={t('quickLists.searchPlaceholder')}
                 value={listSearch}
                 onChange={(e) => setListSearch(e.target.value)}
-                className="h-10 w-full rounded-lg border-[var(--app-border-mid)] pl-10"
+                className="h-10 w-full rounded-lg border-line-strong ps-10"
                 aria-label={t('quickLists.searchAriaLabel')}
               />
             </div>
@@ -699,9 +696,9 @@ export function QuickListsPage() {
                 className="h-10 rounded-lg"
                 onClick={() => setFilterStatus('all')}
               >
-                <Filter className="h-4 w-4 mr-1.5" />
+                <Filter className="h-4 w-4 me-1.5" />
                 {t('quickLists.filterAll')}
-                <Badge variant="secondary" className="ml-1.5 px-1.5 py-0 text-[10px]">
+                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-[10px]">
                   {stats.total}
                 </Badge>
               </Button>
@@ -711,9 +708,9 @@ export function QuickListsPage() {
                 className="h-10 rounded-lg"
                 onClick={() => setFilterStatus('scheduled')}
               >
-                <Clock className="h-4 w-4 mr-1.5" />
+                <Clock className="h-4 w-4 me-1.5" />
                 {t('quickLists.filterScheduled')}
-                <Badge variant="secondary" className="ml-1.5 px-1.5 py-0 text-[10px]">
+                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-[10px]">
                   {stats.scheduled}
                 </Badge>
               </Button>
@@ -723,9 +720,9 @@ export function QuickListsPage() {
                 className="h-10 rounded-lg"
                 onClick={() => setFilterStatus('unscheduled')}
               >
-                <Package className="h-4 w-4 mr-1.5" />
+                <Package className="h-4 w-4 me-1.5" />
                 {t('quickLists.filterManual')}
-                <Badge variant="secondary" className="ml-1.5 px-1.5 py-0 text-[10px]">
+                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-[10px]">
                   {stats.total - stats.scheduled}
                 </Badge>
               </Button>
@@ -744,7 +741,7 @@ export function QuickListsPage() {
                   onClick={() => setShowCreateDialog(true)}
                   disabled={!quickListCreateGate.canUse}
                 >
-                  <Plus className="h-4 w-4 mr-2" />
+                  <Plus className="h-4 w-4 me-2" />
                   {t('quickLists.createFirstList')}
                 </Button>
               }
@@ -774,16 +771,16 @@ export function QuickListsPage() {
               ].map(({ step, title, body, icon: Icon }) => (
                 <div
                   key={step}
-                  className="rounded-xl border border-[var(--app-border-mid)] bg-[var(--surface)] p-4 shadow-sm"
+                  className="rounded-xl border border-line-strong bg-surface p-4 shadow-sm"
                 >
                   <div className="mb-2 flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--brand-pale)] text-xs font-bold text-[var(--brand-mid)]">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-pale text-xs font-bold text-brand-mid">
                       {step}
                     </span>
                     <Icon className="h-4 w-4 text-[var(--brand-mid)]" aria-hidden />
-                    <span className="text-sm font-semibold text-[var(--text)]">{title}</span>
+                    <span className="text-sm font-semibold text-ink">{title}</span>
                   </div>
-                  <p className="text-sm leading-relaxed text-[var(--text-muted)]">{body}</p>
+                  <p className="text-sm leading-relaxed text-ink-muted">{body}</p>
                 </div>
               ))}
             </div>
@@ -801,7 +798,7 @@ export function QuickListsPage() {
                   setFilterStatus('all')
                 }}
               >
-                <X className="h-4 w-4 mr-2" />
+                <X className="h-4 w-4 me-2" />
                 {t('quickLists.clearFilters')}
               </Button>
             }
@@ -823,7 +820,7 @@ export function QuickListsPage() {
                     </div>
                     <CardStatusBadges className="shrink-0 max-w-[45%] justify-end">
                       {list.is_scheduled && list.status === 'ACTIVE' && (
-                        <Badge className="bg-[var(--mint-solid)] text-white flex items-center gap-1 text-[10px] px-1.5 py-0">
+                        <Badge className="bg-mint-solid text-on-brand flex items-center gap-1 text-[10px] px-1.5 py-0">
                           <Clock className="h-3 w-3 shrink-0" />
                           {t('quickLists.statusScheduled')}
                         </Badge>
@@ -844,9 +841,7 @@ export function QuickListsPage() {
                   <div className="space-y-4">
                     {/* Items Count */}
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-[var(--text-muted)]">
-                        {t('quickLists.itemsLabel')}
-                      </span>
+                      <span className="text-sm text-ink-muted">{t('quickLists.itemsLabel')}</span>
                       <Badge variant="secondary" className="text-sm font-semibold">
                         {list.item_count || 0}
                       </Badge>
@@ -855,7 +850,7 @@ export function QuickListsPage() {
                     {/* Products List */}
                     {list.items && list.items.length > 0 ? (
                       <div className="border-t pt-3 space-y-2">
-                        <p className="text-xs font-medium text-[var(--text-muted)] mb-2">
+                        <p className="text-xs font-medium text-ink-muted mb-2">
                           {t('quickLists.productsLabel')}
                         </p>
                         <div className="space-y-1.5 max-h-32 overflow-y-auto">
@@ -866,21 +861,21 @@ export function QuickListsPage() {
                             return (
                               <div
                                 key={`${list.id}-${item.id ?? item.product_id}-${itemIndex}`}
-                                className="flex items-center justify-between text-xs p-1.5 bg-[var(--brand-ultra)] rounded"
+                                className="flex items-center justify-between text-xs p-1.5 bg-brand-ultra rounded"
                               >
-                                <span className="font-medium text-[var(--text-mid)] flex-1 truncate">
+                                <span className="font-medium text-ink-mid flex-1 truncate">
                                   {product?.name ||
                                     item.product_name ||
                                     t('quickLists.unknownProduct')}
                                 </span>
-                                <Badge variant="outline" className="ml-2 text-xs">
+                                <Badge variant="outline" className="ms-2 text-xs">
                                   {parseFloat(item.quantity) || 1}
                                 </Badge>
                               </div>
                             )
                           })}
                           {list.items.length > 5 && (
-                            <p className="text-xs text-[var(--text-muted)] text-center pt-1">
+                            <p className="text-xs text-ink-muted text-center pt-1">
                               {t('quickLists.moreProducts', { count: list.items.length - 5 })}
                             </p>
                           )}
@@ -888,7 +883,7 @@ export function QuickListsPage() {
                       </div>
                     ) : (
                       <div className="border-t pt-3">
-                        <p className="text-xs text-[var(--text-muted)] text-center">
+                        <p className="text-xs text-ink-muted text-center">
                           {t('quickLists.noProductsAdded')}
                         </p>
                       </div>
@@ -896,7 +891,7 @@ export function QuickListsPage() {
 
                     {/* Scheduled Info */}
                     {list.is_scheduled && (
-                      <div className="bg-[var(--brand-ultra)] border border-[var(--app-border)] rounded-md p-3 space-y-2">
+                      <div className="bg-brand-ultra border border-line rounded-md p-3 space-y-2">
                         <div className="flex items-center justify-between text-xs">
                           <span className="text-[var(--brand-mid)] font-medium">
                             {t('quickLists.frequencyLabel')}
@@ -936,7 +931,7 @@ export function QuickListsPage() {
                         onClick={() => handleViewDetails(list)}
                         className={cardActionBtnClass()}
                       >
-                        <Eye className="h-4 w-4 mr-1 shrink-0" />
+                        <Eye className="h-4 w-4 me-1 shrink-0" />
                         {t('quickLists.view')}
                       </Button>
                       <Button
@@ -954,7 +949,7 @@ export function QuickListsPage() {
                         disabled={!list || !list.items || list.items.length === 0}
                         className={cardActionBtnClass()}
                       >
-                        <ShoppingCart className="h-4 w-4 mr-1 shrink-0" />
+                        <ShoppingCart className="h-4 w-4 me-1 shrink-0" />
                         {t('quickLists.order')}
                       </Button>
                       {aiSuggestAllowed && (
@@ -965,7 +960,7 @@ export function QuickListsPage() {
                           onClick={() => handleSuggestItems(list)}
                           className={cardActionBtnClass()}
                         >
-                          <Zap className="h-4 w-4 mr-1 shrink-0" />
+                          <Zap className="h-4 w-4 me-1 shrink-0" />
                           Suggest items
                         </Button>
                       )}
@@ -987,7 +982,7 @@ export function QuickListsPage() {
                               onClick={() => handleScheduleOrder(list)}
                               className={cardActionBtnClass({ span: 'full' })}
                             >
-                              <Edit className="h-4 w-4 mr-1 shrink-0" />
+                              <Edit className="h-4 w-4 me-1 shrink-0" />
                               {t('quickLists.editSchedule')}
                             </Button>
                             <Button
@@ -1015,14 +1010,14 @@ export function QuickListsPage() {
                                 .message || undefined
                             }
                           >
-                            <Clock className="h-4 w-4 mr-1 shrink-0" />
+                            <Clock className="h-4 w-4 me-1 shrink-0" />
                             {t('quickLists.scheduleOrder')}
                           </Button>
                         ))}
                     </CardActionGrid>
 
                     {list.created_at && (
-                      <p className="text-xs text-[var(--text-muted)]">
+                      <p className="text-xs text-ink-muted">
                         {t('quickLists.created', {
                           date: new Date(list.created_at).toLocaleDateString(),
                         })}

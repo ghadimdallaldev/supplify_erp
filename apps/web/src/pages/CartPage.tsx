@@ -405,7 +405,6 @@ export function CartPage() {
       if (errorName === 'LIMIT_EXCEEDED') {
         toast.error(errorMessage, {
           duration: 6000,
-          icon: '⚠️',
         })
         // Show additional toast with upgrade link
         setTimeout(() => {
@@ -418,7 +417,7 @@ export function CartPage() {
                     toast.dismiss(id)
                     navigate('/app/settings')
                   }}
-                  className="px-3 py-1 text-sm font-medium text-white bg-[var(--brand-solid)] rounded-md hover:bg-[var(--brand-solid-hover)] erp-pressable"
+                  className="px-3 py-1 text-sm font-medium text-on-brand bg-brand-solid rounded-md hover:bg-brand-solid-hover erp-pressable"
                 >
                   {t('toast.viewPlans')}
                 </button>
@@ -473,7 +472,7 @@ export function CartPage() {
                 onClick={() => setShowSaveDraft(true)}
                 disabled={groups.length === 0}
               >
-                <Save className="h-4 w-4 mr-2" />
+                <Save className="h-4 w-4 me-2" />
                 {t('page.saveDraft')}
               </Button>
               <Button variant="outline" onClick={() => clearCart()}>
@@ -490,12 +489,12 @@ export function CartPage() {
             limitValue={orderGate.limit}
             currentPlan={orderGate.planName}
             upgradeUrl="/app/settings?tab=subscription"
-            className="border-red-200 bg-red-50 text-red-900 [&_p]:text-red-800"
+            className="border-red-mid/40 bg-red-pale text-red [&_p]:text-red"
           />
         )}
         {!orderGate.canPlace && orderGate.reason === 'would_exceed' && (
           <div
-            className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+            className="rounded-lg border border-amber-mid/40 bg-amber-pale px-4 py-3 text-sm text-amber"
             role="alert"
           >
             {formatOrderPlaceGateMessage(orderGate)}
@@ -511,14 +510,14 @@ export function CartPage() {
                 <CardContent className="space-y-3 pt-4 xl:pt-5">
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <h2 className="min-w-0 break-words text-base font-semibold text-[var(--text)]">
+                      <h2 className="min-w-0 break-words text-base font-semibold text-ink">
                         {group.supplierName}
                       </h2>
                       <Badge variant="secondary" className="shrink-0">
                         {formatMoney(group.subtotal, groupCurrency(group))}
                       </Badge>
                     </div>
-                    <p className="mt-0.5 text-sm text-[var(--text-muted)]">
+                    <p className="mt-0.5 text-sm text-ink-muted">
                       {t('page.itemsCount', { count: group.items.length })}
                     </p>
                   </div>
@@ -527,10 +526,10 @@ export function CartPage() {
                     return (
                       <div
                         key={item.productId}
-                        className="flex flex-wrap items-center gap-3 border-t border-[var(--app-border)] py-3 first:border-t-0"
+                        className="flex flex-wrap items-center gap-3 border-t border-line py-3 first:border-t-0"
                         data-testid={`cart-item-row-${item.productId}`}
                       >
-                        <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-[var(--app-bg-subtle)] sm:size-14">
+                        <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-subtle sm:size-14">
                           {thumbUrl ? (
                             <img
                               src={thumbUrl}
@@ -538,16 +537,16 @@ export function CartPage() {
                               className="size-full rounded-lg object-cover"
                             />
                           ) : (
-                            <ShoppingCart className="h-6 w-6 text-[var(--text-muted)]" />
+                            <ShoppingCart className="h-6 w-6 text-ink-muted" />
                           )}
                         </div>
 
                         <div className="min-w-24 flex-1">
                           <h3 className="break-words text-sm font-semibold">{item.product.name}</h3>
-                          <p className="text-sm text-[var(--text-muted)]">
+                          <p className="text-sm text-ink-muted">
                             {t('page.sku')} {item.product.sku}
                           </p>
-                          <p className="text-sm text-[var(--text-muted)]">
+                          <p className="text-sm text-ink-muted">
                             {formatCurrency(item.product.current_price, {
                               currency: groupCurrency(group),
                             })}{' '}
@@ -555,13 +554,13 @@ export function CartPage() {
                               unit: item.product.unit || t('page.defaultUnit'),
                             })}
                             {item.quoteResponseItemId && (
-                              <Badge variant="secondary" className="ml-2 text-xs">
+                              <Badge variant="secondary" className="ms-2 text-xs">
                                 {t('page.quotedPriceLocked')}
                               </Badge>
                             )}
                             {item.product.pricing_source === 'CONTRACT_PRICE' &&
                               !item.quoteResponseItemId && (
-                                <Badge variant="secondary" className="ml-2 text-xs">
+                                <Badge variant="secondary" className="ms-2 text-xs">
                                   {t('page.yourPrice')}
                                 </Badge>
                               )}
@@ -631,15 +630,12 @@ export function CartPage() {
           <aside className="min-w-0 space-y-3" aria-labelledby="cart-summary-heading">
             <Card className="rounded-xl">
               <CardContent className="space-y-4 pt-4 xl:pt-5">
-                <h2
-                  id="cart-summary-heading"
-                  className="text-base font-semibold text-[var(--text)]"
-                >
+                <h2 id="cart-summary-heading" className="text-base font-semibold text-ink">
                   {supplierOrderCount > 1 ? t('page.checkoutPreview') : t('page.orderSummary')}
                 </h2>
                 {supplierOrderCount > 1 && (
                   <div
-                    className="rounded-lg border border-[var(--app-border)] bg-brand-ultra/40 p-3 space-y-2 text-sm"
+                    className="rounded-lg border border-line bg-brand-ultra/40 p-3 space-y-2 text-sm"
                     data-testid="cart-multi-supplier-preview"
                   >
                     <p className="font-medium text-[var(--text)]">
@@ -649,7 +645,7 @@ export function CartPage() {
                       {groups.map((group) => (
                         <li
                           key={group.supplierId}
-                          className="flex items-center justify-between gap-2 text-[var(--text-muted)]"
+                          className="flex items-center justify-between gap-2 text-ink-muted"
                         >
                           <span className="truncate">{group.supplierName}</span>
                           <span className="shrink-0 tabular-nums">
@@ -662,7 +658,7 @@ export function CartPage() {
                       ))}
                     </ul>
                     {orderGate.limit != null && (
-                      <p className="text-xs text-[var(--text-muted)] pt-1 border-t border-[var(--app-border)]">
+                      <p className="text-xs text-ink-muted pt-1 border-t border-line">
                         {t('page.dailyLimitHint', {
                           count: supplierOrderCount,
                           current: orderGate.current,
@@ -673,16 +669,16 @@ export function CartPage() {
                   </div>
                 )}
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[var(--text-muted)]">{t('page.subtotal')}</span>
+                  <span className="text-ink-muted">{t('page.subtotal')}</span>
                   <span>{subtotalLabel}</span>
                 </div>
                 {estimatedPromoDiscount > 0 ? (
-                  <div className="flex items-center justify-between text-sm text-[var(--mint)]">
+                  <div className="flex items-center justify-between text-sm text-mint">
                     <span>{t('page.estDealSavings')}</span>
                     <span>-{formatMoney(estimatedPromoDiscount)}</span>
                   </div>
                 ) : dealRedeemGate.limit != null ? (
-                  <p className="text-xs text-[var(--text-muted)]">
+                  <p className="text-xs text-ink-muted">
                     {t('page.dealRedemptions', {
                       current: dealRedeemGate.current,
                       limit: dealRedeemGate.limit,
@@ -693,7 +689,7 @@ export function CartPage() {
                   </p>
                 ) : null}
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-[var(--text-muted)]">{t('page.tax')}</span>
+                  <span className="text-ink-muted">{t('page.tax')}</span>
                   <span>{formatMoney(0)}</span>
                 </div>
                 <div className="border-t pt-4">
@@ -705,18 +701,16 @@ export function CartPage() {
                   </div>
                 </div>
                 {estimatedPromoDiscount > 0 ? (
-                  <p className="text-xs text-[var(--text-muted)]">{t('page.finalDiscountHint')}</p>
+                  <p className="text-xs text-ink-muted">{t('page.finalDiscountHint')}</p>
                 ) : null}
                 {couponCode.trim() ? (
-                  <p className="text-xs text-[var(--text-muted)]">{t('page.couponHint')}</p>
+                  <p className="text-xs text-ink-muted">{t('page.couponHint')}</p>
                 ) : null}
               </CardContent>
             </Card>
 
             {!canPlaceOrders ? (
-              <p className="text-sm text-[var(--text-muted)] text-center">
-                {t('page.noPlacePermission')}
-              </p>
+              <p className="text-sm text-ink-muted text-center">{t('page.noPlacePermission')}</p>
             ) : null}
             <Button
               onClick={handlePlaceOrder}
@@ -752,12 +746,12 @@ export function CartPage() {
         </div>
 
         <div
-          className="cart-checkout-bar fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-[var(--app-border)] bg-surface/95 px-4 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] backdrop-blur-sm lg:hidden"
+          className="cart-checkout-bar glass-regular fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t px-4 py-3 lg:hidden"
           data-testid="cart-mobile-checkout-bar"
         >
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs text-[var(--text-muted)]">{t('page.total')}</p>
+              <p className="text-xs text-ink-muted">{t('page.total')}</p>
               <p className="text-lg font-semibold tabular-nums">{checkoutTotalLabel}</p>
             </div>
             {canPlaceOrders ? (
@@ -775,7 +769,7 @@ export function CartPage() {
                     : t('page.checkout')}
               </Button>
             ) : (
-              <p className="text-xs text-[var(--text-muted)]">{t('page.viewOnlyAccess')}</p>
+              <p className="text-xs text-ink-muted">{t('page.viewOnlyAccess')}</p>
             )}
           </div>
         </div>
@@ -816,7 +810,7 @@ export function CartPage() {
             </DialogHeader>
             <div className="space-y-4">
               {drafts.length === 0 ? (
-                <p className="text-sm text-[var(--text-muted)]">{t('page.noSavedDrafts')}</p>
+                <p className="text-sm text-ink-muted">{t('page.noSavedDrafts')}</p>
               ) : (
                 drafts.map((draft) => (
                   <div
@@ -825,7 +819,7 @@ export function CartPage() {
                   >
                     <div>
                       <p className="font-medium">{draft.name}</p>
-                      <p className="text-sm text-[var(--text-muted)]">
+                      <p className="text-sm text-ink-muted">
                         {t('page.draftItems', { count: draft.items.length })} •{' '}
                         {new Date(draft.createdAt).toLocaleDateString()}
                       </p>
@@ -870,18 +864,18 @@ export function CartPage() {
             <div className="space-y-4">
               {supplierOrderCount > 1 && (
                 <div
-                  className="rounded-lg border border-[var(--app-border)] p-3 space-y-2 text-sm"
+                  className="rounded-lg border border-line p-3 space-y-2 text-sm"
                   data-testid="cart-confirm-split-preview"
                 >
                   {groups.map((group) => (
                     <div key={group.supplierId} className="flex justify-between gap-2">
                       <span className="font-medium truncate">{group.supplierName}</span>
-                      <span className="text-[var(--text-muted)] shrink-0 tabular-nums">
+                      <span className="text-ink-muted shrink-0 tabular-nums">
                         {formatMoney(group.subtotal, groupCurrency(group))}
                       </span>
                     </div>
                   ))}
-                  <div className="flex justify-between gap-2 pt-2 border-t border-[var(--app-border)] font-semibold">
+                  <div className="flex justify-between gap-2 pt-2 border-t border-line font-semibold">
                     <span>{t('page.combinedTotal')}</span>
                     <span>{checkoutTotalLabel}</span>
                   </div>
@@ -894,7 +888,7 @@ export function CartPage() {
                   </Label>
                   <select
                     id="delivery-location"
-                    className="w-full rounded-md border border-[var(--app-border)] bg-background px-3 py-2 text-sm"
+                    className="w-full rounded-md border border-line bg-background px-3 py-2 text-sm"
                     value={selectedBranchId}
                     onChange={(event) => setSelectedBranchId(event.target.value)}
                   >
@@ -921,7 +915,7 @@ export function CartPage() {
               )}
               <div className="space-y-2">
                 <Label htmlFor="delivery-date">
-                  <Calendar className="h-4 w-4 inline mr-2" />
+                  <Calendar className="h-4 w-4 inline me-2" />
                   {t('page.preferredDeliveryDate')}
                 </Label>
                 <Input
@@ -930,7 +924,7 @@ export function CartPage() {
                   value={deliveryDate}
                   onChange={(e) => setDeliveryDate(e.target.value)}
                 />
-                <p className="text-xs text-[var(--text-muted)]">
+                <p className="text-xs text-ink-muted">
                   {t('page.deliveryDateHint', {
                     defaultValue:
                       'Suppliers may enforce a last-order cutoff. If you order past their cutoff, delivery rolls to the next eligible day.',
@@ -939,7 +933,7 @@ export function CartPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="delivery-notes">
-                  <FileText className="h-4 w-4 inline mr-2" />
+                  <FileText className="h-4 w-4 inline me-2" />
                   {t('page.orderNotes')}
                 </Label>
                 <Textarea

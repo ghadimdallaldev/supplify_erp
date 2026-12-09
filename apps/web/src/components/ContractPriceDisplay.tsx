@@ -26,7 +26,7 @@ export function ContractPriceDisplay({
     Number(catalogPrice) > Number(currentPrice)
 
   if (currentPrice == null) {
-    return <p className="text-sm text-[var(--text-mid)]">N/A</p>
+    return <p className="text-sm text-ink-mid">N/A</p>
   }
 
   return (
@@ -36,7 +36,7 @@ export function ContractPriceDisplay({
           className={
             compact
               ? 'font-semibold tabular-nums text-[var(--text)]'
-              : 'text-3xl font-bold text-[var(--brand-mid)]'
+              : 'text-3xl font-bold text-brand-mid'
           }
         >
           {formatCurrency(currentPrice, { currency })}
@@ -48,16 +48,16 @@ export function ContractPriceDisplay({
         )}
       </div>
       {showStrikethrough && (
-        <p className="text-xs text-[var(--text-mid)] line-through tabular-nums">
+        <p className="text-xs text-ink-mid line-through tabular-nums">
           {formatCurrency(catalogPrice, { currency })}
         </p>
       )}
       {!compact && unit && (
-        <p className="text-sm text-[var(--text-muted)]">
+        <p className="text-sm text-ink-muted">
           {currency} per {unit}
         </p>
       )}
-      {compact && unit && <p className="text-xs text-[var(--text-muted)]">per {unit}</p>}
+      {compact && unit && <p className="text-xs text-ink-muted">per {unit}</p>}
     </div>
   )
 }

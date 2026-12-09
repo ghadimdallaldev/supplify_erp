@@ -33,7 +33,7 @@ function OrderStatusCallout({ status }: { status: string }) {
 
   if (readyToReceive) {
     return (
-      <p className="mt-2 flex items-start gap-2 rounded-lg bg-[var(--mint-pale)] px-3 py-2 text-sm text-[var(--text)]">
+      <p className="mt-2 flex items-start gap-2 rounded-lg bg-mint-pale px-3 py-2 text-sm text-ink">
         <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mint)]" aria-hidden />
         <span>
           {status === 'DELIVERED'
@@ -58,7 +58,7 @@ function OrderStatusCallout({ status }: { status: string }) {
   const { icon: Icon, text } = messages[status] ?? fallback
 
   return (
-    <p className="mt-2 flex items-start gap-2 rounded-lg bg-[var(--amber-pale)] px-3 py-2 text-sm text-[var(--text)]">
+    <p className="mt-2 flex items-start gap-2 rounded-lg bg-amber-pale px-3 py-2 text-sm text-ink">
       <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--amber)]" aria-hidden />
       <span>{text}</span>
     </p>
@@ -84,7 +84,7 @@ export function ReceivingPendingOrderRow({
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-mono text-sm font-semibold text-[var(--text)]">
+            <h3 className="font-mono text-sm font-semibold text-ink">
               #{order.id.slice(0, 8).toUpperCase()}
             </h3>
             {order.supplier_name ? <Badge variant="outline">{order.supplier_name}</Badge> : null}
@@ -100,7 +100,7 @@ export function ReceivingPendingOrderRow({
               {order.status || 'UNKNOWN'}
             </Badge>
           </div>
-          <p className="mt-1 text-xs text-[var(--text-mid)]">
+          <p className="mt-1 text-xs text-ink-mid">
             Placed {order.created_at ? new Date(order.created_at).toLocaleString() : '—'}
             {itemCount > 0 ? (
               <>
@@ -115,7 +115,7 @@ export function ReceivingPendingOrderRow({
         <div className="flex shrink-0 flex-wrap gap-2 lg:flex-col lg:items-end">
           {order.has_receiving_report || isProcessing ? (
             <Button disabled variant="outline" className="opacity-75">
-              <PackageCheck className="mr-2 h-4 w-4" />
+              <PackageCheck className="me-2 h-4 w-4" />
               Received
             </Button>
           ) : readyToReceive && canReceive ? (
@@ -126,12 +126,12 @@ export function ReceivingPendingOrderRow({
             >
               {isProcessing ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="me-2 h-4 w-4 animate-spin" />
                   Processing…
                 </>
               ) : (
                 <>
-                  <PackageCheck className="mr-2 h-4 w-4" />
+                  <PackageCheck className="me-2 h-4 w-4" />
                   Receive now
                 </>
               )}
@@ -143,7 +143,7 @@ export function ReceivingPendingOrderRow({
               className="opacity-75"
               title="Order must be marked delivered by the supplier before receiving"
             >
-              <AlertCircle className="mr-2 h-4 w-4" />
+              <AlertCircle className="me-2 h-4 w-4" />
               Not delivered yet
             </Button>
           )}
@@ -154,23 +154,21 @@ export function ReceivingPendingOrderRow({
       </div>
 
       {order.items && order.items.length > 0 ? (
-        <ul className="mt-4 divide-y divide-[var(--app-border)] rounded-lg border border-[var(--app-border)]">
+        <ul className="mt-4 divide-y divide-line rounded-lg border border-line">
           {order.items.map((item, idx) => (
             <li
               key={idx}
               className="flex flex-col gap-1 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0">
-                <p className="truncate text-sm font-medium text-[var(--text)]">
-                  {item.product_name}
-                </p>
-                <p className="text-xs text-[var(--text-mid)]">
+                <p className="truncate text-sm font-medium text-ink">{item.product_name}</p>
+                <p className="text-xs text-ink-mid">
                   {item.sku}
                   <span className="mx-1.5 text-[var(--app-border)]">·</span>
                   {item.ordered_quantity} {item.unit}
                 </p>
               </div>
-              <p className="shrink-0 text-sm font-medium tabular-nums text-[var(--text)]">
+              <p className="shrink-0 text-sm font-medium tabular-nums text-ink">
                 {formatPrice(Number(item.unit_price ?? 0))}
               </p>
             </li>
@@ -195,23 +193,21 @@ export function ReceivingSummaryStrip({
   return (
     <section
       data-testid="receiving-summary"
-      className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] px-4 py-3"
+      className="rounded-xl border border-line bg-surface px-4 py-3"
     >
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
         <div>
-          <p className="text-xs text-[var(--text-mid)]">Awaiting receipt</p>
-          <p className="mt-0.5 text-xl font-semibold tabular-nums text-[var(--text)]">
-            {pendingCount}
-          </p>
+          <p className="text-xs text-ink-mid">Awaiting receipt</p>
+          <p className="mt-0.5 text-xl font-semibold tabular-nums text-ink">{pendingCount}</p>
         </div>
         {readyCount > 0 ? (
           <div>
-            <p className="text-xs text-[var(--text-mid)]">Ready to receive</p>
+            <p className="text-xs text-ink-mid">Ready to receive</p>
             <p className="mt-0.5 font-medium tabular-nums text-[var(--mint)]">{readyCount}</p>
           </div>
         ) : null}
         <div>
-          <p className="text-xs text-[var(--text-mid)]">Completed reports</p>
+          <p className="text-xs text-ink-mid">Completed reports</p>
           <p className="mt-0.5 font-medium tabular-nums text-[var(--text)]">{historyCount}</p>
         </div>
       </div>

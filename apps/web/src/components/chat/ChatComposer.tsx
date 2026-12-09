@@ -98,9 +98,9 @@ export function ChatComposer({
 
   if (canSend && access?.closedByBlock) {
     return (
-      <div className="shrink-0 border-t border-[var(--app-border)] bg-[var(--surface)] px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div className="shrink-0 border-t border-line bg-surface px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <p
-          className="py-2 text-center text-sm text-[var(--text-mid)]"
+          className="py-2 text-center text-sm text-ink-mid"
           role="status"
           data-testid="chat-closed-banner"
         >
@@ -116,9 +116,9 @@ export function ChatComposer({
 
   if (readOnly && !orderTagged) {
     return (
-      <div className="shrink-0 space-y-3 border-t border-[var(--app-border)] bg-[var(--surface)] px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div className="shrink-0 space-y-3 border-t border-line bg-surface px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <p
-          className="text-center text-sm text-[var(--text-mid)]"
+          className="text-center text-sm text-ink-mid"
           role="status"
           data-testid="chat-read-only-banner"
         >
@@ -150,8 +150,8 @@ export function ChatComposer({
 
   if (!canSend) {
     return (
-      <div className="shrink-0 border-t border-[var(--app-border)] bg-[var(--surface)] px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <p className="py-2 text-center text-sm text-[var(--text-mid)]">{t('composer.viewOnly')}</p>
+      <div className="shrink-0 border-t border-line bg-surface px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <p className="py-2 text-center text-sm text-ink-mid">{t('composer.viewOnly')}</p>
       </div>
     )
   }
@@ -162,12 +162,12 @@ export function ChatComposer({
     !isUploading
 
   return (
-    <div className="shrink-0 border-t border-[var(--app-border)] bg-[var(--surface)]">
+    <div className="shrink-0 border-t border-line bg-surface">
       {replyingTo ? (
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--app-border)] bg-[var(--brand-ultra)] px-4 py-2.5">
+        <div className="flex items-center justify-between gap-3 border-b border-line bg-brand-ultra px-4 py-2.5">
           <div className="flex min-w-0 items-center gap-2 text-sm">
             <Reply className="h-4 w-4 shrink-0 text-[var(--brand-mid)]" aria-hidden />
-            <span className="shrink-0 text-[var(--text-mid)]">{t('composer.replyingTo')}</span>
+            <span className="shrink-0 text-ink-mid">{t('composer.replyingTo')}</span>
             <span className="truncate font-medium text-[var(--text)]">{replyingTo.content}</span>
           </div>
           <Button
@@ -184,11 +184,11 @@ export function ChatComposer({
       ) : null}
 
       {(selectedFiles.length > 0 || selectedOrder) && (
-        <div className="space-y-2 border-b border-[var(--app-border)] bg-brand-ultra/60 px-4 py-3">
+        <div className="space-y-2 border-b border-line bg-brand-ultra/60 px-4 py-3">
           {selectedFiles.map((file, index) => (
             <div
               key={`${file.name}-${index}`}
-              className="flex items-center gap-2.5 rounded-lg border border-[var(--app-border)] bg-[var(--surface)] p-2"
+              className="flex items-center gap-2.5 rounded-lg border border-line bg-surface p-2"
             >
               {filePreviews[index] ? (
                 <img
@@ -197,15 +197,13 @@ export function ChatComposer({
                   className="h-11 w-11 rounded-md object-cover"
                 />
               ) : (
-                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-[var(--brand-pale)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-pale">
                   <FileText className="h-5 w-5 text-[var(--brand-mid)]" />
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <div className="truncate text-sm font-medium text-[var(--text)]">{file.name}</div>
-                <div className="text-xs text-[var(--text-muted)]">
-                  {(file.size / 1024).toFixed(1)} KB
-                </div>
+                <div className="truncate text-sm font-medium text-ink">{file.name}</div>
+                <div className="text-xs text-ink-muted">{(file.size / 1024).toFixed(1)} KB</div>
               </div>
               <Button
                 type="button"
@@ -220,11 +218,11 @@ export function ChatComposer({
             </div>
           ))}
           {selectedOrder ? (
-            <div className="flex items-center gap-2.5 rounded-lg border border-[var(--app-border)] bg-[var(--surface)] p-2">
-              <div className="flex h-11 w-11 items-center justify-center rounded-md bg-[var(--brand-pale)]">
+            <div className="flex items-center gap-2.5 rounded-lg border border-line bg-surface p-2">
+              <div className="flex h-11 w-11 items-center justify-center rounded-md bg-brand-pale">
                 <ShoppingCart className="h-5 w-5 text-[var(--brand-mid)]" />
               </div>
-              <div className="min-w-0 flex-1 text-sm font-medium text-[var(--text)]">
+              <div className="min-w-0 flex-1 text-sm font-medium text-ink">
                 {t('composer.orderNumber', { id: selectedOrder.id.slice(0, 8) })}
               </div>
               <Button
@@ -244,14 +242,14 @@ export function ChatComposer({
 
       <div className="px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         {showEmojiPicker ? (
-          <div className="emoji-picker-container mb-3 max-h-44 overflow-y-auto rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-2.5">
+          <div className="emoji-picker-container mb-3 max-h-44 overflow-y-auto rounded-xl border border-line bg-surface p-2.5">
             <div className="grid grid-cols-8 gap-0.5">
               {COMMON_CHAT_EMOJIS.map((emoji) => (
                 <button
                   key={emoji}
                   type="button"
                   onClick={() => onInsertEmoji(emoji)}
-                  className="erp-pressable rounded-md p-1.5 text-xl transition-colors hover:bg-[var(--brand-ultra)]"
+                  className="erp-pressable rounded-md p-1.5 text-xl transition-colors hover:bg-brand-ultra"
                 >
                   {emoji}
                 </button>
@@ -260,8 +258,8 @@ export function ChatComposer({
           </div>
         ) : null}
 
-        <div className="flex items-end gap-2 rounded-xl border border-[var(--app-border)] bg-brand-ultra/50 p-1.5 focus-within:border-[var(--brand-light)] focus-within:ring-2 focus-within:ring-brand-light/25">
-          <div className="flex shrink-0 gap-0.5 pb-0.5 pl-0.5">
+        <div className="flex items-end gap-2 rounded-xl border border-line bg-brand-ultra/50 p-1.5 focus-within:border-brand-light focus-within:ring-2 focus-within:ring-brand-light/25">
+          <div className="flex shrink-0 gap-0.5 pb-0.5 ps-0.5">
             <input
               ref={fileInputRef}
               type="file"
@@ -274,7 +272,7 @@ export function ChatComposer({
               type="button"
               variant="ghost"
               size="sm"
-              className="h-8 w-8 p-0 text-[var(--text-mid)] hover:text-[var(--brand-mid)]"
+              className="h-8 w-8 p-0 text-ink-mid hover:text-brand-mid"
               onClick={() => fileInputRef.current?.click()}
               disabled={isSending || isUploading}
               title={t('composer.attachFileTitle')}
@@ -285,7 +283,7 @@ export function ChatComposer({
               type="button"
               variant="ghost"
               size="sm"
-              className={`h-8 w-8 p-0 ${showEmojiPicker ? 'text-[var(--brand-mid)]' : 'text-[var(--text-mid)] hover:text-[var(--brand-mid)]'}`}
+              className={`h-8 w-8 p-0 ${showEmojiPicker ? 'text-[var(--brand-mid)]' : 'text-ink-mid hover:text-brand-mid'}`}
               onClick={onToggleEmojiPicker}
               title={t('composer.addEmojiTitle')}
             >
@@ -295,7 +293,7 @@ export function ChatComposer({
               type="button"
               variant="ghost"
               size="sm"
-              className="h-8 w-8 p-0 text-[var(--text-mid)] hover:text-[var(--brand-mid)] disabled:opacity-40"
+              className="h-8 w-8 p-0 text-ink-mid hover:text-brand-mid disabled:opacity-40"
               onClick={onToggleOrderPicker}
               disabled={!orders.length}
               title={t('composer.attachOrderTitle')}
@@ -327,7 +325,7 @@ export function ChatComposer({
                   : t('composer.replyToMessagePlaceholder')
                 : t('composer.writeMessagePlaceholder')
             }
-            className="max-h-[120px] min-h-[36px] flex-1 resize-none border-0 bg-transparent py-2 text-sm leading-relaxed text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-0"
+            className="max-h-[120px] min-h-[36px] flex-1 resize-none border-0 bg-transparent py-2 text-sm leading-relaxed text-ink placeholder:text-ink-muted focus:outline-none focus:ring-0"
             readOnly={isSending || isUploading}
           />
 
@@ -337,20 +335,20 @@ export function ChatComposer({
             onClick={onSend}
             disabled={!canSendNow}
             size="sm"
-            className="erp-pressable mb-0.5 mr-0.5 h-8 shrink-0 bg-[var(--brand-solid)] px-3 hover:bg-[var(--brand-solid-hover)]"
+            className="erp-pressable mb-0.5 me-0.5 h-8 shrink-0 bg-brand-solid px-3 hover:bg-brand-solid-hover"
           >
             <Send className="h-4 w-4" />
             <span className="sr-only">{t('composer.sendAria')}</span>
           </Button>
         </div>
 
-        <p className="mt-2 hidden text-[11px] text-[var(--text-muted)] sm:block">
+        <p className="mt-2 hidden text-[11px] text-ink-muted sm:block">
           {t('composer.keyboardHint')}
         </p>
 
         {showOrderPicker && orders.length > 0 ? (
-          <div className="order-picker-container mt-2 max-h-44 overflow-y-auto rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-2">
-            <p className="mb-1.5 px-1 text-xs font-medium text-[var(--text-mid)]">
+          <div className="order-picker-container mt-2 max-h-44 overflow-y-auto rounded-xl border border-line bg-surface p-2">
+            <p className="mb-1.5 px-1 text-xs font-medium text-ink-mid">
               {t('composer.shareOrder')}
             </p>
             <div className="space-y-0.5">
@@ -359,12 +357,12 @@ export function ChatComposer({
                   key={order.id}
                   type="button"
                   onClick={() => onSelectOrder(order)}
-                  className="w-full rounded-lg px-2.5 py-2 text-left text-sm transition-colors hover:bg-[var(--brand-ultra)]"
+                  className="w-full rounded-lg px-2.5 py-2 text-start text-sm transition-colors hover:bg-brand-ultra"
                 >
                   <div className="font-medium text-[var(--text)]">
                     {t('composer.orderNumber', { id: order.id.slice(0, 8) })}
                   </div>
-                  <div className="text-xs text-[var(--text-muted)]">
+                  <div className="text-xs text-ink-muted">
                     {order.total_amount ? formatPrice(order.total_amount) : t('composer.noAmount')}{' '}
                     · {order.status}
                   </div>

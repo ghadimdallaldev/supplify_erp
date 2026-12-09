@@ -57,21 +57,21 @@ export function StaffPortalShell({
     <Tabs
       value={activeTab}
       onValueChange={(tab) => onTabChange(tab as StaffPortalTab)}
-      className="flex min-h-dvh flex-col bg-[#f7f4ed]"
+      className="flex min-h-dvh flex-col bg-canvas"
     >
-      <header className="sticky top-0 z-40 border-b border-[var(--app-border)] bg-[var(--surface)] pwa-safe-top">
+      <header className="sticky top-0 z-40 border-b border-line bg-surface pwa-safe-top">
         <div className="mx-auto flex max-w-4xl items-center gap-2 px-4 py-2.5 sm:gap-3 sm:py-3 sm:px-6">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--brand-pale)] text-sm font-semibold text-[var(--brand-mid)]">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-pale text-sm font-semibold text-brand-mid">
             {staffName.charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0 flex-1">
             <h1 className="truncate font-semibold text-[var(--text)]">{staffName}</h1>
-            <p className="truncate text-xs text-[var(--text-mid)]">{role}</p>
+            <p className="truncate text-xs text-ink-mid">{role}</p>
             <p
               role="status"
               className={cn(
                 'truncate text-xs',
-                isClockedIn ? 'text-[var(--mint)]' : 'text-[var(--text-muted)]'
+                isClockedIn ? 'text-[var(--mint)]' : 'text-ink-muted'
               )}
             >
               {clockLabel}
@@ -101,7 +101,7 @@ export function StaffPortalShell({
             <Button
               variant="ghost"
               size="sm"
-              className="erp-pressable pwa-touch-target hidden text-[var(--text-muted)] sm:inline-flex"
+              className="erp-pressable pwa-touch-target hidden text-ink-muted sm:inline-flex"
               onClick={onSignOut}
             >
               {signOutLabel}
@@ -111,7 +111,7 @@ export function StaffPortalShell({
         <div className="mx-auto max-w-4xl sm:px-6 sm:pb-2">
           <TabsList
             slidingIndicator
-            className="fixed inset-x-0 bottom-0 grid grid-cols-4 gap-1 rounded-none border-x-0 border-b-0 bg-[var(--surface)] pwa-bottom-nav sm:relative sm:inline-flex sm:w-auto sm:rounded-lg sm:border [&_.workspace-segmented-indicator]:bg-[var(--brand-pale)]"
+            className="fixed inset-x-0 bottom-0 grid grid-cols-4 gap-1 rounded-none border-x-0 border-b-0 bg-surface pwa-bottom-nav sm:relative sm:inline-flex sm:w-auto sm:rounded-lg sm:border [&_.workspace-segmented-indicator]:bg-brand-pale"
             aria-label={t('portal.shell.sectionsAria')}
           >
             {TAB_CONFIG.map(({ id, labelKey, icon: Icon }) => {
@@ -120,12 +120,12 @@ export function StaffPortalShell({
                 <TabsTrigger
                   key={id}
                   value={id}
-                  className="min-h-14 min-w-0 flex-col gap-1 whitespace-normal rounded-lg px-1 text-center text-xs data-[state=active]:text-[var(--brand-mid)] sm:min-h-10 sm:flex-row sm:gap-2 sm:px-3 sm:text-sm"
+                  className="min-h-14 min-w-0 flex-col gap-1 whitespace-normal rounded-lg px-1 text-center text-xs data-[state=active]:text-brand-mid sm:min-h-10 sm:flex-row sm:gap-2 sm:px-3 sm:text-sm"
                 >
                   <Icon className="size-5 shrink-0 sm:size-4" aria-hidden />
                   <span className="min-w-0 break-words">{t(`portal.shell.${labelKey}`)}</span>
                   {badge != null && badge > 0 ? (
-                    <span className="rounded-full bg-[var(--red-solid)] px-1 text-[10px] font-semibold text-white">
+                    <span className="rounded-full bg-red-solid px-1 text-[10px] font-semibold text-on-brand">
                       {badge > 9 ? '9+' : badge}
                     </span>
                   ) : null}

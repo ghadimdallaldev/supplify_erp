@@ -64,7 +64,7 @@ export function RecipeCostingDashboardPage() {
           }
         />
 
-        <div className="mb-4 rounded-lg border border-dashed border-[var(--app-border)] bg-[var(--app-bg-subtle)] p-3 text-sm text-[var(--text-muted)]">
+        <div className="mb-4 rounded-lg border border-dashed border-line bg-subtle p-3 text-sm text-ink-muted">
           {t('dashboard.posNotice')}
         </div>
 
@@ -93,7 +93,7 @@ export function RecipeCostingDashboardPage() {
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               <Link
                 to="/app/recipes?active=true"
-                className="erp-pressable min-w-0 rounded-xl text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]"
+                className="erp-pressable min-w-0 rounded-xl text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-mid"
               >
                 <KpiCard
                   label={t('dashboard.activeRecipes')}
@@ -106,7 +106,7 @@ export function RecipeCostingDashboardPage() {
               </Link>
               <Link
                 to="/app/recipes?aboveTarget=true"
-                className="erp-pressable min-w-0 rounded-xl text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]"
+                className="erp-pressable min-w-0 rounded-xl text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-mid"
               >
                 <KpiCard
                   label={t('dashboard.aboveTargetFoodCost')}
@@ -119,7 +119,7 @@ export function RecipeCostingDashboardPage() {
               </Link>
               <Link
                 to="/app/recipes?missingCost=true"
-                className="erp-pressable min-w-0 rounded-xl text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]"
+                className="erp-pressable min-w-0 rounded-xl text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-mid"
               >
                 <KpiCard
                   label={t('dashboard.missingCostData')}
@@ -132,7 +132,7 @@ export function RecipeCostingDashboardPage() {
               </Link>
               <Link
                 to="/app/recipes?recentlyImpacted=true"
-                className="erp-pressable min-w-0 rounded-xl text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]"
+                className="erp-pressable min-w-0 rounded-xl text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-mid"
               >
                 <KpiCard
                   label={t('dashboard.recentlyImpacted')}
@@ -152,7 +152,7 @@ export function RecipeCostingDashboardPage() {
                   <CardDescription>{t('dashboard.portfolioFoodCostDesc')}</CardDescription>
                 </CardHeader>
                 <CardContent className="max-w-md">
-                  <p className="mb-2 text-3xl font-bold tabular-nums text-[var(--text)]">
+                  <p className="mb-2 text-3xl font-bold tabular-nums text-ink">
                     {dashboard.stats.averageFoodCostPct.toFixed(1)}%
                   </p>
                   <FoodCostBar
@@ -182,7 +182,7 @@ export function RecipeCostingDashboardPage() {
                   {alerts.slice(0, 5).map((alert, idx) => (
                     <div
                       key={String(alert.id ?? idx)}
-                      className="rounded-lg border border-amber-mid/30 bg-amber-pale/40 px-3 py-2 text-sm text-[var(--text)]"
+                      className="rounded-lg border border-amber-mid/30 bg-amber-pale/40 px-3 py-2 text-sm text-ink"
                     >
                       {String(alert.message ?? alert.alertType ?? t('dashboard.alertFallback'))}
                     </div>
@@ -254,14 +254,14 @@ export function RecipeCostingDashboardPage() {
                   {dashboard.recentPriceChanges.map((e) => (
                     <div
                       key={e.id}
-                      className="flex flex-col gap-1 rounded-lg border border-[var(--app-border)] p-3 sm:flex-row sm:items-center sm:justify-between"
+                      className="flex flex-col gap-1 rounded-lg border border-line p-3 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div>
                         <p className="font-medium text-[var(--text)]">
                           {e.productName || e.productId}
                         </p>
                         {canViewCosts && e.changePct != null && (
-                          <p className="text-sm text-[var(--text-muted)]">
+                          <p className="text-sm text-ink-muted">
                             {e.changePct > 0 ? '+' : ''}
                             {e.changePct.toFixed(1)}% ·{' '}
                             {t(
@@ -316,7 +316,7 @@ function RecipeRankCard({
         {rows.map((r) => (
           <div
             key={r.id}
-            className="rounded-lg border border-[var(--app-border)] p-3 transition hover:bg-[var(--brand-ultra)]"
+            className="rounded-lg border border-line p-3 transition hover:bg-brand-ultra"
           >
             <div className="flex items-start justify-between gap-3">
               <Link
@@ -325,7 +325,7 @@ function RecipeRankCard({
               >
                 {r.name}
               </Link>
-              <span className="shrink-0 text-sm font-semibold tabular-nums text-[var(--text)]">
+              <span className="shrink-0 text-sm font-semibold tabular-nums text-ink">
                 {r.metric}
               </span>
             </div>

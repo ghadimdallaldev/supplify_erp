@@ -29,7 +29,7 @@ export function ReceivingHistoryRow({ report }: { report: ReceivingReport }) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-mono text-sm font-semibold text-[var(--text)]">
+            <h3 className="font-mono text-sm font-semibold text-ink">
               #{report.order_id?.slice(0, 8).toUpperCase() || 'N/A'}
             </h3>
             {report.supplier_name ? <Badge variant="outline">{report.supplier_name}</Badge> : null}
@@ -39,10 +39,10 @@ export function ReceivingHistoryRow({ report }: { report: ReceivingReport }) {
               </Badge>
             ) : null}
           </div>
-          <p className="mt-1 text-xs text-[var(--text-mid)]">
+          <p className="mt-1 text-xs text-ink-mid">
             Received {report.received_at ? new Date(report.received_at).toLocaleString() : '—'}
           </p>
-          <p className="mt-2 text-sm text-[var(--text-mid)]">
+          <p className="mt-2 text-sm text-ink-mid">
             <span className="font-medium tabular-nums text-[var(--text)]">{ordered}</span> ordered
             <span className="mx-1.5 text-[var(--app-border)]">·</span>
             <span
@@ -61,7 +61,7 @@ export function ReceivingHistoryRow({ report }: { report: ReceivingReport }) {
             </span>
           </p>
           {report.delivery_notes ? (
-            <p className="mt-2 text-sm text-[var(--text-mid)]">
+            <p className="mt-2 text-sm text-ink-mid">
               <span className="font-medium text-[var(--text)]">Notes:</span> {report.delivery_notes}
             </p>
           ) : null}
@@ -69,9 +69,9 @@ export function ReceivingHistoryRow({ report }: { report: ReceivingReport }) {
 
         <div className="flex shrink-0 items-center gap-3">
           {report.quality_score != null && report.quality_score !== '' ? (
-            <div className="flex items-center gap-1 rounded-lg bg-[var(--brand-pale)] px-2.5 py-1.5">
+            <div className="flex items-center gap-1 rounded-lg bg-brand-pale px-2.5 py-1.5">
               <Star className="h-4 w-4 fill-[var(--amber)] text-[var(--amber)]" aria-hidden />
-              <span className="text-sm font-semibold tabular-nums text-[var(--text)]">
+              <span className="text-sm font-semibold tabular-nums text-ink">
                 {formatQualityScore(report.quality_score)}
               </span>
               <span className="sr-only">Quality score</span>
@@ -80,7 +80,7 @@ export function ReceivingHistoryRow({ report }: { report: ReceivingReport }) {
           {report.order_id ? (
             <Link
               to={`/app/orders/${report.order_id}`}
-              className="text-sm font-medium text-[var(--brand-mid)] hover:underline"
+              className="text-sm font-medium text-brand-mid hover:underline"
             >
               View order
             </Link>

@@ -66,13 +66,11 @@ export function ReceivingDialog({
 
         <div className="space-y-6">
           <div>
-            <p className="text-sm font-semibold text-[var(--text)]">
-              {t('receiving.dialog.lineItems')}
-            </p>
-            <p className="mt-0.5 text-xs text-[var(--text-mid)]">
+            <p className="text-sm font-semibold text-ink">{t('receiving.dialog.lineItems')}</p>
+            <p className="mt-0.5 text-xs text-ink-mid">
               {t('receiving.dialog.lineItemsDescription')}
             </p>
-            <div className="mt-3 divide-y divide-[var(--app-border)] overflow-hidden rounded-xl border border-[var(--app-border)]">
+            <div className="mt-3 divide-y divide-line overflow-hidden rounded-xl border border-line">
               {order.items.map((item: any) => {
                 const unit = item.unit
                 const ordered = Number(item.ordered_quantity ?? 0)
@@ -87,10 +85,10 @@ export function ReceivingDialog({
                   <div key={item.id} className="space-y-3 bg-[var(--surface)] p-4">
                     <div>
                       <p className="font-medium text-[var(--text)]">{item.product_name}</p>
-                      <p className="text-xs text-[var(--text-mid)]">
+                      <p className="text-xs text-ink-mid">
                         {t('receiving.dialog.sku', { sku: item.sku })}
                       </p>
-                      <p className="text-xs text-[var(--text-mid)]">
+                      <p className="text-xs text-ink-mid">
                         {t('receiving.dialog.ordered', { quantity: ordered, unit })}
                         {qtyRules.allowDecimals
                           ? t('receiving.dialog.step', { step: qtyRules.step })
@@ -101,7 +99,7 @@ export function ReceivingDialog({
                       <div>
                         <Label
                           htmlFor={`received_${item.id}`}
-                          className="text-xs font-medium text-[var(--text-mid)]"
+                          className="text-xs font-medium text-ink-mid"
                         >
                           {t('receiving.dialog.receivedQty')}
                         </Label>
@@ -126,7 +124,7 @@ export function ReceivingDialog({
                       <div>
                         <Label
                           htmlFor={`quality_${item.id}`}
-                          className="text-xs font-medium text-[var(--text-mid)]"
+                          className="text-xs font-medium text-ink-mid"
                         >
                           {t('receiving.dialog.qualityStatus')}
                         </Label>
@@ -155,7 +153,7 @@ export function ReceivingDialog({
                       <div>
                         <Label
                           htmlFor={`notes_${item.id}`}
-                          className="text-xs font-medium text-[var(--text-mid)]"
+                          className="text-xs font-medium text-ink-mid"
                         >
                           {t('receiving.dialog.notesOptional')}
                         </Label>
@@ -169,7 +167,7 @@ export function ReceivingDialog({
                       <div>
                         <Label
                           htmlFor={`expiry_${item.id}`}
-                          className="text-xs font-medium text-[var(--text-mid)]"
+                          className="text-xs font-medium text-ink-mid"
                         >
                           {t('receiving.dialog.expiryOptional')}
                         </Label>
@@ -184,7 +182,7 @@ export function ReceivingDialog({
                       <div>
                         <Label
                           htmlFor={`batch_${item.id}`}
-                          className="text-xs font-medium text-[var(--text-mid)]"
+                          className="text-xs font-medium text-ink-mid"
                         >
                           {t('receiving.dialog.batchLot')}
                         </Label>
@@ -198,7 +196,7 @@ export function ReceivingDialog({
                       <div>
                         <Label
                           htmlFor={`storage_${item.id}`}
-                          className="text-xs font-medium text-[var(--text-mid)]"
+                          className="text-xs font-medium text-ink-mid"
                         >
                           {t('receiving.dialog.storageLocation')}
                         </Label>
@@ -216,9 +214,9 @@ export function ReceivingDialog({
             </div>
           </div>
 
-          <div className="rounded-xl border border-[var(--app-border)] bg-brand-ultra/40 p-4 space-y-4">
+          <div className="rounded-xl border border-line bg-brand-ultra/40 p-4 space-y-4">
             <div>
-              <Label htmlFor="qualityScore" className="text-sm font-semibold text-[var(--text)]">
+              <Label htmlFor="qualityScore" className="text-sm font-semibold text-ink">
                 {t('receiving.dialog.overallQualityScore')}
               </Label>
               <div className="flex items-center gap-2 mt-2">
@@ -231,7 +229,7 @@ export function ReceivingDialog({
                     onClick={() => setFormData({ ...formData, qualityScore: score })}
                   >
                     <Star
-                      className={`h-4 w-4 ${formData.qualityScore === score ? 'fill-yellow-400' : ''}`}
+                      className={`h-4 w-4 ${formData.qualityScore === score ? 'fill-amber' : ''}`}
                     />
                   </Button>
                 ))}
@@ -239,7 +237,7 @@ export function ReceivingDialog({
             </div>
 
             <div>
-              <Label htmlFor="qualityNotes" className="text-xs font-medium text-[var(--text-mid)]">
+              <Label htmlFor="qualityNotes" className="text-xs font-medium text-ink-mid">
                 {t('receiving.dialog.qualityNotes')}
               </Label>
               <Textarea
@@ -250,7 +248,7 @@ export function ReceivingDialog({
             </div>
 
             <div>
-              <Label htmlFor="deliveryNotes" className="text-xs font-medium text-[var(--text-mid)]">
+              <Label htmlFor="deliveryNotes" className="text-xs font-medium text-ink-mid">
                 {t('receiving.dialog.deliveryNotes')}
               </Label>
               <Textarea

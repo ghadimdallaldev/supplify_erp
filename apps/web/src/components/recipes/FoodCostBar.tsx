@@ -41,16 +41,16 @@ export const FoodCostBar = memo(function FoodCostBar({
             {foodCostPct != null ? `${foodCostPct.toFixed(1)}%` : '—'}
           </span>
           {target != null ? (
-            <span className="text-[var(--text-muted)] tabular-nums">
+            <span className="text-ink-muted tabular-nums">
               {t('foodCostBar.target', { pct: target })}
             </span>
           ) : (
-            <span className="text-[var(--text-muted)]">{t('foodCostBar.noTarget')}</span>
+            <span className="text-ink-muted">{t('foodCostBar.noTarget')}</span>
           )}
         </div>
       ) : null}
       <div
-        className="relative h-1.5 w-full overflow-hidden rounded-full bg-[var(--app-border)]"
+        className="relative h-1.5 w-full overflow-hidden rounded-full bg-line"
         role="progressbar"
         aria-valuenow={fill}
         aria-valuemin={0}

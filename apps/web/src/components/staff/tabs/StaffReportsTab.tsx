@@ -141,26 +141,24 @@ export function StaffReportsTab() {
           </div>
 
           {preview ? (
-            <div className="space-y-4 rounded-xl border border-[var(--app-border)] bg-brand-ultra/30 p-4">
+            <div className="space-y-4 rounded-xl border border-line bg-brand-ultra/30 p-4">
               <div className="grid gap-3 sm:grid-cols-3">
                 <div>
-                  <p className="text-xs text-[var(--text-muted)]">{t('reports.totalHours')}</p>
+                  <p className="text-xs text-ink-muted">{t('reports.totalHours')}</p>
 
-                  <p className="text-lg font-semibold text-[var(--text)]">{preview.totalHours}h</p>
+                  <p className="text-lg font-semibold text-ink">{preview.totalHours}h</p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-[var(--text-muted)]">{t('reports.breakMinutes')}</p>
+                  <p className="text-xs text-ink-muted">{t('reports.breakMinutes')}</p>
 
-                  <p className="text-lg font-semibold text-[var(--text)]">
-                    {preview.totalBreakMinutes}
-                  </p>
+                  <p className="text-lg font-semibold text-ink">{preview.totalBreakMinutes}</p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-[var(--text-muted)]">{t('reports.estLabourCost')}</p>
+                  <p className="text-xs text-ink-muted">{t('reports.estLabourCost')}</p>
 
-                  <p className="text-lg font-semibold text-[var(--text)]">
+                  <p className="text-lg font-semibold text-ink">
                     {preview.estimatedLabourCost != null
                       ? formatPrice(preview.estimatedLabourCost)
                       : t('shared.notAvailable')}
@@ -168,10 +166,10 @@ export function StaffReportsTab() {
                 </div>
               </div>
 
-              {preview.note ? <p className="text-xs text-amber-700">{preview.note}</p> : null}
+              {preview.note ? <p className="text-xs text-amber">{preview.note}</p> : null}
 
               {preview.staffMissingRate.length > 0 ? (
-                <p className="text-xs text-[var(--text-muted)]">
+                <p className="text-xs text-ink-muted">
                   {t('reports.missingRates', {
                     names: preview.staffMissingRate.map((s) => s.staffName).join(', '),
                   })}
@@ -179,17 +177,17 @@ export function StaffReportsTab() {
               ) : null}
 
               {preview.staffLines.length > 0 ? (
-                <div className="overflow-x-auto rounded-lg border border-[var(--app-border)] bg-white">
+                <div className="overflow-x-auto rounded-lg border border-line bg-white">
                   <table className="min-w-full text-sm">
                     <thead className="bg-[var(--brand-ultra)]">
                       <tr>
-                        <th className="px-3 py-2 text-left">{t('shared.staff')}</th>
+                        <th className="px-3 py-2 text-start">{t('shared.staff')}</th>
 
-                        <th className="px-3 py-2 text-left">{t('team.role')}</th>
+                        <th className="px-3 py-2 text-start">{t('team.role')}</th>
 
-                        <th className="px-3 py-2 text-left">{t('reports.hoursColumn')}</th>
+                        <th className="px-3 py-2 text-start">{t('reports.hoursColumn')}</th>
 
-                        <th className="px-3 py-2 text-left">{t('reports.estCostColumn')}</th>
+                        <th className="px-3 py-2 text-start">{t('reports.estCostColumn')}</th>
                       </tr>
                     </thead>
 
@@ -198,7 +196,7 @@ export function StaffReportsTab() {
                         <tr key={line.staffId}>
                           <td className="px-3 py-2">{line.staffName}</td>
 
-                          <td className="px-3 py-2 text-[var(--text-muted)]">{line.role}</td>
+                          <td className="px-3 py-2 text-ink-muted">{line.role}</td>
 
                           <td className="px-3 py-2">{line.hours}h</td>
 
@@ -227,33 +225,33 @@ export function StaffReportsTab() {
 
         <CardContent className="space-y-3">
           {payrollLoading ? (
-            <p className="text-sm text-[var(--text-muted)]">{t('reports.loadingExports')}</p>
+            <p className="text-sm text-ink-muted">{t('reports.loadingExports')}</p>
           ) : payrollExports.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[var(--app-border-mid)] bg-[var(--brand-ultra)] p-6 text-center text-sm text-[var(--text-muted)]">
+            <div className="rounded-lg border border-dashed border-line-strong bg-brand-ultra p-6 text-center text-sm text-ink-muted">
               <p>{t('reports.noExports')}</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-[var(--app-border)] text-sm">
+              <table className="min-w-full divide-y divide-line text-sm">
                 <thead className="bg-[var(--brand-ultra)]">
                   <tr>
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('shared.period')}
                     </th>
 
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('shared.status')}
                     </th>
 
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('shared.totals')}
                     </th>
 
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('shared.export')}
                     </th>
 
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('shared.actions')}
                     </th>
                   </tr>
@@ -262,7 +260,7 @@ export function StaffReportsTab() {
                 <tbody className="divide-y divide-[var(--app-border)]">
                   {payrollExports.map((exportRow) => (
                     <tr key={exportRow.id}>
-                      <td className="px-4 py-3 text-[var(--text-mid)]">
+                      <td className="px-4 py-3 text-ink-mid">
                         {format(new Date(exportRow.periodStart), 'MMM d, yyyy')} –{' '}
                         {format(new Date(exportRow.periodEnd), 'MMM d, yyyy')}
                       </td>
@@ -271,7 +269,7 @@ export function StaffReportsTab() {
                         <StatusBadge status={exportRow.status} label={exportRow.status} />
                       </td>
 
-                      <td className="px-4 py-3 text-[var(--text-mid)]">
+                      <td className="px-4 py-3 text-ink-mid">
                         {exportRow.totals &&
                         typeof exportRow.totals === 'object' &&
                         'totalHours' in exportRow.totals
@@ -281,18 +279,18 @@ export function StaffReportsTab() {
                             : t('shared.emDash')}
                       </td>
 
-                      <td className="px-4 py-3 text-[var(--text-mid)]">
+                      <td className="px-4 py-3 text-ink-mid">
                         {exportRow.exportUrl ? (
                           <a
                             href={exportRow.exportUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-xs font-medium text-[var(--brand-mid)] hover:underline"
+                            className="text-xs font-medium text-brand-mid hover:underline"
                           >
                             {t('shared.download')}
                           </a>
                         ) : (
-                          <span className="text-xs text-[var(--text-muted)]">
+                          <span className="text-xs text-ink-muted">
                             {t('reports.exportFileMissing')}
                           </span>
                         )}

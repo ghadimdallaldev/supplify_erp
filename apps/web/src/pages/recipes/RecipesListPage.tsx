@@ -190,14 +190,14 @@ export function RecipesListPage() {
               {canViewCosts && (
                 <Button variant="outline" asChild>
                   <a href={`${getApiBase()}/api/recipes/export.csv`} download>
-                    <Download className="h-4 w-4 mr-2" />
+                    <Download className="h-4 w-4 me-2" />
                     {t('list.exportCsv')}
                   </a>
                 </Button>
               )}
               {canEdit && (
                 <Button onClick={() => navigate('/app/recipes/new')}>
-                  <Plus className="h-4 w-4 mr-2" />
+                  <Plus className="h-4 w-4 me-2" />
                   {t('list.createRecipe')}
                 </Button>
               )}
@@ -226,20 +226,20 @@ export function RecipesListPage() {
           />
         )}
 
-        <Card className="rounded-2xl bg-[var(--surface)] lg:sticky lg:top-2 lg:z-10">
+        <Card className="rounded-2xl bg-surface lg:sticky lg:top-2 lg:z-10">
           <CardContent className="space-y-3 p-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] lg:items-end">
               <div className="min-w-0 sm:col-span-2 lg:col-span-1">
                 <label
                   htmlFor="recipe-search"
-                  className="mb-1.5 block text-xs font-medium text-[var(--text-mid)]"
+                  className="mb-1.5 block text-xs font-medium text-ink-mid"
                 >
                   {t('filters.search')}
                 </label>
                 <div className="relative">
                   <Search
                     aria-hidden
-                    className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                    className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
                   />
                   <Input
                     id="recipe-search"
@@ -256,7 +256,7 @@ export function RecipesListPage() {
                         setSearch('')
                         applySearch('')
                       }}
-                      className="absolute end-1 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-md text-[var(--text-muted)] hover:bg-[var(--brand-ultra)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-mid)]"
+                      className="absolute end-1 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-md text-ink-muted hover:bg-brand-ultra hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-mid"
                       aria-label={t('filters.clearSearch')}
                     >
                       <X className="h-4 w-4" />
@@ -269,7 +269,7 @@ export function RecipesListPage() {
                 <div className="min-w-0">
                   <label
                     htmlFor="recipe-category"
-                    className="mb-1.5 block text-xs font-medium text-[var(--text-mid)]"
+                    className="mb-1.5 block text-xs font-medium text-ink-mid"
                   >
                     {t('filters.category')}
                   </label>
@@ -314,8 +314,8 @@ export function RecipesListPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 border-t border-[var(--app-border)] pt-3 text-sm">
-              <span role="status" className="text-[var(--text-muted)]">
+            <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3 text-sm">
+              <span role="status" className="text-ink-muted">
                 {t('filters.showing')}{' '}
                 <span className="font-semibold text-[var(--text)]">{recipes.length}</span>{' '}
                 {data?.total != null
@@ -411,7 +411,7 @@ export function RecipesListPage() {
         {!isLoading && recipes.length > 0 && (
           <div ref={itemsRef} id="recipes-items-section">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <h2 className="text-sm font-semibold text-[var(--text)]">{t('list.recipeList')}</h2>
+              <h2 className="text-sm font-semibold text-ink">{t('list.recipeList')}</h2>
               <Button type="button" variant="ghost" size="sm" onClick={scrollToItems}>
                 {t('list.itemsCount', { count: recipes.length })}
               </Button>
@@ -421,14 +421,14 @@ export function RecipesListPage() {
             {isDesktop ? (
               <TableScroll aria-label={t('list.recipeList')}>
                 <table className="w-full min-w-[640px] text-sm">
-                  <thead className="bg-[var(--brand-ultra)] text-left">
+                  <thead className="bg-brand-ultra text-start">
                     <tr>
-                      <th className="px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]">
+                      <th className="px-4 py-3 text-xs font-medium text-ink-muted">
                         {t('table.recipe')}
                       </th>
                       <th
                         className={cn(
-                          'px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]',
+                          'px-4 py-3 text-xs font-medium text-ink-muted',
                           responsiveDataListClasses.columnSecondary
                         )}
                       >
@@ -437,7 +437,7 @@ export function RecipesListPage() {
                       {canViewCosts && (
                         <th
                           className={cn(
-                            'px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]',
+                            'px-4 py-3 text-xs font-medium text-ink-muted',
                             responsiveDataListClasses.columnSecondary
                           )}
                         >
@@ -447,7 +447,7 @@ export function RecipesListPage() {
                       {canViewCosts && (
                         <th
                           className={cn(
-                            'px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]',
+                            'px-4 py-3 text-xs font-medium text-ink-muted',
                             responsiveDataListClasses.columnSecondary
                           )}
                         >
@@ -457,7 +457,7 @@ export function RecipesListPage() {
                       {canViewCosts && (
                         <th
                           className={cn(
-                            'px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]',
+                            'px-4 py-3 text-xs font-medium text-ink-muted',
                             responsiveDataListClasses.columnTertiary
                           )}
                         >
@@ -467,7 +467,7 @@ export function RecipesListPage() {
                       {canViewCosts && (
                         <th
                           className={cn(
-                            'px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]',
+                            'px-4 py-3 text-xs font-medium text-ink-muted',
                             responsiveDataListClasses.columnTertiary
                           )}
                         >
@@ -476,13 +476,13 @@ export function RecipesListPage() {
                       )}
                       <th
                         className={cn(
-                          'px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]',
+                          'px-4 py-3 text-xs font-medium text-ink-muted',
                           responsiveDataListClasses.columnSecondary
                         )}
                       >
                         {t('table.status')}
                       </th>
-                      <th className="px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]">
+                      <th className="px-4 py-3 text-xs font-medium text-ink-muted">
                         {t('table.actions')}
                       </th>
                     </tr>
@@ -505,14 +505,12 @@ export function RecipesListPage() {
                             {recipe.name}
                           </Link>
                           {recipe.internalCode ? (
-                            <p className="text-xs text-[var(--text-muted)]">
-                              {recipe.internalCode}
-                            </p>
+                            <p className="text-xs text-ink-muted">{recipe.internalCode}</p>
                           ) : null}
                         </td>
                         <td
                           className={cn(
-                            'px-4 py-4 text-[var(--text-muted)]',
+                            'px-4 py-4 text-ink-muted',
                             responsiveDataListClasses.columnSecondary
                           )}
                         >
@@ -615,7 +613,7 @@ const RecipeRowCard = memo(function RecipeRowCard({
   return (
     <div
       className={cn(
-        'rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4',
+        'rounded-xl border border-line bg-surface p-4',
         recipe.calcStatus === 'MISSING_DATA' && 'border-red/20',
         recipe.calcStatus === 'WARNING' && 'border-amber-mid/20'
       )}
@@ -628,7 +626,7 @@ const RecipeRowCard = memo(function RecipeRowCard({
           >
             {recipe.name}
           </Link>
-          <p className="truncate text-xs text-[var(--text-muted)]">
+          <p className="truncate text-xs text-ink-muted">
             {recipe.category || t('list.uncategorized')}
           </p>
         </div>
@@ -638,9 +636,7 @@ const RecipeRowCard = memo(function RecipeRowCard({
       {canViewCosts && (
         <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
           <div>
-            <p className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">
-              {t('table.cost')}
-            </p>
+            <p className="text-[11px] text-ink-muted">{t('table.cost')}</p>
             <p className="font-semibold">
               {recipe.costPerPortion != null
                 ? formatPrice(recipe.costPerPortion)
@@ -648,9 +644,7 @@ const RecipeRowCard = memo(function RecipeRowCard({
             </p>
           </div>
           <div>
-            <p className="text-[11px] uppercase tracking-wide text-[var(--text-muted)]">
-              {t('table.price')}
-            </p>
+            <p className="text-[11px] text-ink-muted">{t('table.price')}</p>
             <p className="font-semibold">
               {recipe.sellingPrice != null ? formatPrice(recipe.sellingPrice) : '—'}
             </p>
@@ -669,7 +663,7 @@ const RecipeRowCard = memo(function RecipeRowCard({
       )}
 
       {canEdit && (
-        <div className="mt-3 border-t border-[var(--app-border)] pt-3">
+        <div className="mt-3 border-t border-line pt-3">
           <Button
             variant="outline"
             size="sm"
@@ -677,7 +671,7 @@ const RecipeRowCard = memo(function RecipeRowCard({
             onClick={onRecalculate}
             className="w-full"
           >
-            <RefreshCw className="mr-1.5 h-4 w-4" />
+            <RefreshCw className="me-1.5 h-4 w-4" />
             {t('table.recalculate')}
           </Button>
         </div>

@@ -166,7 +166,7 @@ export function RecipeDetailPage() {
             {recipe.alerts.map((alert) => (
               <div
                 key={alert.id}
-                className="rounded-lg border border-amber-mid/30 bg-amber-pale/40 px-3 py-2 text-sm text-[var(--text)]"
+                className="rounded-lg border border-amber-mid/30 bg-amber-pale/40 px-3 py-2 text-sm text-ink"
               >
                 {alert.message}
               </div>
@@ -176,7 +176,7 @@ export function RecipeDetailPage() {
 
         <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Card className="p-4 sm:p-5">
-            <p className="mb-2 text-xs font-medium text-[var(--text-mid)]">{t('detail.status')}</p>
+            <p className="mb-2 text-xs font-medium text-ink-mid">{t('detail.status')}</p>
             <RecipeStatusBadge status={recipe.calcStatus} />
           </Card>
           {canViewCosts && (
@@ -198,9 +198,7 @@ export function RecipeDetailPage() {
               />
               <Card className="sm:col-span-2 lg:col-span-1">
                 <CardContent className="p-4 sm:p-5">
-                  <p className="mb-2 text-xs font-medium text-[var(--text-mid)]">
-                    {t('detail.foodCostPct')}
-                  </p>
+                  <p className="mb-2 text-xs font-medium text-ink-mid">{t('detail.foodCostPct')}</p>
                   <p className="mb-2 text-2xl font-bold tabular-nums">
                     {recipe.foodCostPct != null ? `${recipe.foodCostPct.toFixed(1)}%` : '—'}
                   </p>
@@ -241,9 +239,7 @@ export function RecipeDetailPage() {
               <CardTitle className="text-base">{t('detail.instructions')}</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="whitespace-pre-wrap text-sm text-[var(--text-muted)]">
-                {recipe.instructions}
-              </p>
+              <p className="whitespace-pre-wrap text-sm text-ink-muted">{recipe.instructions}</p>
             </CardContent>
           </Card>
         )}
@@ -262,22 +258,22 @@ export function RecipeDetailPage() {
               <table className="w-full min-w-[22rem] text-sm">
                 <thead className="text-start [&_th]:text-start">
                   <tr>
-                    <th className="px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]">
+                    <th className="px-4 py-3 text-xs font-medium text-ink-muted">
                       {t('table.ingredient')}
                     </th>
-                    <th className="px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]">
+                    <th className="px-4 py-3 text-xs font-medium text-ink-muted">
                       {t('table.qty')}
                     </th>
-                    <th className="px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]">
+                    <th className="px-4 py-3 text-xs font-medium text-ink-muted">
                       {t('table.unit')}
                     </th>
                     {canViewCosts && (
-                      <th className="px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]">
+                      <th className="px-4 py-3 text-xs font-medium text-ink-muted">
                         {t('table.unitCost')}
                       </th>
                     )}
                     {canViewCosts && (
-                      <th className="px-4 py-3 text-xs font-medium uppercase text-[var(--text-muted)]">
+                      <th className="px-4 py-3 text-xs font-medium text-ink-muted">
                         {t('table.lineTotal')}
                       </th>
                     )}
@@ -302,13 +298,13 @@ export function RecipeDetailPage() {
                         <td className="px-4 py-4">
                           <p className="font-medium text-[var(--text)]">{row.displayName}</p>
                           {row.warnings?.map((w, i) => (
-                            <p key={i} className="text-xs text-[var(--amber)]">
+                            <p key={i} className="text-xs text-amber">
                               {w}
                             </p>
                           ))}
                         </td>
                         <td className="px-4 py-4 tabular-nums">{row.quantity}</td>
-                        <td className="px-4 py-4 text-[var(--text-muted)]">{row.recipeUnit}</td>
+                        <td className="px-4 py-4 text-ink-muted">{row.recipeUnit}</td>
                         {canViewCosts && (
                           <td className="px-4 py-4">
                             {row.unitCost != null

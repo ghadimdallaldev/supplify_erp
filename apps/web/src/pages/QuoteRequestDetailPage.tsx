@@ -137,7 +137,7 @@ export function QuoteRequestDetailPage() {
         breadcrumb={
           <Button variant="ghost" size="sm" className="-ml-2" asChild>
             <Link to="/app/quote-requests">
-              <ArrowLeft className="h-4 w-4 mr-1" />
+              <ArrowLeft className="h-4 w-4 me-1" />
               {t('detail.backToRequests')}
             </Link>
           </Button>
@@ -169,7 +169,7 @@ export function QuoteRequestDetailPage() {
         }
       />
 
-      {quoteRequest.note && <p className="text-sm text-[var(--text)]">{quoteRequest.note}</p>}
+      {quoteRequest.note && <p className="text-sm text-ink">{quoteRequest.note}</p>}
 
       <Card>
         <CardHeader>
@@ -178,19 +178,19 @@ export function QuoteRequestDetailPage() {
         <CardContent className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b text-left text-[var(--text-muted)]">
-                <th className="py-2 pr-4">{t('common.product')}</th>
-                <th className="py-2 pr-4">{t('common.qty')}</th>
+              <tr className="border-b text-start text-ink-muted">
+                <th className="py-2 pe-4">{t('common.product')}</th>
+                <th className="py-2 pe-4">{t('common.qty')}</th>
               </tr>
             </thead>
             <tbody>
               {items.map((item) => (
-                <tr key={item.id} className="border-b border-[var(--app-border)]">
-                  <td className="py-2 pr-4">
+                <tr key={item.id} className="border-b border-line">
+                  <td className="py-2 pe-4">
                     <span className="font-medium">{item.productName}</span>
-                    <span className="text-[var(--text-muted)] ml-2">{item.productSku}</span>
+                    <span className="text-ink-muted ms-2">{item.productSku}</span>
                   </td>
-                  <td className="py-2 pr-4">
+                  <td className="py-2 pe-4">
                     {item.quantity} {item.productUnit || item.unit || ''}
                   </td>
                 </tr>
@@ -229,7 +229,7 @@ export function QuoteRequestDetailPage() {
                         disabled={converting}
                         onClick={() => handleAddToCart(supplier)}
                       >
-                        <ShoppingCart className="h-4 w-4 mr-1" />
+                        <ShoppingCart className="h-4 w-4 me-1" />
                         {t('detail.addToCart')}
                       </Button>
                     )}
@@ -239,19 +239,17 @@ export function QuoteRequestDetailPage() {
               {supplier.response && (
                 <CardContent className="overflow-x-auto">
                   {supplier.response.note && (
-                    <p className="text-sm text-[var(--text-muted)] mb-3">
-                      {supplier.response.note}
-                    </p>
+                    <p className="text-sm text-ink-muted mb-3">{supplier.response.note}</p>
                   )}
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b text-left text-[var(--text-muted)]">
-                        <th className="py-2 pr-3">{t('detail.item')}</th>
-                        <th className="py-2 pr-3">{t('detail.available')}</th>
-                        <th className="py-2 pr-3">{t('detail.price')}</th>
-                        <th className="py-2 pr-3">{t('common.qty')}</th>
-                        <th className="py-2 pr-3">{t('detail.delivery')}</th>
-                        <th className="py-2 pr-3">{t('detail.note')}</th>
+                      <tr className="border-b text-start text-ink-muted">
+                        <th className="py-2 pe-3">{t('detail.item')}</th>
+                        <th className="py-2 pe-3">{t('detail.available')}</th>
+                        <th className="py-2 pe-3">{t('detail.price')}</th>
+                        <th className="py-2 pe-3">{t('common.qty')}</th>
+                        <th className="py-2 pe-3">{t('detail.delivery')}</th>
+                        <th className="py-2 pe-3">{t('detail.note')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -260,25 +258,25 @@ export function QuoteRequestDetailPage() {
                           (ri) => ri.quoteRequestItemId === reqItem.id
                         )
                         return (
-                          <tr key={reqItem.id} className="border-b border-[var(--app-border)]">
-                            <td className="py-2 pr-3">{reqItem.productName}</td>
-                            <td className="py-2 pr-3">
+                          <tr key={reqItem.id} className="border-b border-line">
+                            <td className="py-2 pe-3">{reqItem.productName}</td>
+                            <td className="py-2 pe-3">
                               {line
                                 ? line.isAvailable
                                   ? t('common.yes')
                                   : t('common.no')
                                 : t('common.emDash')}
                             </td>
-                            <td className="py-2 pr-3">
+                            <td className="py-2 pe-3">
                               {line?.unitPrice != null
                                 ? formatPrice(line.unitPrice)
                                 : t('common.emDash')}
                             </td>
-                            <td className="py-2 pr-3">{line?.quantity ?? t('common.emDash')}</td>
-                            <td className="py-2 pr-3">
+                            <td className="py-2 pe-3">{line?.quantity ?? t('common.emDash')}</td>
+                            <td className="py-2 pe-3">
                               {line?.deliveryDate ?? t('common.emDash')}
                             </td>
-                            <td className="py-2 pr-3 max-w-[160px] truncate">
+                            <td className="py-2 pe-3 max-w-[160px] truncate">
                               {line?.substituteProductName
                                 ? t('detail.substitute', { name: line.substituteProductName })
                                 : line?.note || t('common.emDash')}

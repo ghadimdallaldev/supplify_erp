@@ -510,7 +510,7 @@ export function ChatPage() {
 
   const newMessageAction = canStartConversation ? (
     <Button size="sm" onClick={() => setShowNewConversation(true)}>
-      <Plus className="mr-2 h-4 w-4" />
+      <Plus className="me-2 h-4 w-4" />
       {t('page.newMessage')}
     </Button>
   ) : undefined
@@ -635,14 +635,12 @@ export function ChatPage() {
                 </>
               ) : (
                 <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--brand-pale)] text-[var(--brand-mid)]">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-pale text-brand-mid">
                     <MessageSquare className="h-7 w-7" aria-hidden />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-[var(--text)]">
-                      {t('page.selectConversation')}
-                    </p>
-                    <p className="mt-1 max-w-xs text-sm text-[var(--text-mid)]">
+                    <p className="text-sm font-medium text-ink">{t('page.selectConversation')}</p>
+                    <p className="mt-1 max-w-xs text-sm text-ink-mid">
                       {user?.role === 'SUPPLIER'
                         ? t('page.selectHintSupplier')
                         : t('page.selectHintRestaurant')}
@@ -654,7 +652,7 @@ export function ChatPage() {
                       variant="outline"
                       onClick={() => setShowNewConversation(true)}
                     >
-                      <Plus className="mr-2 h-4 w-4" />
+                      <Plus className="me-2 h-4 w-4" />
                       {t('page.newMessage')}
                     </Button>
                   ) : null}

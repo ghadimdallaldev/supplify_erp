@@ -35,7 +35,7 @@ function ParticipantAvatar({ name }: { name: string }) {
   return (
     <div
       aria-hidden
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-pale)] text-sm font-semibold text-[var(--brand-mid)]"
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-pale text-sm font-semibold text-brand-mid"
     >
       {initial}
     </div>
@@ -70,9 +70,9 @@ export function ChatConversationList({
 
   return (
     <Card className={cn('flex min-h-0 flex-col overflow-hidden', className)}>
-      <CardHeader className="shrink-0 space-y-3 border-b border-[var(--app-border)] pb-3">
+      <CardHeader className="shrink-0 space-y-3 border-b border-line pb-3">
         <div className="flex items-center justify-between gap-2">
-          <CardTitle className="flex items-center gap-2 text-base font-semibold text-[var(--text)]">
+          <CardTitle className="flex items-center gap-2 text-base font-semibold text-ink">
             <MessageSquare className="h-5 w-5 text-[var(--brand-mid)]" aria-hidden />
             {t('list.inbox')}
           </CardTitle>
@@ -84,7 +84,7 @@ export function ChatConversationList({
               className="h-8"
               onClick={onNewMessage}
             >
-              <Plus className="mr-1 h-3.5 w-3.5" />
+              <Plus className="me-1 h-3.5 w-3.5" />
               {t('list.new')}
             </Button>
           ) : null}
@@ -92,21 +92,21 @@ export function ChatConversationList({
         {hasConversations ? (
           <div className="relative">
             <Search
-              className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+              className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
               aria-hidden
             />
             <Input
               placeholder={t('list.searchPeople')}
               value={listFilter}
               onChange={(e) => onListFilterChange(e.target.value)}
-              className="h-9 pl-8 pr-8"
+              className="h-9 ps-8 pe-8"
               aria-label={t('list.searchConversationsAria')}
             />
             {listFilter ? (
               <button
                 type="button"
                 onClick={() => onListFilterChange('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-[var(--text-muted)] hover:text-[var(--text)]"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-ink-muted hover:text-ink"
                 aria-label={t('list.clearSearchAria')}
               >
                 <X className="h-4 w-4" />
@@ -119,18 +119,18 @@ export function ChatConversationList({
       <CardContent className="min-h-0 flex-1 overflow-y-auto p-0">
         {sorted.length === 0 ? (
           <div className="space-y-3 px-4 py-8 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--brand-pale)] text-[var(--brand-mid)]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-pale text-brand-mid">
               <MessageSquare className="h-6 w-6" aria-hidden />
             </div>
-            <p className="text-sm font-medium text-[var(--text)]">
+            <p className="text-sm font-medium text-ink">
               {listFilter ? t('list.noMatching') : t('list.noConversations')}
             </p>
             {!listFilter && userRole === 'RESTAURANT' && (
               <>
-                <p className="text-sm text-[var(--text-mid)]">{t('list.restaurantEmptyHint')}</p>
+                <p className="text-sm text-ink-mid">{t('list.restaurantEmptyHint')}</p>
                 <Button variant="outline" size="sm" asChild>
                   <Link to="/app/suppliers">
-                    <Building2 className="mr-2 h-4 w-4" />
+                    <Building2 className="me-2 h-4 w-4" />
                     {t('list.browseSuppliers')}
                   </Link>
                 </Button>
@@ -138,16 +138,16 @@ export function ChatConversationList({
             )}
             {!listFilter && userRole === 'SUPPLIER' && (
               <>
-                <p className="text-sm text-[var(--text-mid)]">{t('list.supplierEmptyHint')}</p>
+                <p className="text-sm text-ink-mid">{t('list.supplierEmptyHint')}</p>
                 {onNewMessage ? (
                   <Button variant="outline" size="sm" onClick={onNewMessage}>
-                    <Plus className="mr-2 h-4 w-4" />
+                    <Plus className="me-2 h-4 w-4" />
                     {t('list.newMessage')}
                   </Button>
                 ) : (
                   <Button variant="outline" size="sm" asChild>
                     <Link to="/app/restaurants">
-                      <Store className="mr-2 h-4 w-4" />
+                      <Store className="me-2 h-4 w-4" />
                       {t('list.browseRestaurants')}
                     </Link>
                   </Button>
@@ -166,7 +166,7 @@ export function ChatConversationList({
                     type="button"
                     onClick={() => onSelect(conv.id)}
                     className={cn(
-                      'chat-list-item flex w-full gap-3 px-3 py-3 text-left',
+                      'chat-list-item flex w-full gap-3 px-3 py-3 text-start',
                       selected && 'bg-brand-pale/55',
                       !selected && conv.is_pinned && 'bg-brand-ultra/80'
                     )}
@@ -179,7 +179,7 @@ export function ChatConversationList({
                         <div className="flex min-w-0 items-center gap-1.5">
                           {conv.is_pinned ? (
                             <Pin
-                              className="h-3 w-3 shrink-0 fill-current text-[var(--brand-mid)]"
+                              className="h-3 w-3 shrink-0 fill-current text-brand-mid"
                               aria-label={t('list.pinnedAria')}
                             />
                           ) : null}
@@ -195,7 +195,7 @@ export function ChatConversationList({
                           </span>
                         </div>
                         {conv.last_message_at ? (
-                          <span className="shrink-0 text-[11px] text-[var(--text-muted)]">
+                          <span className="shrink-0 text-[11px] text-ink-muted">
                             {formatConversationDate(conv.last_message_at)}
                           </span>
                         ) : null}
@@ -203,14 +203,14 @@ export function ChatConversationList({
                       <p
                         className={cn(
                           'line-clamp-2 text-sm leading-snug',
-                          unread ? 'font-medium text-[var(--text-mid)]' : 'text-[var(--text-muted)]'
+                          unread ? 'font-medium text-ink-mid' : 'text-ink-muted'
                         )}
                       >
                         {conv.last_message_preview || t('list.noMessagesYet')}
                       </p>
                       {conv.is_closed_by_block || conv.can_send_general === false ? (
                         <span
-                          className="mt-1 inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)]"
+                          className="mt-1 inline-flex items-center gap-1 text-[11px] text-ink-muted"
                           data-testid={`conversation-access-${conv.id}`}
                         >
                           <Lock className="h-3 w-3" aria-hidden />
@@ -220,7 +220,7 @@ export function ChatConversationList({
                         </span>
                       ) : null}
                       {unread ? (
-                        <span className="mt-1.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-[var(--brand-solid)] px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-white">
+                        <span className="mt-1.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-brand-solid px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-on-brand">
                           {conv.unread_count}
                         </span>
                       ) : null}
