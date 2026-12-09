@@ -48,11 +48,14 @@ export function setThemePreference(preference: ThemePreference): void {
  * Keeps `system` in step with the OS setting. Admin sessions call
  * `applyAdminPreferences` instead, which owns the class while they are signed in.
  */
-export function watchSystemTheme(onChange: () => void = () => applyThemePreference()): () => void {
+export function watchSystemTheme(
+  onChange: () => void = () => applyThemePreference('system')
+): () => void {
   if (typeof window.matchMedia !== 'function') return () => {}
   const query = window.matchMedia(DARK_QUERY)
   const listener = () => {
-    if (getThemePreference() === 'system') onChange()
+    const activePreference = document.documentElement.dataset.adminTheme ?? getThemePreference()
+    if (activePreference === 'system') onChange()
   }
   query.addEventListener('change', listener)
   return () => query.removeEventListener('change', listener)

@@ -56,12 +56,14 @@ export const ADMIN_THEME_OPTIONS: Array<{ value: AdminThemePreference; label: st
 export function applyAdminPreferences(preferences: AdminUserPreferences): void {
   const root = document.documentElement
   root.classList.toggle('dark', resolveTheme(preferences.themePreference) === 'dark')
+  root.dataset.adminTheme = preferences.themePreference
   root.dataset.adminCompact = preferences.compactMode ? 'true' : 'false'
 }
 
 /** Leaves the admin console: the device's own theme choice takes over again. */
 export function clearAdminPreferences(): void {
   const root = document.documentElement
+  delete root.dataset.adminTheme
   applyThemePreference()
   delete root.dataset.adminCompact
 }

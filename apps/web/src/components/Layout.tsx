@@ -370,6 +370,9 @@ export function Layout() {
               </AdminShell>
             ) : (
               <div className="workspace-frame flex">
+                <a className="workspace-skip-link" href="#workspace-main">
+                  {t('header.skipToContent')}
+                </a>
                 {mobileNavOpen && (
                   <button
                     type="button"
@@ -410,7 +413,11 @@ export function Layout() {
                       }}
                     />
                   )}
-                  <main className="workspace-content flex min-w-0 flex-1 flex-col overflow-x-hidden p-3 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:p-4 lg:pb-6 xl:p-6">
+                  <main
+                    id="workspace-main"
+                    tabIndex={-1}
+                    className="workspace-content flex min-w-0 flex-1 flex-col overflow-x-hidden p-3 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:p-4 lg:pb-6 xl:p-6"
+                  >
                     <Outlet />
                   </main>
                 </div>

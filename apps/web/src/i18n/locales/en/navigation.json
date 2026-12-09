@@ -84,6 +84,7 @@
     "close": "Close navigation menu"
   },
   "header": {
+    "skipToContent": "Skip to main content",
     "upgrade": "Upgrade",
     "plans": "Plans",
     "upgradePlan": "Upgrade plan",

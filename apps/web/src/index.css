@@ -614,6 +614,56 @@
     }
   }
 
+  /* The browser still owns selection, focus and form submission. */
+  @supports (appearance: base-select) {
+    @media (pointer: fine) {
+      .field-select:not([multiple], [size]),
+      .field-select:not([multiple], [size])::picker(select) {
+        appearance: base-select;
+      }
+
+      .field-select::picker-icon {
+        display: none;
+      }
+
+      .field-select::picker(select) {
+        @apply glass-regular;
+        margin-block-start: 4px;
+        max-height: min(20rem, 55dvh);
+        padding: 4px;
+        border-width: 1px;
+        border-radius: var(--radius);
+        color: var(--text);
+        transform-origin: center top;
+      }
+
+      .field-select option {
+        min-height: 2rem;
+        padding-inline: 8px;
+        border-radius: calc(var(--radius) - 4px);
+      }
+
+      .field-select option:is(:hover, :focus-visible) {
+        background: var(--surface-mid);
+      }
+
+      .field-select option:checked {
+        color: var(--brand);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .field-select:open::picker(select) {
+          animation: popover-in var(--duration-popover) var(--ease-spring) both;
+        }
+      }
+
+      :is(.glass-thin, .glass-regular, .glass-thick) .field-select::picker(select) {
+        --glass-fill: var(--glass-solid-bg);
+        backdrop-filter: none;
+      }
+    }
+  }
+
   /* Order IDs, SKUs, references and amounts */
   .font-mono,
   .num {
@@ -1091,6 +1141,7 @@
     overflow-x: clip;
   }
 
+  .workspace-skip-link,
   .admin-skip-link {
     position: absolute;
     inset-inline-start: 0.75rem;
@@ -1107,6 +1158,7 @@
     transition: transform 150ms var(--ease-out);
   }
 
+  .workspace-skip-link:focus-visible,
   .admin-skip-link:focus-visible {
     transform: translateY(0);
     outline: 2px solid var(--ring);
@@ -2265,7 +2317,7 @@
   }
 
   .chat-bubble-in {
-    background: var(--surface);
+    background: var(--surface-mid);
     border: 1px solid var(--app-border);
     color: var(--text);
   }
