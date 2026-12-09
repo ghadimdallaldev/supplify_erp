@@ -174,7 +174,7 @@ export function AdminOperationsPanel({
                       (w: { id: string; severity: string; message: string; tab?: string }) => (
                         <div
                           key={w.id}
-                          className="flex items-center justify-between gap-2 text-sm border-b border-[var(--app-border)] pb-2 last:border-0"
+                          className="flex items-center justify-between gap-2 text-sm border-b border-line pb-2 last:border-0"
                         >
                           <span>{w.message}</span>
                           <AdminStatusBadge status={w.severity} />
@@ -291,21 +291,21 @@ export function AdminOperationsPanel({
               description={t('operations.noEmailLogsDescription')}
             />
           ) : (
-            <div className="rounded-lg border border-[var(--app-border)] overflow-x-auto">
+            <div className="rounded-lg border border-line overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-[var(--surface-mid)]">
-                    <th className="text-left px-3 py-2">{t('common.table.time')}</th>
-                    <th className="text-left px-3 py-2">{t('common.table.tenant')}</th>
-                    <th className="text-left px-3 py-2">{t('operations.table.event')}</th>
-                    <th className="text-left px-3 py-2">{t('common.table.status')}</th>
-                    <th className="text-left px-3 py-2">{t('operations.table.recipient')}</th>
+                    <th className="text-start px-3 py-2">{t('common.table.time')}</th>
+                    <th className="text-start px-3 py-2">{t('common.table.tenant')}</th>
+                    <th className="text-start px-3 py-2">{t('operations.table.event')}</th>
+                    <th className="text-start px-3 py-2">{t('common.table.status')}</th>
+                    <th className="text-start px-3 py-2">{t('operations.table.recipient')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {emailLogsData.logs.map((row: Record<string, unknown>) => (
-                    <tr key={String(row.id)} className="border-t border-[var(--app-border)]">
-                      <td className="px-3 py-2 text-[var(--text-muted)]">
+                    <tr key={String(row.id)} className="border-t border-line">
+                      <td className="px-3 py-2 text-ink-muted">
                         {formatAdminDateTime(row.createdAt as string)}
                       </td>
                       <td className="px-3 py-2">{String(row.tenantName || row.tenantId || '—')}</td>
@@ -353,7 +353,7 @@ export function AdminOperationsPanel({
                 <CardTitle className="text-base mb-2">
                   {t('operations.inventory.expiryTitle')}
                 </CardTitle>
-                <ul className="text-sm space-y-1 text-[var(--text-muted)]">
+                <ul className="text-sm space-y-1 text-ink-muted">
                   <li>
                     {t('operations.inventory.restaurantsWithLots')}:{' '}
                     {summary?.expiry?.restaurantsWithLots ?? 0}
@@ -374,7 +374,7 @@ export function AdminOperationsPanel({
                 <CardTitle className="text-base mb-2">
                   {t('operations.inventory.reorderTitle')}
                 </CardTitle>
-                <ul className="text-sm space-y-1 text-[var(--text-muted)]">
+                <ul className="text-sm space-y-1 text-ink-muted">
                   <li>
                     {t('operations.inventory.activePatterns')}:{' '}
                     {summary?.reorder?.activeCadencePatterns ?? 0}
@@ -393,7 +393,7 @@ export function AdminOperationsPanel({
                 <CardTitle className="text-base mb-2">
                   {t('operations.inventory.quickListsTitle')}
                 </CardTitle>
-                <ul className="text-sm space-y-1 text-[var(--text-muted)]">
+                <ul className="text-sm space-y-1 text-ink-muted">
                   <li>
                     {t('operations.inventory.totalLists')}: {summary?.quickLists?.totalLists ?? 0}
                   </li>
@@ -424,21 +424,21 @@ export function AdminOperationsPanel({
               description={t('operations.noFulfillmentIssuesDescription')}
             />
           ) : (
-            <div className="rounded-lg border border-[var(--app-border)] overflow-x-auto">
+            <div className="rounded-lg border border-line overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-[var(--surface-mid)]">
-                    <th className="text-left px-3 py-2">{t('operations.table.order')}</th>
-                    <th className="text-left px-3 py-2">{t('common.supplier')}</th>
-                    <th className="text-left px-3 py-2">{t('common.restaurant')}</th>
-                    <th className="text-left px-3 py-2">{t('common.table.type')}</th>
-                    <th className="text-left px-3 py-2">{t('common.table.status')}</th>
-                    <th className="text-left px-3 py-2">{t('operations.table.chat')}</th>
+                    <th className="text-start px-3 py-2">{t('operations.table.order')}</th>
+                    <th className="text-start px-3 py-2">{t('common.supplier')}</th>
+                    <th className="text-start px-3 py-2">{t('common.restaurant')}</th>
+                    <th className="text-start px-3 py-2">{t('common.table.type')}</th>
+                    <th className="text-start px-3 py-2">{t('common.table.status')}</th>
+                    <th className="text-start px-3 py-2">{t('operations.table.chat')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {issuesData.issues.map((row: Record<string, unknown>) => (
-                    <tr key={String(row.id)} className="border-t border-[var(--app-border)]">
+                    <tr key={String(row.id)} className="border-t border-line">
                       <td className="px-3 py-2 font-mono text-xs">{String(row.orderRef)}</td>
                       <td className="px-3 py-2">{String(row.supplierName)}</td>
                       <td className="px-3 py-2">{String(row.restaurantName)}</td>
@@ -485,23 +485,21 @@ export function AdminOperationsPanel({
           {deliveriesLoading ? (
             <AdminLoadingSkeleton rows={4} />
           ) : !deliveriesData?.deliveries?.length ? (
-            <p className="text-sm text-[var(--text-muted)]">
-              {t('operations.noDeliveriesInProgress')}
-            </p>
+            <p className="text-sm text-ink-muted">{t('operations.noDeliveriesInProgress')}</p>
           ) : (
-            <div className="rounded-lg border border-[var(--app-border)] overflow-x-auto">
+            <div className="rounded-lg border border-line overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-[var(--surface-mid)]">
-                    <th className="text-left px-3 py-2">{t('operations.table.order')}</th>
-                    <th className="text-left px-3 py-2">{t('common.supplier')}</th>
-                    <th className="text-left px-3 py-2">{t('common.table.status')}</th>
-                    <th className="text-left px-3 py-2">{t('operations.table.gps')}</th>
+                    <th className="text-start px-3 py-2">{t('operations.table.order')}</th>
+                    <th className="text-start px-3 py-2">{t('common.supplier')}</th>
+                    <th className="text-start px-3 py-2">{t('common.table.status')}</th>
+                    <th className="text-start px-3 py-2">{t('operations.table.gps')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {deliveriesData.deliveries.map((row: Record<string, unknown>) => (
-                    <tr key={String(row.orderId)} className="border-t border-[var(--app-border)]">
+                    <tr key={String(row.orderId)} className="border-t border-line">
                       <td className="px-3 py-2 font-mono text-xs">{String(row.orderRef)}</td>
                       <td className="px-3 py-2">{String(row.supplierName)}</td>
                       <td className="px-3 py-2">{String(row.deliveryStatus)}</td>
@@ -514,7 +512,7 @@ export function AdminOperationsPanel({
               </table>
             </div>
           )}
-          <p className="text-xs text-[var(--text-muted)]">{t('operations.gpsAdminNote')}</p>
+          <p className="text-xs text-ink-muted">{t('operations.gpsAdminNote')}</p>
         </TabsContent>
       </Tabs>
 
@@ -545,8 +543,8 @@ function MetricCard({
   return (
     <Card className="p-4">
       {icon && <div className="mb-2 text-[var(--brand)]">{icon}</div>}
-      <p className="text-xs text-[var(--text-muted)]">{label}</p>
-      <p className="text-2xl font-bold text-[var(--text)]">{value}</p>
+      <p className="text-xs text-ink-muted">{label}</p>
+      <p className="text-2xl font-bold text-ink">{value}</p>
     </Card>
   )
 }
@@ -555,7 +553,7 @@ function ConfigCard({ title, children }: { title: string; children: React.ReactN
   return (
     <Card className="p-4">
       <p className="font-semibold text-[var(--text)] mb-2">{title}</p>
-      <div className="space-y-1 text-[var(--text-muted)]">{children}</div>
+      <div className="space-y-1 text-ink-muted">{children}</div>
     </Card>
   )
 }

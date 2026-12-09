@@ -439,13 +439,12 @@ export function AdminLimitsTab() {
             <div className="space-y-3 text-sm">
               <div className="flex flex-wrap gap-x-4 gap-y-1">
                 <span>
-                  <span className="text-[var(--text-muted)]">{t('limits.typeLabel')}</span>{' '}
-                  {tenantType}
+                  <span className="text-ink-muted">{t('limits.typeLabel')}</span> {tenantType}
                 </span>
                 <AdminStatusBadge status={selectedTenant?.status ?? 'active'} />
               </div>
               {addonData.usesOrgBilling && (
-                <p className="text-xs text-[var(--amber)] bg-[var(--amber-pale)] border border-[color-mix(in_srgb,var(--amber)_35%,transparent)] rounded-md px-2 py-1.5">
+                <p className="text-xs text-amber bg-amber-pale border border-[color-mix(in_srgb,var(--amber)_35%,transparent)] rounded-md px-2 py-1.5">
                   {t('limits.orgBillingNote', {
                     name: addonData.billingTenantName,
                     main:
@@ -474,9 +473,7 @@ export function AdminLimitsTab() {
             testId="admin-limits-effective-table"
             footer={
               entitlementsFetching && !entitlementsLoading ? (
-                <span className="text-xs text-[var(--text-muted)]">
-                  {t('limits.refreshingUsage')}
-                </span>
+                <span className="text-xs text-ink-muted">{t('limits.refreshingUsage')}</span>
               ) : undefined
             }
           >
@@ -510,11 +507,11 @@ export function AdminLimitsTab() {
                       return (
                         <article
                           key={String(a.id)}
-                          className="flex items-center justify-between gap-3 rounded-xl border border-[var(--app-border)] p-4"
+                          className="flex items-center justify-between gap-3 rounded-xl border border-line p-4"
                         >
                           <div>
                             <p className="font-medium">{addonLabel(key)}</p>
-                            <p className="text-sm text-[var(--text-muted)]">
+                            <p className="text-sm text-ink-muted">
                               {t('limits.qtyLabel', { qty })}
                               {a.unit_price_monthly != null
                                 ? ` · ${t('limits.unitPricePerMonth', { price: a.unit_price_monthly })}`
@@ -538,11 +535,11 @@ export function AdminLimitsTab() {
                   >
                     <table className="w-full min-w-[520px] text-sm">
                       <thead>
-                        <tr className="border-b bg-subtle/50 text-left text-xs text-[var(--text-muted)]">
+                        <tr className="border-b bg-subtle/50 text-start text-xs text-ink-muted">
                           <th className="px-3 py-2">{t('common.table.type')}</th>
                           <th className="px-3 py-2">{t('limits.quantityLabel')}</th>
                           <th className="px-3 py-2">{t('limits.unitPriceLabel')}</th>
-                          <th className="px-3 py-2 text-right">{t('common.table.actions')}</th>
+                          <th className="px-3 py-2 text-end">{t('common.table.actions')}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y">
@@ -553,12 +550,12 @@ export function AdminLimitsTab() {
                             <tr key={String(a.id)} className="hover:bg-brand-ultra/30">
                               <td className="px-3 py-2 font-medium">{addonLabel(key)}</td>
                               <td className="px-3 py-2">{qty}</td>
-                              <td className="px-3 py-2 text-[var(--text-muted)]">
+                              <td className="px-3 py-2 text-ink-muted">
                                 {a.unit_price_monthly != null
                                   ? t('limits.unitPricePerMonth', { price: a.unit_price_monthly })
                                   : t('common.emDash')}
                               </td>
-                              <td className="px-3 py-2 text-right">
+                              <td className="px-3 py-2 text-end">
                                 <Button
                                   size="sm"
                                   variant="outline"
@@ -655,7 +652,7 @@ export function AdminLimitsTab() {
                       disabled={savingAddon || addonsFetching}
                       className="w-full sm:w-auto"
                     >
-                      {savingAddon ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+                      {savingAddon ? <Loader2 className="h-4 w-4 animate-spin me-2" /> : null}
                       {addonQty === 0 ? t('limits.removeAddon') : t('limits.grantUpdateAddon')}
                     </Button>
                   </div>
@@ -714,21 +711,19 @@ export function AdminLimitsTab() {
             </div>
             {planLimitKey && (
               <div className="md:col-span-2 rounded-md bg-subtle/80 px-3 py-2 text-sm">
-                <span className="text-[var(--text-muted)]">{t('limits.planDefaultLabel')} </span>
+                <span className="text-ink-muted">{t('limits.planDefaultLabel')} </span>
                 <strong>{formatLimitValue(planDefaultLimit)}</strong>
                 {existingPlanOverride && (
                   <>
                     {' · '}
-                    <span className="text-[var(--text-muted)]">
-                      {t('limits.currentOverrideLabel')}{' '}
-                    </span>
+                    <span className="text-ink-muted">{t('limits.currentOverrideLabel')} </span>
                     <strong>{String(existingPlanOverride.override_value)}</strong>
                   </>
                 )}
                 {planOverrideValue !== '' && (
                   <>
                     {' · '}
-                    <span className="text-[var(--text-muted)]">{t('limits.previewLabel')} </span>
+                    <span className="text-ink-muted">{t('limits.previewLabel')} </span>
                     <strong>
                       {formatLimitValue(planDefaultLimit)} → {planOverrideValue}
                     </strong>
@@ -760,7 +755,7 @@ export function AdminLimitsTab() {
             disabled={savingPlanOverride}
             className="w-full sm:w-auto"
           >
-            {savingPlanOverride ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+            {savingPlanOverride ? <Loader2 className="h-4 w-4 animate-spin me-2" /> : null}
             {t('limits.savePlanOverride')}
           </Button>
         </div>
@@ -799,26 +794,22 @@ export function AdminLimitsTab() {
               </div>
               {tenantLimitKey && effectiveData?.resolved && (
                 <div className="md:col-span-2 rounded-md bg-subtle/80 px-3 py-2 text-sm">
-                  <span className="text-[var(--text-muted)]">
-                    {t('limits.currentEffectiveLabel')}{' '}
-                  </span>
+                  <span className="text-ink-muted">{t('limits.currentEffectiveLabel')} </span>
                   <strong>{formatLimitValue(effectiveData.resolved.effectiveLimit)}</strong>
-                  <span className="text-[var(--text-muted)]"> ({t('limits.planBaseLabel')} </span>
+                  <span className="text-ink-muted"> ({t('limits.planBaseLabel')} </span>
                   <strong>{formatLimitValue(effectiveData.resolved.baseLimit)}</strong>
-                  <span className="text-[var(--text-muted)]">)</span>
+                  <span className="text-ink-muted">)</span>
                   {existingTenantOverride && (
                     <>
                       {' · '}
-                      <span className="text-[var(--text-muted)]">
-                        {t('limits.savedOverrideLabel')}{' '}
-                      </span>
+                      <span className="text-ink-muted">{t('limits.savedOverrideLabel')} </span>
                       <strong>{String(existingTenantOverride.override_value)}</strong>
                     </>
                   )}
                   {tenantOverrideValue !== '' && (
                     <>
                       {' · '}
-                      <span className="text-[var(--text-muted)]">{t('limits.previewLabel')} </span>
+                      <span className="text-ink-muted">{t('limits.previewLabel')} </span>
                       <strong>
                         {formatLimitValue(effectiveData.resolved.effectiveLimit)} →{' '}
                         {tenantOverrideValue}
@@ -841,7 +832,7 @@ export function AdminLimitsTab() {
               disabled={savingTenantOverride}
               className="w-full sm:w-auto"
             >
-              {savingTenantOverride ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+              {savingTenantOverride ? <Loader2 className="h-4 w-4 animate-spin me-2" /> : null}
               {t('limits.saveTenantOverride')}
             </Button>
           </div>
@@ -860,9 +851,7 @@ export function AdminLimitsTab() {
         testId="admin-limits-overrides"
         footer={
           overridesFetching && !overridesLoading ? (
-            <span className="text-xs text-[var(--text-muted)]">
-              {t('limits.refreshingOverrides')}
-            </span>
+            <span className="text-xs text-ink-muted">{t('limits.refreshingOverrides')}</span>
           ) : undefined
         }
       >
@@ -875,18 +864,18 @@ export function AdminLimitsTab() {
           <AdminLoadingState label={t('limits.loadingOverrides')} />
         ) : (
           <div className="space-y-6">
-            <div className="rounded-lg border border-[var(--app-border)] p-3">
-              <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
-                <Filter className="h-4 w-4 text-[var(--text-mid)]" aria-hidden />
+            <div className="rounded-lg border border-line p-3">
+              <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
+                <Filter className="h-4 w-4 text-ink-mid" aria-hidden />
                 {t('limits.searchOverridesHeading')}
               </h3>
               <div className="relative">
                 <Search
-                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
                   aria-hidden
                 />
                 <Input
-                  className="h-10 pl-9"
+                  className="h-10 ps-9"
                   placeholder={t('limits.searchOverridesPlaceholder')}
                   value={overrideSearch}
                   onChange={(e) => setOverrideSearch(e.target.value)}
@@ -908,7 +897,7 @@ export function AdminLimitsTab() {
 
             {tenantId && (
               <div>
-                <h3 className="mb-3 text-sm font-semibold text-[var(--text)]">
+                <h3 className="mb-3 text-sm font-semibold text-ink">
                   {t('limits.tenantOverridesHeading')}
                 </h3>
                 {filteredTenantOverrides.length === 0 ? (
@@ -943,7 +932,7 @@ export function AdminLimitsTab() {
             )}
 
             <div>
-              <h3 className="mb-3 text-sm font-semibold text-[var(--text)]">
+              <h3 className="mb-3 text-sm font-semibold text-ink">
                 {t('limits.planTierOverridesHeading', { tenantType })}
               </h3>
               {filteredPlanOverrides.length === 0 ? (

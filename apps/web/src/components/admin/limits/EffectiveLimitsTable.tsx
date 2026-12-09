@@ -66,23 +66,20 @@ export function EffectiveLimitsTable({
   return (
     <div className="space-y-2" data-testid="admin-effective-limits-table">
       {atRiskCount > 0 && (
-        <p className="text-xs text-[var(--amber)] bg-[var(--amber-pale)] border border-[color-mix(in_srgb,var(--amber)_35%,transparent)] rounded-md px-2 py-1.5">
+        <p className="text-xs text-amber bg-amber-pale border border-[color-mix(in_srgb,var(--amber)_35%,transparent)] rounded-md px-2 py-1.5">
           {t('limits.atRiskCount', { count: atRiskCount })}
         </p>
       )}
       <div className="space-y-3 lg:hidden">
         {rows.map((row) => (
-          <article
-            key={row.key}
-            className="rounded-xl border border-[var(--app-border)] p-4 space-y-2"
-          >
+          <article key={row.key} className="rounded-xl border border-line p-4 space-y-2">
             <div className="flex items-start justify-between gap-2">
               <p className="font-medium">
                 {t(`limitKeys.${row.key}`, { defaultValue: formatLimitKeyLabel(row.key) })}
               </p>
               <UsageStatusBadge status={row.status} />
             </div>
-            <p className="text-sm text-[var(--text-muted)]">
+            <p className="text-sm text-ink-muted">
               {t('limits.inUseRatio', {
                 used: row.used,
                 limit: formatLimitValue(row.effective),
@@ -101,7 +98,7 @@ export function EffectiveLimitsTable({
       >
         <table className="w-full min-w-[820px] text-sm">
           <thead>
-            <tr className="border-b bg-subtle/50 text-start text-xs text-[var(--text-muted)]">
+            <tr className="border-b bg-subtle/50 text-start text-xs text-ink-muted">
               <th className="px-3 py-2">{t('common.table.limit')}</th>
               <th className={cn('px-3 py-2', responsiveDataListClasses.columnSecondary)}>
                 {t('common.table.planBase')}
@@ -126,7 +123,7 @@ export function EffectiveLimitsTable({
                 </td>
                 <td
                   className={cn(
-                    'px-3 py-2 text-[var(--text-muted)]',
+                    'px-3 py-2 text-ink-muted',
                     responsiveDataListClasses.columnSecondary
                   )}
                 >
@@ -134,14 +131,14 @@ export function EffectiveLimitsTable({
                 </td>
                 <td
                   className={cn(
-                    'px-3 py-2 text-[var(--text-muted)]',
+                    'px-3 py-2 text-ink-muted',
                     responsiveDataListClasses.columnTertiary
                   )}
                 >
                   {row.override ? (
                     <span title={row.override.reason ?? undefined}>
                       {row.override.value}
-                      <span className="ms-1 text-[10px] uppercase">({row.override.scope})</span>
+                      <span className="ms-1 text-[10px]">({row.override.scope})</span>
                     </span>
                   ) : (
                     '—'

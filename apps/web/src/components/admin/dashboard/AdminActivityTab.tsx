@@ -71,12 +71,12 @@ const EVENT_VISUAL_KEYS: Record<
 > = {
   order_placed: {
     icon: Package,
-    badgeClass: 'bg-[var(--brand-pale)] text-[var(--brand)] border-brand/20',
+    badgeClass: 'bg-brand-pale text-brand border-brand/20',
     labelKey: 'activity.badges.order',
   },
   order_confirmed: {
     icon: Package,
-    badgeClass: 'bg-[var(--brand-ultra)] text-[var(--brand-mid)] border-[var(--app-border-mid)]',
+    badgeClass: 'bg-brand-ultra text-brand-mid border-line-strong',
     labelKey: 'activity.badges.acknowledged',
   },
   order_completed: {
@@ -87,12 +87,12 @@ const EVENT_VISUAL_KEYS: Record<
   },
   deal_activity: {
     icon: Activity,
-    badgeClass: 'bg-[var(--app-bg-subtle)] text-[var(--text)] border-[var(--app-border-mid)]',
+    badgeClass: 'bg-subtle text-ink border-line-strong',
     labelKey: 'activity.badges.deal',
   },
   cart_updated: {
     icon: ShoppingCart,
-    badgeClass: 'bg-[var(--app-bg-subtle)] text-[var(--text)] border-[var(--app-border)]',
+    badgeClass: 'bg-subtle text-ink border-line',
     labelKey: 'activity.badges.cart',
   },
   new_tenant: {
@@ -103,7 +103,7 @@ const EVENT_VISUAL_KEYS: Record<
   },
   plan_changed: {
     icon: CreditCard,
-    badgeClass: 'bg-[var(--app-bg-subtle)] text-[var(--text)] border-[var(--app-border-mid)]',
+    badgeClass: 'bg-subtle text-ink border-line-strong',
     labelKey: 'activity.badges.planChange',
   },
   subscription_status: {
@@ -114,12 +114,12 @@ const EVENT_VISUAL_KEYS: Record<
   },
   staff_added: {
     icon: Users,
-    badgeClass: 'bg-cyan-50 text-cyan-800 border-cyan-200',
+    badgeClass: 'bg-info-pale text-info border-info-mid/40',
     labelKey: 'activity.badges.staff',
   },
   reservation: {
     icon: Activity,
-    badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+    badgeClass: 'bg-red-pale text-red border-red-mid/40',
     labelKey: 'activity.badges.reservation',
   },
   invoice_issued: {
@@ -136,17 +136,17 @@ const EVENT_VISUAL_KEYS: Record<
   },
   quick_list: {
     icon: Package,
-    badgeClass: 'bg-[var(--brand-ultra)] text-[var(--brand-mid)] border-[var(--app-border-mid)]',
+    badgeClass: 'bg-brand-ultra text-brand-mid border-line-strong',
     labelKey: 'activity.badges.quickList',
   },
   receiving: {
     icon: Truck,
-    badgeClass: 'bg-teal-50 text-teal-800 border-teal-200',
+    badgeClass: 'bg-mint-pale text-mint border-mint-mid/40',
     labelKey: 'activity.badges.receiving',
   },
   chat_started: {
     icon: MessageSquare,
-    badgeClass: 'bg-[var(--brand-ultra)] text-[var(--brand-mid)] border-[var(--app-border-mid)]',
+    badgeClass: 'bg-brand-ultra text-brand-mid border-line-strong',
     labelKey: 'activity.badges.chat',
   },
 }
@@ -158,7 +158,7 @@ function eventVisual(eventType: string, t: (key: string) => string): EventVisual
   }
   return {
     icon: Activity,
-    badgeClass: 'bg-[var(--app-bg-subtle)] text-[var(--text-mid)] border-[var(--app-border)]',
+    badgeClass: 'bg-subtle text-ink-mid border-line',
     label: eventType.replace(/_/g, ' '),
   }
 }
@@ -261,8 +261,8 @@ export function AdminActivityTab({ active }: AdminActivityTabProps) {
         }
       />
 
-      <div className="mb-4 rounded-md border border-[var(--app-border)] bg-[var(--surface)] p-4">
-        <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+      <div className="mb-4 rounded-md border border-line bg-surface p-4">
+        <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-ink-muted">
           <Filter className="h-3.5 w-3.5" />
           {t('common.filters')}
         </div>
@@ -306,7 +306,7 @@ export function AdminActivityTab({ active }: AdminActivityTabProps) {
         testId="admin-activity-panel"
         footer={
           activityFetching && !activityLoading ? (
-            <p className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+            <p className="flex items-center gap-2 text-xs text-ink-muted">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
               {t('common.updatingFeed')}
             </p>
@@ -326,7 +326,7 @@ export function AdminActivityTab({ active }: AdminActivityTabProps) {
           />
         ) : events.length === 0 ? (
           <AdminEmptyState
-            icon={<Activity className="h-8 w-8 text-[var(--text-muted)]" />}
+            icon={<Activity className="h-8 w-8 text-ink-muted" />}
             title={
               hasActiveFilters ? t('activity.emptyFilteredTitle') : t('activity.emptyDefaultTitle')
             }
@@ -346,7 +346,7 @@ export function AdminActivityTab({ active }: AdminActivityTabProps) {
         ) : (
           <>
             {partial && (
-              <p className="mb-4 rounded-lg border border-[color-mix(in_srgb,var(--amber)_35%,transparent)] bg-[var(--amber-pale)] px-3 py-2 text-xs text-[var(--amber)]">
+              <p className="mb-4 rounded-lg border border-[color-mix(in_srgb,var(--amber)_35%,transparent)] bg-amber-pale px-3 py-2 text-xs text-amber">
                 {t('activity.partialSources')}
                 {failedSources?.length ? ` (${failedSources.join(', ')})` : ''}.{' '}
                 {t('activity.partialResults')}
@@ -357,13 +357,11 @@ export function AdminActivityTab({ active }: AdminActivityTabProps) {
               {groupedByDate.map((group) => (
                 <div key={group.dateLabel}>
                   <div className="mb-3 flex items-center gap-3">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
-                      {group.dateLabel}
-                    </span>
+                    <span className="text-xs font-semibold text-ink-muted">{group.dateLabel}</span>
                     <div className="h-px flex-1 bg-[var(--app-border)]" />
                   </div>
 
-                  <ul className="divide-y divide-[var(--app-border)] rounded-lg border border-[var(--app-border)]">
+                  <ul className="divide-y divide-line rounded-lg border border-line">
                     {group.events.map((event, idx) => {
                       const cfg = eventVisual(event.event_type, t)
                       const Icon = cfg.icon
@@ -385,12 +383,10 @@ export function AdminActivityTab({ active }: AdminActivityTabProps) {
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
                               <ActivityEventBadge eventType={event.event_type} t={t} />
-                              <p className="truncate text-sm font-medium text-[var(--text)]">
-                                {event.title}
-                              </p>
+                              <p className="truncate text-sm font-medium text-ink">{event.title}</p>
                             </div>
                             {event.subtitle && (
-                              <p className="mt-0.5 truncate text-xs text-[var(--text-muted)]">
+                              <p className="mt-0.5 truncate text-xs text-ink-muted">
                                 {event.subtitle}
                               </p>
                             )}
@@ -398,12 +394,12 @@ export function AdminActivityTab({ active }: AdminActivityTabProps) {
 
                           <div className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-3">
                             {event.amount != null && event.amount > 0 && (
-                              <span className="text-sm font-semibold tabular-nums text-[var(--mint)]">
+                              <span className="text-sm font-semibold tabular-nums text-mint">
                                 {formatCurrency(event.amount)}
                               </span>
                             )}
                             <time
-                              className="whitespace-nowrap text-xs text-[var(--text-muted)]"
+                              className="whitespace-nowrap text-xs text-ink-muted"
                               dateTime={event.occurred_at}
                             >
                               {formatAdminDateTime(event.occurred_at)}
@@ -418,8 +414,8 @@ export function AdminActivityTab({ active }: AdminActivityTabProps) {
             </div>
 
             {total > ACTIVITY_PAGE_SIZE && (
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--app-border)] pt-4">
-                <p className="text-xs text-[var(--text-muted)]">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+                <p className="text-xs text-ink-muted">
                   {t('activity.showingRange', {
                     from: activityOffset + 1,
                     to: Math.min(activityOffset + ACTIVITY_PAGE_SIZE, total),
@@ -437,7 +433,7 @@ export function AdminActivityTab({ active }: AdminActivityTabProps) {
                   >
                     {t('common.previous')}
                   </Button>
-                  <span className="text-sm text-[var(--text-muted)]">
+                  <span className="text-sm text-ink-muted">
                     {t('activity.pageOf', { page, pageCount })}
                   </span>
                   <Button

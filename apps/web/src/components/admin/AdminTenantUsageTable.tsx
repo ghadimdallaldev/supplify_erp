@@ -30,11 +30,11 @@ function UsageMetricCell({
 }) {
   const { t } = useTranslation('admin')
   if (used == null) {
-    return <span className="text-xs text-[var(--text-muted)]">{t('common.notAvailable')}</span>
+    return <span className="text-xs text-ink-muted">{t('common.notAvailable')}</span>
   }
   return (
     <div className="min-w-[120px]">
-      <div className="text-sm font-medium tabular-nums text-[var(--text)]">
+      <div className="text-sm font-medium tabular-nums text-ink">
         {used} / {formatPlanLimitDisplayValue(limit)}
       </div>
       {limit != null && limit !== -1 && (
@@ -178,15 +178,12 @@ export function AdminTenantUsageTable({
         <>
           <div className="space-y-3 lg:hidden">
             {filteredSuppliers.map((s) => (
-              <article
-                key={s.id}
-                className="rounded-xl border border-[var(--app-border)] p-4 space-y-2"
-              >
+              <article key={s.id} className="rounded-xl border border-line p-4 space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <p className="font-medium">{s.name}</p>
                   <UsageStatusBadge status={s.status} />
                 </div>
-                <p className="text-xs text-[var(--text-mid)]">{s.planLabel}</p>
+                <p className="text-xs text-ink-mid">{s.planLabel}</p>
               </article>
             ))}
           </div>
@@ -196,7 +193,7 @@ export function AdminTenantUsageTable({
           >
             <table className="w-full min-w-[960px] text-sm">
               <thead>
-                <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-start text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                <tr className="border-b border-line bg-subtle/60 text-start text-xs font-semibold text-ink-muted">
                   <th className="px-4 py-3">{t('common.supplier')}</th>
                   <th className="px-4 py-3">{t('common.table.plan')}</th>
                   <th className="px-4 py-3">{t('common.table.products')}</th>
@@ -211,7 +208,7 @@ export function AdminTenantUsageTable({
                 {filteredSuppliers.map((s) => (
                   <tr key={s.id} className="transition-colors hover:bg-brand-ultra/35">
                     <td className="px-4 py-3.5 font-medium text-[var(--text)]">{s.name}</td>
-                    <td className="px-4 py-3.5 text-sm text-[var(--text-mid)]">{s.planLabel}</td>
+                    <td className="px-4 py-3.5 text-sm text-ink-mid">{s.planLabel}</td>
                     <td className="px-4 py-3.5">
                       <UsageMetricCell
                         used={s.productCount}
@@ -241,9 +238,7 @@ export function AdminTenantUsageTable({
                           status={s.storageStatus}
                         />
                       ) : (
-                        <span className="text-xs text-[var(--text-mid)]">
-                          {t('common.notAvailable')}
-                        </span>
+                        <span className="text-xs text-ink-mid">{t('common.notAvailable')}</span>
                       )}
                     </td>
                     <td className="px-4 py-3.5">
@@ -285,15 +280,12 @@ export function AdminTenantUsageTable({
         <>
           <div className="space-y-3 lg:hidden">
             {filteredRestaurants.map((r) => (
-              <article
-                key={r.id}
-                className="rounded-xl border border-[var(--app-border)] p-4 space-y-2"
-              >
+              <article key={r.id} className="rounded-xl border border-line p-4 space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <p className="font-medium">{r.name}</p>
                   <UsageStatusBadge status={r.status} />
                 </div>
-                <p className="text-xs text-[var(--text-mid)]">{r.planLabel}</p>
+                <p className="text-xs text-ink-mid">{r.planLabel}</p>
               </article>
             ))}
           </div>
@@ -303,7 +295,7 @@ export function AdminTenantUsageTable({
           >
             <table className="w-full min-w-[960px] text-sm">
               <thead>
-                <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-start text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                <tr className="border-b border-line bg-subtle/60 text-start text-xs font-semibold text-ink-muted">
                   <th className="px-4 py-3">{t('common.restaurant')}</th>
                   <th className="px-4 py-3">{t('common.table.plan')}</th>
                   <th className="px-4 py-3">{t('common.table.ordersToday')}</th>
@@ -319,7 +311,7 @@ export function AdminTenantUsageTable({
                 {filteredRestaurants.map((r) => (
                   <tr key={r.id} className="transition-colors hover:bg-brand-ultra/35">
                     <td className="px-4 py-3.5 font-medium text-[var(--text)]">{r.name}</td>
-                    <td className="px-4 py-3.5 text-sm text-[var(--text-mid)]">{r.planLabel}</td>
+                    <td className="px-4 py-3.5 text-sm text-ink-mid">{r.planLabel}</td>
                     <td className="px-4 py-3.5">
                       {r.ordersToday != null ? (
                         <UsageMetricCell
@@ -328,9 +320,7 @@ export function AdminTenantUsageTable({
                           status={r.ordersTodayStatus}
                         />
                       ) : (
-                        <span className="text-xs text-[var(--text-mid)]">
-                          {t('common.notAvailable')}
-                        </span>
+                        <span className="text-xs text-ink-mid">{t('common.notAvailable')}</span>
                       )}
                     </td>
                     <td className="px-4 py-3.5 tabular-nums text-[var(--text)]">{r.orders30d}</td>
@@ -364,9 +354,7 @@ export function AdminTenantUsageTable({
                           status={computeUsageStatus(r.storageUsed, r.storageLimit)}
                         />
                       ) : (
-                        <span className="text-xs text-[var(--text-mid)]">
-                          {t('common.notAvailable')}
-                        </span>
+                        <span className="text-xs text-ink-mid">{t('common.notAvailable')}</span>
                       )}
                     </td>
                     <td className="px-4 py-3.5">

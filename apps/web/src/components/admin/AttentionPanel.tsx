@@ -19,7 +19,7 @@ const severityStyles: Record<AttentionSeverity, string> = {
     'border-[color-mix(in_srgb,var(--red)_35%,transparent)] bg-[var(--red-pale)] text-[var(--red)]',
   warning:
     'border-[color-mix(in_srgb,var(--amber)_35%,transparent)] bg-[var(--amber-pale)] text-[var(--amber)]',
-  info: 'border-[var(--app-border-mid)] bg-[var(--brand-ultra)] text-[var(--brand-mid)]',
+  info: 'border-line-strong bg-brand-ultra text-brand-mid',
   healthy:
     'border-[color-mix(in_srgb,var(--mint)_35%,transparent)] bg-[var(--mint-pale)] text-[var(--mint)]',
 }
@@ -187,12 +187,12 @@ export function AttentionPanel({
             key={item.id}
             type="button"
             onClick={() => onNavigateTab(item.tab)}
-            className={`w-full rounded-lg border px-3 py-2 text-left transition hover:opacity-90 ${severityStyles[item.severity]}`}
+            className={`w-full rounded-lg border px-3 py-2 text-start transition hover:opacity-90 ${severityStyles[item.severity]}`}
           >
             <div className="flex items-start justify-between gap-2">
               <p className="text-sm font-semibold">{item.label}</p>
               <span
-                className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${badgeStyles[item.severity]}`}
+                className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold ${badgeStyles[item.severity]}`}
               >
                 {t(`attention.severity.${item.severity}`)}
               </span>
@@ -207,8 +207,8 @@ export function AttentionPanel({
         ))
       )}
       {pendingDeals.length > 0 && (
-        <div className="border-t border-[var(--app-border)] pt-2">
-          <p className="mb-2 text-xs font-medium text-[var(--text-muted)]">
+        <div className="border-t border-line pt-2">
+          <p className="mb-2 text-xs font-medium text-ink-muted">
             {t('attention.latestPendingDeals')}
           </p>
           <ul className="space-y-1.5">
@@ -216,7 +216,7 @@ export function AttentionPanel({
               <li key={String(deal.id)} className="text-xs">
                 <button
                   type="button"
-                  className="text-left text-[var(--text)] hover:underline"
+                  className="text-start text-ink hover:underline"
                   onClick={() => onNavigateTab('deals')}
                 >
                   {String(deal.name)} · {String(deal.supplier_name || t('common.supplier'))}

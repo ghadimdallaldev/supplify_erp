@@ -39,13 +39,11 @@ function userInitials(user: AdminUserRow): string {
 
 function roleTone(role: string): string {
   const normalized = role.toLowerCase()
-  if (normalized.includes('admin'))
-    return 'bg-[var(--app-bg-subtle)] text-[var(--text)] border-[var(--app-border-mid)]'
+  if (normalized.includes('admin')) return 'bg-subtle text-ink border-line-strong'
   if (normalized.includes('owner'))
     return 'bg-[var(--amber-pale)] text-[var(--amber)] border-[color-mix(in_srgb,var(--amber)_35%,transparent)]'
-  if (normalized.includes('manager'))
-    return 'bg-[var(--brand-ultra)] text-[var(--brand-mid)] border-[var(--app-border-mid)]'
-  return 'bg-[var(--app-bg-subtle)] text-[var(--text-mid)] border-[var(--app-border)]'
+  if (normalized.includes('manager')) return 'bg-brand-ultra text-brand-mid border-line-strong'
+  return 'bg-subtle text-ink-mid border-line'
 }
 
 function formatRoleLabel(
@@ -100,11 +98,11 @@ export function AdminUsersTab() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative min-w-0 flex-1">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
               aria-hidden
             />
             <Input
-              className="h-10 pl-9"
+              className="h-10 ps-9"
               placeholder={t('users.searchPlaceholder')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -131,14 +129,14 @@ export function AdminUsersTab() {
             type="button"
             variant="ghost"
             size="sm"
-            className="h-10 shrink-0 text-[var(--text-mid)]"
+            className="h-10 shrink-0 text-ink-mid"
             onClick={() => {
               setSearch('')
               setDebouncedSearch('')
               setRoleFilter('all')
             }}
           >
-            <X className="mr-1.5 h-4 w-4" />
+            <X className="me-1.5 h-4 w-4" />
             {t('common.clearFilters')}
           </Button>
         )}
@@ -160,7 +158,7 @@ export function AdminUsersTab() {
         testId="admin-users-panel"
         footer={
           isFetching && !isLoading ? (
-            <p className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+            <p className="flex items-center gap-2 text-xs text-ink-muted">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
               {t('common.updatingResults')}
             </p>
@@ -171,7 +169,7 @@ export function AdminUsersTab() {
           <AdminLoadingSkeleton rows={6} />
         ) : filteredUsers.length === 0 ? (
           <AdminEmptyState
-            icon={<Users className="h-8 w-8 text-[var(--text-muted)]" />}
+            icon={<Users className="h-8 w-8 text-ink-muted" />}
             title={hasActiveFilters ? t('users.emptyFilteredTitle') : t('users.emptyDefaultTitle')}
             description={
               hasActiveFilters
@@ -199,13 +197,10 @@ export function AdminUsersTab() {
           <>
             <div className="space-y-3 lg:hidden">
               {filteredUsers.map((user) => (
-                <article
-                  key={user.id}
-                  className="rounded-md border border-[var(--app-border)] p-4 space-y-3"
-                >
+                <article key={user.id} className="rounded-md border border-line p-4 space-y-3">
                   <div className="flex items-start gap-3">
                     <span
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--app-border-mid)] bg-[var(--app-bg-subtle)] text-xs font-semibold text-[var(--text-mid)]"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line-strong bg-subtle text-xs font-semibold text-ink-mid"
                       aria-hidden
                     >
                       {userInitials(user)}
@@ -214,7 +209,7 @@ export function AdminUsersTab() {
                       <p className="truncate font-medium text-[var(--text)]">
                         {user.display_name || user.email}
                       </p>
-                      <p className="truncate text-xs text-[var(--text-muted)]">{user.email}</p>
+                      <p className="truncate text-xs text-ink-muted">{user.email}</p>
                       <Badge
                         variant="outline"
                         className={cn('mt-2 text-xs capitalize', roleTone(String(user.role || '')))}
@@ -236,7 +231,7 @@ export function AdminUsersTab() {
                       })
                     }
                   >
-                    <KeyRound className="mr-1.5 h-4 w-4" />
+                    <KeyRound className="me-1.5 h-4 w-4" />
                     {t('users.resetPassword')}
                   </Button>
                 </article>
@@ -248,7 +243,7 @@ export function AdminUsersTab() {
             >
               <table className="w-full min-w-[720px] text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <tr className="border-b border-line bg-subtle/60 text-start text-xs font-semibold text-ink-muted">
                     <th className="px-4 py-3">{t('common.table.user')}</th>
                     <th className="px-4 py-3">{t('common.table.role')}</th>
                     <th
@@ -261,7 +256,7 @@ export function AdminUsersTab() {
                     >
                       {t('common.table.joined')}
                     </th>
-                    <th className="px-4 py-3 text-right">{t('common.table.actions')}</th>
+                    <th className="px-4 py-3 text-end">{t('common.table.actions')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--app-border)]">
@@ -270,7 +265,7 @@ export function AdminUsersTab() {
                       <td className="px-4 py-3.5">
                         <div className="flex items-center gap-3">
                           <span
-                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--app-border-mid)] bg-[var(--app-bg-subtle)] text-xs font-semibold text-[var(--text-mid)]"
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line-strong bg-subtle text-xs font-semibold text-ink-mid"
                             aria-hidden
                           >
                             {userInitials(user)}
@@ -279,9 +274,7 @@ export function AdminUsersTab() {
                             <p className="truncate font-medium text-[var(--text)]">
                               {user.display_name || user.email}
                             </p>
-                            <p className="truncate text-xs text-[var(--text-muted)]">
-                              {user.email}
-                            </p>
+                            <p className="truncate text-xs text-ink-muted">{user.email}</p>
                           </div>
                         </div>
                       </td>
@@ -318,20 +311,20 @@ export function AdminUsersTab() {
                             )}
                           </div>
                         ) : (
-                          <span className="text-xs text-[var(--text-muted)]">
+                          <span className="text-xs text-ink-muted">
                             {t('common.noTenantLinks')}
                           </span>
                         )}
                       </td>
                       <td
                         className={cn(
-                          'hidden px-4 py-3.5 text-xs text-[var(--text-muted)]',
+                          'hidden px-4 py-3.5 text-xs text-ink-muted',
                           responsiveDataListClasses.columnTertiary
                         )}
                       >
                         {formatAdminDate(user.created_at)}
                       </td>
-                      <td className="px-4 py-3.5 text-right">
+                      <td className="px-4 py-3.5 text-end">
                         <Button
                           type="button"
                           variant="outline"
@@ -345,7 +338,7 @@ export function AdminUsersTab() {
                           }
                           title={t('users.resetPassword')}
                         >
-                          <KeyRound className="h-4 w-4 xl:mr-1.5" />
+                          <KeyRound className="h-4 w-4 xl:me-1.5" />
                           <span className={responsiveDataListClasses.actionLabel}>
                             {t('users.resetPassword')}
                           </span>

@@ -120,7 +120,7 @@ export function AdminOverviewExtras({
               className="h-7 text-xs"
               onClick={() => onNavigateTab('activity')}
             >
-              {t('overview.extras.viewAll')} <ArrowRight className="ml-1 h-3 w-3" />
+              {t('overview.extras.viewAll')} <ArrowRight className="ms-1 h-3 w-3" />
             </Button>
           }
         >

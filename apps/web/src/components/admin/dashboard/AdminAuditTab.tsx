@@ -35,24 +35,23 @@ type AuditLog = {
 }
 
 const ACTION_BADGE_TONES: Record<string, string> = {
-  subscription: 'bg-[var(--brand-pale)] text-[var(--brand)] border-brand/20',
+  subscription: 'bg-brand-pale text-brand border-brand/20',
   plan: 'bg-[var(--mint-pale)] text-[var(--mint)] border-[color-mix(in_srgb,var(--mint)_35%,transparent)]',
-  impersonation: 'bg-[var(--app-bg-subtle)] text-[var(--text)] border-[var(--app-border-mid)]',
+  impersonation: 'bg-subtle text-ink border-line-strong',
   override:
     'bg-[var(--amber-pale)] text-[var(--amber)] border-[color-mix(in_srgb,var(--amber)_35%,transparent)]',
-  feature_flag: 'bg-cyan-50 text-cyan-800 border-cyan-200',
-  tenant: 'bg-[var(--brand-ultra)] text-[var(--brand-mid)] border-[var(--app-border-mid)]',
-  user: 'bg-[var(--app-bg-subtle)] text-[var(--text)] border-[var(--app-border)]',
+  feature_flag: 'bg-info-pale text-info border-info-mid/40',
+  tenant: 'bg-brand-ultra text-brand-mid border-line-strong',
+  user: 'bg-subtle text-ink border-line',
 }
 
 function auditActionTone(actionType?: string): string {
-  if (!actionType)
-    return 'bg-[var(--app-bg-subtle)] text-[var(--text-mid)] border-[var(--app-border)]'
+  if (!actionType) return 'bg-subtle text-ink-mid border-line'
   const category = actionType.split('.')[0]?.toLowerCase() ?? ''
   return (
     ACTION_BADGE_TONES[category] ??
     ACTION_BADGE_TONES[actionType] ??
-    'bg-[var(--app-bg-subtle)] text-[var(--text-mid)] border-[var(--app-border)]'
+    'bg-subtle text-ink-mid border-line'
   )
 }
 
@@ -143,19 +142,19 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
         }
       />
 
-      <div className="mb-4 rounded-md border border-[var(--app-border)] bg-[var(--surface)] p-4">
-        <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+      <div className="mb-4 rounded-md border border-line bg-surface p-4">
+        <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-ink-muted">
           <Filter className="h-3.5 w-3.5" />
           {t('common.filters')}
         </div>
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)_auto_auto]">
           <div className="relative min-w-0">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
               aria-hidden
             />
             <Input
-              className="h-10 pl-9"
+              className="h-10 ps-9"
               placeholder={t('audit.searchPlaceholder')}
               value={auditSearch}
               onChange={(e) => {
@@ -197,9 +196,7 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
               }}
               aria-label={t('audit.fromDateAriaLabel')}
             />
-            <span className="shrink-0 text-sm text-[var(--text-muted)]">
-              {t('audit.dateRangeTo')}
-            </span>
+            <span className="shrink-0 text-sm text-ink-muted">{t('audit.dateRangeTo')}</span>
             <Input
               type="date"
               className="h-10 w-full min-w-[9.5rem] text-sm"
@@ -235,7 +232,7 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
           <AdminLoadingState label={t('audit.loading')} />
         ) : logs.length === 0 ? (
           <AdminEmptyState
-            icon={<Shield className="h-8 w-8 text-[var(--text-muted)]" />}
+            icon={<Shield className="h-8 w-8 text-ink-muted" />}
             title={hasActiveFilters ? t('audit.emptyFilteredTitle') : t('audit.emptyDefaultTitle')}
             description={
               hasActiveFilters
@@ -256,20 +253,18 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
               {logs.map((log) => (
                 <article
                   key={log.id}
-                  className="rounded-xl border border-[var(--app-border)] p-4 space-y-2"
+                  className="rounded-xl border border-line p-4 space-y-2"
                   onClick={() => setAuditExpandedId(auditExpandedId === log.id ? null : log.id)}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <AuditActionBadge actionType={log.action_type} />
-                    <time className="text-xs text-[var(--text-muted)]">
+                    <time className="text-xs text-ink-muted">
                       {formatAdminDateTime(log.created_at)}
                     </time>
                   </div>
-                  <p className="text-sm font-medium text-[var(--text)]">{log.admin_name || '—'}</p>
+                  <p className="text-sm font-medium text-ink">{log.admin_name || '—'}</p>
                   {log.action_description && (
-                    <p className="text-xs text-[var(--text-mid)] line-clamp-2">
-                      {log.action_description}
-                    </p>
+                    <p className="text-xs text-ink-mid line-clamp-2">{log.action_description}</p>
                   )}
                 </article>
               ))}
@@ -277,7 +272,7 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
             <TableScroll aria-label={t('audit.tableAriaLabel')} className="hidden lg:block">
               <table className="w-full min-w-[880px] text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <tr className="border-b border-line bg-subtle/60 text-start text-xs font-semibold text-ink-muted">
                     <th className="px-4 py-3">{t('common.table.action')}</th>
                     <th
                       className={cn('hidden px-4 py-3', responsiveDataListClasses.columnSecondary)}
@@ -300,7 +295,7 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
                     return (
                       <Fragment key={log.id}>
                         <tr
-                          className="cursor-pointer transition-colors hover:bg-brand-ultra/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-mid)]"
+                          className="cursor-pointer transition-colors hover:bg-brand-ultra/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-mid"
                           role="button"
                           tabIndex={0}
                           aria-expanded={isExpanded}
@@ -327,12 +322,12 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
                                 {log.target_entity_type}
                               </Badge>
                             ) : (
-                              <span className="text-xs text-[var(--text-muted)]">—</span>
+                              <span className="text-xs text-ink-muted">—</span>
                             )}
                           </td>
                           <td
                             className={cn(
-                              'hidden max-w-[280px] px-4 py-3.5 text-[var(--text-mid)]',
+                              'hidden max-w-[280px] px-4 py-3.5 text-ink-mid',
                               responsiveDataListClasses.columnTertiary
                             )}
                           >
@@ -341,14 +336,14 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
                           <td className="px-4 py-3.5 font-medium text-[var(--text)]">
                             {log.admin_name || '—'}
                           </td>
-                          <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[var(--text-muted)]">
+                          <td className="whitespace-nowrap px-4 py-3.5 text-xs text-ink-muted">
                             {formatAdminDateTime(log.created_at)}
                           </td>
                           <td className="px-4 py-3.5">
                             {isExpanded ? (
-                              <ChevronUp className="h-4 w-4 text-[var(--text-muted)]" />
+                              <ChevronUp className="h-4 w-4 text-ink-muted" />
                             ) : (
-                              <ChevronDown className="h-4 w-4 text-[var(--text-muted)]" />
+                              <ChevronDown className="h-4 w-4 text-ink-muted" />
                             )}
                           </td>
                         </tr>
@@ -358,37 +353,33 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
                               <div className="grid grid-cols-1 gap-4 text-xs md:grid-cols-2">
                                 {log.action_description && (
                                   <div>
-                                    <p className="mb-1 font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                                    <p className="mb-1 font-semibold text-ink-muted">
                                       {t('common.table.description')}
                                     </p>
-                                    <p className="text-sm text-[var(--text)]">
-                                      {log.action_description}
-                                    </p>
+                                    <p className="text-sm text-ink">{log.action_description}</p>
                                   </div>
                                 )}
                                 {log.target_tenant_id && (
                                   <div>
-                                    <p className="mb-1 font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                                    <p className="mb-1 font-semibold text-ink-muted">
                                       {t('common.table.tenant')}
                                     </p>
-                                    <p className="font-mono text-sm text-[var(--text)]">
+                                    <p className="font-mono text-sm text-ink">
                                       {log.target_tenant_type} · {log.target_tenant_id}
                                     </p>
                                   </div>
                                 )}
                                 {log.ip_address && (
                                   <div>
-                                    <p className="mb-1 font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                                    <p className="mb-1 font-semibold text-ink-muted">
                                       {t('audit.ipAddress')}
                                     </p>
-                                    <p className="font-mono text-sm text-[var(--text)]">
-                                      {log.ip_address}
-                                    </p>
+                                    <p className="font-mono text-sm text-ink">{log.ip_address}</p>
                                   </div>
                                 )}
                                 {(log.old_value != null || log.new_value != null) && (
                                   <div className="md:col-span-2">
-                                    <p className="mb-2 font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                                    <p className="mb-2 font-semibold text-ink-muted">
                                       {t('audit.changeLabel')}
                                     </p>
                                     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -417,7 +408,7 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
                                 )}
                                 {log.metadata && Object.keys(log.metadata).length > 0 && (
                                   <div className="md:col-span-2">
-                                    <p className="mb-1 font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                                    <p className="mb-1 font-semibold text-ink-muted">
                                       {t('audit.metadata')}
                                     </p>
                                     <pre className="max-h-24 overflow-auto whitespace-pre-wrap text-[var(--text)]">
@@ -437,8 +428,8 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
             </TableScroll>
 
             {total > AUDIT_PAGE_SIZE && (
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--app-border)] pt-4">
-                <p className="text-xs text-[var(--text-muted)]">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+                <p className="text-xs text-ink-muted">
                   {t('audit.showingRange', {
                     from: auditOffset + 1,
                     to: Math.min(auditOffset + AUDIT_PAGE_SIZE, total),
@@ -457,7 +448,7 @@ export function AdminAuditTab({ active }: AdminAuditTabProps) {
                   >
                     {t('common.previous')}
                   </Button>
-                  <span className="text-sm text-[var(--text-muted)]">
+                  <span className="text-sm text-ink-muted">
                     {t('activity.pageOf', { page, pageCount })}
                   </span>
                   <Button

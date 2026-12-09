@@ -27,8 +27,8 @@ function SnapshotGroup({
   divided?: boolean
 }) {
   return (
-    <section className={cn(divided && 'border-t border-[var(--app-border)] pt-6')}>
-      <h3 className="mb-3 text-sm font-semibold text-[var(--text)]">{title}</h3>
+    <section className={cn(divided && 'border-t border-line pt-6')}>
+      <h3 className="mb-3 text-sm font-semibold text-ink">{title}</h3>
       {children}
     </section>
   )
@@ -165,7 +165,7 @@ export function AdminOperationsSnapshot({
 
         <SnapshotGroup title={t('operationsSnapshot.operationalHealth')} divided>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-            <button type="button" className="text-left" onClick={() => navigateOps('email')}>
+            <button type="button" className="text-start" onClick={() => navigateOps('email')}>
               <AdminKpiCard
                 label={t('operationsSnapshot.failedEmails24h')}
                 value={overview?.operational?.emailFailed24h ?? 0}
@@ -174,7 +174,7 @@ export function AdminOperationsSnapshot({
                 className="cursor-pointer transition-colors hover:border-[var(--brand-mid)]"
               />
             </button>
-            <button type="button" className="text-left" onClick={() => navigateOps('fulfillment')}>
+            <button type="button" className="text-start" onClick={() => navigateOps('fulfillment')}>
               <AdminKpiCard
                 label={t('operationsSnapshot.fulfillmentIssues')}
                 value={overview?.operational?.openFulfillmentIssues ?? 0}
@@ -185,7 +185,7 @@ export function AdminOperationsSnapshot({
                 className="cursor-pointer transition-colors hover:border-[var(--brand-mid)]"
               />
             </button>
-            <button type="button" className="text-left" onClick={() => navigateOps('gps')}>
+            <button type="button" className="text-start" onClick={() => navigateOps('gps')}>
               <AdminKpiCard
                 label={t('operationsSnapshot.staleGps')}
                 value={overview?.operational?.staleGpsDeliveries ?? 0}
@@ -196,7 +196,7 @@ export function AdminOperationsSnapshot({
                 className="cursor-pointer transition-colors hover:border-[var(--brand-mid)]"
               />
             </button>
-            <button type="button" className="text-left" onClick={() => onNavigateTab?.('health')}>
+            <button type="button" className="text-start" onClick={() => onNavigateTab?.('health')}>
               <AdminKpiCard
                 label={t('operationsSnapshot.systemErrors')}
                 value={recentErrorCount}

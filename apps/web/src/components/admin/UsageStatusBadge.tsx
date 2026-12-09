@@ -9,8 +9,8 @@ const STATUS_CLASS: Record<UsageStatus, string> = {
     'bg-[var(--amber-pale)] text-[var(--amber)] border-[color-mix(in_srgb,var(--amber)_35%,transparent)]',
   over_limit:
     'bg-[var(--red-pale)] text-[var(--red)] border-[color-mix(in_srgb,var(--red)_35%,transparent)]',
-  unlimited: 'bg-[var(--brand-ultra)] text-[var(--brand-mid)] border-[var(--app-border-mid)]',
-  unknown: 'bg-[var(--app-bg-subtle)] text-[var(--text-muted)] border-[var(--app-border)]',
+  unlimited: 'bg-brand-ultra text-brand-mid border-line-strong',
+  unknown: 'bg-subtle text-ink-muted border-line',
 }
 
 const STATUS_KEYS: Record<UsageStatus, string> = {
@@ -32,7 +32,7 @@ export function UsageStatusBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide',
+        'inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-semibold',
         STATUS_CLASS[status],
         className
       )}

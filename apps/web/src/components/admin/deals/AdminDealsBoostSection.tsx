@@ -85,13 +85,11 @@ export function AdminDealsBoostSection() {
           </CardHeader>
           <CardContent className="text-sm">
             <p className="font-medium">{String(activationPricing.display_name)}</p>
-            <p className="mt-1 text-[var(--text-muted)]">
-              {String(activationPricing.description || '')}
-            </p>
+            <p className="mt-1 text-ink-muted">{String(activationPricing.description || '')}</p>
             <p className="mt-2 font-semibold tabular-nums">
               ${Number(activationPricing.amount).toFixed(2)}
               {Number(activationPricing.amount) === 0 ? (
-                <span className="ml-2 text-xs font-normal text-[var(--mint)]">
+                <span className="ms-2 text-xs font-normal text-mint">
                   · {String(activationPricing.badge_label || t('deals.boost.freeAfterApproval'))}
                 </span>
               ) : null}
@@ -120,9 +118,7 @@ export function AdminDealsBoostSection() {
                     {isEditing ? (
                       <div className="grid gap-3 sm:grid-cols-2">
                         <label className="space-y-1 text-sm">
-                          <span className="text-[var(--text-muted)]">
-                            {t('deals.boost.displayName')}
-                          </span>
+                          <span className="text-ink-muted">{t('deals.boost.displayName')}</span>
                           <Input
                             value={editForm.displayName}
                             onChange={(e) =>
@@ -131,7 +127,7 @@ export function AdminDealsBoostSection() {
                           />
                         </label>
                         <label className="space-y-1 text-sm">
-                          <span className="text-[var(--text-muted)]">{t('deals.boost.price')}</span>
+                          <span className="text-ink-muted">{t('deals.boost.price')}</span>
                           <Input
                             type="number"
                             min={0}
@@ -141,9 +137,7 @@ export function AdminDealsBoostSection() {
                           />
                         </label>
                         <label className="space-y-1 text-sm">
-                          <span className="text-[var(--text-muted)]">
-                            {t('deals.boost.duration')}
-                          </span>
+                          <span className="text-ink-muted">{t('deals.boost.duration')}</span>
                           <Input
                             type="number"
                             min={1}
@@ -154,9 +148,7 @@ export function AdminDealsBoostSection() {
                           />
                         </label>
                         <label className="space-y-1 text-sm">
-                          <span className="text-[var(--text-muted)]">
-                            {t('deals.boost.badgeLabel')}
-                          </span>
+                          <span className="text-ink-muted">{t('deals.boost.badgeLabel')}</span>
                           <Input
                             value={editForm.badgeLabel}
                             onChange={(e) =>
@@ -166,7 +158,7 @@ export function AdminDealsBoostSection() {
                           />
                         </label>
                         <label className="space-y-1 text-sm sm:col-span-2">
-                          <span className="text-[var(--text-muted)]">
+                          <span className="text-ink-muted">
                             {t('deals.boost.descriptionLabel')}
                           </span>
                           <Input
@@ -177,9 +169,7 @@ export function AdminDealsBoostSection() {
                           />
                         </label>
                         <label className="space-y-1 text-sm sm:col-span-2">
-                          <span className="text-[var(--text-muted)]">
-                            {t('deals.boost.reachLabel')}
-                          </span>
+                          <span className="text-ink-muted">{t('deals.boost.reachLabel')}</span>
                           <Input
                             value={editForm.estimatedReachLabel}
                             onChange={(e) =>
@@ -227,22 +217,18 @@ export function AdminDealsBoostSection() {
                           <div className="flex flex-wrap items-center gap-2">
                             <p className="font-medium">{String(tier.display_name)}</p>
                             {tier.badge_label ? (
-                              <span className="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 text-xs">
+                              <span className="rounded-full bg-surface-muted px-2 py-0.5 text-xs">
                                 {String(tier.badge_label)}
                               </span>
                             ) : null}
                             {tier.is_recommended ? (
-                              <span className="text-xs text-[var(--brand)]">
-                                {t('common.recommended')}
-                              </span>
+                              <span className="text-xs text-brand">{t('common.recommended')}</span>
                             ) : null}
                             {tier.is_active === false ? (
-                              <span className="text-xs text-[var(--red)]">
-                                {t('common.inactive')}
-                              </span>
+                              <span className="text-xs text-red">{t('common.inactive')}</span>
                             ) : null}
                           </div>
-                          <p className="mt-1 text-xs text-[var(--text-muted)]">
+                          <p className="mt-1 text-xs text-ink-muted">
                             {tier.duration_days
                               ? t('deals.boost.dayCount', { count: tier.duration_days })
                               : t('deals.boost.noFixedDuration')}
@@ -250,12 +236,10 @@ export function AdminDealsBoostSection() {
                               ? ` · ${String(tier.estimated_reach_label)}`
                               : ''}
                           </p>
-                          <p className="mt-1 max-w-xl text-xs text-[var(--text-muted)]">
+                          <p className="mt-1 max-w-xl text-xs text-ink-muted">
                             {String(tier.description || '')}
                           </p>
-                          <p className="mt-2 font-mono text-[10px] text-[var(--text-muted)]">
-                            {key}
-                          </p>
+                          <p className="mt-2 font-mono text-[10px] text-ink-muted">{key}</p>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="font-semibold tabular-nums">

@@ -99,19 +99,19 @@ export function AdminResetPasswordDialog({
 
         {target && !issuedPassword && (
           <div className="space-y-4 py-1">
-            <div className="rounded-lg border border-[var(--app-border)] bg-[var(--app-bg-subtle)] px-3 py-2 text-sm">
+            <div className="rounded-lg border border-line bg-subtle px-3 py-2 text-sm">
               <p className="font-medium text-[var(--text)]">
                 {target.displayName || t('common.user')}
               </p>
-              <p className="text-[var(--text-muted)]">{target.email}</p>
+              <p className="text-ink-muted">{target.email}</p>
             </div>
 
-            <label className="flex items-center gap-2 text-sm text-[var(--text)]">
+            <label className="flex items-center gap-2 text-sm text-ink">
               <input
                 type="checkbox"
                 checked={!useCustomPassword}
                 onChange={(e) => setUseCustomPassword(!e.target.checked)}
-                className="rounded border-[var(--app-border-mid)]"
+                className="rounded border-line-strong"
               />
               {t('resetPassword.generateTemporary')}
             </label>
@@ -130,12 +130,12 @@ export function AdminResetPasswordDialog({
                     placeholder={t('resetPassword.passwordPlaceholder')}
                   />
                 </div>
-                <label className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+                <label className="flex items-center gap-2 text-sm text-ink-muted">
                   <input
                     type="checkbox"
                     checked={temporary}
                     onChange={(e) => setTemporary(e.target.checked)}
-                    className="rounded border-[var(--app-border-mid)]"
+                    className="rounded border-line-strong"
                   />
                   {t('resetPassword.requireChangeOnLogin')}
                 </label>
@@ -145,12 +145,12 @@ export function AdminResetPasswordDialog({
         )}
 
         {issuedPassword && (
-          <div className="space-y-3 rounded-lg border border-[color-mix(in_srgb,var(--amber)_35%,transparent)] bg-[var(--amber-pale)] px-4 py-3">
-            <p className="text-sm font-medium text-[var(--amber)]">
+          <div className="space-y-3 rounded-lg border border-[color-mix(in_srgb,var(--amber)_35%,transparent)] bg-amber-pale px-4 py-3">
+            <p className="text-sm font-medium text-amber">
               {t('resetPassword.temporaryShownOnce')}
             </p>
             <div className="flex items-center gap-2">
-              <code className="flex-1 break-all rounded bg-white px-2 py-1.5 text-sm text-[var(--text)]">
+              <code className="flex-1 break-all rounded bg-white px-2 py-1.5 text-sm text-ink">
                 {issuedPassword}
               </code>
               <Button type="button" variant="outline" size="sm" onClick={() => void copyPassword()}>
@@ -178,7 +178,7 @@ export function AdminResetPasswordDialog({
             >
               {isLoading ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                  <Loader2 className="h-4 w-4 animate-spin me-2" />
                   {t('resetPassword.resetting')}
                 </>
               ) : (

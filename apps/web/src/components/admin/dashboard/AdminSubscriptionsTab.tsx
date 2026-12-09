@@ -51,8 +51,8 @@ export interface AdminSubscriptionsTabProps {
 
 function tenantTypeTone(type: string): string {
   return type === 'SUPPLIER'
-    ? 'bg-[var(--app-bg-subtle)] text-[var(--text)] border-[var(--app-border-mid)]'
-    : 'bg-[var(--brand-ultra)] text-[var(--brand-mid)] border-[var(--app-border-mid)]'
+    ? 'bg-subtle text-ink border-line-strong'
+    : 'bg-brand-ultra text-brand-mid border-line-strong'
 }
 
 function needsAttention(sub: SubscriptionRow): boolean {
@@ -205,19 +205,19 @@ export function AdminSubscriptionsTab({ active, onOpenChangePlan }: AdminSubscri
         </div>
       )}
 
-      <div className="mb-4 rounded-md border border-[var(--app-border)] bg-[var(--surface)] p-4">
-        <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+      <div className="mb-4 rounded-md border border-line bg-surface p-4">
+        <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-ink-muted">
           <Filter className="h-3.5 w-3.5" />
           {t('common.filters')}
         </div>
         <div className="grid gap-3 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.7fr)_minmax(0,0.7fr)_auto]">
           <div className="relative min-w-0">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
               aria-hidden
             />
             <Input
-              className="h-10 pl-9"
+              className="h-10 ps-9"
               placeholder={t('subscriptions.searchPlaceholder')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -252,7 +252,7 @@ export function AdminSubscriptionsTab({ active, onOpenChangePlan }: AdminSubscri
 
           {hasActiveFilters && (
             <Button type="button" variant="ghost" size="sm" className="h-10" onClick={clearFilters}>
-              <X className="mr-1.5 h-4 w-4" />
+              <X className="me-1.5 h-4 w-4" />
               {t('common.clear')}
             </Button>
           )}
@@ -274,7 +274,7 @@ export function AdminSubscriptionsTab({ active, onOpenChangePlan }: AdminSubscri
         testId="admin-subscriptions-panel"
         footer={
           subscriptionsFetching && !subscriptionsLoading ? (
-            <p className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+            <p className="flex items-center gap-2 text-xs text-ink-muted">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
               {t('common.updatingResults')}
             </p>
@@ -285,7 +285,7 @@ export function AdminSubscriptionsTab({ active, onOpenChangePlan }: AdminSubscri
           <AdminLoadingSkeleton rows={6} />
         ) : filteredSubscriptions.length === 0 ? (
           <AdminEmptyState
-            icon={<CreditCard className="h-8 w-8 text-[var(--text-muted)]" />}
+            icon={<CreditCard className="h-8 w-8 text-ink-muted" />}
             title={
               hasActiveFilters
                 ? t('subscriptions.emptyFilteredTitle')
@@ -308,18 +308,13 @@ export function AdminSubscriptionsTab({ active, onOpenChangePlan }: AdminSubscri
           <>
             <div className="space-y-3 lg:hidden">
               {filteredSubscriptions.map((sub) => (
-                <article
-                  key={sub.id}
-                  className="rounded-md border border-[var(--app-border)] p-4 space-y-3"
-                >
+                <article key={sub.id} className="rounded-md border border-line p-4 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <p className="truncate font-medium">
                         {sub.tenant_name || t('subscriptions.unknownTenant')}
                       </p>
-                      <p className="truncate text-xs text-[var(--text-muted)]">
-                        {sub.tenant_email || '—'}
-                      </p>
+                      <p className="truncate text-xs text-ink-muted">{sub.tenant_email || '—'}</p>
                     </div>
                     <StatusBadge status={sub.status} />
                   </div>
@@ -404,7 +399,7 @@ export function AdminSubscriptionsTab({ active, onOpenChangePlan }: AdminSubscri
             >
               <table className="w-full min-w-[880px] text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--app-border)] bg-subtle/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <tr className="border-b border-line bg-subtle/60 text-start text-xs font-semibold text-ink-muted">
                     <th className="px-4 py-3">{t('common.table.tenant')}</th>
                     <th className="px-4 py-3">{t('common.table.plan')}</th>
                     <th className="px-4 py-3">{t('common.table.status')}</th>
@@ -418,7 +413,7 @@ export function AdminSubscriptionsTab({ active, onOpenChangePlan }: AdminSubscri
                     >
                       {t('common.table.created')}
                     </th>
-                    <th className="px-4 py-3 text-right">{t('common.table.actions')}</th>
+                    <th className="px-4 py-3 text-end">{t('common.table.actions')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--app-border)]">
@@ -429,7 +424,7 @@ export function AdminSubscriptionsTab({ active, onOpenChangePlan }: AdminSubscri
                           <p className="truncate font-medium text-[var(--text)]">
                             {sub.tenant_name || t('subscriptions.unknownTenant')}
                           </p>
-                          <p className="truncate text-xs text-[var(--text-muted)]">
+                          <p className="truncate text-xs text-ink-muted">
                             {sub.tenant_email || '—'}
                           </p>
                           {needsAttention(sub) && (
@@ -467,7 +462,7 @@ export function AdminSubscriptionsTab({ active, onOpenChangePlan }: AdminSubscri
                       </td>
                       <td
                         className={cn(
-                          'hidden px-4 py-3.5 text-xs text-[var(--text-muted)]',
+                          'hidden px-4 py-3.5 text-xs text-ink-muted',
                           responsiveDataListClasses.columnTertiary
                         )}
                       >

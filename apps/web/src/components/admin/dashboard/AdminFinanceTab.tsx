@@ -38,8 +38,8 @@ type TenantRevenueRow = {
 
 function tenantTypeTone(type?: string): string {
   return type === 'SUPPLIER'
-    ? 'bg-[var(--app-bg-subtle)] text-[var(--text)] border-[var(--app-border-mid)]'
-    : 'bg-[var(--brand-ultra)] text-[var(--brand-mid)] border-[var(--app-border-mid)]'
+    ? 'bg-subtle text-ink border-line-strong'
+    : 'bg-brand-ultra text-brand-mid border-line-strong'
 }
 
 export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
@@ -93,7 +93,7 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
       ) : (
         <>
           {financeData?.mrrExcludesFreeTrial && (
-            <p className="mb-3 text-xs text-[var(--text-muted)]">{t('finance.mrrDisclaimer')}</p>
+            <p className="mb-3 text-xs text-ink-muted">{t('finance.mrrDisclaimer')}</p>
           )}
 
           <div className="mb-4">
@@ -137,7 +137,7 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
               testId="admin-finance-revenue-by-plan"
               footer={
                 financeFetching ? (
-                  <p className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+                  <p className="flex items-center gap-2 text-xs text-ink-muted">
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     {t('common.updating')}
                   </p>
@@ -146,7 +146,7 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
             >
               {revenueByPlan.length === 0 ? (
                 <AdminEmptyState
-                  icon={<TrendingUp className="h-8 w-8 text-[var(--text-muted)]" />}
+                  icon={<TrendingUp className="h-8 w-8 text-ink-muted" />}
                   title={t('finance.noPlanRevenueTitle')}
                   description={t('finance.noPlanRevenueDescription')}
                 />
@@ -167,20 +167,20 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
                               {row.tenantType.toLowerCase()}
                             </Badge>
                           )}
-                          <span className="text-[var(--text-muted)]">
+                          <span className="text-ink-muted">
                             {t('finance.subsAbbrev', { count: row.subscriptionCount ?? 0 })}
                           </span>
                         </div>
                         <span className="shrink-0 font-semibold tabular-nums text-[var(--text)]">
                           {formatCurrency(row.mrr ?? 0)}
-                          <span className="font-normal text-[var(--text-muted)]">
+                          <span className="font-normal text-ink-muted">
                             {t('finance.perMonth')}
                           </span>
                         </span>
                       </div>
-                      <div className="h-1.5 overflow-hidden rounded-full bg-[var(--app-border)]">
+                      <div className="h-1.5 overflow-hidden rounded-full bg-line">
                         <div
-                          className="h-1.5 rounded-full bg-[var(--brand)]"
+                          className="h-1.5 rounded-full bg-brand"
                           style={{
                             width: `${Math.min(100, Math.round((Number(row.mrr) / maxMrr) * 100))}%`,
                           }}
@@ -203,7 +203,7 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
             >
               {topTenants.length === 0 ? (
                 <AdminEmptyState
-                  icon={<DollarSign className="h-8 w-8 text-[var(--text-muted)]" />}
+                  icon={<DollarSign className="h-8 w-8 text-ink-muted" />}
                   title={t('finance.noTenantRevenueTitle')}
                   description={t('finance.noTenantRevenueDescription')}
                 />
@@ -215,13 +215,10 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
                       className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
                     >
                       <div className="flex min-w-0 items-center gap-2">
-                        <span className="w-5 shrink-0 text-xs font-bold text-[var(--text-muted)]">
+                        <span className="w-5 shrink-0 text-xs font-bold text-ink-muted">
                           #{i + 1}
                         </span>
-                        <span
-                          className="truncate text-sm text-[var(--text)]"
-                          title={tenant.tenantId}
-                        >
+                        <span className="truncate text-sm text-ink" title={tenant.tenantId}>
                           {tenant.tenantName || tenant.tenantId?.slice(0, 8) || '?'}
                         </span>
                         {tenant.tenantType && (
@@ -259,17 +256,17 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
                   {overdueTenants.map((tenant, i) => (
                     <article
                       key={`${tenant.tenantId}-${tenant.tenantType}-${i}-card`}
-                      className="flex items-center justify-between gap-3 rounded-md border border-[var(--app-border)] p-4"
+                      className="flex items-center justify-between gap-3 rounded-md border border-line p-4"
                     >
                       <div>
-                        <span className="text-xs text-[var(--text)]" title={tenant.tenantId}>
+                        <span className="text-xs text-ink" title={tenant.tenantId}>
                           {tenant.tenantName || tenant.tenantId?.slice(0, 8) || '?'}
                         </span>
                         {tenant.tenantType && (
                           <Badge
                             variant="outline"
                             className={cn(
-                              'ml-2 text-xs capitalize',
+                              'ms-2 text-xs capitalize',
                               tenantTypeTone(tenant.tenantType)
                             )}
                           >
@@ -289,7 +286,7 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
                 >
                   <table className="w-full min-w-[480px] text-sm">
                     <thead>
-                      <tr className="border-b border-[var(--app-border)] bg-red-pale/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--red)]">
+                      <tr className="border-b border-line bg-red-pale/60 text-start text-xs font-semibold text-red">
                         <th className="px-4 py-3">{t('common.table.tenant')}</th>
                         <th
                           className={cn(
@@ -299,7 +296,7 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
                         >
                           {t('common.table.type')}
                         </th>
-                        <th className="px-4 py-3 text-right">{t('common.table.overdue')}</th>
+                        <th className="px-4 py-3 text-end">{t('common.table.overdue')}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[var(--app-border)]">
@@ -309,14 +306,14 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
                           className="transition-colors hover:bg-brand-ultra/35"
                         >
                           <td className="px-4 py-3.5">
-                            <span className="text-xs text-[var(--text)]" title={tenant.tenantId}>
+                            <span className="text-xs text-ink" title={tenant.tenantId}>
                               {tenant.tenantName || tenant.tenantId?.slice(0, 8) || '?'}
                             </span>
                             {tenant.tenantType && (
                               <Badge
                                 variant="outline"
                                 className={cn(
-                                  'ml-2 text-xs capitalize sm:hidden',
+                                  'ms-2 text-xs capitalize sm:hidden',
                                   tenantTypeTone(tenant.tenantType)
                                 )}
                               >
@@ -341,10 +338,10 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
                                 {tenant.tenantType.toLowerCase()}
                               </Badge>
                             ) : (
-                              <span className="text-[var(--text-muted)]">—</span>
+                              <span className="text-ink-muted">—</span>
                             )}
                           </td>
-                          <td className="px-4 py-3.5 text-right font-semibold tabular-nums text-[var(--red)]">
+                          <td className="px-4 py-3.5 text-end font-semibold tabular-nums text-red">
                             {formatCurrency(tenant.overdueAmount ?? 0)}
                           </td>
                         </tr>
@@ -357,7 +354,7 @@ export function AdminFinanceTab({ active }: AdminFinanceTabProps) {
           )}
 
           {(financeData?.overdue ?? 0) > 0 && overdueTenants.length === 0 && (
-            <div className="mt-4 flex items-start gap-2 rounded-lg border border-[var(--amber-pale)] bg-amber-pale/40 px-3 py-2 text-xs text-[var(--amber)]">
+            <div className="mt-4 flex items-start gap-2 rounded-lg border border-amber-pale bg-amber-pale/40 px-3 py-2 text-xs text-amber">
               <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span>
                 {t('finance.overdueBreakdownUnavailable', {
