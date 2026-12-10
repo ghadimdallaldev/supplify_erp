@@ -255,6 +255,51 @@
       "name": "login--desktop--light--rtl.png",
       "url": "http://127.0.0.1:5180/login",
       "ok": true
+    },
+    {
+      "name": "order-detail--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5181/app/orders/dba539b2-f914-4e82-9d04-07a3336dbf0d",
+      "ok": true
+    },
+    {
+      "name": "fulfillment--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5181/app/fulfillment",
+      "ok": true
+    },
+    {
+      "name": "products--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5181/app/products",
+      "ok": true
+    },
+    {
+      "name": "invoices--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5181/app/invoices",
+      "ok": true
+    },
+    {
+      "name": "reports--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5181/app/reports",
+      "ok": true
+    },
+    {
+      "name": "command-palette--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5181/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "dialog--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5181/app/quick-lists",
+      "ok": true
+    },
+    {
+      "name": "empty-state--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5181/app/disputes",
+      "ok": true
+    },
+    {
+      "name": "restaurant-dashboard--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5181/app/dashboard",
+      "ok": true
     }
   ]
 }

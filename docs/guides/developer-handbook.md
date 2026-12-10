@@ -84,6 +84,9 @@ scripts\run-local.cmd seed
 ## Architecture
 
 - **Frontend**: React + Vite + TypeScript + Tailwind + shadcn/ui
+
+The [web design contract](../../DESIGN.md) defines the OKLCH tokens, Lucide icons, self-hosted Geist and Noto Sans Arabic, solid data surfaces, and glass materials. The workspace account menu stores Light, Dark or System on the current browser. The admin console uses the existing admin account preference.
+
 - **Backend**: Node.js + Express + JavaScript (ESM)
 - **Database**: PostgreSQL with numbered SQL migrations (`apps/api/db/migrations/`)
 - **Authentication**: Keycloak OIDC; browser uses `KEYCLOAK_PUBLIC_URL`, API uses internal `KEYCLOAK_BASE_URL`

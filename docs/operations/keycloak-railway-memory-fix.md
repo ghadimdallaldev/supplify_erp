@@ -46,7 +46,7 @@ Railway runs a single Keycloak replica, so clustering buys nothing. The image no
 
 ## Hosted page theme
 
-The `email-otp` login theme (`deploy/keycloak/providers/email-otp/src/main/resources/theme/email-otp/login/resources/css/supplify-mobile.css`) is built into the Keycloak image by the Dockerfile's Maven stage, so a theme change ships with the next Keycloak deploy. Since 2026-12-08 it uses the app palette (paper `#F3F1F9`, ink `#172F31`, brand `#6549CE`), shows the Supplify mark and wordmark instead of the realm name (which read "supplify-prod" in production), lays out as a full-width form on phones and as a card beside the brand panel on desktop, and styles the register page. Preview locally against a running realm with Playwright by routing the CSS request to the working copy.
+The `email-otp` login theme (`deploy/keycloak/providers/email-otp/src/main/resources/theme/email-otp/login/resources/css/supplify-mobile.css`) is built into the Keycloak image by the Dockerfile's Maven stage, so a theme change ships with the next Keycloak deploy. The December 9 theme uses light and dark colors aligned with the [web design contract](../../DESIGN.md), the Supplify mark and a centered form. The browser's system appearance selects the hosted theme. Preview locally against a running realm with Playwright by routing the CSS request to the working copy.
 
 ## Key env vars (Keycloak service)
 

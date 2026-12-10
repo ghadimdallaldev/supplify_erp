@@ -1,0 +1,305 @@
+{
+  "phase": "after",
+  "results": [
+    {
+      "name": "dashboard--desktop--light.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "dashboard--desktop--dark.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "dashboard--mobile--light.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "dashboard--mobile--dark.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "orders--desktop--light.png",
+      "url": "http://127.0.0.1:5180/app/orders",
+      "ok": true
+    },
+    {
+      "name": "orders--desktop--dark.png",
+      "url": "http://127.0.0.1:5180/app/orders",
+      "ok": true
+    },
+    {
+      "name": "orders--mobile--light.png",
+      "url": "http://127.0.0.1:5180/app/orders",
+      "ok": true
+    },
+    {
+      "name": "orders--mobile--dark.png",
+      "url": "http://127.0.0.1:5180/app/orders",
+      "ok": true
+    },
+    {
+      "name": "order-detail--desktop--light.png",
+      "url": "http://127.0.0.1:5180/app/orders/dba539b2-f914-4e82-9d04-07a3336dbf0d",
+      "ok": true
+    },
+    {
+      "name": "order-detail--desktop--dark.png",
+      "url": "http://127.0.0.1:5180/app/orders/dba539b2-f914-4e82-9d04-07a3336dbf0d",
+      "ok": true
+    },
+    {
+      "name": "order-detail--mobile--light.png",
+      "url": "http://127.0.0.1:5180/app/orders/dba539b2-f914-4e82-9d04-07a3336dbf0d",
+      "ok": true
+    },
+    {
+      "name": "order-detail--mobile--dark.png",
+      "url": "http://127.0.0.1:5180/app/orders/dba539b2-f914-4e82-9d04-07a3336dbf0d",
+      "ok": true
+    },
+    {
+      "name": "fulfillment--desktop--light.png",
+      "url": "http://127.0.0.1:5180/app/fulfillment",
+      "ok": true
+    },
+    {
+      "name": "fulfillment--desktop--dark.png",
+      "url": "http://127.0.0.1:5180/app/fulfillment",
+      "ok": true
+    },
+    {
+      "name": "fulfillment--mobile--light.png",
+      "url": "http://127.0.0.1:5180/app/fulfillment",
+      "ok": true
+    },
+    {
+      "name": "fulfillment--mobile--dark.png",
+      "url": "http://127.0.0.1:5180/app/fulfillment",
+      "ok": true
+    },
+    {
+      "name": "products--desktop--light.png",
+      "url": "http://127.0.0.1:5180/app/products",
+      "ok": true
+    },
+    {
+      "name": "products--desktop--dark.png",
+      "url": "http://127.0.0.1:5180/app/products",
+      "ok": true
+    },
+    {
+      "name": "products--mobile--light.png",
+      "url": "http://127.0.0.1:5180/app/products",
+      "ok": true
+    },
+    {
+      "name": "products--mobile--dark.png",
+      "url": "http://127.0.0.1:5180/app/products",
+      "ok": true
+    },
+    {
+      "name": "invoices--desktop--light.png",
+      "url": "http://127.0.0.1:5180/app/invoices",
+      "ok": true
+    },
+    {
+      "name": "invoices--desktop--dark.png",
+      "url": "http://127.0.0.1:5180/app/invoices",
+      "ok": true
+    },
+    {
+      "name": "invoices--mobile--light.png",
+      "url": "http://127.0.0.1:5180/app/invoices",
+      "ok": true
+    },
+    {
+      "name": "invoices--mobile--dark.png",
+      "url": "http://127.0.0.1:5180/app/invoices",
+      "ok": true
+    },
+    {
+      "name": "reports--desktop--light.png",
+      "url": "http://127.0.0.1:5180/app/reports",
+      "ok": true
+    },
+    {
+      "name": "reports--desktop--dark.png",
+      "url": "http://127.0.0.1:5180/app/reports",
+      "ok": true
+    },
+    {
+      "name": "reports--mobile--light.png",
+      "url": "http://127.0.0.1:5180/app/reports",
+      "ok": true
+    },
+    {
+      "name": "reports--mobile--dark.png",
+      "url": "http://127.0.0.1:5180/app/reports",
+      "ok": true
+    },
+    {
+      "name": "command-palette--desktop--light.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "command-palette--desktop--dark.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "command-palette--mobile--light.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "command-palette--mobile--dark.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "dialog--desktop--light.png",
+      "url": "http://127.0.0.1:5180/app/quick-lists",
+      "ok": true
+    },
+    {
+      "name": "dialog--desktop--dark.png",
+      "url": "http://127.0.0.1:5180/app/quick-lists",
+      "ok": true
+    },
+    {
+      "name": "dialog--mobile--light.png",
+      "url": "http://127.0.0.1:5180/app/quick-lists",
+      "ok": true
+    },
+    {
+      "name": "dialog--mobile--dark.png",
+      "url": "http://127.0.0.1:5180/app/quick-lists",
+      "ok": true
+    },
+    {
+      "name": "empty-state--desktop--light.png",
+      "url": "http://127.0.0.1:5180/app/disputes",
+      "ok": true
+    },
+    {
+      "name": "empty-state--desktop--dark.png",
+      "url": "http://127.0.0.1:5180/app/disputes",
+      "ok": true
+    },
+    {
+      "name": "empty-state--mobile--light.png",
+      "url": "http://127.0.0.1:5180/app/disputes",
+      "ok": true
+    },
+    {
+      "name": "empty-state--mobile--dark.png",
+      "url": "http://127.0.0.1:5180/app/disputes",
+      "ok": true
+    },
+    {
+      "name": "restaurant-dashboard--desktop--light.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "restaurant-dashboard--desktop--dark.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "restaurant-dashboard--mobile--light.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "restaurant-dashboard--mobile--dark.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "login--desktop--light.png",
+      "url": "http://127.0.0.1:5180/login",
+      "ok": true
+    },
+    {
+      "name": "login--desktop--dark.png",
+      "url": "http://127.0.0.1:5180/login",
+      "ok": true
+    },
+    {
+      "name": "login--mobile--light.png",
+      "url": "http://127.0.0.1:5180/login",
+      "ok": true
+    },
+    {
+      "name": "login--mobile--dark.png",
+      "url": "http://127.0.0.1:5180/login",
+      "ok": true
+    },
+    {
+      "name": "dashboard--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "orders--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5180/app/orders",
+      "ok": true
+    },
+    {
+      "name": "order-detail--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5180/app/orders/dba539b2-f914-4e82-9d04-07a3336dbf0d",
+      "ok": true
+    },
+    {
+      "name": "fulfillment--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5180/app/fulfillment",
+      "ok": true
+    },
+    {
+      "name": "products--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5180/app/products",
+      "ok": true
+    },
+    {
+      "name": "invoices--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5180/app/invoices",
+      "ok": true
+    },
+    {
+      "name": "reports--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5180/app/reports",
+      "ok": true
+    },
+    {
+      "name": "command-palette--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "dialog--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5180/app/quick-lists",
+      "ok": true
+    },
+    {
+      "name": "empty-state--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5180/app/disputes",
+      "ok": true
+    },
+    {
+      "name": "restaurant-dashboard--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5180/app/dashboard",
+      "ok": true
+    },
+    {
+      "name": "login--desktop--light--rtl.png",
+      "url": "http://127.0.0.1:5180/login",
+      "ok": true
+    }
+  ]
+}

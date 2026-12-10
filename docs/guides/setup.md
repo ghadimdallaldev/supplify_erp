@@ -98,7 +98,7 @@ pnpm --filter @supplify/web dev
 - **Authentication**: Keycloak OIDC with server-side token handling
 - **Storage**: MinIO for file uploads
 - **State Management**: RTK Query
-- **Styling**: Tailwind CSS + shadcn/ui components
+- **Styling**: Tailwind CSS, shared Radix-based primitives and OKLCH tokens. See the [web design contract](../../DESIGN.md).
 
 ### Project Structure
 

@@ -15,15 +15,13 @@
 
 ## Design references
 
-Use a visible next step, plain-language errors and a way back to work at any time. Preserve local typography and the V4 paper and plum palette. Use the motion and accessible onboarding guidance from [Emil Kowalski](https://github.com/emilkowalski/skills), [Apple](https://developer.apple.com/design/human-interface-guidelines/design-principles) and [Duolingo](https://blog.duolingo.com/new-duolingo-home-screen-design/).
+Use a visible next step, plain-language errors and a way back to work at any time. The web entry screens use the shared [Supplify design contract](../../DESIGN.md), including the cool neutral palette, solid form surface, focus rings and Arabic type. The hosted Keycloak theme uses compatible colors and a local font stack.
 
 Use short, resumable setup steps and keep invitation roles visible. [Airbnb listing setup](https://www.airbnb.com/resources/hosting-homes/a/how-to-get-started-on-airbnb-3) and [Linear workspace invitations](https://linear.app/docs/invite-members)
 
 Keep account and billing obligations clear, and use familiar language for ordering and delivery. [Stripe hosted onboarding](https://docs.stripe.com/connect/hosted-onboarding), [Toters](https://www.totersapp.com/terms-conditions) and [Cartify](https://www.cartify.org/)
 
-The entry screens use an original illustration of the order moving from warehouse to truck to kitchen. The same small SVG is bundled in the ERP, the Keycloak theme, Android and iOS. The web entry layout supports keyboard focus and reduced motion. Native entry actions use the existing V4 touch-feedback components and safe areas.
-
-On `/login`, the welcome illustration and spacing scale with the viewport height. At compact widths, the story is arranged beside the illustration below the account actions. The welcome waits for its translated labels before displaying the controls. The browser can scroll vertically when zoom or a long message needs more space. [Viewport and sign-in verification](./ERP_WEB_V5_QA_2026-12-01.md#welcome-and-guest-reservations)
+On `/login`, the account actions sit in a solid card. The supply-chain story moves below the account actions on compact screens. The welcome waits for translated labels before displaying the controls. The browser can scroll vertically when zoom or a long message needs more space. The web entry layout supports keyboard focus and reduced motion. [Web redesign verification](../../tests/qa/docs/qa/ui-redesign-2026-12/README.md)
 
 The Legal Center opens directly at `/legal` and `/legal/`. The web server serves the policy Markdown files underneath the same prefix. Agreement review preserves the required checkboxes and electronic signature. The staff dashboard uses one set of keyboard-operable tabs across desktop and phone layouts. [Account and staff verification](./ERP_WEB_V5_QA_2026-12-01.md#account-legal-and-staff-portal)
 

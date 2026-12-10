@@ -2,6 +2,8 @@
 
 Canonical web pattern for operational list pages that must work on phone, tablet, and laptop.
 
+Use the shared solid table and card surfaces, sentence-case headers, and monospaced order numbers, SKUs and amounts. Use logical alignment for numeric columns. Sticky headers can use the regular glass material through the table primitives. The [web design contract](../../../DESIGN.md) defines the tokens and both themes.
+
 ## Component
 
 `apps/web/src/components/ui/responsive-data-list.tsx` exports:
@@ -50,7 +52,7 @@ Design note for orders: [../superpowers/specs/2026-07-17-orders-list-laptop-dens
 
 ## Testing
 
-Responsive layout is asserted via **compile-time class strings**, not runtime media queries:
+Component tests assert the responsive class contracts. Use the [browser capture harness](../../../tests/qa/docs/qa/ui-redesign-2026-12/README.md) to verify actual rendering in both themes and Arabic.
 
 - `apps/web/src/test/viewports.ts` — `expectLgCardTableSplit`, `expectXlCardTableSplit`
 - Examples: `OrdersPage.responsive.test.tsx`, `InventoryPage.responsive.test.tsx`, `ProductCatalogTable.responsive.test.tsx`, `Layout.responsive.test.tsx`

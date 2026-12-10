@@ -2,7 +2,7 @@ Mobile parity audit — source of truth for this repo. Native Expo apps live onl
 
 ## 2026-12-09 — Web glass redesign
 
-**Mobile skipped for Android (`supplify-mobile`) and iOS (`supplify-mobile-ios`).** The web design foundations and primitives change presentation and interaction styling with no API, auth, RBAC or client type contract change. The tokens in [DESIGN.md](../../DESIGN.md) can inform future native design-system work.
+**Mobile skipped for Android (`supplify-mobile`) and iOS (`supplify-mobile-ios`).** The redesign changes web presentation, interaction styling and the browser’s local appearance preference with no API, auth, RBAC or client type contract change. Both native apps receive the hosted Keycloak CSS when the theme is deployed. The asset version is `20261209`. The tokens in [DESIGN.md](../../DESIGN.md) can inform future native design-system work.
 
 ## 2026-12-08 — Keycloak theme cache busting
 
