@@ -83,7 +83,7 @@ export function WarehouseFulfillmentSettings({ enabled }: Props) {
         <div className="flex items-center justify-between gap-4">
           <div>
             <Label htmlFor="multi-warehouse">Multi-warehouse dispatch</Label>
-            <p className="text-xs text-[var(--text-muted)] mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Assign orders to warehouses automatically or manually
             </p>
           </div>
@@ -97,7 +97,7 @@ export function WarehouseFulfillmentSettings({ enabled }: Props) {
         {(rulesData?.rules?.length ?? 0) > 0 && (
           <div className="rounded-lg border p-3 text-sm">
             <p className="font-medium mb-2">Active routing rules ({rulesData.rules.length})</p>
-            <ul className="space-y-1 text-[var(--text-muted)]">
+            <ul className="space-y-1 text-ink-muted">
               {rulesData.rules.slice(0, 5).map((rule: WarehouseRoutingRule) => (
                 <li key={rule.id}>{routingRuleLabel(rule, i18n.language)}</li>
               ))}

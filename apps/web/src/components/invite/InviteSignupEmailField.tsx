@@ -12,8 +12,8 @@ export function InviteSignupEmailField({ invitedEmail, value, onChange }: Props)
       Email
       <input
         type="email"
-        className={`mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2 ${
-          locked ? 'bg-[var(--app-muted,#f4f4f5)] text-[var(--text-muted)]' : ''
+        className={`mt-1 w-full rounded-md border border-line px-3 py-2 ${
+          locked ? 'bg-[var(--app-muted,#f4f4f5)] text-ink-muted' : ''
         }`}
         value={value}
         onChange={(e) => {
@@ -24,7 +24,7 @@ export function InviteSignupEmailField({ invitedEmail, value, onChange }: Props)
         autoComplete="email"
       />
       {locked ? (
-        <span className="mt-1 block text-xs text-[var(--text-muted)]">
+        <span className="mt-1 block text-xs text-ink-muted">
           Fixed to the address this invite was sent to. To use a different email, ask your admin for
           a new invitation.
         </span>

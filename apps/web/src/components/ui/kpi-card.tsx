@@ -6,12 +6,12 @@ import { cn } from '../../lib/utils'
 export type KpiTone = 'brand' | 'success' | 'warning' | 'danger' | 'neutral' | 'info'
 
 const toneStyles: Record<KpiTone, string> = {
-  brand: 'var(--brand-action)',
-  success: 'var(--mint)',
-  warning: 'var(--amber)',
-  danger: 'var(--red)',
-  neutral: 'var(--text-muted)',
-  info: '#2563eb',
+  brand: 'text-ink-muted',
+  success: 'text-mint',
+  warning: 'text-amber',
+  danger: 'text-red',
+  neutral: 'text-ink-muted',
+  info: 'text-info',
 }
 
 export function KpiCard({
@@ -40,44 +40,23 @@ export function KpiCard({
   const trendContent = trend ?? sparkline
   return (
     <Card
-      className={cn(
-        'kpi-card min-w-0 rounded-xl shadow-none',
-        size === 'sm' ? 'p-3 sm:p-3.5' : 'p-3.5 xl:p-5',
-        className
-      )}
+      className={cn('kpi-card min-w-0', size === 'sm' ? 'p-3 sm:p-4' : 'p-4 xl:p-5', className)}
       data-testid={testId}
     >
-      <div className="mb-2.5 flex items-start justify-between gap-2 xl:mb-3">
-        <span className="min-w-0 break-words pt-1 text-xs font-semibold leading-snug text-[var(--text-muted)]">
-          {label}
-        </span>
-        <div
+      <div className="flex items-start justify-between gap-2">
+        <p
           className={cn(
-            'shrink-0 rounded-lg bg-[var(--app-bg-subtle)]',
-            size === 'sm' ? 'p-1.5' : 'p-2'
+            'min-w-0 break-words font-mono font-semibold text-ink',
+            size === 'sm' ? 'text-lg sm:text-xl' : 'text-xl xl:text-2xl'
           )}
         >
-          <Icon
-            className={cn(size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4')}
-            style={{ color: toneStyles[tone] }}
-            aria-hidden
-          />
-        </div>
-      </div>
-      <p
-        className={cn(
-          'break-words font-semibold tabular-nums leading-tight tracking-tight text-[var(--text)]',
-          size === 'sm' ? 'text-lg sm:text-xl' : 'text-xl xl:text-[1.75rem]'
-        )}
-      >
-        {value}
-      </p>
-      {trendContent && <div className="mt-2">{trendContent}</div>}
-      {description && (
-        <p className="mt-2 text-[10px] leading-relaxed text-[var(--text-muted)] sm:text-xs">
-          {description}
+          {value}
         </p>
-      )}
+        <Icon className={cn('mt-1 size-4 shrink-0', toneStyles[tone])} aria-hidden />
+      </div>
+      <p className="mt-1 break-words text-xs font-medium text-ink-muted">{label}</p>
+      {trendContent && <div className="mt-2">{trendContent}</div>}
+      {description && <p className="mt-2 text-xs text-ink-muted">{description}</p>}
     </Card>
   )
 }

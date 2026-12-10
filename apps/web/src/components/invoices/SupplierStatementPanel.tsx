@@ -30,11 +30,8 @@ function defaultDateRange() {
 
 function Stat({ label, value, testId }: { label: string; value: string; testId: string }) {
   return (
-    <div
-      data-testid={testId}
-      className="rounded-lg bg-[var(--brand-pale)] border border-[var(--brand-light)] p-3"
-    >
-      <div className="text-[11px] text-[var(--text-muted)] font-semibold">{label}</div>
+    <div data-testid={testId} className="rounded-lg bg-brand-pale border border-brand-light p-3">
+      <div className="text-[11px] text-ink-muted font-semibold">{label}</div>
       <div className="text-lg font-extrabold mt-1">{value}</div>
     </div>
   )
@@ -72,19 +69,17 @@ export function SupplierStatementPanel() {
     <div data-testid="supplier-statement-panel" className="mb-4 space-y-3">
       <div className="flex items-center gap-2">
         <FileSpreadsheet className="h-4 w-4 text-[var(--brand-mid)]" aria-hidden />
-        <h3 className="text-sm font-bold text-[var(--text)]">{t('statement.title')}</h3>
+        <h3 className="text-sm font-bold text-ink">{t('statement.title')}</h3>
       </div>
 
       <section
-        className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4"
+        className="rounded-xl border border-line bg-surface p-4"
         data-testid="supplier-statement-filters"
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Filter className="h-4 w-4 text-[var(--brand-mid)]" aria-hidden />
-            <p className="text-sm font-semibold text-[var(--text)]">
-              {t('statement.filtersTitle')}
-            </p>
+            <p className="text-sm font-semibold text-ink">{t('statement.filtersTitle')}</p>
           </div>
           <div className="flex flex-wrap gap-1">
             {DATE_PRESET_KEYS.map((preset) => (
@@ -104,10 +99,7 @@ export function SupplierStatementPanel() {
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <Label
-              htmlFor="statement-supplier"
-              className="text-xs font-medium text-[var(--text-mid)]"
-            >
+            <Label htmlFor="statement-supplier" className="text-xs font-medium text-ink-mid">
               {t('statement.supplier')}
             </Label>
             {loadingSuppliers ? (
@@ -126,7 +118,7 @@ export function SupplierStatementPanel() {
             )}
           </div>
           <div>
-            <Label htmlFor="statement-from" className="text-xs font-medium text-[var(--text-mid)]">
+            <Label htmlFor="statement-from" className="text-xs font-medium text-ink-mid">
               {t('statement.from')}
             </Label>
             <Input
@@ -138,7 +130,7 @@ export function SupplierStatementPanel() {
             />
           </div>
           <div>
-            <Label htmlFor="statement-to" className="text-xs font-medium text-[var(--text-mid)]">
+            <Label htmlFor="statement-to" className="text-xs font-medium text-ink-mid">
               {t('statement.to')}
             </Label>
             <Input
@@ -155,7 +147,7 @@ export function SupplierStatementPanel() {
       {!canFetch ? (
         <div
           data-testid="supplier-statement-prompt"
-          className="rounded-xl border border-dashed border-[var(--app-border)] px-4 py-5 text-sm text-[var(--text-muted)]"
+          className="rounded-xl border border-dashed border-line px-4 py-5 text-sm text-ink-muted"
         >
           {t('statement.prompt')}
         </div>
@@ -171,11 +163,11 @@ export function SupplierStatementPanel() {
       ) : isError ? (
         <div
           data-testid="supplier-statement-error"
-          className="rounded-xl border border-[var(--app-border)] p-4 text-center"
+          className="rounded-xl border border-line p-4 text-center"
           role="alert"
         >
           <AlertTriangle className="h-5 w-5 mx-auto text-[var(--brand)] mb-2" />
-          <p className="text-sm text-[var(--text-muted)]">{t('statement.loadError')}</p>
+          <p className="text-sm text-ink-muted">{t('statement.loadError')}</p>
           <Button size="sm" variant="outline" className="mt-2" onClick={() => refetch()}>
             {t('statement.retry')}
           </Button>
@@ -183,7 +175,7 @@ export function SupplierStatementPanel() {
       ) : summary ? (
         <div className="space-y-3">
           {selectedSupplier && (
-            <p className="text-xs text-[var(--text-muted)]">
+            <p className="text-xs text-ink-muted">
               {t('statement.statementFor')}{' '}
               <span className="font-semibold text-[var(--text)]">{selectedSupplier.name}</span>
               {' · '}
@@ -283,29 +275,29 @@ export function SupplierStatementPanel() {
           )}
 
           {data?.invoices && data.invoices.length > 0 && (
-            <div className="overflow-x-auto rounded-lg border border-[var(--app-border)]">
+            <div className="overflow-x-auto rounded-lg border border-line">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b text-left text-[var(--text-muted)]">
+                  <tr className="border-b text-start text-ink-muted">
                     <th className="p-2">{t('list.invoiceDate')}</th>
                     <th className="p-2">{t('creditNotes.number')}</th>
-                    <th className="p-2 text-right">{t('detail.total')}</th>
+                    <th className="p-2 text-end">{t('detail.total')}</th>
                     <th className="p-2">{t('list.status')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {data.invoices.map((inv) => (
-                    <tr key={inv.id} className="border-b border-[var(--app-border)]">
+                    <tr key={inv.id} className="border-b border-line">
                       <td className="p-2">{inv.invoice_date}</td>
                       <td className="p-2">
                         <a
                           href={`/app/invoices?invoice=${inv.id}`}
-                          className="text-[var(--brand-mid)] hover:underline font-mono text-xs"
+                          className="text-brand-mid hover:underline font-mono text-xs"
                         >
                           {inv.invoice_number}
                         </a>
                       </td>
-                      <td className="p-2 text-right">
+                      <td className="p-2 text-end">
                         {moneyLabel(Number(inv.total_amount), inv.currency)}
                       </td>
                       <td className="p-2">{inv.status}</td>

@@ -52,13 +52,7 @@
     "stateVisited": "Visited",
     "stateSkipped": "Skipped"
   },
-  "greeting": {
-    "morning": "Good morning",
-    "afternoon": "Good afternoon",
-    "evening": "Good evening",
-    "fallbackName": "there",
-    "withName": "{{greeting}}, {{name}}"
-  },
+  "title": "Dashboard",
   "error": {
     "loadFailed": "Failed to load dashboard",
     "refreshHint": "Please try refreshing the page"

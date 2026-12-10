@@ -63,7 +63,7 @@ export function RecentActivityList({
         return (
           <li
             key={`${event.event_type}-${event.id}`}
-            className="flex items-start gap-2 border-b border-[var(--app-border)]/60 pb-2 last:border-0"
+            className="flex items-start gap-2 border-b border-line/60 pb-2 last:border-0"
           >
             <div
               className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md"
@@ -73,15 +73,13 @@ export function RecentActivityList({
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <p className="truncate text-xs font-medium text-[var(--text)]">{event.title}</p>
+                <p className="truncate text-xs font-medium text-ink">{event.title}</p>
                 {event.status && <AdminStatusBadge status={event.status} />}
               </div>
               {event.subtitle && (
-                <p className="truncate text-[10px] text-[var(--text-muted)]">{event.subtitle}</p>
+                <p className="truncate text-2xs text-ink-muted">{event.subtitle}</p>
               )}
-              <p className="text-[10px] text-[var(--text-muted)]">
-                {formatAdminDateTime(event.occurred_at)}
-              </p>
+              <p className="text-2xs text-ink-muted">{formatAdminDateTime(event.occurred_at)}</p>
             </div>
           </li>
         )

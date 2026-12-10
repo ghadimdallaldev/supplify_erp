@@ -299,12 +299,12 @@ export function BranchAccountsPanel({ entityLabel = 'location' }: { entityLabel?
                   onClick={() => setShowLinkDialog(true)}
                   disabled={!canAdd}
                 >
-                  <Link2 className="h-4 w-4 mr-2" />
+                  <Link2 className="h-4 w-4 me-2" />
                   Invite existing
                 </Button>
               ) : null}
               <Button disabled={!canAdd} onClick={() => setShowDialog(true)}>
-                <Plus className="h-4 w-4 mr-2" />
+                <Plus className="h-4 w-4 me-2" />
                 Add Branch Account
               </Button>
             </div>
@@ -312,17 +312,17 @@ export function BranchAccountsPanel({ entityLabel = 'location' }: { entityLabel?
         </CardHeader>
         <CardContent>
           {!canAdd && (
-            <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <div className="mb-4 rounded-lg border border-amber-mid/40 bg-amber-pale px-4 py-3 text-sm text-amber">
               {formatBranchGateMessage(branchGate)}
             </div>
           )}
           {isLoading ? (
-            <p className="text-sm text-[var(--text-muted)]">Loading Branch Accounts…</p>
+            <p className="text-sm text-ink-muted">Loading Branch Accounts…</p>
           ) : branches.length === 0 ? (
-            <div className="text-center py-12 border-2 border-dashed border-[var(--app-border-mid)] rounded-lg">
-              <FileText className="h-16 w-16 text-[var(--text-muted)] mx-auto mb-4" />
-              <p className="text-[var(--text-muted)]">No extra Branch Accounts yet</p>
-              <p className="text-sm text-[var(--text-muted)] mt-2">
+            <div className="text-center py-12 border-2 border-dashed border-line-strong rounded-lg">
+              <FileText className="h-16 w-16 text-ink-muted mx-auto mb-4" />
+              <p className="text-ink-muted">No extra Branch Accounts yet</p>
+              <p className="text-sm text-ink-muted mt-2">
                 Add another {entityLabel} when you are ready to expand
               </p>
             </div>
@@ -342,7 +342,7 @@ export function BranchAccountsPanel({ entityLabel = 'location' }: { entityLabel?
                 return (
                   <div
                     key={id}
-                    className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border rounded-lg p-4 hover:bg-[var(--brand-ultra)]"
+                    className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border rounded-lg p-4 hover:bg-brand-ultra"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
@@ -350,7 +350,7 @@ export function BranchAccountsPanel({ entityLabel = 'location' }: { entityLabel?
                         {inactive ? <Badge variant="secondary">Deactivated</Badge> : null}
                         {billingReview ? <Badge variant="destructive">Billing review</Badge> : null}
                       </div>
-                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--text-muted)] mt-1">
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-muted mt-1">
                         {phone ? (
                           <span className="flex items-center gap-1">
                             <Phone className="h-3 w-3 shrink-0" />
@@ -411,7 +411,7 @@ export function BranchAccountsPanel({ entityLabel = 'location' }: { entityLabel?
                   key={String(inv.id)}
                   className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border rounded-md p-3 text-sm"
                 >
-                  <span className="text-[var(--text-muted)]">
+                  <span className="text-ink-muted">
                     {String(inv.target_owner_email || inv.target_tenant_id || 'Invitation')}
                   </span>
                   <div className="flex gap-2">

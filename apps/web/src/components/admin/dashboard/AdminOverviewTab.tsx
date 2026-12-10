@@ -223,7 +223,7 @@ export function AdminOverviewTab({
             <button
               key={status}
               type="button"
-              className="flex items-center gap-2 rounded-lg p-3 text-left transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-100"
+              className="flex items-center gap-2 rounded-lg p-3 text-start transition-opacity hover:opacity-90 disabled:cursor-default disabled:opacity-100"
               style={{ background: bg }}
               disabled={!canAdminTab.subscriptions}
               onClick={() => canAdminTab.subscriptions && onNavigateTab('subscriptions')}
@@ -233,7 +233,7 @@ export function AdminOverviewTab({
                 <p className="text-xs font-semibold" style={{ color }}>
                   {getTranslatedStatusLabel(status, tCommon)}
                 </p>
-                <p className="text-xl font-black text-[var(--text)]">
+                <p className="text-xl font-black text-ink">
                   {String(subscriptionStats[status] ?? 0)}
                 </p>
               </div>
@@ -267,7 +267,7 @@ export function AdminOverviewTab({
                     className="h-7 text-xs"
                     onClick={() => onNavigateTab('plans')}
                   >
-                    {t('overview.extras.planLimits')} <ArrowRight className="ml-1 h-3 w-3" />
+                    {t('overview.extras.planLimits')} <ArrowRight className="ms-1 h-3 w-3" />
                   </Button>
                 )}
               </div>
@@ -298,7 +298,7 @@ export function AdminOverviewTab({
                     {funnelSteps.map(({ label, value }) => (
                       <div key={label}>
                         <div className="mb-1 flex justify-between text-xs">
-                          <span className="text-[var(--text-muted)]">{label}</span>
+                          <span className="text-ink-muted">{label}</span>
                           <span className="font-semibold text-[var(--text)]">{value}</span>
                         </div>
                         <div
@@ -319,9 +319,9 @@ export function AdminOverviewTab({
                 )
               })()}
               {(conversionStats.mostBlockedFeature || conversionStats.mostBlockedLimit) && (
-                <div className="mt-4 space-y-1 border-t border-[var(--app-border)] pt-3">
+                <div className="mt-4 space-y-1 border-t border-line pt-3">
                   {conversionStats.mostBlockedFeature && (
-                    <p className="text-xs text-[var(--text-muted)]">
+                    <p className="text-xs text-ink-muted">
                       {t('overview.topBlockedFeature')}{' '}
                       <span className="font-medium text-[var(--text)]">
                         {t(`featureKeys.${conversionStats.mostBlockedFeature}`, {
@@ -333,7 +333,7 @@ export function AdminOverviewTab({
                     </p>
                   )}
                   {conversionStats.mostBlockedLimit && (
-                    <p className="text-xs text-[var(--text-muted)]">
+                    <p className="text-xs text-ink-muted">
                       {t('overview.topBlockedLimit')}{' '}
                       <span className="font-medium text-[var(--text)]">
                         {t(`limitKeys.${conversionStats.mostBlockedLimit}`, {
@@ -357,14 +357,14 @@ export function AdminOverviewTab({
                 <TableScroll aria-label={t('overview.funnelComparisonTableAriaLabel')}>
                   <table className="w-full text-xs">
                     <thead>
-                      <tr className="border-b border-[var(--app-border)]">
-                        <th className="py-2 text-left font-medium text-[var(--text-muted)]">
+                      <tr className="border-b border-line">
+                        <th className="py-2 text-start font-medium text-ink-muted">
                           {t('overview.funnel.step')}
                         </th>
-                        <th className="py-2 text-right font-medium text-[var(--text-muted)]">
+                        <th className="py-2 text-end font-medium text-ink-muted">
                           {t('overview.funnel.window7d')}
                         </th>
-                        <th className="py-2 text-right font-medium text-[var(--text-muted)]">
+                        <th className="py-2 text-end font-medium text-ink-muted">
                           {t('overview.funnel.windowNd', {
                             days: conversionStats.days ?? 30,
                           })}
@@ -380,12 +380,12 @@ export function AdminOverviewTab({
                       ].map(({ labelKey, key }) => (
                         <tr key={key}>
                           <td className="py-2 text-[var(--text)]">{t(labelKey)}</td>
-                          <td className="py-2 text-right font-semibold text-[var(--text)]">
+                          <td className="py-2 text-end font-semibold text-ink">
                             {(conversionStats.funnelDropOff!['7d'] as Record<string, number>)[
                               key
                             ] ?? 0}
                           </td>
-                          <td className="py-2 text-right font-semibold text-[var(--text)]">
+                          <td className="py-2 text-end font-semibold text-ink">
                             {(
                               conversionStats.funnelDropOff![
                                 `${conversionStats.days ?? 30}d`

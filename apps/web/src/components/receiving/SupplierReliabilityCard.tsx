@@ -31,14 +31,14 @@ export function SupplierReliabilityCard({ days = 90 }: { days?: number }) {
       </CardHeader>
       <CardContent>
         {suppliers.length === 0 ? (
-          <p className="text-sm text-[var(--text-muted)]">{t('supplierReliability.empty')}</p>
+          <p className="text-sm text-ink-muted">{t('supplierReliability.empty')}</p>
         ) : (
           <ul className="grid gap-3">
             {suppliers.map((supplier) => (
               <li key={supplier.supplierId} className="rounded-lg border p-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-medium">{supplier.supplierName}</span>
-                  <span className="text-xs text-[var(--text-muted)]">
+                  <span className="text-xs text-ink-muted">
                     {t('supplierReliability.ordersCompleted', {
                       completed: supplier.orders.completed,
                       placed: supplier.orders.placed,

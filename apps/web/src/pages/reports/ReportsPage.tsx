@@ -323,7 +323,7 @@ export function ReportsPage() {
         <PageShell data-testid="reports-page">
           <PageHeader title={t('page.title')} />
           <Card>
-            <CardContent className="py-8 text-sm text-[var(--text-mid)]">
+            <CardContent className="py-8 text-sm text-ink-mid">
               {t('page.planUnavailable')}
             </CardContent>
           </Card>

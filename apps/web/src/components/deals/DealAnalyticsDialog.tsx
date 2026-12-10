@@ -67,7 +67,7 @@ export function DealAnalyticsDialog({
               value={a?.total_discount != null ? formatPrice(Number(a.total_discount)) : '—'}
             />
             {promo ? (
-              <div className="col-span-2 text-xs text-[var(--text-muted)] border-t pt-2">
+              <div className="col-span-2 text-xs text-ink-muted border-t pt-2">
                 {t('analytics.boostSummary', {
                   status: formatBoostStatusLabel(promo.status),
                   budget: Number(promo.budget || promo.pricePaid || 0).toFixed(2),
@@ -85,7 +85,7 @@ export function DealAnalyticsDialog({
 function Stat({ label, value }: { label: string; value: unknown }) {
   return (
     <div className="rounded-lg border p-3">
-      <p className="text-xs text-[var(--text-muted)]">{label}</p>
+      <p className="text-xs text-ink-muted">{label}</p>
       <p className="font-semibold">{value != null ? String(value) : '0'}</p>
     </div>
   )

@@ -94,12 +94,12 @@ function DealBadges({
   return (
     <div className="flex flex-row flex-wrap items-center justify-end gap-1 shrink-0 max-w-full">
       {isSponsored ? (
-        <Badge variant="secondary" className="gap-1 text-[10px]">
+        <Badge variant="secondary" className="gap-1 text-2xs">
           <Megaphone className="h-3 w-3" />
           {t('labels.sponsored')}
         </Badge>
       ) : null}
-      {deal.is_featured ? <Badge className="text-[10px]">{t('labels.featured')}</Badge> : null}
+      {deal.is_featured ? <Badge className="text-2xs">{t('labels.featured')}</Badge> : null}
     </div>
   )
 }
@@ -182,7 +182,7 @@ export function DealCard({
         currentPlan: dealRedeemGate.planName ?? 'Free',
         upgradeUrl: '/app/settings?tab=subscription',
       })
-      toast(dealRedeemGate.message || redeemCopy.value, { icon: '🔒' })
+      toast(dealRedeemGate.message || redeemCopy.value, { icon: <Lock className="size-4" /> })
       return
     }
 
@@ -223,7 +223,7 @@ export function DealCard({
   return (
     <div ref={cardRef} className="h-full">
       <Card
-        className={`${cardShellClass} h-full ${isSponsored ? 'border-[var(--brand)] ring-1 ring-[var(--brand)]/20' : ''}`}
+        className={`${cardShellClass} h-full ${isSponsored ? 'border-brand ring-1 ring-brand/20' : ''}`}
       >
         {deal.image_url ? (
           <img
@@ -245,7 +245,7 @@ export function DealCard({
               </CardTitle>
               <DealBadges deal={deal} isSponsored={isSponsored} t={t} />
             </div>
-            <p className="text-xs text-[var(--text-muted)] flex items-center gap-1 min-w-0">
+            <p className="text-xs text-ink-muted flex items-center gap-1 min-w-0">
               <Building2 className="h-3 w-3 shrink-0" />
               <span className="truncate">
                 {String(deal.supplier_name || t('labels.supplierFallback'))}
@@ -256,26 +256,26 @@ export function DealCard({
         <CardContent className="space-y-3 text-sm">
           <p className="font-semibold text-[var(--brand)]">{formatDiscount(deal, t)}</p>
           {deal.min_order_amount != null && Number(deal.min_order_amount) > 0 ? (
-            <p className="text-xs text-[var(--text-muted)]">
+            <p className="text-xs text-ink-muted">
               {t('labels.minOrder', { amount: formatPrice(Number(deal.min_order_amount)) })}
             </p>
           ) : null}
           {deal.coupon_code ? (
             <div className="space-y-1">
-              <p className="text-xs font-mono bg-[var(--app-muted)] px-2 py-1 rounded inline-block">
+              <p className="text-xs font-mono bg-surface-mid px-2 py-1 rounded inline-block">
                 {canRedeem ? (
                   <>{t('labels.code', { code: String(deal.coupon_code) })}</>
                 ) : (
                   <>{t('labels.applyLimitReached')}</>
                 )}
               </p>
-              <p className="text-xs text-[var(--text-muted)]">{getCouponLinkedHelper()}</p>
+              <p className="text-xs text-ink-muted">{getCouponLinkedHelper()}</p>
             </div>
           ) : null}
           {deal.description ? (
-            <p className="text-[var(--text-muted)] line-clamp-2">{String(deal.description)}</p>
+            <p className="text-ink-muted line-clamp-2">{String(deal.description)}</p>
           ) : null}
-          <p className="text-xs text-[var(--text-muted)]">{formatValidUntil(deal, t)}</p>
+          <p className="text-xs text-ink-muted">{formatValidUntil(deal, t)}</p>
           <Button
             size="sm"
             className={cn('w-full', cardActionBtnClass())}
@@ -297,8 +297,8 @@ export function DealCard({
 
 function DealBannerPlaceholderInner() {
   return (
-    <div className="w-full h-24 bg-gradient-to-br from-[var(--brand)]/15 to-[var(--app-muted)] flex items-center justify-center">
-      <Tag className="h-8 w-8 text-[var(--brand)]/40" />
+    <div className="w-full h-24 bg-surface-mid flex items-center justify-center">
+      <Tag className="h-8 w-8 text-brand/40" />
     </div>
   )
 }

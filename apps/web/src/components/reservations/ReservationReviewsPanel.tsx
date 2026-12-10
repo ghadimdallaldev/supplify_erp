@@ -28,21 +28,21 @@ function ReviewRow({ review }: { review: ReservationReview }) {
   }
 
   return (
-    <div className="rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)] p-4">
+    <div className="rounded-xl border border-line bg-brand-ultra p-4">
       <div className="flex flex-wrap items-center gap-2">
         <p className="font-semibold text-[var(--text)]">
           {review.customer_name || review.reviewer_name}
         </p>
         <Badge variant="outline">{t('reviews.overall', { rating: review.overall_rating })}</Badge>
         {review.party_size ? (
-          <span className="text-xs text-[var(--text-muted)]">
+          <span className="text-xs text-ink-muted">
             {t('reviews.party', { count: review.party_size })}
           </span>
         ) : null}
       </div>
-      {review.comment ? <p className="mt-2 text-sm text-[var(--text)]">{review.comment}</p> : null}
+      {review.comment ? <p className="mt-2 text-sm text-ink">{review.comment}</p> : null}
       {review.staff_reply ? (
-        <p className="mt-2 text-sm text-[var(--mint)]">{review.staff_reply}</p>
+        <p className="mt-2 text-sm text-mint">{review.staff_reply}</p>
       ) : (
         <div className="mt-3 space-y-2">
           <Textarea
@@ -74,7 +74,7 @@ export function ReservationReviewsPanel() {
       <CardContent className="space-y-3">
         {isLoading ? <Skeleton className="h-24 w-full" /> : null}
         {!isLoading && reviews.length === 0 ? (
-          <p className="text-sm text-[var(--text-muted)]">{t('reviews.empty')}</p>
+          <p className="text-sm text-ink-muted">{t('reviews.empty')}</p>
         ) : null}
         {reviews.map((review) => (
           <ReviewRow key={review.id} review={review} />

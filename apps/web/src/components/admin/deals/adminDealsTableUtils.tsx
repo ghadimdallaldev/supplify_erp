@@ -90,8 +90,8 @@ export function DealSortableHeader({
         type="button"
         onClick={() => onSort(sortKey)}
         className={cn(
-          '-mx-1 inline-flex items-center gap-1 rounded-md px-1 transition-colors hover:bg-[var(--app-bg-subtle)] hover:text-[var(--text)]',
-          active ? 'text-[var(--text)]' : 'text-[var(--text-muted)]'
+          '-mx-1 inline-flex items-center gap-1 rounded-md px-1 transition-colors hover:bg-subtle hover:text-ink',
+          active ? 'text-[var(--text)]' : 'text-ink-muted'
         )}
       >
         {label}

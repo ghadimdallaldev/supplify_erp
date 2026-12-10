@@ -164,14 +164,7 @@ export function DashboardPage() {
       skip: !isRestaurant || !financeInvoicesEnabled || !showRestaurantSection('showSpendTrend'),
     }
   )
-  const firstName =
-    (user?.displayName || user?.email || '').split(/[\s@]/)[0] || t('greeting.fallbackName')
-
-  const now = new Date()
-  const hour = now.getHours()
-  const greeting =
-    hour < 12 ? t('greeting.morning') : hour < 17 ? t('greeting.afternoon') : t('greeting.evening')
-  const formattedDate = formatDate(now, {
+  const formattedDate = formatDate(new Date(), {
     weekday: 'long',
     month: 'long',
     day: 'numeric',
@@ -196,7 +189,7 @@ export function DashboardPage() {
 
   if (error) {
     return (
-      <PageShell data-testid="dashboard-page" maxWidth="wide">
+      <PageShell data-testid="dashboard-page">
         <ErrorState
           title={t('error.loadFailed')}
           description={t('error.refreshHint')}
@@ -409,7 +402,7 @@ export function DashboardPage() {
       <PageShell data-testid="dashboard-page" maxWidth="wide">
         {persona.readOnly && (
           <p
-            className="m-0 rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)] px-3 py-2.5 text-xs text-[var(--text-muted)]"
+            className="m-0 rounded-lg border border-line bg-brand-ultra px-3 py-2.5 text-xs text-ink-muted"
             role="status"
           >
             {t('readOnlyWorkspace', { roleLabel: persona.roleLabel })}
@@ -417,9 +410,14 @@ export function DashboardPage() {
         )}
 
         <div className="dashboard-top">
-          <div className="dashboard-greeting">
-            <h1>{t('greeting.withName', { greeting, name: firstName })}</h1>
+          <div className="dashboard-heading min-w-0">
+            <h1 className="break-words text-2xl font-semibold text-ink">{t('title')}</h1>
             <p className="dashboard-status">
+              {user?.workspace?.tenantName && (
+                <span className="min-w-0 break-words font-medium text-ink">
+                  {user.workspace.tenantName}
+                </span>
+              )}
               <span className="dashboard-status-live" data-tone={statusTone}>
                 <span className="dashboard-status-dot" aria-hidden />
                 {statusText}

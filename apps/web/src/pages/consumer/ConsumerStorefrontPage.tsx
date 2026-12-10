@@ -149,7 +149,7 @@ export function ConsumerStorefrontPage() {
   if (!slug) {
     return (
       <PageShell className="p-6">
-        <p className="text-center text-[var(--text-muted)]">{t('common.slugRequired')}</p>
+        <p className="text-center text-ink-muted">{t('common.slugRequired')}</p>
       </PageShell>
     )
   }
@@ -192,7 +192,7 @@ export function ConsumerStorefrontPage() {
 
   return (
     <PageShell maxWidth="full" className="pb-6">
-      <section className="mx-4 mt-4 rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] sm:mx-6 sm:mt-6">
+      <section className="mx-4 mt-4 rounded-2xl border border-line bg-surface sm:mx-6 sm:mt-6">
         <div className="mx-auto px-4 py-5 sm:px-6 sm:py-7">
           <div className="flex items-start gap-4">
             {restaurant.logoUrl ? (
@@ -204,7 +204,7 @@ export function ConsumerStorefrontPage() {
             ) : (
               <div
                 aria-hidden
-                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[var(--brand-pale)] text-2xl font-semibold text-[var(--brand-mid)]"
+                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-brand-pale text-2xl font-semibold text-brand-mid"
               >
                 {restaurant.name.charAt(0).toUpperCase()}
               </div>
@@ -212,7 +212,7 @@ export function ConsumerStorefrontPage() {
             <div className="min-w-0 flex-1 pt-0.5">
               <PageHeader title={restaurant.name} description={orderingMessage} />
               {fulfillmentLabels.length > 0 && (
-                <p className="mt-2 text-xs text-[var(--text-muted)]">
+                <p className="mt-2 text-xs text-ink-muted">
                   {t('storefront.cashPayment', {
                     fulfillment: fulfillmentLabels.join(' · '),
                   })}
@@ -222,28 +222,22 @@ export function ConsumerStorefrontPage() {
           </div>
 
           {activeBranch && (
-            <dl className="mt-5 grid grid-cols-3 divide-x divide-[var(--app-border)] rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)] rtl:divide-x-reverse">
+            <dl className="mt-5 grid grid-cols-3 divide-x divide-line rounded-xl border border-line bg-brand-ultra rtl:divide-x-reverse">
               <div className="px-3 py-3 text-center">
-                <dt className="text-xs font-medium text-[var(--text-muted)]">
-                  {t('storefront.prep')}
-                </dt>
-                <dd className="mt-1 text-sm font-semibold tabular-nums text-[var(--text)]">
+                <dt className="text-xs font-medium text-ink-muted">{t('storefront.prep')}</dt>
+                <dd className="mt-1 text-sm font-semibold tabular-nums text-ink">
                   {t('storefront.prepTime', { minutes: activeBranch.estimatedPrepMinutes })}
                 </dd>
               </div>
               <div className="px-3 py-3 text-center">
-                <dt className="text-xs font-medium text-[var(--text-muted)]">
-                  {t('storefront.minOrder')}
-                </dt>
-                <dd className="mt-1 text-sm font-semibold tabular-nums text-[var(--text)]">
+                <dt className="text-xs font-medium text-ink-muted">{t('storefront.minOrder')}</dt>
+                <dd className="mt-1 text-sm font-semibold tabular-nums text-ink">
                   {formatPrice(activeBranch.minOrderAmount)}
                 </dd>
               </div>
               <div className="px-3 py-3 text-center">
-                <dt className="text-xs font-medium text-[var(--text-muted)]">
-                  {t('common.delivery')}
-                </dt>
-                <dd className="mt-1 text-sm font-semibold tabular-nums text-[var(--text)]">
+                <dt className="text-xs font-medium text-ink-muted">{t('common.delivery')}</dt>
+                <dd className="mt-1 text-sm font-semibold tabular-nums text-ink">
                   {t('storefront.deliveryFrom', {
                     amount: formatPrice(activeBranch.deliveryFee),
                   })}
@@ -255,7 +249,7 @@ export function ConsumerStorefrontPage() {
           <Button
             asChild
             size="lg"
-            className="consumer-pressable mt-5 h-12 w-full bg-[var(--brand-mid)] text-base hover:bg-[var(--brand)]"
+            className="consumer-pressable mt-5 h-12 w-full bg-brand-solid text-base hover:bg-brand-solid-hover"
           >
             <Link to={menuHref}>
               <ShoppingBag className="h-5 w-5" aria-hidden />
@@ -268,19 +262,15 @@ export function ConsumerStorefrontPage() {
       </section>
 
       {(menuLoading || previewItems.length > 0) && (
-        <section className="border-b border-[var(--app-border)] py-5">
+        <section className="border-b border-line py-5">
           <div className="mx-auto flex max-w-3xl items-end justify-between gap-3 px-4">
             <div>
-              <h2 className="text-base font-semibold text-[var(--text)]">
-                {t('storefront.fromMenu')}
-              </h2>
-              <p className="mt-0.5 text-sm text-[var(--text-muted)]">
-                {t('storefront.tapOrBrowse')}
-              </p>
+              <h2 className="text-base font-semibold text-ink">{t('storefront.fromMenu')}</h2>
+              <p className="mt-0.5 text-sm text-ink-muted">{t('storefront.tapOrBrowse')}</p>
             </div>
             <Link
               to={menuHref}
-              className="inline-flex shrink-0 items-center gap-0.5 text-sm font-medium text-[var(--brand-mid)] hover:text-[var(--brand)]"
+              className="inline-flex shrink-0 items-center gap-0.5 text-sm font-medium text-brand-mid hover:text-brand"
             >
               {t('storefront.seeAll')}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
@@ -297,7 +287,7 @@ export function ConsumerStorefrontPage() {
                 <Link
                   key={item.id}
                   to={menuHref}
-                  className="consumer-pressable flex w-[132px] shrink-0 flex-col rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3"
+                  className="consumer-pressable flex w-[132px] shrink-0 flex-col rounded-xl border border-line bg-surface p-3"
                 >
                   {item.image_url ? (
                     <img
@@ -310,15 +300,15 @@ export function ConsumerStorefrontPage() {
                   ) : (
                     <div
                       aria-hidden
-                      className="mb-2.5 flex h-[72px] w-full items-center justify-center rounded-lg bg-[var(--brand-pale)] text-lg font-semibold text-[var(--brand-mid)]"
+                      className="mb-2.5 flex h-[72px] w-full items-center justify-center rounded-lg bg-brand-pale text-lg font-semibold text-brand-mid"
                     >
                       {item.name.charAt(0).toUpperCase()}
                     </div>
                   )}
-                  <p className="line-clamp-2 text-sm font-medium leading-snug text-[var(--text)]">
+                  <p className="line-clamp-2 text-sm font-medium leading-snug text-ink">
                     {item.name}
                   </p>
-                  <p className="mt-1 text-sm font-semibold tabular-nums text-[var(--brand-mid)]">
+                  <p className="mt-1 text-sm font-semibold tabular-nums text-brand-mid">
                     {formatPrice(Number(item.base_price))}
                   </p>
                 </Link>
@@ -333,38 +323,36 @@ export function ConsumerStorefrontPage() {
             to={`/order/${slug}/track`}
             className="consumer-menu-item flex items-center gap-3 py-4"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-pale)] text-[var(--brand-mid)]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-pale text-brand-mid">
               <PackageSearch className="h-5 w-5" />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block font-medium text-[var(--text)]">
                 {t('storefront.trackOrder')}
               </span>
-              <span className="text-sm text-[var(--text-muted)]">
-                {t('storefront.trackOrderHint')}
-              </span>
+              <span className="text-sm text-ink-muted">{t('storefront.trackOrderHint')}</span>
             </span>
-            <ChevronRight className="h-5 w-5 shrink-0 text-[var(--text-muted)]" />
+            <ChevronRight className="h-5 w-5 shrink-0 text-ink-muted" />
           </Link>
 
           <Link
             to={isAuthenticated ? `/order/${slug}/rewards` : `/order/${slug}/account`}
             className="consumer-menu-item flex items-center gap-3 py-4"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-pale)] text-[var(--brand-mid)]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-pale text-brand-mid">
               <Gift className="h-5 w-5" />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block font-medium text-[var(--text)]">
                 {isAuthenticated ? t('storefront.myRewards') : t('storefront.joinRewards')}
               </span>
-              <span className="text-sm text-[var(--text-muted)]">
+              <span className="text-sm text-ink-muted">
                 {isAuthenticated
                   ? t('storefront.rewardsAuthenticated')
                   : t('storefront.rewardsGuest')}
               </span>
             </span>
-            <ChevronRight className="h-5 w-5 shrink-0 text-[var(--text-muted)]" />
+            <ChevronRight className="h-5 w-5 shrink-0 text-ink-muted" />
           </Link>
 
           {restaurant.phone && (
@@ -372,27 +360,27 @@ export function ConsumerStorefrontPage() {
               href={`tel:${restaurant.phone}`}
               className="consumer-menu-item flex items-center gap-3 py-4"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-pale)] text-[var(--brand-mid)]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-pale text-brand-mid">
                 <Phone className="h-5 w-5" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-medium text-[var(--text)]">
                   {t('storefront.callRestaurant')}
                 </span>
-                <span className="text-sm text-[var(--text-muted)]">{restaurant.phone}</span>
+                <span className="text-sm text-ink-muted">{restaurant.phone}</span>
               </span>
-              <ChevronRight className="h-5 w-5 shrink-0 text-[var(--text-muted)]" />
+              <ChevronRight className="h-5 w-5 shrink-0 text-ink-muted" />
             </a>
           )}
 
           {activeBranch && (
             <div className="flex items-start gap-3 py-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-ultra)] text-[var(--text-mid)]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-ultra text-ink-mid">
                 <Truck className="h-5 w-5" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="font-medium text-[var(--text)]">{activeBranch.branchName}</p>
-                <p className="mt-0.5 text-sm text-[var(--text-muted)]">
+                <p className="mt-0.5 text-sm text-ink-muted">
                   {fulfillmentLabels.join(' · ')}
                   {activeBranch.deliveryZones.length > 0 &&
                     ` · ${t('storefront.deliveryZones', { count: activeBranch.deliveryZones.length })}`}
@@ -404,11 +392,11 @@ export function ConsumerStorefrontPage() {
 
         {branches.length > 1 && (
           <div className="mx-auto mt-6 max-w-3xl">
-            <p className="mb-2 flex items-center gap-2 text-sm font-medium text-[var(--text)]">
+            <p className="mb-2 flex items-center gap-2 text-sm font-medium text-ink">
               <MapPin className="h-4 w-4 text-[var(--brand-mid)]" />
               {t('storefront.otherLocations')}
             </p>
-            <div className="divide-y divide-[var(--app-border)] rounded-xl border border-[var(--app-border)]">
+            <div className="divide-y divide-line rounded-xl border border-line">
               {branches.map((branch) => (
                 <Link
                   key={branch.branchId}
@@ -416,7 +404,7 @@ export function ConsumerStorefrontPage() {
                   className="consumer-menu-item flex items-center justify-between px-4 py-3 text-sm"
                 >
                   <span className="font-medium text-[var(--text)]">{branch.branchName}</span>
-                  <ChevronRight className="h-4 w-4 text-[var(--text-muted)]" />
+                  <ChevronRight className="h-4 w-4 text-ink-muted" />
                 </Link>
               ))}
             </div>
@@ -424,14 +412,12 @@ export function ConsumerStorefrontPage() {
         )}
 
         {!isAuthenticated && (
-          <div className="mx-auto mt-6 max-w-3xl rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)] px-4 py-4">
+          <div className="mx-auto mt-6 max-w-3xl rounded-xl border border-line bg-brand-ultra px-4 py-4">
             <div className="flex items-start gap-3">
               <UtensilsCrossed className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-mid)]" />
               <div>
-                <p className="text-sm font-medium text-[var(--text)]">
-                  {t('storefront.firstTimeTitle')}
-                </p>
-                <p className="mt-1 text-sm text-[var(--text-muted)]">
+                <p className="text-sm font-medium text-ink">{t('storefront.firstTimeTitle')}</p>
+                <p className="mt-1 text-sm text-ink-muted">
                   {t('storefront.firstTimeDescription')}
                 </p>
                 <Button

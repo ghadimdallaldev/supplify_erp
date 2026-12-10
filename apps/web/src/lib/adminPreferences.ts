@@ -1,3 +1,5 @@
+import { applyThemePreference, resolveTheme } from './theme'
+
 export type AdminLandingTab =
   | 'overview'
   | 'activity'
@@ -51,21 +53,17 @@ export const ADMIN_THEME_OPTIONS: Array<{ value: AdminThemePreference; label: st
   { value: 'system', label: 'System' },
 ]
 
-function resolveDarkMode(themePreference: AdminThemePreference): boolean {
-  if (themePreference === 'dark') return true
-  if (themePreference === 'light') return false
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-}
-
 export function applyAdminPreferences(preferences: AdminUserPreferences): void {
   const root = document.documentElement
-  const useDark = resolveDarkMode(preferences.themePreference)
-  root.classList.toggle('dark', useDark)
+  root.classList.toggle('dark', resolveTheme(preferences.themePreference) === 'dark')
+  root.dataset.adminTheme = preferences.themePreference
   root.dataset.adminCompact = preferences.compactMode ? 'true' : 'false'
 }
 
+/** Leaves the admin console: the device's own theme choice takes over again. */
 export function clearAdminPreferences(): void {
   const root = document.documentElement
-  root.classList.remove('dark')
+  delete root.dataset.adminTheme
+  applyThemePreference()
   delete root.dataset.adminCompact
 }

@@ -197,7 +197,7 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
           title={t('plans.subscriptionPlansTitle')}
           action={
             <div className="flex items-center gap-2">
-              <span className="text-sm text-[var(--text-muted)]">{t('plans.filterLabel')}</span>
+              <span className="text-sm text-ink-muted">{t('plans.filterLabel')}</span>
               <Select
                 value={plansTenantFilter ?? ''}
                 onValueChange={(value) =>
@@ -215,7 +215,7 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
               <Dialog open={createPlanOpen} onOpenChange={setCreatePlanOpen}>
                 <DialogTrigger asChild>
                   <Button>
-                    <Plus className="mr-2 h-4 w-4" />
+                    <Plus className="me-2 h-4 w-4" />
                     {t('plans.createPlanButton')}
                   </Button>
                 </DialogTrigger>
@@ -324,15 +324,15 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
               <Card key={plan.id} className="p-4 transition-shadow hover:shadow-md">
                 <div className="mb-3 flex items-start justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <h3 className="text-base font-bold text-[var(--text)]">{plan.name}</h3>
-                    <Badge variant="outline" className="text-[10px]">
+                    <h3 className="text-base font-bold text-ink">{plan.name}</h3>
+                    <Badge variant="outline" className="text-2xs">
                       {plan.tenant_type === 'RESTAURANT'
                         ? t('common.restaurant')
                         : t('common.supplier')}
                     </Badge>
                     {plan.code?.toLowerCase() === 'free' &&
                       platformSettings?.freeSandboxDays != null && (
-                        <Badge variant="secondary" className="text-[10px]">
+                        <Badge variant="secondary" className="text-2xs">
                           {t('plans.trialDaysBadge', { count: platformSettings.freeSandboxDays })}
                         </Badge>
                       )}
@@ -340,27 +340,25 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
                   <StatusBadge status={plan.is_active ? 'ACTIVE' : 'INACTIVE'} />
                 </div>
                 {plan.code && getPlanSubtitle(plan.code, plan.name) ? (
-                  <p className="mb-2 text-xs text-[var(--text-muted)]">
+                  <p className="mb-2 text-xs text-ink-muted">
                     {getPlanSubtitle(plan.code, plan.name)}
                   </p>
                 ) : null}
                 <div className="mb-3">
-                  <p className="text-lg font-bold text-[var(--text)]">
+                  <p className="text-lg font-bold text-ink">
                     {formatPlanPrice(plan.price_per_month, t('plans.monthSuffix'))}
                   </p>
                   {plan.price_per_year != null && plan.price_per_year > 0 && (
-                    <p className="text-xs text-[var(--text-muted)]">
+                    <p className="text-xs text-ink-muted">
                       {formatPlanPrice(plan.price_per_year, t('plans.yearSuffix'))}
                     </p>
                   )}
                 </div>
                 {plan.description && (
-                  <p className="mb-3 line-clamp-2 text-xs text-[var(--text-muted)]">
-                    {plan.description}
-                  </p>
+                  <p className="mb-3 line-clamp-2 text-xs text-ink-muted">{plan.description}</p>
                 )}
                 <div className="mb-3 space-y-1">
-                  <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <p className="text-2xs font-semibold text-ink-muted">
                     {t('plans.limitsFeaturesCount', {
                       limits: plan.limits ? Object.keys(plan.limits).length : 0,
                       features: plan.features ? Object.keys(plan.features).length : 0,
@@ -371,7 +369,7 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
                       .slice(0, 3)
                       .map(([key, value]) => (
                         <div key={key} className="flex justify-between text-xs">
-                          <span className="text-[var(--text-muted)]">
+                          <span className="text-ink-muted">
                             {t(`limitKeys.${key}`, { defaultValue: getLimitLabel(key) })}
                           </span>
                           <span
@@ -382,17 +380,15 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
                         </div>
                       ))
                   ) : (
-                    <p className="text-xs text-[var(--text-muted)]">{t('plans.noLimitsDefined')}</p>
+                    <p className="text-xs text-ink-muted">{t('plans.noLimitsDefined')}</p>
                   )}
                   {(plan.limits && Object.keys(plan.limits).length > 3) ||
                   (plan.features && Object.keys(plan.features).length > 0) ? (
-                    <p className="text-[10px] text-[var(--text-muted)]">
-                      {t('plans.editForFullDetails')}
-                    </p>
+                    <p className="text-2xs text-ink-muted">{t('plans.editForFullDetails')}</p>
                   ) : null}
                 </div>
                 {plan.updated_at && (
-                  <p className="text-xs text-[var(--text-muted)] mb-3">
+                  <p className="text-xs text-ink-muted mb-3">
                     {t('common.updatedAt', {
                       time: new Date(plan.updated_at).toLocaleDateString(),
                     })}
@@ -405,7 +401,7 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
                     className="w-full whitespace-normal"
                     onClick={() => openEditPlanModal(plan)}
                   >
-                    <Edit className="mr-2 h-4 w-4" />
+                    <Edit className="me-2 h-4 w-4" />
                     {t('plans.editButton')}
                   </Button>
                 </div>
@@ -485,9 +481,7 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
                     }
                   />
                   {editPlanModal.plan.code === 'free' ? (
-                    <p className="mt-1 text-xs text-[var(--amber)]">
-                      {t('plans.freeTrialBoundsHelp')}
-                    </p>
+                    <p className="mt-1 text-xs text-amber">{t('plans.freeTrialBoundsHelp')}</p>
                   ) : null}
                 </div>
                 <div>
@@ -511,7 +505,7 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
                   id="edit-plan-active"
                   checked={editPlanForm.isActive}
                   onChange={(e) => setEditPlanForm((s) => ({ ...s, isActive: e.target.checked }))}
-                  className="rounded border-[var(--app-border-mid)]"
+                  className="rounded border-line-strong"
                 />
                 <Label htmlFor="edit-plan-active">{t('plans.activeLabel')}</Label>
               </div>
@@ -523,7 +517,7 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
                   onChange={(e) => setEditPlanForm((s) => ({ ...s, limitsJson: e.target.value }))}
                   spellCheck={false}
                 />
-                <p className="mt-1 text-xs text-[var(--text-muted)]">{t('plans.limitsJsonHelp')}</p>
+                <p className="mt-1 text-xs text-ink-muted">{t('plans.limitsJsonHelp')}</p>
               </div>
               <div>
                 <Label>{t('plans.featuresJsonLabel')}</Label>
@@ -533,15 +527,11 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
                   onChange={(e) => setEditPlanForm((s) => ({ ...s, featuresJson: e.target.value }))}
                   spellCheck={false}
                 />
-                <p className="mt-1 text-xs text-[var(--text-muted)]">
-                  {t('plans.featuresJsonHelp')}
-                </p>
+                <p className="mt-1 text-xs text-ink-muted">{t('plans.featuresJsonHelp')}</p>
               </div>
-              {editPlanJsonError ? (
-                <p className="text-sm text-[var(--red)]">{editPlanJsonError}</p>
-              ) : null}
+              {editPlanJsonError ? <p className="text-sm text-red">{editPlanJsonError}</p> : null}
               {editPlanModal.plan.code === 'enterprise' && editPlanForm.isActive ? (
-                <div className="rounded-md border border-[color-mix(in_srgb,var(--amber)_40%,transparent)] bg-[var(--amber-pale)] p-3 text-sm text-[var(--amber)]">
+                <div className="rounded-md border border-[color-mix(in_srgb,var(--amber)_40%,transparent)] bg-amber-pale p-3 text-sm text-amber">
                   <p className="font-semibold">{t('plans.enterpriseActivationTitle')}</p>
                   <p className="mt-1 opacity-90">{t('plans.enterpriseActivationMessage')}</p>
                   <label className="mt-2 flex cursor-pointer items-center gap-2">
@@ -549,7 +539,7 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
                       type="checkbox"
                       checked={confirmEnterpriseActivation}
                       onChange={(e) => setConfirmEnterpriseActivation(e.target.checked)}
-                      className="rounded border-[var(--app-border-mid)]"
+                      className="rounded border-line-strong"
                     />
                     <span>{t('plans.enterpriseConfirmLabel')}</span>
                   </label>

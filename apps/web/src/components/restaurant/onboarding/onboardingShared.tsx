@@ -138,9 +138,7 @@ export const RESTAURANT_ONBOARDING_TABS: RestaurantOnboardingTabKey[] = [
 
 export function OnboardingTabLoading({ className = 'py-8' }: { className?: string }) {
   return (
-    <section
-      className={`overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)] ${className}`}
-    >
+    <section className={`overflow-hidden rounded-xl border border-line bg-surface ${className}`}>
       <div className="divide-y divide-[var(--app-border)]">
         {Array.from({ length: 3 }).map((_, i) => (
           <div key={i} className="space-y-2 px-4 py-4 sm:px-5">
@@ -168,25 +166,23 @@ export function RestaurantSettingsSummary({
   return (
     <section
       data-testid="restaurant-settings-summary"
-      className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] px-4 py-3"
+      className="rounded-xl border border-line bg-surface px-4 py-3"
     >
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
         <div>
-          <p className="text-xs text-[var(--text-mid)]">Total orders</p>
-          <p className="mt-0.5 text-xl font-semibold tabular-nums text-[var(--text)]">
-            {totalOrders}
-          </p>
+          <p className="text-xs text-ink-mid">Total orders</p>
+          <p className="mt-0.5 text-xl font-semibold tabular-nums text-ink">{totalOrders}</p>
         </div>
         <div>
-          <p className="text-xs text-[var(--text-mid)]">Completed</p>
+          <p className="text-xs text-ink-mid">Completed</p>
           <p className="mt-0.5 font-medium tabular-nums text-[var(--mint)]">{completedOrders}</p>
         </div>
         <div>
-          <p className="text-xs text-[var(--text-mid)]">In progress</p>
+          <p className="text-xs text-ink-mid">In progress</p>
           <p className="mt-0.5 font-medium tabular-nums text-[var(--text)]">{pendingOrders}</p>
         </div>
         <div>
-          <p className="text-xs text-[var(--text-mid)]">Total spent</p>
+          <p className="text-xs text-ink-mid">Total spent</p>
           <p className="mt-0.5 font-medium tabular-nums text-[var(--text)]">{totalSpent}</p>
         </div>
       </div>
@@ -206,17 +202,13 @@ export function SettingsSection({
   footer?: ReactNode
 }) {
   return (
-    <section className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
-      <header className="border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
-        <h2 className="text-sm font-semibold text-[var(--text)]">{title}</h2>
-        {description ? (
-          <p className="mt-0.5 text-xs text-[var(--text-mid)]">{description}</p>
-        ) : null}
+    <section className="overflow-hidden rounded-xl border border-line bg-surface">
+      <header className="border-b border-line px-4 py-4 sm:px-5">
+        <h2 className="text-sm font-semibold text-ink">{title}</h2>
+        {description ? <p className="mt-0.5 text-xs text-ink-mid">{description}</p> : null}
       </header>
       <div className="p-4 sm:p-5">{children}</div>
-      {footer ? (
-        <div className="border-t border-[var(--app-border)] px-4 py-3 sm:px-5">{footer}</div>
-      ) : null}
+      {footer ? <div className="border-t border-line px-4 py-3 sm:px-5">{footer}</div> : null}
     </section>
   )
 }
@@ -237,12 +229,12 @@ export function PreferenceToggleRow({
   disabled?: boolean
 }) {
   return (
-    <div className="flex items-start justify-between gap-3 px-4 py-3 transition-colors hover:bg-[var(--brand-ultra)]/50 sm:px-5">
+    <div className="flex items-start justify-between gap-3 px-4 py-3 transition-colors hover:bg-brand-ultra/50 sm:px-5">
       <div className="flex min-w-0 gap-3">
         <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-mid)]" aria-hidden />
         <div className="min-w-0">
-          <p className="text-sm font-medium text-[var(--text)]">{label}</p>
-          <p className="mt-0.5 text-xs text-[var(--text-mid)]">{description}</p>
+          <p className="text-sm font-medium text-ink">{label}</p>
+          <p className="mt-0.5 text-xs text-ink-mid">{description}</p>
         </div>
       </div>
       <Switch

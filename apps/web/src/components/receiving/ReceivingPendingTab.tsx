@@ -22,7 +22,7 @@ export function ReceivingPendingTab({
 }: ReceivingPendingTabProps) {
   if (pendingLoading) {
     return (
-      <section className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
+      <section className="overflow-hidden rounded-xl border border-line bg-surface">
         <div
           className="divide-y divide-[var(--app-border)]"
           data-testid="receiving-pending-loading"
@@ -51,12 +51,12 @@ export function ReceivingPendingTab({
 
   return (
     <section
-      className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]"
+      className="overflow-hidden rounded-xl border border-line bg-surface"
       data-testid="receiving-pending-list"
     >
-      <header className="flex items-center justify-between gap-3 border-b border-[var(--app-border)] px-4 py-3 sm:px-5">
-        <h2 className="text-sm font-semibold text-[var(--text)]">Pending deliveries</h2>
-        <p className="text-xs tabular-nums text-[var(--text-muted)]">
+      <header className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
+        <h2 className="text-sm font-semibold text-ink">Pending deliveries</h2>
+        <p className="text-xs tabular-nums text-ink-muted">
           {pendingOrders.length} order{pendingOrders.length === 1 ? '' : 's'}
         </p>
       </header>

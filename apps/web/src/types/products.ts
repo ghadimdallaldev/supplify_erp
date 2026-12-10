@@ -129,7 +129,7 @@ export interface CategoryNode {
   name: string
   name_ar?: string | null
   name_fr?: string | null
-  /** Phosphor icon name (kebab-case), see components/marketplace/categoryIcons.ts. */
+  /** Icon key, kebab-case Phosphor vocabulary shared with mobile; see components/marketplace/categoryIcons.ts. */
   icon_key?: string | null
   /** Restaurants: visible products; suppliers: their own products. */
   product_count: number

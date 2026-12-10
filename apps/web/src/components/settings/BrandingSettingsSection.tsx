@@ -133,18 +133,13 @@ export function BrandingSettingsSection({ tenantType, canEdit = true }: Props) {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <Palette className="h-4 w-4" />
-          Brand colors
+          {t('branding.colors')}
         </CardTitle>
-        <CardDescription>
-          Customize your workspace colors. Logo upload is available above. Custom domains are not
-          yet supported.
-        </CardDescription>
+        <CardDescription>{t('branding.colorsHelp')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {!canEdit && (
-          <p className="text-sm text-[var(--text-muted)]">
-            You don&apos;t have permission to edit branding.
-          </p>
+          <p className="text-sm text-ink-muted">You don&apos;t have permission to edit branding.</p>
         )}
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
@@ -173,7 +168,7 @@ export function BrandingSettingsSection({ tenantType, canEdit = true }: Props) {
               />
             </div>
             {primaryError && (
-              <p className="mt-1 text-xs text-red-600" role="alert">
+              <p className="mt-1 text-xs text-red" role="alert">
                 {primaryError}
               </p>
             )}
@@ -204,7 +199,7 @@ export function BrandingSettingsSection({ tenantType, canEdit = true }: Props) {
               />
             </div>
             {accentError && (
-              <p className="mt-1 text-xs text-red-600" role="alert">
+              <p className="mt-1 text-xs text-red" role="alert">
                 {accentError}
               </p>
             )}

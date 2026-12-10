@@ -3,17 +3,14 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils'
 
 const badgeVariants = cva(
-  'inline-flex items-center rounded-lg border px-2.5 py-0.5 text-[10px] font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--brand-mid)]/30 focus:ring-offset-2 focus:ring-offset-[var(--surface)]',
+  'inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
   {
     variants: {
       variant: {
-        default:
-          'border-transparent bg-[var(--brand-pale)] text-[var(--brand-mid)] hover:opacity-90',
-        secondary:
-          'border-transparent bg-[var(--brand-ultra)] text-[var(--text-mid)] hover:bg-[var(--brand-pale)]',
-        destructive:
-          'border-transparent bg-[var(--red-pale)] text-[var(--red)] hover:opacity-90',
-        outline: 'border-[var(--app-border-mid)] bg-transparent text-[var(--text-mid)]',
+        default: 'border-transparent bg-brand-pale text-brand',
+        secondary: 'border-transparent bg-surface-mid text-ink-mid',
+        destructive: 'border-transparent bg-red-pale text-red',
+        outline: 'border-line-strong bg-transparent text-ink-mid',
       },
     },
     defaultVariants: {
@@ -27,9 +24,7 @@ export interface BadgeProps
     VariantProps<typeof badgeVariants> {}
 
 function Badge({ className, variant, ...props }: BadgeProps) {
-  return (
-    <div className={cn(badgeVariants({ variant }), className)} {...props} />
-  )
+  return <div className={cn(badgeVariants({ variant }), className)} {...props} />
 }
 
 export { Badge, badgeVariants }

@@ -123,7 +123,7 @@ export function SubscriptionInfo() {
           <CardDescription>We could not load your plan details yet.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm text-[var(--text-muted)]">
+          <p className="text-sm text-ink-muted">
             Compare available plans and choose an upgrade when you are ready.
           </p>
           <Button
@@ -237,24 +237,22 @@ export function SubscriptionInfo() {
                 />
               </div>
               {getPlanSubtitle(plan.code, plan.name) && (
-                <p className="text-sm text-[var(--text-muted)]">
-                  {getPlanSubtitle(plan.code, plan.name)}
-                </p>
+                <p className="text-sm text-ink-muted">{getPlanSubtitle(plan.code, plan.name)}</p>
               )}
-              <p className="text-sm text-[var(--text-muted)]">Current Plan</p>
+              <p className="text-sm text-ink-muted">Current Plan</p>
             </div>
             <Badge variant="outline">
               {e.tenantType === 'RESTAURANT' ? 'Restaurant' : 'Supplier'}
             </Badge>
           </div>
           {plan.price_monthly != null && (
-            <p className="text-sm text-[var(--text-muted)]">
+            <p className="text-sm text-ink-muted">
               ${plan.price_monthly}/mo
               {plan.price_yearly != null && plan.price_yearly > 0 && ` - $${plan.price_yearly}/yr`}
             </p>
           )}
           {(recurringTotal || activeBillingAddons.length > 0) && (
-            <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-800">
+            <div className="mt-3 rounded-lg border border-line bg-surface-mid px-3 py-2 text-sm text-ink-mid">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-medium">Recurring total</span>
                 <span className="font-semibold">
@@ -263,13 +261,13 @@ export function SubscriptionInfo() {
                 </span>
               </div>
               {recurringTotal && recurringTotal.addonAmount > 0 && (
-                <p className="mt-1 text-xs text-[var(--text-muted)]">
+                <p className="mt-1 text-xs text-ink-muted">
                   Base {formatCurrency(recurringTotal.baseAmount)} + add-ons{' '}
                   {formatCurrency(recurringTotal.addonAmount)}
                 </p>
               )}
               {activeBillingAddons.length > 0 && (
-                <ul className="mt-2 space-y-1 text-xs text-slate-700">
+                <ul className="mt-2 space-y-1 text-xs text-ink-mid">
                   {activeBillingAddons.map((addon) => (
                     <li key={addon.key} className="flex items-center justify-between gap-3">
                       <span>
@@ -285,14 +283,14 @@ export function SubscriptionInfo() {
                 </ul>
               )}
               {activeBillingAddons.length > 0 && (
-                <p className="mt-2 text-xs text-[var(--text-muted)]">
+                <p className="mt-2 text-xs text-ink-muted">
                   Add-ons are managed by Supplify admins and included in billing totals.
                 </p>
               )}
             </div>
           )}
           {billing?.access?.isPastDue && (
-            <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+            <div className="mt-3 rounded-lg border border-amber-mid/40 bg-amber-pale p-3 text-sm text-amber">
               <p className="font-medium">
                 {billing.access.isLocked
                   ? 'Account locked - payment required'
@@ -304,7 +302,7 @@ export function SubscriptionInfo() {
                 className="mt-2"
                 onClick={() => openOverduePayment(dispatch)}
               >
-                <CreditCard className="h-4 w-4 mr-1" />
+                <CreditCard className="size-4 mr-1" />
                 Pay now
               </Button>
             </div>
@@ -312,7 +310,7 @@ export function SubscriptionInfo() {
           {(plan.code || '').toLowerCase() === 'free' ? (
             <div className="mt-3 space-y-2">
               {e.freeSandbox?.expiresAt && (
-                <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                <div className="rounded-lg border border-amber-mid/40 bg-amber-pale px-3 py-2 text-sm text-amber">
                   {billing?.access?.freeSandboxExpired ||
                   billing?.access?.lockReason === 'free_sandbox_expired' ? (
                     <p>Your 30-day trial has ended. Upgrade to a paid plan to restore access.</p>
@@ -330,7 +328,7 @@ export function SubscriptionInfo() {
                   )}
                 </div>
               )}
-              <p className="text-sm text-[var(--text-muted)]">
+              <p className="text-sm text-ink-muted">
                 This 30-day trial is for evaluation only. Choose a paid plan for ongoing production
                 use.
               </p>
@@ -345,7 +343,7 @@ export function SubscriptionInfo() {
                   openBrowseUpgrade(dispatch)
                 }}
               >
-                <CreditCard className="h-4 w-4 mr-1" />
+                <CreditCard className="size-4 mr-1" />
                 Choose plan & pay
               </Button>
             </div>
@@ -366,13 +364,13 @@ export function SubscriptionInfo() {
                   })
                 }
               >
-                <CreditCard className="h-4 w-4 mr-1" />
+                <CreditCard className="size-4 mr-1" />
                 Manage billing & payment
               </Button>
             )
           )}
           {e.overrides.length > 0 && (
-            <p className="text-xs text-amber-600 mt-2">
+            <p className="text-xs text-amber mt-2">
               {e.overrides.length} limit override{e.overrides.length !== 1 ? 's' : ''} applied
             </p>
           )}
@@ -403,9 +401,9 @@ export function SubscriptionInfo() {
               .slice(0, 3)
             if (topNearLimit.length > 0) {
               return (
-                <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 mb-4">
-                  <p className="text-sm font-medium text-amber-800 mb-2">Near limit (top 3)</p>
-                  <ul className="space-y-1 text-sm text-amber-700">
+                <div className="rounded-lg border border-amber-mid/40 bg-amber-pale p-3 mb-4">
+                  <p className="text-sm font-medium text-amber mb-2">Near limit (top 3)</p>
+                  <ul className="space-y-1 text-sm text-amber">
                     {topNearLimit.map(({ limitKey, current, limit, pct }) => (
                       <li key={limitKey} className="flex items-center justify-between gap-2">
                         <span>
@@ -416,7 +414,7 @@ export function SubscriptionInfo() {
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="shrink-0 text-amber-800 border-amber-300 hover:bg-amber-100"
+                          className="shrink-0 text-amber border-amber-mid/40 hover:bg-amber-pale"
                           onClick={() => {
                             recordConversionEvent({
                               eventType: 'OPEN_UPGRADE',
@@ -461,7 +459,7 @@ export function SubscriptionInfo() {
                   <span>{label}</span>
                   <span
                     className={
-                      meter.atCap ? 'text-amber-700 font-medium' : isWarning ? 'text-amber-600' : ''
+                      meter.atCap ? 'text-amber font-medium' : isWarning ? 'text-amber' : ''
                     }
                   >
                     {meter.display} / {meter.limit}
@@ -469,16 +467,16 @@ export function SubscriptionInfo() {
                 </div>
                 <Progress
                   value={meter.pct}
-                  className={meter.atCap ? 'bg-amber-100' : isWarning ? 'bg-amber-100' : ''}
+                  className={meter.atCap ? 'bg-amber-pale' : isWarning ? 'bg-amber-pale' : ''}
                 />
                 {meter.atCap && (
                   <div className="space-y-1">
-                    <div className="flex items-center gap-2 text-sm text-amber-800">
+                    <div className="flex items-center gap-2 text-sm text-amber">
                       <AlertCircle className="w-4 h-4 shrink-0" />
                       At plan limit
                     </div>
                     {meter.grandfathered && (
-                      <p className="text-xs text-[var(--text-muted)] pl-6">
+                      <p className="text-xs text-ink-muted pl-6">
                         {meter.actual} on file; your plan allows {meter.limit}. Remove an extra
                         account or upgrade to add more.
                       </p>
@@ -486,7 +484,7 @@ export function SubscriptionInfo() {
                   </div>
                 )}
                 {isWarning && !meter.atCap && (
-                  <div className="flex items-center justify-between gap-2 text-sm text-amber-600">
+                  <div className="flex items-center justify-between gap-2 text-sm text-amber">
                     <div className="flex items-center gap-2">
                       <AlertTriangle className="w-4 h-4 shrink-0" />
                       Near limit
@@ -495,7 +493,7 @@ export function SubscriptionInfo() {
                       type="button"
                       variant="outline"
                       size="sm"
-                      className="text-amber-800 border-amber-300 hover:bg-amber-100"
+                      className="text-amber border-amber-mid/40 hover:bg-amber-pale"
                       onClick={() => {
                         recordConversionEvent({
                           eventType: 'OPEN_UPGRADE',
@@ -536,12 +534,12 @@ export function SubscriptionInfo() {
         <div className="space-y-4">
           <h4 className="font-semibold">Key Features</h4>
           {externallyDisabled.length > 0 && (
-            <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950">
+            <div className="rounded-lg border border-amber-mid/40 bg-amber-pale px-3 py-2 text-sm text-amber">
               <p className="font-medium flex items-center gap-2">
-                <Lock className="h-4 w-4 shrink-0" aria-hidden />
+                <Lock className="size-4 shrink-0" aria-hidden />
                 Administrator access controls
               </p>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-amber-900/95">
+              <ul className="mt-2 list-disc space-y-1 ps-5 text-amber">
                 {externallyDisabled.map(({ key, label, source }) => (
                   <li key={key}>
                     <span className="font-medium">{label}</span>
@@ -554,15 +552,15 @@ export function SubscriptionInfo() {
             </div>
           )}
           {planTierDisabled.length > 0 && (
-            <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900">
+            <div className="rounded-lg border border-line bg-surface-mid px-3 py-2 text-sm text-ink-mid">
               <p className="font-medium flex items-center gap-2">
-                <Layers className="h-4 w-4 shrink-0" aria-hidden />
+                <Layers className="size-4 shrink-0" aria-hidden />
                 Plan tier
               </p>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-700">
+              <ul className="mt-2 list-disc space-y-1 ps-5 text-ink-mid">
                 {planTierDisabled.map(({ key, label, source }) => (
                   <li key={key}>
-                    <span className="font-medium text-slate-900">{label}</span>
+                    <span className="font-medium text-ink-mid">{label}</span>
                     {source === 'plan'
                       ? ' is turned off for your current plan tier (see your plan details above).'
                       : ' is not included on your current plan tier.'}
@@ -574,7 +572,7 @@ export function SubscriptionInfo() {
           <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 sm:gap-2">
             <div>
               <div>
-                <span className="text-[var(--text-muted)]">Chat:</span>{' '}
+                <span className="text-ink-muted">Chat:</span>{' '}
                 <Badge
                   variant={featureEnabled(features.chat) ? 'default' : 'secondary'}
                   className="ml-2"
@@ -583,15 +581,15 @@ export function SubscriptionInfo() {
                 </Badge>
               </div>
               {keyFeatureOffNotes.chat && (
-                <p className="mt-1 text-xs text-amber-900">{keyFeatureOffNotes.chat}</p>
+                <p className="mt-1 text-xs text-amber">{keyFeatureOffNotes.chat}</p>
               )}
               {!keyFeatureOffNotes.chat && keyFeatureTierNotes.chat && (
-                <p className="mt-1 text-xs text-slate-700">{keyFeatureTierNotes.chat}</p>
+                <p className="mt-1 text-xs text-ink-mid">{keyFeatureTierNotes.chat}</p>
               )}
             </div>
             <div>
               <div>
-                <span className="text-[var(--text-muted)]">Smart Reorder:</span>{' '}
+                <span className="text-ink-muted">Smart Reorder:</span>{' '}
                 <Badge
                   variant={featureEnabled(features.smart_reorder) ? 'default' : 'secondary'}
                   className="ml-2"
@@ -600,31 +598,31 @@ export function SubscriptionInfo() {
                 </Badge>
               </div>
               {keyFeatureOffNotes.smart_reorder && (
-                <p className="mt-1 text-xs text-amber-900">{keyFeatureOffNotes.smart_reorder}</p>
+                <p className="mt-1 text-xs text-amber">{keyFeatureOffNotes.smart_reorder}</p>
               )}
               {!keyFeatureOffNotes.smart_reorder && keyFeatureTierNotes.smart_reorder && (
-                <p className="mt-1 text-xs text-slate-700">{keyFeatureTierNotes.smart_reorder}</p>
+                <p className="mt-1 text-xs text-ink-mid">{keyFeatureTierNotes.smart_reorder}</p>
               )}
             </div>
             {e.tenantType === 'RESTAURANT' && (
               <div>
                 <div>
-                  <span className="text-[var(--text-muted)]">AI Platform:</span>{' '}
+                  <span className="text-ink-muted">AI Platform:</span>{' '}
                   <Badge variant={aiPlatformEnabled ? 'default' : 'secondary'} className="ml-2">
                     {getFeatureDisplay(features.ai_platform)}
                   </Badge>
                 </div>
                 {keyFeatureOffNotes.ai_platform && (
-                  <p className="mt-1 text-xs text-amber-900">{keyFeatureOffNotes.ai_platform}</p>
+                  <p className="mt-1 text-xs text-amber">{keyFeatureOffNotes.ai_platform}</p>
                 )}
                 {!keyFeatureOffNotes.ai_platform && keyFeatureTierNotes.ai_platform && (
-                  <p className="mt-1 text-xs text-slate-700">{keyFeatureTierNotes.ai_platform}</p>
+                  <p className="mt-1 text-xs text-ink-mid">{keyFeatureTierNotes.ai_platform}</p>
                 )}
               </div>
             )}
             <div>
               <div>
-                <span className="text-[var(--text-muted)]">Analytics:</span>{' '}
+                <span className="text-ink-muted">Analytics:</span>{' '}
                 <Badge
                   variant={featureEnabled(features.reports) ? 'default' : 'secondary'}
                   className="ml-2"
@@ -633,15 +631,15 @@ export function SubscriptionInfo() {
                 </Badge>
               </div>
               {keyFeatureOffNotes.reports && (
-                <p className="mt-1 text-xs text-amber-900">{keyFeatureOffNotes.reports}</p>
+                <p className="mt-1 text-xs text-amber">{keyFeatureOffNotes.reports}</p>
               )}
               {!keyFeatureOffNotes.reports && keyFeatureTierNotes.reports && (
-                <p className="mt-1 text-xs text-slate-700">{keyFeatureTierNotes.reports}</p>
+                <p className="mt-1 text-xs text-ink-mid">{keyFeatureTierNotes.reports}</p>
               )}
             </div>
             <div>
               <div>
-                <span className="text-[var(--text-muted)]">Multi-Branch:</span>{' '}
+                <span className="text-ink-muted">Multi-Branch:</span>{' '}
                 <Badge
                   variant={isEntitlementFeatureEnabled(e, 'multi_branch') ? 'default' : 'secondary'}
                   className="ml-2"
@@ -650,15 +648,15 @@ export function SubscriptionInfo() {
                 </Badge>
               </div>
               {keyFeatureOffNotes.multi_branch && (
-                <p className="mt-1 text-xs text-amber-900">{keyFeatureOffNotes.multi_branch}</p>
+                <p className="mt-1 text-xs text-amber">{keyFeatureOffNotes.multi_branch}</p>
               )}
               {!keyFeatureOffNotes.multi_branch && keyFeatureTierNotes.multi_branch && (
-                <p className="mt-1 text-xs text-slate-700">{keyFeatureTierNotes.multi_branch}</p>
+                <p className="mt-1 text-xs text-ink-mid">{keyFeatureTierNotes.multi_branch}</p>
               )}
             </div>
             <div>
               <div>
-                <span className="text-[var(--text-muted)]">Custom branding:</span>{' '}
+                <span className="text-ink-muted">Custom branding:</span>{' '}
                 <Badge
                   variant={
                     isEntitlementFeatureEnabled(e, 'custom_branding') ? 'default' : 'secondary'
@@ -669,10 +667,10 @@ export function SubscriptionInfo() {
                 </Badge>
               </div>
               {keyFeatureOffNotes.custom_branding && (
-                <p className="mt-1 text-xs text-amber-900">{keyFeatureOffNotes.custom_branding}</p>
+                <p className="mt-1 text-xs text-amber">{keyFeatureOffNotes.custom_branding}</p>
               )}
               {!keyFeatureOffNotes.custom_branding && keyFeatureTierNotes.custom_branding && (
-                <p className="mt-1 text-xs text-slate-700">
+                <p className="mt-1 text-xs text-ink-mid">
                   {keyFeatureTierNotes.custom_branding} Available on Scale.
                 </p>
               )}

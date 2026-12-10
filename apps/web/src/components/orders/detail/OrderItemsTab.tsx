@@ -25,7 +25,7 @@ export function OrderItemsTab({ orderId }: OrderItemsTabProps) {
       description={t('itemsTab.description', { count: order.items?.length || 0 })}
     >
       {(order as any).multiLocationFulfillment && (
-        <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
+        <div className="mb-4 rounded-lg border border-info-mid/40 bg-info-pale px-4 py-3 text-sm text-info">
           {t('itemsTab.multiLocationHint')}
         </div>
       )}
@@ -58,7 +58,7 @@ export function OrderItemsTab({ orderId }: OrderItemsTabProps) {
                     </Badge>
                   )}
                 </div>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--text-mid)]">
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-mid">
                   {item.supplier_name && (
                     <div>
                       <span className="font-medium">{t('itemsTab.supplier')}</span>{' '}
@@ -73,10 +73,10 @@ export function OrderItemsTab({ orderId }: OrderItemsTabProps) {
                 </div>
               </div>
               <div className="text-end">
-                <p className="text-sm font-semibold tabular-nums text-[var(--text)] sm:text-base">
+                <p className="text-sm font-semibold tabular-nums text-ink sm:text-base">
                   {formatCurrency(item.line_total, { currency: order.currency || undefined })}
                 </p>
-                <p className="text-xs tabular-nums text-[var(--text-muted)]">
+                <p className="text-xs tabular-nums text-ink-muted">
                   {t('itemsTab.lineTotal', {
                     quantity: formatNumber(item.quantity),
                     price: formatCurrency(item.unit_price, {

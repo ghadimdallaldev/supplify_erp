@@ -484,10 +484,8 @@ export function InventoryTab({
   if (error) {
     return (
       <div className="text-center py-12">
-        <p className="text-[var(--red)] text-lg font-semibold mb-2">{t('error.title')}</p>
-        <p className="text-[var(--text-muted)] text-sm">
-          {error?.message || t('error.description')}
-        </p>
+        <p className="text-red text-lg font-semibold mb-2">{t('error.title')}</p>
+        <p className="text-ink-muted text-sm">{error?.message || t('error.description')}</p>
       </div>
     )
   }
@@ -513,12 +511,12 @@ export function InventoryTab({
           >
             {showTrend ? (
               <>
-                <ChevronUp className="mr-1 h-4 w-4" />
+                <ChevronUp className="me-1 h-4 w-4" />
                 {t('trend.hide')}
               </>
             ) : (
               <>
-                <ChevronDown className="mr-1 h-4 w-4" />
+                <ChevronDown className="me-1 h-4 w-4" />
                 {t('trend.show')}
               </>
             )}
@@ -527,36 +525,30 @@ export function InventoryTab({
         {showTrend ? (
           <CardContent className="pt-0">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--brand-pale)] bg-[var(--brand-pale)]/40 p-4">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-brand-pale bg-brand-pale/40 p-4">
                 <div className="min-w-0">
-                  <p className="text-sm text-[var(--text-muted)]">{t('trend.totalMovements')}</p>
-                  <p className="text-2xl font-bold text-[var(--text)]">{trendStats.total}</p>
+                  <p className="text-sm text-ink-muted">{t('trend.totalMovements')}</p>
+                  <p className="text-2xl font-bold text-ink">{trendStats.total}</p>
                 </div>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--surface)] shadow-sm">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface shadow-sm">
                   <FileText className="h-6 w-6 text-[var(--brand-mid)]" />
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--mint-pale)] bg-[var(--mint-pale)]/40 p-4">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-mint-pale bg-mint-pale/40 p-4">
                 <div className="min-w-0">
-                  <p className="text-sm text-[var(--text-muted)]">{t('trend.recentAdditions')}</p>
-                  <p className="text-2xl font-bold text-[var(--mint)]">
-                    {trendStats.recentAdditions}
-                  </p>
+                  <p className="text-sm text-ink-muted">{t('trend.recentAdditions')}</p>
+                  <p className="text-2xl font-bold text-mint">{trendStats.recentAdditions}</p>
                 </div>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--surface)] shadow-sm">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface shadow-sm">
                   <TrendingUp className="h-6 w-6 text-[var(--mint)]" />
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--red-pale)] bg-[var(--red-pale)]/40 p-4">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-red-pale bg-red-pale/40 p-4">
                 <div className="min-w-0">
-                  <p className="text-sm text-[var(--text-muted)]">
-                    {t('trend.recentSubtractions')}
-                  </p>
-                  <p className="text-2xl font-bold text-[var(--red)]">
-                    {trendStats.recentSubtractions}
-                  </p>
+                  <p className="text-sm text-ink-muted">{t('trend.recentSubtractions')}</p>
+                  <p className="text-2xl font-bold text-red">{trendStats.recentSubtractions}</p>
                 </div>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--surface)] shadow-sm">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface shadow-sm">
                   <TrendingDown className="h-6 w-6 text-[var(--red)]" />
                 </span>
               </div>
@@ -578,15 +570,13 @@ export function InventoryTab({
           <CardContent className="p-4 sm:pt-6">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="truncate text-xs text-[var(--text-muted)] sm:text-sm">
+                <p className="truncate text-xs text-ink-muted sm:text-sm">
                   {t('summary.totalProducts')}
                 </p>
                 <p className="text-xl font-bold sm:text-2xl">{summary.total}</p>
-                <p className="mt-0.5 text-[10px] text-[var(--text-muted)] sm:text-xs">
-                  {t('summary.tracked')}
-                </p>
+                <p className="mt-0.5 text-2xs text-ink-muted sm:text-xs">{t('summary.tracked')}</p>
               </div>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--brand-pale)] sm:h-11 sm:w-11">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-pale sm:h-11 sm:w-11">
                 <Package className="h-5 w-5 text-[var(--brand-mid)] sm:h-6 sm:w-6" />
               </span>
             </div>
@@ -603,17 +593,13 @@ export function InventoryTab({
           <CardContent className="p-4 sm:pt-6">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="truncate text-xs text-[var(--text-muted)] sm:text-sm">
-                  {t('summary.inStock')}
-                </p>
-                <p className="text-xl font-bold text-[var(--mint)] sm:text-2xl">
-                  {summary.inStock}
-                </p>
-                <p className="mt-0.5 text-[10px] text-[var(--text-muted)] sm:text-xs">
+                <p className="truncate text-xs text-ink-muted sm:text-sm">{t('summary.inStock')}</p>
+                <p className="text-xl font-bold text-mint sm:text-2xl">{summary.inStock}</p>
+                <p className="mt-0.5 text-2xs text-ink-muted sm:text-xs">
                   {formatStockShare(summary.inStock, summary.total)} {t('summary.ofTotal')}
                 </p>
               </div>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--mint-pale)] sm:h-11 sm:w-11">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-mint-pale sm:h-11 sm:w-11">
                 <TrendingUp className="h-5 w-5 text-[var(--mint)] sm:h-6 sm:w-6" />
               </span>
             </div>
@@ -630,17 +616,15 @@ export function InventoryTab({
           <CardContent className="p-4 sm:pt-6">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="truncate text-xs text-[var(--text-muted)] sm:text-sm">
+                <p className="truncate text-xs text-ink-muted sm:text-sm">
                   {t('summary.lowStock')}
                 </p>
-                <p className="text-xl font-bold text-[var(--amber)] sm:text-2xl">
-                  {summary.lowStock}
-                </p>
-                <p className="mt-0.5 text-[10px] text-[var(--text-muted)] sm:text-xs">
+                <p className="text-xl font-bold text-amber sm:text-2xl">{summary.lowStock}</p>
+                <p className="mt-0.5 text-2xs text-ink-muted sm:text-xs">
                   {formatStockShare(summary.lowStock, summary.total)} {t('summary.ofTotal')}
                 </p>
               </div>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--amber-pale)] sm:h-11 sm:w-11">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-pale sm:h-11 sm:w-11">
                 <AlertCircle className="h-5 w-5 text-[var(--amber-mid)] sm:h-6 sm:w-6" />
               </span>
             </div>
@@ -657,17 +641,15 @@ export function InventoryTab({
           <CardContent className="p-4 sm:pt-6">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="truncate text-xs text-[var(--text-muted)] sm:text-sm">
+                <p className="truncate text-xs text-ink-muted sm:text-sm">
                   {t('summary.outOfStock')}
                 </p>
-                <p className="text-xl font-bold text-[var(--red)] sm:text-2xl">
-                  {summary.outOfStock}
-                </p>
-                <p className="mt-0.5 text-[10px] text-[var(--text-muted)] sm:text-xs">
+                <p className="text-xl font-bold text-red sm:text-2xl">{summary.outOfStock}</p>
+                <p className="mt-0.5 text-2xs text-ink-muted sm:text-xs">
                   {formatStockShare(summary.outOfStock, summary.total)} {t('summary.ofTotal')}
                 </p>
               </div>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--red-pale)] sm:h-11 sm:w-11">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-pale sm:h-11 sm:w-11">
                 <TrendingDown className="h-5 w-5 text-[var(--red)] sm:h-6 sm:w-6" />
               </span>
             </div>
@@ -690,24 +672,24 @@ export function InventoryTab({
             <div className="min-w-0 sm:col-span-2 lg:col-span-1">
               <label
                 htmlFor="inventory-search"
-                className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]"
+                className="mb-1 block text-2xs font-semibold text-ink-muted"
               >
                 {t('filters.search')}
               </label>
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
                 <Input
                   id="inventory-search"
                   placeholder={t('filters.searchPlaceholder')}
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="h-10 pl-10 pr-9"
+                  className="h-10 ps-10 pe-9"
                 />
                 {search ? (
                   <button
                     type="button"
                     onClick={() => setSearch('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text)]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink"
                     aria-label={t('filters.clearSearch')}
                   >
                     <X className="h-4 w-4" />
@@ -717,7 +699,7 @@ export function InventoryTab({
             </div>
 
             <div className="min-w-0">
-              <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+              <span className="mb-1 block text-2xs font-semibold text-ink-muted">
                 {t('filters.category')}
               </span>
               <Select value={categoryFilter} onValueChange={setCategoryFilter}>
@@ -736,7 +718,7 @@ export function InventoryTab({
             </div>
 
             <div className="min-w-0">
-              <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+              <span className="mb-1 block text-2xs font-semibold text-ink-muted">
                 {t('filters.supplier')}
               </span>
               <Select value={supplierFilter} onValueChange={setSupplierFilter}>
@@ -755,7 +737,7 @@ export function InventoryTab({
             </div>
 
             <div className="min-w-0">
-              <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+              <span className="mb-1 block text-2xs font-semibold text-ink-muted">
                 {t('filters.status')}
               </span>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
@@ -778,7 +760,7 @@ export function InventoryTab({
             </div>
 
             <div className="min-w-0">
-              <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+              <span className="mb-1 block text-2xs font-semibold text-ink-muted">
                 {t('filters.sortBy')}
               </span>
               <Select value={sortBy} onValueChange={(v) => setSortBy(v as SortOption)}>
@@ -809,13 +791,13 @@ export function InventoryTab({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 border-t border-[var(--app-border)] pt-3 text-sm">
-            <span className="text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3 text-sm">
+            <span className="text-ink-muted">
               {t('filters.showingPrefix')}{' '}
               <span className="font-semibold text-[var(--text)]">{filteredInventory.length}</span>{' '}
               {t('items.ofTotal', { total: inventoryTotal, defaultValue: `of ${inventoryTotal}` })}
               {inventoryTotal > pageSize ? (
-                <span className="ml-3 inline-flex items-center gap-2">
+                <span className="ms-3 inline-flex items-center gap-2">
                   <Button
                     type="button"
                     variant="outline"
@@ -844,7 +826,7 @@ export function InventoryTab({
                 <button
                   type="button"
                   onClick={() => setStatusFilter('ALL')}
-                  className="ml-0.5 rounded-sm hover:bg-[var(--app-border)]"
+                  className="ms-0.5 rounded-sm hover:bg-line"
                   aria-label={t('filters.removeStatus')}
                 >
                   <X className="h-3 w-3" />
@@ -857,7 +839,7 @@ export function InventoryTab({
                 <button
                   type="button"
                   onClick={() => setCategoryFilter('ALL')}
-                  className="ml-0.5 rounded-sm hover:bg-[var(--app-border)]"
+                  className="ms-0.5 rounded-sm hover:bg-line"
                   aria-label={t('filters.removeCategory')}
                 >
                   <X className="h-3 w-3" />
@@ -870,7 +852,7 @@ export function InventoryTab({
                 <button
                   type="button"
                   onClick={() => setSupplierFilter('ALL')}
-                  className="ml-0.5 rounded-sm hover:bg-[var(--app-border)]"
+                  className="ms-0.5 rounded-sm hover:bg-line"
                   aria-label={t('filters.removeSupplier')}
                 >
                   <X className="h-3 w-3" />
@@ -891,11 +873,11 @@ export function InventoryTab({
             </div>
             <div className="flex shrink-0 flex-wrap gap-2">
               <Button variant="outline" size="sm" onClick={handleExportCSV}>
-                <Download className="h-4 w-4 mr-2" />
+                <Download className="h-4 w-4 me-2" />
                 {t('items.exportCsv')}
               </Button>
               <Button variant="outline" size="sm" onClick={() => onShowBulkDialogChange?.(true)}>
-                <Upload className="h-4 w-4 mr-2" />
+                <Upload className="h-4 w-4 me-2" />
                 {t('items.importCsv')}
               </Button>
             </div>
@@ -915,7 +897,7 @@ export function InventoryTab({
                 inventory.length === 0 ? (
                   <Button asChild>
                     <Link to="/app/cart">
-                      <ShoppingCart className="mr-2 h-4 w-4" />
+                      <ShoppingCart className="me-2 h-4 w-4" />
                       {t('empty.createFirstOrder')}
                     </Link>
                   </Button>
@@ -934,16 +916,13 @@ export function InventoryTab({
                   const reorderQty = calculateReorderQuantity(item)
                   const isPinned = pinnedItems.has(item.product_id)
                   return (
-                    <div
-                      key={item.id}
-                      className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4"
-                    >
+                    <div key={item.id} className="rounded-xl border border-line bg-surface p-4">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <p className="truncate font-semibold text-[var(--text)]">
                             {item.product_name}
                           </p>
-                          <p className="truncate text-xs text-[var(--text-muted)]">
+                          <p className="truncate text-xs text-ink-muted">
                             {item.product_sku}
                             {getItemCategory(item, i18n.language)
                               ? ` · ${getItemCategory(item, i18n.language)}`
@@ -961,10 +940,8 @@ export function InventoryTab({
                           unit={item.product_unit}
                         />
                         {reorderQty > 0 ? (
-                          <div className="flex items-center justify-between rounded-lg bg-[var(--amber-pale)]/50 px-3 py-2 text-sm">
-                            <span className="text-[var(--text-muted)]">
-                              {t('table.suggestedReorder')}
-                            </span>
+                          <div className="flex items-center justify-between rounded-lg bg-amber-pale/50 px-3 py-2 text-sm">
+                            <span className="text-ink-muted">{t('table.suggestedReorder')}</span>
                             <span className="font-semibold text-[var(--amber)]">
                               {reorderQty} {item.product_unit}
                             </span>
@@ -979,7 +956,7 @@ export function InventoryTab({
                           onClick={() => handleOpenAdjustDialog(item, 'ADD')}
                           className={cardActionBtnClass()}
                         >
-                          <Plus className="mr-1.5 h-4 w-4 shrink-0" />
+                          <Plus className="me-1.5 h-4 w-4 shrink-0" />
                           {t('table.add')}
                         </Button>
                         <Button
@@ -988,7 +965,7 @@ export function InventoryTab({
                           onClick={() => handleOpenAdjustDialog(item, 'SUBTRACT')}
                           className={cardActionBtnClass()}
                         >
-                          <Minus className="mr-1.5 h-4 w-4 shrink-0" />
+                          <Minus className="me-1.5 h-4 w-4 shrink-0" />
                           {t('table.reduce')}
                         </Button>
                         <Button
@@ -998,7 +975,7 @@ export function InventoryTab({
                           className={cardActionBtnClass()}
                         >
                           <Pin
-                            className={`mr-1.5 h-4 w-4 shrink-0 ${isPinned ? 'fill-current' : ''}`}
+                            className={`me-1.5 h-4 w-4 shrink-0 ${isPinned ? 'fill-current' : ''}`}
                           />
                           {isPinned ? t('table.pinned') : t('table.pin')}
                         </Button>
@@ -1006,12 +983,12 @@ export function InventoryTab({
                           <Button
                             variant="outline"
                             size="sm"
-                            className={`${cardActionBtnClass()} border-[var(--amber-mid)]/40 text-[var(--amber-mid)]`}
+                            className={`${cardActionBtnClass()} border-amber-mid/40 text-amber-mid`}
                             onClick={() => {
                               onNavigateToWaste(item.product_id)
                             }}
                           >
-                            <Recycle className="mr-1.5 h-4 w-4 shrink-0" />
+                            <Recycle className="me-1.5 h-4 w-4 shrink-0" />
                             {t('table.waste')}
                           </Button>
                         ) : null}
@@ -1024,28 +1001,28 @@ export function InventoryTab({
                 <table className="w-full min-w-[640px]">
                   <thead className="bg-[var(--brand-ultra)]">
                     <tr>
-                      <th className="px-4 py-3 text-left text-xs font-medium uppercase text-[var(--text-muted)]">
+                      <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                         {t('table.product')}
                       </th>
-                      <th className="hidden px-4 py-3 text-left text-xs font-medium uppercase text-[var(--text-muted)] lg:table-cell">
+                      <th className="hidden px-4 py-3 text-start text-xs font-medium text-ink-muted lg:table-cell">
                         {t('table.category')}
                       </th>
-                      <th className="hidden px-4 py-3 text-left text-xs font-medium uppercase text-[var(--text-muted)] xl:table-cell">
+                      <th className="hidden px-4 py-3 text-start text-xs font-medium text-ink-muted xl:table-cell">
                         {t('table.supplier')}
                       </th>
-                      <th className="hidden px-4 py-3 text-left text-xs font-medium uppercase text-[var(--text-muted)] lg:table-cell">
+                      <th className="hidden px-4 py-3 text-start text-xs font-medium text-ink-muted lg:table-cell">
                         {t('table.stockLevel')}
                       </th>
-                      <th className="hidden px-4 py-3 text-left text-xs font-medium uppercase text-[var(--text-muted)] xl:table-cell">
+                      <th className="hidden px-4 py-3 text-start text-xs font-medium text-ink-muted xl:table-cell">
                         {t('table.suggestedReorder')}
                       </th>
-                      <th className="px-4 py-3 text-left text-xs font-medium uppercase text-[var(--text-muted)]">
+                      <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                         {t('table.status')}
                       </th>
-                      <th className="hidden px-4 py-3 text-left text-xs font-medium uppercase text-[var(--text-muted)] xl:table-cell">
+                      <th className="hidden px-4 py-3 text-start text-xs font-medium text-ink-muted xl:table-cell">
                         {t('table.lastUpdated')}
                       </th>
-                      <th className="px-4 py-3 text-left text-xs font-medium uppercase text-[var(--text-muted)]">
+                      <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                         {t('table.actions')}
                       </th>
                     </tr>
@@ -1059,20 +1036,20 @@ export function InventoryTab({
                           key={item.id}
                           className={cn(
                             'hover:bg-[var(--brand-ultra)]',
-                            status === 'OUT_OF_STOCK' && 'bg-[var(--red-pale)]/30',
-                            status === 'LOW_STOCK' && 'bg-[var(--amber-pale)]/20'
+                            status === 'OUT_OF_STOCK' && 'bg-red-pale/30',
+                            status === 'LOW_STOCK' && 'bg-amber-pale/20'
                           )}
                         >
                           <td className="px-4 py-4">
                             <div>
                               <p className="font-medium text-[var(--text)]">{item.product_name}</p>
-                              <p className="text-sm text-[var(--text-muted)]">{item.product_sku}</p>
+                              <p className="text-sm text-ink-muted">{item.product_sku}</p>
                             </div>
                           </td>
-                          <td className="hidden px-4 py-4 text-sm text-[var(--text-muted)] lg:table-cell">
+                          <td className="hidden px-4 py-4 text-sm text-ink-muted lg:table-cell">
                             {getItemCategory(item, i18n.language) || '-'}
                           </td>
-                          <td className="hidden px-4 py-4 text-sm text-[var(--text)] xl:table-cell">
+                          <td className="hidden px-4 py-4 text-sm text-ink xl:table-cell">
                             {item.supplier_name}
                           </td>
                           <td className="hidden px-4 py-4 lg:table-cell">
@@ -1083,7 +1060,7 @@ export function InventoryTab({
                                 unit={item.product_unit}
                               />
                               {item.days_of_stock != null ? (
-                                <p className="text-xs text-[var(--text-muted)]">
+                                <p className="text-xs text-ink-muted">
                                   {t('table.daysLeft', {
                                     count: Math.round(Number(item.days_of_stock)),
                                   })}
@@ -1102,13 +1079,13 @@ export function InventoryTab({
                                 </Badge>
                               </div>
                             ) : (
-                              <span className="text-[var(--text-muted)]">-</span>
+                              <span className="text-ink-muted">-</span>
                             )}
                           </td>
                           <td className="px-4 py-4">
                             <StatusBadge status={status} />
                           </td>
-                          <td className="hidden px-4 py-4 text-sm text-[var(--text-muted)] xl:table-cell">
+                          <td className="hidden px-4 py-4 text-sm text-ink-muted xl:table-cell">
                             {new Date(item.updated_at).toLocaleDateString(i18n.language)}
                           </td>
                           <td className="px-4 py-4">
@@ -1157,7 +1134,7 @@ export function InventoryTab({
                                 <Button
                                   variant="outline"
                                   size="sm"
-                                  className="px-2.5 text-[var(--amber-mid)] border-[var(--amber-mid)]/40"
+                                  className="px-2.5 text-amber-mid border-amber-mid/40"
                                   onClick={() => {
                                     onNavigateToWaste(item.product_id)
                                   }}
@@ -1206,7 +1183,7 @@ export function InventoryTab({
                 value={adjustQuantity}
                 onChange={(e) => setAdjustQuantity(e.target.value)}
               />
-              <p className="text-sm text-[var(--text-muted)]">
+              <p className="text-sm text-ink-muted">
                 {t('adjustDialog.currentQuantity', {
                   quantity: adjustingItem?.quantity,
                   unit: adjustingItem?.product_unit,
@@ -1263,18 +1240,18 @@ export function InventoryTab({
             <div className="space-y-2">
               <Label htmlFor="inventory-add-product-search">{t('addDialog.searchProducts')}</Label>
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
                 <Input
                   id="inventory-add-product-search"
                   placeholder={t('addDialog.searchPlaceholder')}
                   value={productSearch}
                   onChange={(e) => setProductSearch(e.target.value)}
-                  className="pl-10"
+                  className="ps-10"
                 />
               </div>
-              <div className="max-h-48 overflow-y-auto rounded-md border border-[var(--app-border)] divide-y">
+              <div className="max-h-48 overflow-y-auto rounded-md border border-line divide-y">
                 {filteredProducts.length === 0 ? (
-                  <p className="p-4 text-center text-sm text-[var(--text-muted)]">
+                  <p className="p-4 text-center text-sm text-ink-muted">
                     {t('addDialog.noProductsFound')}
                   </p>
                 ) : (
@@ -1286,13 +1263,13 @@ export function InventoryTab({
                         key={product.id}
                         type="button"
                         onClick={() => setSelectedProductId(product.id)}
-                        className={`flex w-full items-start justify-between gap-3 p-3 text-left hover:bg-[var(--brand-ultra)] ${
+                        className={`flex w-full items-start justify-between gap-3 p-3 text-start hover:bg-brand-ultra ${
                           isSelected ? 'bg-[var(--brand-ultra)]' : ''
                         }`}
                       >
                         <div className="min-w-0">
                           <p className="font-medium text-[var(--text)]">{product.name}</p>
-                          <p className="text-sm text-[var(--text-muted)]">{product.sku}</p>
+                          <p className="text-sm text-ink-muted">{product.sku}</p>
                         </div>
                         <Badge
                           variant={alreadyTracked ? 'secondary' : 'outline'}
@@ -1306,7 +1283,7 @@ export function InventoryTab({
                 )}
               </div>
               {selectedProduct ? (
-                <p className="text-sm text-[var(--text-muted)]">
+                <p className="text-sm text-ink-muted">
                   {t('addDialog.selected', { name: selectedProduct.name })}
                 </p>
               ) : null}
@@ -1350,7 +1327,7 @@ export function InventoryTab({
                 (isNewSkuAdd && !inventorySkuGate.canUse)
               }
             >
-              <Plus className="h-4 w-4 mr-2" />
+              <Plus className="h-4 w-4 me-2" />
               {isAddingInventory ? t('addDialog.adding') : t('addDialog.addProduct')}
             </Button>
           </DialogFooter>

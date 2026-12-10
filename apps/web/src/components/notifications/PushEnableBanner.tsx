@@ -45,14 +45,14 @@ export function PushEnableBanner({ allowed }: PushEnableBannerProps) {
 
   return (
     <div
-      className="fixed bottom-4 right-4 z-[100] max-w-sm rounded-lg border border-[var(--app-border)] bg-[var(--surface)] p-4 shadow-lg"
+      className="fixed bottom-4 right-4 z-[100] max-w-sm rounded-lg border border-line bg-surface p-4 shadow-lg"
       role="dialog"
       aria-label={t('pushBanner.title')}
     >
-      <p className="text-sm font-medium text-[var(--text)]">{t('pushBanner.title')}</p>
-      <p className="mt-1 text-xs text-[var(--text-muted)]">{t('pushBanner.description')}</p>
+      <p className="text-sm font-medium text-ink">{t('pushBanner.title')}</p>
+      <p className="mt-1 text-xs text-ink-muted">{t('pushBanner.description')}</p>
       {error ? (
-        <p className="mt-2 text-xs text-[var(--red)]" role="alert">
+        <p className="mt-2 text-xs text-red" role="alert">
           {error}
         </p>
       ) : null}

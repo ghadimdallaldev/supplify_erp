@@ -1,34 +1,30 @@
 import { Skeleton } from '../ui/skeleton'
-import { DASHBOARD_STACK_GAP } from './dashboardShared'
 import './dashboard.css'
 
 export function DashboardLoading() {
   return (
-    <div
-      style={{ display: 'flex', flexDirection: 'column', gap: DASHBOARD_STACK_GAP }}
-      data-testid="dashboard-page"
-    >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <Skeleton className="h-9 w-72" style={{ background: 'var(--brand-ultra)' }} />
-          <Skeleton className="h-4 w-64" style={{ background: 'var(--brand-ultra)' }} />
+    <div className="page-stack min-w-0" data-testid="dashboard-page" aria-busy="true">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0 space-y-2">
+          <Skeleton className="h-8 w-64 max-w-full" />
+          <Skeleton className="h-4 w-52 max-w-full" />
         </div>
-        <Skeleton className="h-8 w-36" style={{ background: 'var(--brand-ultra)' }} />
+        <Skeleton className="h-10 w-36" />
       </div>
       <div className="dashboard-kpi-strip" style={{ ['--kpi-count' as string]: 4 }}>
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="dashboard-kpi" style={{ display: 'grid', gap: 10 }}>
-            <Skeleton className="h-3 w-20" style={{ background: 'var(--brand-ultra)' }} />
-            <Skeleton className="h-8 w-24" style={{ background: 'var(--brand-ultra)' }} />
-            <Skeleton className="h-3 w-16" style={{ background: 'var(--brand-ultra)' }} />
+          <div key={i} className="dashboard-kpi grid gap-2 p-4">
+            <Skeleton className="h-6 w-24 max-w-full" />
+            <Skeleton className="h-3 w-20 max-w-full" />
+            <Skeleton className="h-3 w-16 max-w-full" />
           </div>
         ))}
       </div>
       <div className="dashboard-content-grid dashboard-restaurant-grid">
-        <Skeleton className="h-80 rounded-xl" style={{ background: 'var(--brand-ultra)' }} />
-        <Skeleton className="h-80 rounded-xl" style={{ background: 'var(--brand-ultra)' }} />
+        <Skeleton className="h-80 rounded-lg" />
+        <Skeleton className="h-80 rounded-lg" />
       </div>
-      <Skeleton className="h-48 rounded-xl" style={{ background: 'var(--brand-ultra)' }} />
+      <Skeleton className="h-48 rounded-lg" />
     </div>
   )
 }

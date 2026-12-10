@@ -1,9 +1,5 @@
 import type { KpiCardProps } from './dashboardShared'
-
-function isZero(value: string | number) {
-  if (typeof value === 'number') return value === 0
-  return !/[1-9]/.test(value)
-}
+import { SummaryMetric } from '../ui/app-panel'
 
 /**
  * One continuous strip of dashboard metrics. Cells are divided by hairlines rather
@@ -18,21 +14,19 @@ export function DashboardKpiStrip({ kpis }: { kpis: KpiCardProps[] }) {
       style={{ ['--kpi-count' as string]: kpis.length }}
     >
       {kpis.map((kpi) => {
-        const empty = isZero(kpi.value)
-        const attention = kpi.kpiKey === 'pending' && !empty
+        const attention = kpi.kpiKey === 'pending' && Number(kpi.value) > 0
         return (
           <div
             key={kpi.kpiKey}
             className="dashboard-kpi"
             data-testid={`dashboard-kpi-${kpi.kpiKey}`}
-            data-empty={empty || undefined}
           >
-            <p className="dashboard-kpi-label">
-              {attention && <span className="dashboard-kpi-dot" aria-hidden />}
-              {kpi.label}
-            </p>
-            <p className="dashboard-kpi-value">{kpi.value}</p>
-            {kpi.meta && <p className="dashboard-kpi-meta">{kpi.meta}</p>}
+            <SummaryMetric
+              label={kpi.label}
+              value={kpi.value}
+              hint={kpi.meta}
+              tone={attention ? 'amber' : 'default'}
+            />
           </div>
         )
       })}

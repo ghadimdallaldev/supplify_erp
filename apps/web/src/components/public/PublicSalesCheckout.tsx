@@ -191,7 +191,7 @@ export function PublicSalesCheckout({
           <ShoppingBag className="h-5 w-5" /> Your cart
         </h2>
         <Button variant="ghost" size="sm" onClick={onClear}>
-          <Trash2 className="mr-1 h-4 w-4" /> Clear
+          <Trash2 className="me-1 h-4 w-4" /> Clear
         </Button>
       </div>
 
@@ -405,11 +405,11 @@ export function PublicSalesCheckout({
           disabled={previewState.isLoading || compatibleMethods.length === 0}
           onClick={() => void validate()}
         >
-          {previewState.isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Review total
+          {previewState.isLoading && <Loader2 className="me-2 h-4 w-4 animate-spin" />} Review total
         </Button>
         {preview && (
           <Button disabled={placeState.isLoading} onClick={() => void place()}>
-            {placeState.isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Place order
+            {placeState.isLoading && <Loader2 className="me-2 h-4 w-4 animate-spin" />} Place order
           </Button>
         )}
       </div>

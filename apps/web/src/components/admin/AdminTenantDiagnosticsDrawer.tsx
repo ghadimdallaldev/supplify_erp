@@ -87,7 +87,7 @@ export function AdminTenantDiagnosticsDrawer({
             </Section>
 
             <Section title={t('diagnostics.featureFlags')}>
-              <ul className="text-[var(--text-muted)] space-y-0.5">
+              <ul className="text-ink-muted space-y-0.5">
                 {Object.entries(snapshot?.featureFlags ?? {}).map(([k, v]) => (
                   <li key={k}>
                     {k}: {String(v)}
@@ -142,7 +142,7 @@ export function AdminTenantDiagnosticsDrawer({
                 {snapshot?.emailConfig?.providerConfigured ? 'configured' : 'missing'})
               </p>
               {snapshot?.recentEmailFailures?.length ? (
-                <ul className="mt-1 text-[var(--text-muted)]">
+                <ul className="mt-1 text-ink-muted">
                   {snapshot.recentEmailFailures.map(
                     (e: { id: string; eventType: string; recipientRedacted: string }) => (
                       <li key={e.id}>
@@ -152,13 +152,13 @@ export function AdminTenantDiagnosticsDrawer({
                   )}
                 </ul>
               ) : (
-                <p className="text-[var(--text-muted)]">{t('diagnostics.noRecentFailures')}</p>
+                <p className="text-ink-muted">{t('diagnostics.noRecentFailures')}</p>
               )}
             </Section>
 
             {usage && (
               <Section title={t('diagnostics.usageMeters')}>
-                <pre className="text-xs bg-[var(--surface-mid)] p-2 rounded overflow-x-auto max-h-32">
+                <pre className="text-xs bg-surface-mid p-2 rounded overflow-x-auto max-h-32">
                   {JSON.stringify(usage, null, 2)}
                 </pre>
               </Section>
@@ -166,7 +166,7 @@ export function AdminTenantDiagnosticsDrawer({
 
             {entitlements?.plan && (
               <Section title={t('diagnostics.entitlements')}>
-                <p className="text-[var(--text-muted)]">
+                <p className="text-ink-muted">
                   Plan code: {entitlements.plan.code} · overrides:{' '}
                   {(entitlements.overrides ?? []).length}
                 </p>
@@ -177,7 +177,7 @@ export function AdminTenantDiagnosticsDrawer({
               {onNavigateLimits && (
                 <button
                   type="button"
-                  className="text-sm text-[var(--brand)] underline"
+                  className="text-sm text-brand underline"
                   onClick={onNavigateLimits}
                 >
                   {t('diagnostics.manageLimits')}
@@ -186,7 +186,7 @@ export function AdminTenantDiagnosticsDrawer({
               {onNavigateFeatures && (
                 <button
                   type="button"
-                  className="text-sm text-[var(--brand)] underline"
+                  className="text-sm text-brand underline"
                   onClick={onNavigateFeatures}
                 >
                   {t('diagnostics.featureOverrides')}

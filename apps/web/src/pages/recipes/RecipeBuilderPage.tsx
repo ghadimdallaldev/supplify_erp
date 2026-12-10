@@ -216,7 +216,7 @@ export function RecipeBuilderPage() {
               </div>
               {targetFoodCostPct && (
                 <div className="sm:col-span-2 max-w-md">
-                  <p className="mb-2 text-xs text-[var(--text-muted)]">
+                  <p className="mb-2 text-xs text-ink-muted">
                     {t('builder.targetFoodCostPreview')}
                   </p>
                   <FoodCostBar
@@ -247,9 +247,9 @@ export function RecipeBuilderPage() {
               {ingredients.map((ing, index) => (
                 <fieldset
                   key={index}
-                  className="relative grid min-w-0 gap-3 rounded-xl border border-[var(--app-border)] p-3 sm:grid-cols-2"
+                  className="relative grid min-w-0 gap-3 rounded-xl border border-line p-3 sm:grid-cols-2"
                 >
-                  <legend className="px-1 text-sm font-medium text-[var(--text-mid)]">
+                  <legend className="px-1 text-sm font-medium text-ink-mid">
                     {t('builder.ingredientNumber', { number: index + 1 })}
                   </legend>
                   {ingredients.length > 1 && (
@@ -257,7 +257,7 @@ export function RecipeBuilderPage() {
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="absolute end-2 top-1 h-8 w-8 p-0 text-[var(--text-muted)]"
+                      className="absolute end-2 top-1 h-8 w-8 p-0 text-ink-muted"
                       onClick={() => setIngredients((rows) => rows.filter((_, i) => i !== index))}
                       aria-label={t('builder.removeIngredient')}
                     >
@@ -391,7 +391,7 @@ export function RecipeBuilderPage() {
             </CardContent>
           </Card>
 
-          <div className="flex flex-wrap gap-2 rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] p-3 xl:col-span-2">
+          <div className="flex flex-wrap gap-2 rounded-2xl border border-line bg-surface p-3 xl:col-span-2">
             <Button type="submit" disabled={creating || updating}>
               {isEdit ? t('builder.saveChanges') : t('builder.createRecipe')}
             </Button>

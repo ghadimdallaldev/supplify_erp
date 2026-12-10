@@ -53,14 +53,14 @@ export function WasteIntelligenceCard({ days }: { days: number }) {
         ) : null}
 
         {hotspots.length === 0 ? (
-          <p className="text-sm text-[var(--text-muted)]">{t('wasteIntelligence.empty')}</p>
+          <p className="text-sm text-ink-muted">{t('wasteIntelligence.empty')}</p>
         ) : (
           <ul className="grid gap-3">
             {hotspots.map((hotspot) => (
               <li key={hotspot.productId} className="rounded-lg border p-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-medium">{hotspot.productName}</span>
-                  <span className="text-sm text-[var(--text-muted)]">
+                  <span className="text-sm text-ink-muted">
                     {hotspot.currentWasteCost == null
                       ? '—'
                       : formatCurrency(hotspot.currentWasteCost)}
@@ -84,7 +84,7 @@ export function WasteIntelligenceCard({ days }: { days: number }) {
         )}
 
         {uncosted > 0 ? (
-          <p className="text-xs text-[var(--text-muted)]">
+          <p className="text-xs text-ink-muted">
             {t('wasteIntelligence.missingCostCoverage', { count: uncosted })}
           </p>
         ) : null}

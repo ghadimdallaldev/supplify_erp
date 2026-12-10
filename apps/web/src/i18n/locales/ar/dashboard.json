@@ -52,13 +52,7 @@
     "stateVisited": "تمت زيارتها",
     "stateSkipped": "تم تخطيها"
   },
-  "greeting": {
-    "morning": "صباح الخير",
-    "afternoon": "طاب يومك",
-    "evening": "مساء الخير",
-    "fallbackName": "صديقي",
-    "withName": "{{greeting}}، {{name}}"
-  },
+  "title": "لوحة المعلومات",
   "error": {
     "loadFailed": "فشل تحميل لوحة التحكم",
     "refreshHint": "يرجى محاولة تحديث الصفحة"

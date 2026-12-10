@@ -106,18 +106,18 @@ export function PublicBookingSettingsCard({ readOnly = false }: { readOnly?: boo
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
         {isLoading ? (
-          <div className="flex items-center gap-2 text-[var(--text-muted)]">
+          <div className="flex items-center gap-2 text-ink-muted">
             <Loader2 className="h-4 w-4 animate-spin" />
             {t('publicBooking.loading')}
           </div>
         ) : (
           <>
-            <div className="rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)] p-3 space-y-2">
+            <div className="rounded-xl border border-line bg-brand-ultra p-3 space-y-2">
               <p className="flex items-center gap-2 font-medium text-[var(--text)]">
                 <LayoutGrid className="h-4 w-4" />
                 {t('publicBooking.tableCapacity')}
               </p>
-              <p className="text-[var(--text-muted)]">
+              <p className="text-ink-muted">
                 {data?.tableCount
                   ? t('publicBooking.capacitySummary', {
                       count: data.tableCount,
@@ -127,7 +127,7 @@ export function PublicBookingSettingsCard({ readOnly = false }: { readOnly?: boo
               </p>
             </div>
 
-            <p className="text-[var(--text-muted)]">{data?.note}</p>
+            <p className="text-ink-muted">{data?.note}</p>
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
@@ -236,13 +236,13 @@ export function PublicBookingSettingsCard({ readOnly = false }: { readOnly?: boo
               </div>
             </div>
 
-            <div className="space-y-3 rounded-xl border border-[var(--app-border)] p-3">
+            <div className="space-y-3 rounded-xl border border-line p-3">
               <Label htmlFor="deposit-mode">
                 {t('publicBooking.depositMode', { defaultValue: 'Deposit policy' })}
               </Label>
               <select
                 id="deposit-mode"
-                className="flex h-10 w-full rounded-md border border-[var(--app-border)] bg-transparent px-3 text-sm"
+                className="flex h-10 w-full rounded-md border border-line bg-transparent px-3 text-sm"
                 value={depositMode}
                 disabled={readOnly}
                 onChange={(e) => setDepositMode(e.target.value as 'none' | 'fixed' | 'percent')}
@@ -288,7 +288,7 @@ export function PublicBookingSettingsCard({ readOnly = false }: { readOnly?: boo
               />
             </div>
 
-            <div className="space-y-3 rounded-xl border border-[var(--app-border)] p-3">
+            <div className="space-y-3 rounded-xl border border-line p-3">
               <p className="flex items-center gap-2 font-medium">
                 <Ban className="h-4 w-4" />
                 {t('publicBooking.blackouts', { defaultValue: 'Blackout dates' })}
@@ -316,7 +316,7 @@ export function PublicBookingSettingsCard({ readOnly = false }: { readOnly?: boo
                   </Button>
                 </div>
               ) : null}
-              <ul className="space-y-1 text-[var(--text-muted)]">
+              <ul className="space-y-1 text-ink-muted">
                 {(blackoutData?.blackouts ?? []).map((b) => (
                   <li key={b.id} className="flex items-center justify-between gap-2">
                     <span>

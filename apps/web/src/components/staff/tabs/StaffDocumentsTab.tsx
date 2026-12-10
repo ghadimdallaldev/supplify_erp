@@ -195,24 +195,21 @@ export function StaffDocumentsTab() {
             ) : null}
           </div>
           {documentsLoading ? (
-            <p className="text-sm text-[var(--text-muted)]">{t('documents.loadingDocuments')}</p>
+            <p className="text-sm text-ink-muted">{t('documents.loadingDocuments')}</p>
           ) : documents.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[var(--app-border-mid)] bg-[var(--brand-ultra)] p-6 text-center text-sm text-[var(--text-muted)]">
+            <div className="rounded-lg border border-dashed border-line-strong bg-brand-ultra p-6 text-center text-sm text-ink-muted">
               <p>{t('documents.noDocuments')}</p>
             </div>
           ) : (
             <div className="space-y-3">
               {documents.map((doc) => (
-                <div
-                  key={doc.id}
-                  className="rounded-xl border border-[var(--app-border)] bg-white p-4 shadow-sm"
-                >
+                <div key={doc.id} className="rounded-xl border border-line bg-white p-4 shadow-sm">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-semibold text-[var(--text)]">
+                      <p className="text-sm font-semibold text-ink">
                         {doc.title || doc.docType} · {doc.staff?.name}
                       </p>
-                      <p className="text-xs text-[var(--text-muted)]">
+                      <p className="text-xs text-ink-muted">
                         {doc.expiresAt
                           ? t('documents.expiresDate', {
                               date: format(new Date(doc.expiresAt), 'MMM d, yyyy'),
@@ -224,7 +221,7 @@ export function StaffDocumentsTab() {
                       href={doc.fileUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-xs font-medium text-[var(--brand-mid)] hover:underline"
+                      className="text-xs font-medium text-brand-mid hover:underline"
                     >
                       {t('documents.viewFile')}
                     </a>
@@ -243,10 +240,8 @@ export function StaffDocumentsTab() {
         </CardHeader>
         <CardContent className="grid gap-6 lg:grid-cols-2">
           <div className="space-y-3">
-            <div className="rounded-lg border border-[var(--app-border)] bg-white p-4 shadow-sm">
-              <h3 className="text-sm font-semibold text-[var(--text)]">
-                {t('documents.logIncident')}
-              </h3>
+            <div className="rounded-lg border border-line bg-white p-4 shadow-sm">
+              <h3 className="text-sm font-semibold text-ink">{t('documents.logIncident')}</h3>
               <div className="mt-3 space-y-2 text-sm">
                 <div>
                   <Label htmlFor="incidentStaff">{t('shared.staff')}</Label>
@@ -327,30 +322,28 @@ export function StaffDocumentsTab() {
 
             <div className="space-y-2">
               {incidentsLoading ? (
-                <p className="text-sm text-[var(--text-muted)]">
-                  {t('documents.loadingIncidents')}
-                </p>
+                <p className="text-sm text-ink-muted">{t('documents.loadingIncidents')}</p>
               ) : incidents.length === 0 ? (
-                <p className="text-sm text-[var(--text-muted)]">{t('documents.noIncidents')}</p>
+                <p className="text-sm text-ink-muted">{t('documents.noIncidents')}</p>
               ) : (
                 incidents.slice(0, 5).map((incident) => (
                   <div
                     key={incident.id}
-                    className="rounded-lg border border-[var(--app-border)] bg-white p-3 shadow-sm"
+                    className="rounded-lg border border-line bg-white p-3 shadow-sm"
                   >
                     <div className="flex items-center justify-between">
-                      <p className="text-sm font-semibold text-[var(--text)]">
+                      <p className="text-sm font-semibold text-ink">
                         {incident.category} · {incident.staff?.name || t('shared.unassigned')}
                       </p>
                       <Badge className="bg-[var(--red-pale)] text-[var(--red)]">
                         {incident.severity.toLowerCase()}
                       </Badge>
                     </div>
-                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    <p className="mt-1 text-xs text-ink-muted">
                       {format(new Date(incident.occurredAt), 'MMM d, yyyy · p')}
                     </p>
                     {incident.notes ? (
-                      <p className="mt-1 text-xs text-[var(--text-muted)]">{incident.notes}</p>
+                      <p className="mt-1 text-xs text-ink-muted">{incident.notes}</p>
                     ) : null}
                   </div>
                 ))
@@ -359,10 +352,8 @@ export function StaffDocumentsTab() {
           </div>
 
           <div className="space-y-3">
-            <div className="rounded-lg border border-[var(--app-border)] bg-white p-4 shadow-sm">
-              <h3 className="text-sm font-semibold text-[var(--text)]">
-                {t('documents.performanceNotes')}
-              </h3>
+            <div className="rounded-lg border border-line bg-white p-4 shadow-sm">
+              <h3 className="text-sm font-semibold text-ink">{t('documents.performanceNotes')}</h3>
               <div className="mt-3 space-y-2 text-sm">
                 <div>
                   <Label htmlFor="performanceStaff">{t('shared.staff')}</Label>
@@ -431,20 +422,20 @@ export function StaffDocumentsTab() {
 
             <div className="space-y-2">
               {notesLoading ? (
-                <p className="text-sm text-[var(--text-muted)]">{t('documents.loadingNotes')}</p>
+                <p className="text-sm text-ink-muted">{t('documents.loadingNotes')}</p>
               ) : performanceNotes.length === 0 ? (
-                <p className="text-sm text-[var(--text-muted)]">{t('documents.noNotes')}</p>
+                <p className="text-sm text-ink-muted">{t('documents.noNotes')}</p>
               ) : (
                 performanceNotes.slice(0, 5).map((note) => (
                   <div
                     key={note.id}
-                    className="rounded-lg border border-[var(--app-border)] bg-white p-3 shadow-sm"
+                    className="rounded-lg border border-line bg-white p-3 shadow-sm"
                   >
-                    <p className="text-sm font-semibold text-[var(--text)]">
+                    <p className="text-sm font-semibold text-ink">
                       {note.staff?.name} · {t(`shared.performanceNoteType.${note.noteType}`)}
                     </p>
-                    <p className="mt-1 text-xs text-[var(--text-muted)]">{note.body}</p>
-                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    <p className="mt-1 text-xs text-ink-muted">{note.body}</p>
+                    <p className="mt-1 text-xs text-ink-muted">
                       {format(new Date(note.createdAt), 'MMM d, yyyy · p')}
                     </p>
                   </div>

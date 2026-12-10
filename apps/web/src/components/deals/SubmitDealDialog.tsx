@@ -51,7 +51,7 @@ export function SubmitDealDialog({
         <DialogHeader>
           <DialogTitle>{t('submitDialog.title')}</DialogTitle>
         </DialogHeader>
-        <p className="text-sm text-[var(--text-muted)]">
+        <p className="text-sm text-ink-muted">
           {dealName
             ? t('submitDialog.descriptionWithName', { name: dealName })
             : t('submitDialog.description')}

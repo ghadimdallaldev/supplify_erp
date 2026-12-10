@@ -44,7 +44,7 @@ export const SUPPLIER_NOTIFICATION_FIELD_KEYS: Array<keyof SupplierNotificationP
 
 export function SupplierSettingsTabLoading({ className = 'py-12' }: { className?: string }) {
   return (
-    <div className={`flex justify-center text-[var(--text-muted)] ${className}`}>
+    <div className={`flex justify-center text-ink-muted ${className}`}>
       <Loader2 className="h-8 w-8 animate-spin" />
     </div>
   )

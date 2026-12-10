@@ -350,7 +350,7 @@ export function RegisterCompletePage() {
                       </Label>
                       <div className="relative">
                         <Building2
-                          className="absolute start-3 top-3 h-4 w-4 text-[var(--text-muted)]"
+                          className="absolute start-3 top-3 h-4 w-4 text-ink-muted"
                           aria-hidden
                         />
                         <Input

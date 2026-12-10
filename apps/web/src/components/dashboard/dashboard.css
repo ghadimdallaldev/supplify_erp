@@ -2,7 +2,7 @@
    are left untouched; everything here is keyed to dashboard-only class names.
    The daily dashboard deliberately carries no entrance motion. */
 
-/* ── Header: greeting + live status + actions; the guide toggle joins the row ── */
+/* ── Header: workspace title + status + actions; the guide toggle joins the row ── */
 
 .dashboard-top {
   display: grid;
@@ -11,7 +11,7 @@
   gap: 14px 8px;
 }
 
-.dashboard-top > .dashboard-greeting {
+.dashboard-top > .dashboard-heading {
   grid-column: 1 / -1;
 }
 
@@ -27,7 +27,7 @@
     gap: 16px 8px;
   }
 
-  .dashboard-top > .dashboard-greeting {
+  .dashboard-top > .dashboard-heading {
     grid-column: 1;
     grid-row: 1;
   }
@@ -48,29 +48,13 @@
   }
 }
 
-.dashboard-greeting h1 {
-  margin: 0;
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  color: var(--text);
-  text-wrap: balance;
-}
-
-@media (min-width: 768px) {
-  .dashboard-greeting h1 {
-    font-size: 2.125rem;
-  }
-}
-
 .dashboard-status {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 10px;
   margin: 8px 0 0;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   color: var(--text-mid);
 }
 
@@ -91,17 +75,14 @@
 
 .dashboard-status-live[data-tone='active'] .dashboard-status-dot {
   background: var(--amber-mid);
-  box-shadow: 0 0 0 3px var(--amber-pale);
 }
 
 .dashboard-status-live[data-tone='clear'] .dashboard-status-dot {
   background: var(--mint-mid);
-  box-shadow: 0 0 0 3px var(--mint-pale);
 }
 
 .dashboard-status-live[data-tone='fresh'] .dashboard-status-dot {
   background: var(--brand);
-  box-shadow: 0 0 0 3px var(--brand-pale);
 }
 
 .dashboard-status-sep {
@@ -133,7 +114,7 @@
   gap: 1px;
   overflow: hidden;
   border: 1px solid var(--app-border);
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--app-border);
 }
 
@@ -145,65 +126,13 @@
 
 .dashboard-kpi {
   min-width: 0;
-  padding: 16px;
   background: var(--surface);
-}
-
-@media (min-width: 640px) {
-  .dashboard-kpi {
-    padding: 20px 22px;
-  }
 }
 
 @media (max-width: 1023px) {
   .dashboard-kpi:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
-}
-
-.dashboard-kpi-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--text-mid);
-}
-
-.dashboard-kpi-dot {
-  width: 7px;
-  height: 7px;
-  flex-shrink: 0;
-  border-radius: 999px;
-  background: var(--amber-mid);
-}
-
-.dashboard-kpi-value {
-  margin: 10px 0 0;
-  overflow-wrap: break-word;
-  font-size: clamp(1.125rem, 5.4vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-}
-
-@media (min-width: 640px) {
-  .dashboard-kpi-value {
-    font-size: 2rem;
-  }
-}
-
-.dashboard-kpi[data-empty] .dashboard-kpi-value {
-  color: var(--text-muted);
-}
-
-.dashboard-kpi-meta {
-  margin: 6px 0 0;
-  font-size: 0.8125rem;
-  color: var(--text-muted);
 }
 
 /* ── Widget grid: no orphan hole when the third panel wraps ─────────────── */
@@ -337,7 +266,7 @@
 
 .dashboard-trend-value {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: 1.875rem;
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.025em;
@@ -347,7 +276,7 @@
 
 .dashboard-trend-caption {
   margin: 4px 0 0;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
 }
 
@@ -381,7 +310,7 @@
   background: var(--surface);
   color: var(--text);
   box-shadow:
-    0 1px 2px rgb(39 36 58 / 0.08),
+    var(--shadow-xs),
     0 0 0 1px var(--app-border);
 }
 

@@ -172,7 +172,7 @@ export function AccountDeletionPage() {
   }
 
   return (
-    <main className="min-h-dvh bg-[#f7f4ed]">
+    <main className="min-h-dvh bg-canvas">
       <div className="mx-auto flex max-w-3xl flex-col gap-5 px-4 py-8 sm:px-6 sm:py-12">
         <PageHeader
           title={t('deletion.title')}
@@ -245,7 +245,7 @@ export function AccountDeletionPage() {
                   {(['deleted', 'anonymized', 'retained'] as const).map((kind) => (
                     <section
                       key={kind}
-                      className="rounded-xl border border-[var(--app-border)] bg-[var(--app-bg-subtle)] px-3.5 py-3"
+                      className="rounded-xl border border-line bg-subtle px-3.5 py-3"
                     >
                       <h2 className="font-medium">{t('deletion.retention.' + kind)}</h2>
                       <ul className="mt-1 list-disc space-y-1 ps-4 text-muted-foreground">
@@ -259,7 +259,7 @@ export function AccountDeletionPage() {
               )}
 
               {status?.blockers?.length ? (
-                <div className="space-y-4 rounded-xl border border-[var(--amber-mid)]/35 bg-[var(--amber-pale)] p-4">
+                <div className="space-y-4 rounded-xl border border-amber-mid/35 bg-amber-pale p-4">
                   <div className="flex items-start gap-2">
                     <AlertTriangle
                       className="mt-0.5 size-4 shrink-0 text-[var(--amber)]"
@@ -327,7 +327,7 @@ export function AccountDeletionPage() {
               ) : null}
 
               {status?.canDelete ? (
-                <div className="space-y-3 rounded-xl border border-[var(--red)]/30 p-4">
+                <div className="space-y-3 rounded-xl border border-red/30 p-4">
                   <Label htmlFor="confirm-delete">{t('deletion.confirm')}</Label>
                   <Input
                     id="confirm-delete"

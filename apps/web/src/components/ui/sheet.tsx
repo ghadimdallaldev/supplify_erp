@@ -5,6 +5,7 @@ import { X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { cn } from '../../lib/utils'
+import { buttonVariants } from './button'
 
 const Sheet = DialogPrimitive.Root
 
@@ -21,11 +22,10 @@ const SheetOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      'fixed inset-0 z-50 bg-black/60',
+      'fixed inset-0 z-50 bg-[var(--scrim)]',
       'data-[state=open]:animate-in data-[state=closed]:animate-out',
       'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
-      'data-[state=closed]:duration-150 data-[state=open]:duration-200',
-      'motion-reduce:animate-none',
+      'data-[state=closed]:duration-exit data-[state=open]:duration-ui',
       className
     )}
     {...props}
@@ -33,27 +33,24 @@ const SheetOverlay = React.forwardRef<
 ))
 SheetOverlay.displayName = DialogPrimitive.Overlay.displayName
 
-const sheetVariants = cva(
-  'workspace-sheet fixed z-50 gap-4 border border-[var(--app-border)] bg-[var(--surface)] p-4 text-[var(--text)] shadow-xl',
-  {
-    variants: {
-      side: {
-        top: 'inset-x-0 top-0 border-b',
-        bottom: 'inset-x-0 bottom-0 border-t',
-        left: 'inset-y-0 start-0 h-full border-e',
-        right: 'inset-y-0 end-0 h-full border-s',
-      },
-      width: {
-        default: 'w-[min(100vw,var(--drawer-default))]',
-        wide: 'w-[min(100vw,var(--drawer-wide))]',
-      },
+const sheetVariants = cva('glass-thick workspace-sheet fixed z-50 gap-4 border p-4 text-ink', {
+  variants: {
+    side: {
+      top: 'inset-x-0 top-0 border-b',
+      bottom: 'inset-x-0 bottom-0 border-t',
+      left: 'inset-y-0 start-0 h-full border-e',
+      right: 'inset-y-0 end-0 h-full border-s',
     },
-    defaultVariants: {
-      side: 'right',
-      width: 'default',
+    width: {
+      default: 'w-[min(100vw,var(--drawer-default))]',
+      wide: 'w-[min(100vw,var(--drawer-wide))]',
     },
-  }
-)
+  },
+  defaultVariants: {
+    side: 'right',
+    width: 'default',
+  },
+})
 
 interface SheetContentProps
   extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
@@ -74,8 +71,13 @@ const SheetContent = React.forwardRef<
         {...props}
       >
         {children}
-        <DialogPrimitive.Close className="erp-pressable absolute end-3 top-3 flex size-9 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--app-bg-subtle)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-action)]">
-          <X className="h-4 w-4" />
+        <DialogPrimitive.Close
+          className={cn(
+            buttonVariants({ variant: 'ghost', size: 'icon' }),
+            'absolute end-3 top-3 text-ink-muted'
+          )}
+        >
+          <X className="size-4" />
           <span className="sr-only">{t('actions.close')}</span>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>
@@ -103,10 +105,7 @@ const SheetTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn(
-      'text-lg font-semibold leading-none tracking-tight text-[var(--text)]',
-      className
-    )}
+    className={cn('text-lg font-semibold text-ink', className)}
     {...props}
   />
 ))
@@ -118,7 +117,7 @@ const SheetDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn('text-sm text-[var(--text-muted)]', className)}
+    className={cn('text-sm text-ink-muted', className)}
     {...props}
   />
 ))

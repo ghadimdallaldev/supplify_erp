@@ -47,7 +47,7 @@ function StaffMetricCard({
     <button
       type="button"
       onClick={onClick}
-      className="group w-full rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)] focus-visible:ring-offset-2"
+      className="group w-full rounded-xl text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mid focus-visible:ring-offset-2"
     >
       {card}
     </button>
@@ -184,24 +184,20 @@ export function StaffTodayTab({ onTabChange }: StaffTodayTabProps) {
     <div className="space-y-5">
       <section
         data-testid="staff-labour-hero"
-        className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-gradient-to-br from-[var(--brand-ultra)] via-[var(--surface)] to-[var(--surface)] p-4 sm:p-5"
+        className="overflow-hidden rounded-xl border border-line bg-surface-mid p-4 sm:p-5"
       >
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 space-y-1">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--brand-mid)]">
-              {t('today.heroEyebrow')}
-            </p>
-            <h2 className="text-xl font-bold text-[var(--text)] sm:text-2xl">{formattedDate}</h2>
-            <p className="max-w-xl text-sm text-[var(--text-muted)]">
-              {t('today.heroDescription')}
-            </p>
+            <p className="text-[11px] font-semibold text-brand-mid">{t('today.heroEyebrow')}</p>
+            <h2 className="text-xl font-bold text-ink sm:text-2xl">{formattedDate}</h2>
+            <p className="max-w-xl text-sm text-ink-muted">{t('today.heroDescription')}</p>
             {data.meta?.openEntriesIncluded ? (
-              <p className="text-xs text-[var(--text-mid)]">{t('today.openEntriesNote')}</p>
+              <p className="text-xs text-ink-mid">{t('today.openEntriesNote')}</p>
             ) : null}
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
             <Button size="sm" onClick={() => onTabChange('schedule')}>
-              <CalendarDays className="mr-1.5 h-4 w-4" aria-hidden />
+              <CalendarDays className="me-1.5 h-4 w-4" aria-hidden />
               {t('today.schedule')}
             </Button>
             <Button size="sm" variant="outline" onClick={() => onTabChange('team')}>
@@ -218,8 +214,8 @@ export function StaffTodayTab({ onTabChange }: StaffTodayTabProps) {
 
       <div className="space-y-3">
         <div className="flex items-baseline justify-between gap-2">
-          <h3 className="text-sm font-semibold text-[var(--text)]">{t('today.coverageHeading')}</h3>
-          <p className="text-xs text-[var(--text-muted)]">{t('today.coverageHint')}</p>
+          <h3 className="text-sm font-semibold text-ink">{t('today.coverageHeading')}</h3>
+          <p className="text-xs text-ink-muted">{t('today.coverageHint')}</p>
         </div>
         <div
           data-testid="staff-labour-summary"
@@ -232,7 +228,7 @@ export function StaffTodayTab({ onTabChange }: StaffTodayTabProps) {
       </div>
 
       <div className="space-y-3">
-        <h3 className="text-sm font-semibold text-[var(--text)]">{t('today.requestsHeading')}</h3>
+        <h3 className="text-sm font-semibold text-ink">{t('today.requestsHeading')}</h3>
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {opsMetrics.map((metric) => (
             <StaffMetricCard key={metric.label} {...metric} />
@@ -250,15 +246,13 @@ export function StaffTodayTab({ onTabChange }: StaffTodayTabProps) {
           }
         >
           {alerts.length === 0 ? (
-            <div className="flex items-start gap-3 rounded-xl border border-[var(--mint)]/25 bg-[var(--mint-pale)]/40 p-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--mint-pale)]">
+            <div className="flex items-start gap-3 rounded-xl border border-mint/25 bg-mint-pale/40 p-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-mint-pale">
                 <CheckCircle2 className="h-5 w-5 text-[var(--mint)]" aria-hidden />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[var(--text)]">
-                  {t('today.attention.allClear')}
-                </p>
-                <p className="mt-0.5 text-sm text-[var(--text-muted)]">
+                <p className="text-sm font-semibold text-ink">{t('today.attention.allClear')}</p>
+                <p className="mt-0.5 text-sm text-ink-muted">
                   {attendanceIssues === 0 && pendingActions === 0
                     ? t('today.attention.noIssues')
                     : t('today.attention.noCritical')}
@@ -271,7 +265,7 @@ export function StaffTodayTab({ onTabChange }: StaffTodayTabProps) {
               {alerts.map((alert) => (
                 <li
                   key={alert.id}
-                  className="flex flex-col gap-3 px-4 py-4 transition-colors hover:bg-[var(--brand-ultra)]/50 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+                  className="flex flex-col gap-3 px-4 py-4 transition-colors hover:bg-brand-ultra/50 sm:flex-row sm:items-center sm:justify-between sm:px-5"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -285,9 +279,9 @@ export function StaffTodayTab({ onTabChange }: StaffTodayTabProps) {
                         }
                         label={alert.severity}
                       />
-                      <p className="text-sm font-semibold text-[var(--text)]">{alert.title}</p>
+                      <p className="text-sm font-semibold text-ink">{alert.title}</p>
                     </div>
-                    <p className="mt-1 text-xs text-[var(--text-mid)]">{alert.message}</p>
+                    <p className="mt-1 text-xs text-ink-mid">{alert.message}</p>
                   </div>
                   {alert.deepLinkTab ? (
                     <Button
@@ -314,10 +308,10 @@ export function StaffTodayTab({ onTabChange }: StaffTodayTabProps) {
               {overtimeRisk.map((row) => (
                 <li
                   key={row.staffId}
-                  className="flex items-center justify-between gap-3 px-4 py-3 text-sm transition-colors hover:bg-[var(--brand-ultra)]/50 sm:px-5"
+                  className="flex items-center justify-between gap-3 px-4 py-3 text-sm transition-colors hover:bg-brand-ultra/50 sm:px-5"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--amber-pale)]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-pale">
                       <Timer className="h-4 w-4 text-[var(--amber)]" aria-hidden />
                     </span>
                     <span className="truncate font-medium text-[var(--text)]">{row.staffName}</span>
@@ -337,60 +331,60 @@ export function StaffTodayTab({ onTabChange }: StaffTodayTabProps) {
             <div className="grid gap-2 sm:grid-cols-2">
               <Button
                 variant="outline"
-                className="h-auto justify-start px-4 py-3 text-left"
+                className="h-auto justify-start px-4 py-3 text-start"
                 onClick={() => onTabChange('schedule')}
               >
-                <CalendarDays className="mr-2 h-4 w-4 shrink-0 text-[var(--brand-mid)]" />
+                <CalendarDays className="me-2 h-4 w-4 shrink-0 text-brand-mid" />
                 <span>
                   <span className="block text-sm font-medium">
                     {t('today.quickActions.adjustSchedule')}
                   </span>
-                  <span className="block text-xs text-[var(--text-muted)]">
+                  <span className="block text-xs text-ink-muted">
                     {t('today.quickActions.adjustScheduleDesc')}
                   </span>
                 </span>
               </Button>
               <Button
                 variant="outline"
-                className="h-auto justify-start px-4 py-3 text-left"
+                className="h-auto justify-start px-4 py-3 text-start"
                 onClick={() => onTabChange('pto')}
               >
-                <Palmtree className="mr-2 h-4 w-4 shrink-0 text-[var(--brand-mid)]" />
+                <Palmtree className="me-2 h-4 w-4 shrink-0 text-brand-mid" />
                 <span>
                   <span className="block text-sm font-medium">
                     {t('today.quickActions.reviewTimeOff')}
                   </span>
-                  <span className="block text-xs text-[var(--text-muted)]">
+                  <span className="block text-xs text-ink-muted">
                     {t('today.quickActions.reviewTimeOffDesc')}
                   </span>
                 </span>
               </Button>
               <Button
                 variant="outline"
-                className="h-auto justify-start px-4 py-3 text-left"
+                className="h-auto justify-start px-4 py-3 text-start"
                 onClick={() => onTabChange('team')}
               >
-                <UserCheck className="mr-2 h-4 w-4 shrink-0 text-[var(--brand-mid)]" />
+                <UserCheck className="me-2 h-4 w-4 shrink-0 text-brand-mid" />
                 <span>
                   <span className="block text-sm font-medium">
                     {t('today.quickActions.checkWorking')}
                   </span>
-                  <span className="block text-xs text-[var(--text-muted)]">
+                  <span className="block text-xs text-ink-muted">
                     {t('today.quickActions.checkWorkingDesc')}
                   </span>
                 </span>
               </Button>
               <Button
                 variant="outline"
-                className="h-auto justify-start px-4 py-3 text-left"
+                className="h-auto justify-start px-4 py-3 text-start"
                 onClick={() => onTabChange('reports')}
               >
-                <DollarSign className="mr-2 h-4 w-4 shrink-0 text-[var(--brand-mid)]" />
+                <DollarSign className="me-2 h-4 w-4 shrink-0 text-brand-mid" />
                 <span>
                   <span className="block text-sm font-medium">
                     {t('today.quickActions.payrollPreview')}
                   </span>
-                  <span className="block text-xs text-[var(--text-muted)]">
+                  <span className="block text-xs text-ink-muted">
                     {t('today.quickActions.payrollPreviewDesc')}
                   </span>
                 </span>

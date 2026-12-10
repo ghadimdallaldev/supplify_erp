@@ -34,16 +34,14 @@ export function WeeklyIntelligenceSummaryCard() {
       </CardHeader>
       <CardContent>
         {total === 0 ? (
-          <p className="text-sm text-[var(--text-muted)]">
-            No review signals are currently flagged.
-          </p>
+          <p className="text-sm text-ink-muted">No review signals are currently flagged.</p>
         ) : (
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
             {ITEMS.map(({ key, label, Icon }) => (
-              <li key={key} className="rounded-md border border-[var(--app-border)] p-3">
+              <li key={key} className="rounded-md border border-line p-3">
                 <Icon className="mb-2 h-4 w-4 text-[var(--brand-mid)]" />
                 <p className="text-xl font-semibold">{data.summary[key]}</p>
-                <p className="text-xs text-[var(--text-muted)]">{label}</p>
+                <p className="text-xs text-ink-muted">{label}</p>
               </li>
             ))}
           </ul>

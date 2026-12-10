@@ -173,7 +173,7 @@ function AdminChangePlanDialogContent({
               </SelectTrigger>
             </Select>
             {!changePlanPlansLoading && changePlanPlanOptions.length === 0 && (
-              <p className="mt-1 text-sm text-[var(--amber)]">
+              <p className="mt-1 text-sm text-amber">
                 {t('changePlan.noPlansForTenant', { tenantType: tenantTypeLabel.toLowerCase() })}
               </p>
             )}
@@ -187,16 +187,16 @@ function AdminChangePlanDialogContent({
             {t('changePlan.previewImpact')}
           </Button>
           {changePlanPreview && (
-            <div className="space-y-3 rounded-lg border border-[var(--app-border)] p-4 text-sm">
+            <div className="space-y-3 rounded-lg border border-line p-4 text-sm">
               {!hasPreviewContent(changePlanPreview) && (
-                <p className="text-[var(--text-muted)]">{t('changePlan.noImpact')}</p>
+                <p className="text-ink-muted">{t('changePlan.noImpact')}</p>
               )}
               {(changePlanPreview.willExceed?.length ?? 0) > 0 && (
                 <div>
                   <p className="font-semibold text-[var(--amber)]">
                     {t('changePlan.usageExceedsTitle')}
                   </p>
-                  <ul className="mt-1 list-disc pl-4">
+                  <ul className="mt-1 list-disc ps-4">
                     {changePlanPreview.willExceed!.map((e) => (
                       <li key={e.limitKey}>
                         {t('changePlan.limitEntry', {
@@ -212,7 +212,7 @@ function AdminChangePlanDialogContent({
               {((changePlanPreview.featureDiff?.enabled?.length ?? 0) > 0 ||
                 (changePlanPreview.featureDiff?.disabled?.length ?? 0) > 0) && (
                 <div>
-                  <p className="font-semibold text-[var(--text-mid)]">
+                  <p className="font-semibold text-ink-mid">
                     {t('changePlan.featureChangesTitle')}
                   </p>
                   {(changePlanPreview.featureDiff?.enabled?.length ?? 0) > 0 && (
@@ -236,9 +236,7 @@ function AdminChangePlanDialogContent({
                 </div>
               )}
               {(changePlanPreview.recommendedActions?.length ?? 0) > 0 && (
-                <p className="text-[var(--text-muted)]">
-                  {changePlanPreview.recommendedActions!.join(' ')}
-                </p>
+                <p className="text-ink-muted">{changePlanPreview.recommendedActions!.join(' ')}</p>
               )}
               {(changePlanPreview.willExceed?.length ?? 0) > 0 && (
                 <label className="flex items-center gap-2">

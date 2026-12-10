@@ -66,7 +66,7 @@ export function FeaturedPlacementPanel() {
       <Card data-testid="featured-placement-panel">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Sparkles className="h-4 w-4 text-amber-500" />
+            <Sparkles className="h-4 w-4 text-amber" />
             Featured supplier placement
           </CardTitle>
           <CardDescription>
@@ -76,28 +76,28 @@ export function FeaturedPlacementPanel() {
         </CardHeader>
         <CardContent className="space-y-4">
           {active ? (
-            <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm">
-              <p className="font-medium text-amber-900">Active placement</p>
-              <p className="text-amber-800 mt-1">
+            <div className="rounded-lg border border-amber-mid/40 bg-amber-pale p-3 text-sm">
+              <p className="font-medium text-amber">Active placement</p>
+              <p className="text-amber mt-1">
                 Ends {new Date(active.ends_at).toLocaleDateString()}
               </p>
             </div>
           ) : null}
 
           {!active && pendingReview ? (
-            <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm">
-              <p className="font-medium text-amber-900">Awaiting admin approval</p>
-              <p className="mt-1 text-amber-800">
+            <div className="rounded-lg border border-amber-mid/40 bg-amber-pale p-3 text-sm">
+              <p className="font-medium text-amber">Awaiting admin approval</p>
+              <p className="mt-1 text-amber">
                 Payment was received. The placement period will start after approval.
               </p>
             </div>
           ) : null}
 
           {!active && pendingPay ? (
-            <div className="rounded-lg border border-[var(--app-border)] p-3 text-sm flex items-center justify-between gap-2">
+            <div className="rounded-lg border border-line p-3 text-sm flex items-center justify-between gap-2">
               <div>
                 <p className="font-medium">Payment required</p>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                <p className="text-xs text-ink-muted mt-0.5">
                   Complete card payment to submit this placement for admin review.
                 </p>
               </div>
@@ -108,7 +108,7 @@ export function FeaturedPlacementPanel() {
           ) : null}
 
           {packages.length === 0 ? (
-            <p className="text-sm text-[var(--text-muted)]">No packages available right now.</p>
+            <p className="text-sm text-ink-muted">No packages available right now.</p>
           ) : (
             <ul className="space-y-2">
               {packages.map((pkg: any) => (
@@ -118,7 +118,7 @@ export function FeaturedPlacementPanel() {
                 >
                   <div>
                     <p className="font-medium text-sm">{pkg.display_name || pkg.pricing_key}</p>
-                    <p className="text-xs text-[var(--text-muted)]">
+                    <p className="text-xs text-ink-muted">
                       {pkg.duration_days || 7} days · {formatCurrency(Number(pkg.amount || 0))}
                     </p>
                   </div>
@@ -142,7 +142,7 @@ export function FeaturedPlacementPanel() {
 
           {placements.length > 0 && (
             <div className="pt-2 border-t">
-              <p className="text-xs font-medium text-[var(--text-muted)] mb-2">Recent placements</p>
+              <p className="text-xs font-medium text-ink-muted mb-2">Recent placements</p>
               <ul className="space-y-1">
                 {placements.slice(0, 3).map((p: any) => (
                   <li key={p.id} className="flex items-center gap-2 text-xs">

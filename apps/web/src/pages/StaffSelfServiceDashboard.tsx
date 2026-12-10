@@ -330,7 +330,7 @@ export function StaffSelfServiceDashboard({
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center bg-[var(--brand-ultra)] px-4 py-12">
         <AlertCircle className="h-10 w-10 text-[var(--red)]" />
-        <p className="mt-4 max-w-sm text-center text-sm text-[var(--text-muted)]">
+        <p className="mt-4 max-w-sm text-center text-sm text-ink-muted">
           {getApiErrorMessage(loadErrorDetail, t('portal.dashboard.loadFailed'))}
         </p>
         <Button variant="outline" className="consumer-pressable mt-4" onClick={() => refetch()}>
@@ -387,8 +387,8 @@ export function StaffSelfServiceDashboard({
         <div className="space-y-5">
           {nextShift ? (
             <PublicPanel title={t('portal.dashboard.nextShift')}>
-              <p className="text-lg font-semibold text-[var(--text)]">{nextShift.role}</p>
-              <p className="mt-1 text-sm text-[var(--text-muted)]">
+              <p className="text-lg font-semibold text-ink">{nextShift.role}</p>
+              <p className="mt-1 text-sm text-ink-muted">
                 {new Date(nextShift.shift_date).toLocaleDateString(locale, {
                   weekday: 'long',
                   month: 'short',
@@ -440,7 +440,7 @@ export function StaffSelfServiceDashboard({
                             : t('portal.dashboard.new')}
                         </Badge>
                       </div>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
                         {announcement.body}
                       </p>
                       {announcement.require_ack && !announcement.acknowledged ? (
@@ -480,14 +480,13 @@ export function StaffSelfServiceDashboard({
                     type="button"
                     onClick={() => setSwapForm((prev) => ({ ...prev, shiftId: shift.id }))}
                     className={cn(
-                      'consumer-menu-item flex w-full items-center justify-between py-3 text-left first:pt-0 last:pb-0',
-                      swapForm.shiftId === shift.id &&
-                        'rounded-lg bg-[var(--brand-pale)] px-3 -mx-3'
+                      'consumer-menu-item flex w-full items-center justify-between py-3 text-start first:pt-0 last:pb-0',
+                      swapForm.shiftId === shift.id && 'rounded-lg bg-brand-pale px-3 -mx-3'
                     )}
                   >
                     <div>
                       <p className="font-medium text-[var(--text)]">{shift.role}</p>
-                      <p className="text-sm text-[var(--text-muted)]">
+                      <p className="text-sm text-ink-muted">
                         {new Date(shift.shift_date).toLocaleDateString(locale)} ·{' '}
                         {formatShiftTime(shift.starts_at)}
                       </p>
@@ -540,7 +539,7 @@ export function StaffSelfServiceDashboard({
               </div>
               <Button
                 type="submit"
-                className="consumer-pressable min-h-11 w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+                className="consumer-pressable min-h-11 w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
                 disabled={submittingSwap || !swapForm.shiftId}
               >
                 {submittingSwap
@@ -624,7 +623,7 @@ export function StaffSelfServiceDashboard({
               </div>
               <Button
                 type="submit"
-                className="consumer-pressable min-h-11 w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+                className="consumer-pressable min-h-11 w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
                 disabled={submittingPto}
               >
                 {submittingPto
@@ -695,7 +694,7 @@ export function StaffSelfServiceDashboard({
               </Button>
             </form>
             {availability.length > 0 ? (
-              <ul className="mt-4 divide-y divide-[var(--app-border)] text-sm text-[var(--text-muted)]">
+              <ul className="mt-4 divide-y divide-line text-sm text-ink-muted">
                 {availability.map((row, index) => (
                   <li key={`${row.weekday}-${index}`} className="py-2 first:pt-0 last:pb-0">
                     {weekdays[row.weekday]}:{' '}
@@ -723,7 +722,7 @@ export function StaffSelfServiceDashboard({
                   >
                     <div>
                       <p className="font-medium text-[var(--text)]">{request.type}</p>
-                      <p className="text-xs text-[var(--text-muted)]">
+                      <p className="text-xs text-ink-muted">
                         {new Date(request.start_date).toLocaleDateString(locale)} →{' '}
                         {new Date(request.end_date).toLocaleDateString(locale)}
                       </p>
@@ -754,7 +753,7 @@ export function StaffSelfServiceDashboard({
                     key={entry.id}
                     className="flex items-center justify-between py-3 text-sm first:pt-0 last:pb-0"
                   >
-                    <span className="text-[var(--text-muted)]">
+                    <span className="text-ink-muted">
                       {new Date(entry.clockInAt).toLocaleDateString(locale)} ·{' '}
                       {t('portal.dashboard.timeEntryIn')} {formatShiftTime(entry.clockInAt)}
                       {entry.clockOutAt
@@ -787,7 +786,7 @@ export function StaffSelfServiceDashboard({
                       <p className="truncate font-medium text-[var(--text)]">
                         {document.title ?? document.doc_type}
                       </p>
-                      <p className="text-xs text-[var(--text-muted)]">
+                      <p className="text-xs text-ink-muted">
                         {t('portal.dashboard.uploaded', {
                           date: new Date(document.uploaded_at).toLocaleDateString(locale),
                         })}
@@ -797,7 +796,7 @@ export function StaffSelfServiceDashboard({
                       href={document.file_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="consumer-pressable shrink-0 text-sm font-medium text-[var(--brand-mid)] hover:text-[var(--brand)]"
+                      className="consumer-pressable shrink-0 text-sm font-medium text-brand-mid hover:text-brand"
                     >
                       {t('portal.dashboard.view')}
                     </a>
@@ -824,7 +823,7 @@ export function StaffSelfServiceDashboard({
                       <p className="font-medium text-[var(--text)]">
                         {swap.reason || t('portal.dashboard.defaultSwapReason')}
                       </p>
-                      <p className="text-xs text-[var(--text-muted)]">
+                      <p className="text-xs text-ink-muted">
                         {new Date(swap.created_at).toLocaleString()}
                       </p>
                     </div>

@@ -148,9 +148,7 @@ export function RestaurantDetailPage() {
   if (restaurantLoading) {
     return (
       <div className="text-center py-12">
-        <p className="text-[var(--text-muted)]">
-          {t('detail.loading', { defaultValue: 'Loading…' })}
-        </p>
+        <p className="text-ink-muted">{t('detail.loading', { defaultValue: 'Loading…' })}</p>
       </div>
     )
   }
@@ -163,15 +161,15 @@ export function RestaurantDetailPage() {
             <p className="font-medium text-[var(--text)]">
               {t('common:marketplace.restaurantNotAvailable')}
             </p>
-            <p className="mt-1 text-[var(--text-muted)]">
+            <p className="mt-1 text-ink-muted">
               {t('common:marketplace.restaurantNotAvailableBody')}
             </p>
           </>
         ) : (
-          <p className="text-[var(--text-muted)]">{t('detail.notFound')}</p>
+          <p className="text-ink-muted">{t('detail.notFound')}</p>
         )}
         <Button onClick={() => navigate('/app/restaurants')} className="mt-4">
-          <ArrowLeft className="h-4 w-4 mr-2" />
+          <ArrowLeft className="h-4 w-4 me-2" />
           {t('detail.backToList')}
         </Button>
       </div>
@@ -185,7 +183,7 @@ export function RestaurantDetailPage() {
         description={restaurant.slug}
         breadcrumb={
           <Button variant="outline" size="sm" onClick={() => navigate('/app/restaurants')}>
-            <ArrowLeft className="h-4 w-4 mr-2" />
+            <ArrowLeft className="h-4 w-4 me-2" />
             {t('detail.back')}
           </Button>
         }
@@ -197,12 +195,12 @@ export function RestaurantDetailPage() {
                 size="sm"
                 onClick={() => navigate(`/app/chat?restaurant=${restaurant.id}`)}
               >
-                <MessageSquare className="h-4 w-4 mr-2" />
+                <MessageSquare className="h-4 w-4 me-2" />
                 {t('detail.message')}
               </Button>
             )}
             <Button variant={isPinned ? 'default' : 'outline'} size="sm" onClick={handlePinToggle}>
-              <Pin className="h-4 w-4 mr-2" />
+              <Pin className="h-4 w-4 me-2" />
               {isPinned ? t('detail.pinned') : t('detail.pinRestaurant')}
             </Button>
           </div>
@@ -217,12 +215,12 @@ export function RestaurantDetailPage() {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex items-center space-x-2">
-              <Mail className="h-4 w-4 text-[var(--text-muted)]" />
+              <Mail className="h-4 w-4 text-ink-muted" />
               <span>{restaurant.contact_email}</span>
             </div>
             {restaurant.phone && (
               <div className="flex items-center space-x-2">
-                <Phone className="h-4 w-4 text-[var(--text-muted)]" />
+                <Phone className="h-4 w-4 text-ink-muted" />
                 <span>{restaurant.phone}</span>
               </div>
             )}
@@ -233,7 +231,7 @@ export function RestaurantDetailPage() {
             />
             {restaurant.trade_license_no && (
               <div className="flex items-center space-x-2">
-                <Activity className="h-4 w-4 text-[var(--text-muted)]" />
+                <Activity className="h-4 w-4 text-ink-muted" />
                 <span>{t('detail.license', { number: restaurant.trade_license_no })}</span>
               </div>
             )}
@@ -246,11 +244,11 @@ export function RestaurantDetailPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">{t('detail.stats.totalOrders')}</CardTitle>
-            <ShoppingCart className="h-4 w-4 text-[var(--text-muted)]" />
+            <ShoppingCart className="h-4 w-4 text-ink-muted" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.totalOrders}</div>
-            <p className="text-xs text-[var(--text-muted)] mt-1">
+            <p className="text-xs text-ink-muted mt-1">
               {t('detail.stats.recentOrders', { count: stats.recentOrders })}
             </p>
           </CardContent>
@@ -259,39 +257,35 @@ export function RestaurantDetailPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">{t('detail.stats.totalRevenue')}</CardTitle>
-            <DollarSign className="h-4 w-4 text-[var(--text-muted)]" />
+            <DollarSign className="h-4 w-4 text-ink-muted" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{formatPrice(stats.totalSpent)}</div>
-            <p className="text-xs text-[var(--text-muted)] mt-1">
-              {t('detail.stats.lifetimeValue')}
-            </p>
+            <p className="text-xs text-ink-muted mt-1">{t('detail.stats.lifetimeValue')}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">{t('detail.stats.averageOrder')}</CardTitle>
-            <TrendingUp className="h-4 w-4 text-[var(--text-muted)]" />
+            <TrendingUp className="h-4 w-4 text-ink-muted" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{formatPrice(stats.averageOrderValue)}</div>
-            <p className="text-xs text-[var(--text-muted)] mt-1">{t('detail.stats.perOrder')}</p>
+            <p className="text-xs text-ink-muted mt-1">{t('detail.stats.perOrder')}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">{t('detail.stats.memberSince')}</CardTitle>
-            <Calendar className="h-4 w-4 text-[var(--text-muted)]" />
+            <Calendar className="h-4 w-4 text-ink-muted" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-base">
               {format(new Date(restaurant.created_at), 'MMM yyyy')}
             </div>
-            <p className="text-xs text-[var(--text-muted)] mt-1">
-              {t('detail.stats.customerSince')}
-            </p>
+            <p className="text-xs text-ink-muted mt-1">{t('detail.stats.customerSince')}</p>
           </CardContent>
         </Card>
       </div>
@@ -311,33 +305,29 @@ export function RestaurantDetailPage() {
                   className="flex items-center justify-between p-3 border rounded-lg"
                 >
                   <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 rounded-full bg-[var(--brand-pale)] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-brand-pale flex items-center justify-center">
                       <Package className="h-4 w-4 text-[var(--brand-mid)]" />
                     </div>
                     <div>
                       <p className="font-medium">{product.name}</p>
-                      <p className="text-sm text-[var(--text-muted)]">
+                      <p className="text-sm text-ink-muted">
                         {t('detail.topProducts.sku', { sku: product.sku })}
                       </p>
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="text-end">
                     <p className="font-semibold">
                       {t('detail.topProducts.units', {
                         count:
                           typeof product.totalQuantity === 'number' ? product.totalQuantity : 0,
                       })}
                     </p>
-                    <p className="text-sm text-[var(--text-muted)]">
-                      {formatPrice(product.totalRevenue)}
-                    </p>
+                    <p className="text-sm text-ink-muted">{formatPrice(product.totalRevenue)}</p>
                   </div>
                 </div>
               ))
             ) : (
-              <p className="text-[var(--text-muted)] text-center py-4">
-                {t('detail.topProducts.empty')}
-              </p>
+              <p className="text-ink-muted text-center py-4">{t('detail.topProducts.empty')}</p>
             )}
           </div>
         </CardContent>
@@ -367,11 +357,11 @@ export function RestaurantDetailPage() {
                   <p className="font-medium">
                     {t('detail.recentOrders.orderNumber', { id: order.id.substring(0, 8) })}
                   </p>
-                  <p className="text-sm text-[var(--text-muted)]">
+                  <p className="text-sm text-ink-muted">
                     {format(new Date(order.placed_at || order.created_at), 'MMM dd, yyyy')}
                   </p>
                 </div>
-                <div className="text-right">
+                <div className="text-end">
                   <Badge variant={order.status === 'COMPLETED' ? 'default' : 'secondary'}>
                     {order.status}
                   </Badge>
@@ -380,9 +370,7 @@ export function RestaurantDetailPage() {
               </div>
             ))}
             {restaurantOrders.length === 0 && (
-              <p className="text-[var(--text-muted)] text-center py-4">
-                {t('detail.recentOrders.empty')}
-              </p>
+              <p className="text-ink-muted text-center py-4">{t('detail.recentOrders.empty')}</p>
             )}
           </div>
         </CardContent>

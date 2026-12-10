@@ -131,15 +131,15 @@ export function PickListsTab({ warehouseId }: Props) {
 
   return (
     <div className="space-y-4" data-testid="fulfillment-picklists-tab">
-      <section className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
-        <header className="border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
+      <section className="overflow-hidden rounded-xl border border-line bg-surface">
+        <header className="border-b border-line px-4 py-4 sm:px-5">
           <div className={splitRowClass}>
             <div className="min-w-0">
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
                 <ClipboardList className="h-4 w-4 shrink-0 text-[var(--brand-mid)]" aria-hidden />
                 {t('pickWaves.title', { date: today })}
               </h2>
-              <p className="mt-0.5 text-xs text-[var(--text-mid)]">{t('pickWaves.subtitle')}</p>
+              <p className="mt-0.5 text-xs text-ink-mid">{t('pickWaves.subtitle')}</p>
             </div>
             {canManage && (
               <Button
@@ -163,7 +163,7 @@ export function PickListsTab({ warehouseId }: Props) {
             </div>
           ) : wavesError ? (
             <div className="py-10 text-center" data-testid="picklists-error" role="alert">
-              <p className="text-sm text-[var(--text-muted)]">{t('pickWaves.loadFailed')}</p>
+              <p className="text-sm text-ink-muted">{t('pickWaves.loadFailed')}</p>
               <Button
                 type="button"
                 variant="outline"
@@ -176,17 +176,12 @@ export function PickListsTab({ warehouseId }: Props) {
             </div>
           ) : waves.length === 0 ? (
             <div
-              className="rounded-xl border border-dashed border-[var(--app-border)] bg-[var(--brand-ultra)] py-12 text-center"
+              className="rounded-xl border border-dashed border-line bg-brand-ultra py-12 text-center"
               data-testid="picklists-empty"
             >
-              <ClipboardList
-                className="mx-auto mb-3 h-9 w-9 text-[var(--text-muted)]"
-                aria-hidden
-              />
-              <p className="text-sm font-medium text-[var(--text)]">{t('pickWaves.emptyTitle')}</p>
-              <p className="mt-1 text-xs text-[var(--text-mid)]">
-                {t('pickWaves.emptyDescription')}
-              </p>
+              <ClipboardList className="mx-auto mb-3 h-9 w-9 text-ink-muted" aria-hidden />
+              <p className="text-sm font-medium text-ink">{t('pickWaves.emptyTitle')}</p>
+              <p className="mt-1 text-xs text-ink-mid">{t('pickWaves.emptyDescription')}</p>
             </div>
           ) : (
             <div className="space-y-2" data-testid="picklists-wave-list">
@@ -195,7 +190,7 @@ export function PickListsTab({ warehouseId }: Props) {
                   key={w.id}
                   type="button"
                   onClick={() => setSelectedWaveId(w.id)}
-                  className={`w-full rounded-lg border px-4 py-3 text-left transition-colors ${
+                  className={`w-full rounded-lg border px-4 py-3 text-start transition-colors ${
                     selectedWaveId === w.id
                       ? 'border-[var(--brand-mid)] bg-[var(--brand-ultra)]'
                       : 'border-[var(--app-border)] hover:bg-[var(--brand-ultra)]'
@@ -204,7 +199,7 @@ export function PickListsTab({ warehouseId }: Props) {
                   <div className="flex items-center justify-between gap-2">
                     <div>
                       <p className="font-medium text-[var(--text)]">{w.waveNumber}</p>
-                      <p className="text-xs text-[var(--text-muted)]">
+                      <p className="text-xs text-ink-muted">
                         {t('pickWaves.ordersSummary', {
                           orders: w.orderCount,
                           picked: w.itemsPicked,
@@ -225,16 +220,16 @@ export function PickListsTab({ warehouseId }: Props) {
 
       {selectedWaveId && (
         <section
-          className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]"
+          className="overflow-hidden rounded-xl border border-line bg-surface"
           data-testid="picklists-checklist"
         >
-          <header className="border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
+          <header className="border-b border-line px-4 py-4 sm:px-5">
             <div className={splitRowClass}>
               <div>
-                <h3 className="text-sm font-semibold text-[var(--text)]">
+                <h3 className="text-sm font-semibold text-ink">
                   {wave?.waveNumber ?? t('pickWaves.checklistTitle')}
                 </h3>
-                <p className="text-xs text-[var(--text-mid)]">{t('pickWaves.checklistSubtitle')}</p>
+                <p className="text-xs text-ink-mid">{t('pickWaves.checklistSubtitle')}</p>
               </div>
               {canManage && wave && wave.status !== 'PICKED' && (
                 <Button
@@ -245,7 +240,7 @@ export function PickListsTab({ warehouseId }: Props) {
                   onClick={handleComplete}
                   data-testid="complete-pick-wave"
                 >
-                  <CheckCircle2 className="mr-1.5 h-4 w-4" aria-hidden />
+                  <CheckCircle2 className="me-1.5 h-4 w-4" aria-hidden />
                   {isCompleting ? t('pickWaves.completing') : t('pickWaves.completePicking')}
                 </Button>
               )}
@@ -258,9 +253,7 @@ export function PickListsTab({ warehouseId }: Props) {
               </div>
             ) : detailError ? (
               <div className="py-8 text-center" role="alert">
-                <p className="text-sm text-[var(--text-muted)]">
-                  {t('pickWaves.detailLoadFailed')}
-                </p>
+                <p className="text-sm text-ink-muted">{t('pickWaves.detailLoadFailed')}</p>
                 <Button
                   type="button"
                   variant="outline"
@@ -272,13 +265,13 @@ export function PickListsTab({ warehouseId }: Props) {
                 </Button>
               </div>
             ) : !wave?.pickLists?.length ? (
-              <p className="text-sm text-[var(--text-muted)]">{t('pickWaves.noPickLists')}</p>
+              <p className="text-sm text-ink-muted">{t('pickWaves.noPickLists')}</p>
             ) : (
               <div className="space-y-6">
                 {wave.pickLists.map((pickList) => (
                   <article
                     key={pickList.id}
-                    className="rounded-lg border border-[var(--app-border)] p-4"
+                    className="rounded-lg border border-line p-4"
                     data-testid={`pick-list-${pickList.id}`}
                   >
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -287,7 +280,7 @@ export function PickListsTab({ warehouseId }: Props) {
                           {pickList.restaurantName}
                           {pickList.orderLabel ? ` · #${pickList.orderLabel}` : ''}
                         </p>
-                        <p className="text-xs text-[var(--text-muted)]">
+                        <p className="text-xs text-ink-muted">
                           {pickList.warehouseName || t('pickWaves.warehouseFallback')} ·{' '}
                           {t('pickWaves.pickedSummary', {
                             picked: pickList.itemsPicked,
@@ -310,7 +303,7 @@ export function PickListsTab({ warehouseId }: Props) {
                         return (
                           <li
                             key={item.id}
-                            className="flex flex-col gap-2 rounded-md bg-[var(--brand-ultra)] p-3 sm:flex-row sm:items-center"
+                            className="flex flex-col gap-2 rounded-md bg-brand-ultra p-3 sm:flex-row sm:items-center"
                           >
                             <div className="flex min-w-0 flex-1 items-start gap-2">
                               <Checkbox
@@ -322,10 +315,8 @@ export function PickListsTab({ warehouseId }: Props) {
                                 className="mt-0.5"
                               />
                               <div className="min-w-0">
-                                <p className="font-medium text-sm text-[var(--text)]">
-                                  {item.productName}
-                                </p>
-                                <p className="text-xs text-[var(--text-muted)]">
+                                <p className="font-medium text-sm text-ink">{item.productName}</p>
+                                <p className="text-xs text-ink-muted">
                                   {item.productSku || '—'}
                                   {item.locationCode ? ` · ${item.locationCode}` : ''}
                                 </p>
@@ -334,7 +325,7 @@ export function PickListsTab({ warehouseId }: Props) {
                             <div className="flex items-center gap-2 sm:shrink-0">
                               <Label
                                 htmlFor={`picked-${item.id}`}
-                                className="text-xs text-[var(--text-muted)]"
+                                className="text-xs text-ink-muted"
                               >
                                 {t('pickWaves.qty')}
                               </Label>
@@ -350,7 +341,7 @@ export function PickListsTab({ warehouseId }: Props) {
                                   setPickedDraft((prev) => ({ ...prev, [item.id]: e.target.value }))
                                 }
                               />
-                              <span className="text-xs text-[var(--text-muted)] tabular-nums">
+                              <span className="text-xs text-ink-muted tabular-nums">
                                 / {item.quantityOrdered}
                               </span>
                               {canManage && wave.status !== 'PICKED' && (

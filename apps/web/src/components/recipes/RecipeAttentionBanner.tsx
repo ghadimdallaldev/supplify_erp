@@ -32,9 +32,7 @@ export function RecipeAttentionBanner({
     <div
       className={cn(
         'flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between',
-        urgent
-          ? 'border-[var(--red)]/30 bg-[var(--red-pale)]/50'
-          : 'border-[var(--amber-mid)]/30 bg-[var(--amber-pale)]/40',
+        urgent ? 'border-red/30 bg-red-pale/50' : 'border-amber-mid/30 bg-amber-pale/40',
         className
       )}
       role="status"
@@ -54,7 +52,7 @@ export function RecipeAttentionBanner({
         </span>
         <div className="min-w-0">
           <p className="font-semibold text-[var(--text)]">{t('attention.title')}</p>
-          <p className="text-sm text-[var(--text-muted)]">
+          <p className="text-sm text-ink-muted">
             {urgent
               ? t('attention.missingAndAbove', { missing: missingCount, abovePart })
               : t(aboveTargetCount === 1 ? 'attention.aboveOnly' : 'attention.aboveOnly_plural', {
@@ -76,9 +74,9 @@ export function RecipeAttentionBanner({
         ) : null}
         {onPriceImpact ? (
           <Button type="button" size="sm" onClick={onPriceImpact}>
-            <TrendingUp className="mr-1.5 h-4 w-4" />
+            <TrendingUp className="me-1.5 h-4 w-4" />
             {t('attention.priceImpact')}
-            <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+            <ArrowRight className="ms-1.5 h-3.5 w-3.5" />
           </Button>
         ) : null}
       </div>

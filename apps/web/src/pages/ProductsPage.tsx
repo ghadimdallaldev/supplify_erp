@@ -445,7 +445,7 @@ export function ProductsPage() {
                   <PermissionGate anyOf={['CATALOG_EDIT', 'CATALOG_MANAGE']}>
                     <>
                       <Button onClick={() => setShowAddProduct(true)}>
-                        <Plus className="h-4 w-4 mr-2" />
+                        <Plus className="h-4 w-4 me-2" />
                         {t('page.addProduct')}
                       </Button>
                       <Button variant="outline" onClick={() => setShowShelves(true)}>
@@ -453,11 +453,11 @@ export function ProductsPage() {
                         {t('shelves.open')}
                       </Button>
                       <Button variant="outline" onClick={() => setShowBulkUpload(true)}>
-                        <Upload className="h-4 w-4 mr-2" />
+                        <Upload className="h-4 w-4 me-2" />
                         {t('page.bulkUpload')}
                       </Button>
                       <Button variant="outline" onClick={() => setShowImageImport(true)}>
-                        <Image className="h-4 w-4 mr-2" />
+                        <Image className="h-4 w-4 me-2" />
                         {t('page.importImages')}
                       </Button>
                     </>
@@ -467,7 +467,7 @@ export function ProductsPage() {
                     <>
                       <Button asChild variant="outline">
                         <Link to="/app/quote-requests/new">
-                          <FileQuestion className="h-4 w-4 mr-2" />
+                          <FileQuestion className="h-4 w-4 me-2" />
                           {t('page.requestBestPrice')}
                         </Link>
                       </Button>
@@ -494,7 +494,7 @@ export function ProductsPage() {
           {isSupplier && needsReviewCount > 0 && !needsReviewOnly ? (
             <div
               role="status"
-              className="flex flex-wrap items-center gap-3 rounded-lg border border-[var(--amber)] bg-[var(--amber-pale)] px-4 py-3 text-sm"
+              className="flex flex-wrap items-center gap-3 rounded-lg border border-amber bg-amber-pale px-4 py-3 text-sm"
             >
               <AlertTriangle className="h-4 w-4 shrink-0 text-[var(--amber)]" aria-hidden />
               <span className="flex-1 text-[var(--text)]">
@@ -527,7 +527,7 @@ export function ProductsPage() {
                     onChange={setSearch}
                     placeholder={t('page.searchPlaceholder')}
                     aria-label={t('page.searchAriaLabel')}
-                    inputClassName={cn(filterControlClass, 'pl-10')}
+                    inputClassName={cn(filterControlClass, 'ps-10')}
                   />
                 </div>
                 {isSupplier && (
@@ -552,7 +552,7 @@ export function ProductsPage() {
                     onClick={() => setFavoritesOnly((prev) => !prev)}
                   >
                     <Heart
-                      className={`mr-1.5 h-4 w-4 ${favoritesOnly ? 'fill-current' : ''}`}
+                      className={`me-1.5 h-4 w-4 ${favoritesOnly ? 'fill-current' : ''}`}
                       aria-hidden
                     />
                     {t('page.favorites')}
@@ -619,11 +619,11 @@ export function ProductsPage() {
             <div className="relative">
               {isFetching && !showInitialLoad && (
                 <div
-                  className="pointer-events-none absolute inset-0 z-10 flex items-start justify-center bg-[var(--surface)]/70 pt-6"
+                  className="pointer-events-none absolute inset-0 z-10 flex items-start justify-center bg-surface/70 pt-6"
                   aria-live="polite"
                   data-testid="products-table-fetching"
                 >
-                  <div className="flex items-center gap-2 text-sm font-medium text-[var(--text-muted)]">
+                  <div className="flex items-center gap-2 text-sm font-medium text-ink-muted">
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
                     {t('page.updating')}
                   </div>

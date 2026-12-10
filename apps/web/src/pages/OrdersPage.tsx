@@ -251,7 +251,6 @@ export function OrdersPage() {
       if (errorName === 'LIMIT_EXCEEDED') {
         toast.error(errorMessage, {
           duration: 6000,
-          icon: '⚠️',
         })
         // Show additional toast with upgrade link
         setTimeout(() => {
@@ -264,7 +263,7 @@ export function OrdersPage() {
                     toast.dismiss(id)
                     navigate('/app/settings')
                   }}
-                  className="px-3 py-1 text-sm font-medium text-white bg-[var(--brand)] rounded-md hover:bg-[var(--brand)]/90 erp-pressable"
+                  className="px-3 py-1 text-sm font-medium text-on-brand bg-brand-solid rounded-md hover:bg-brand-solid-hover erp-pressable"
                 >
                   {t('page.viewPlans')}
                 </button>
@@ -417,14 +416,14 @@ export function OrdersPage() {
               <>
                 {isSupplier && canCreateOrders && (
                   <Button onClick={() => setShowManualOrderDialog(true)}>
-                    <Plus className="h-4 w-4 mr-2" />
+                    <Plus className="h-4 w-4 me-2" />
                     {t('page.createOrder')}
                   </Button>
                 )}
                 {!isSupplier && canCreateOrders && (
                   <Button asChild>
                     <Link to="/app/cart" data-testid="orders-create-new-order">
-                      <Plus className="h-4 w-4 mr-2" />
+                      <Plus className="h-4 w-4 me-2" />
                       {t('page.createNewOrder')}
                     </Link>
                   </Button>
@@ -440,7 +439,7 @@ export function OrdersPage() {
             search={
               <div className="relative min-w-0">
                 <Search
-                  className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                  className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
                   aria-hidden
                 />
                 <Input
@@ -534,9 +533,9 @@ export function OrdersPage() {
           >
             <div className="p-3 sm:p-4">
               {hasActiveFilters && (
-                <div className="mb-4 border-b border-[var(--app-border)] pb-4">
+                <div className="mb-4 border-b border-line pb-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="me-1 text-xs font-semibold text-[var(--text-muted)]">
+                    <span className="me-1 text-xs font-semibold text-ink-muted">
                       {t('page.activeFilters')}
                     </span>
                     {debouncedSearch ? (
@@ -667,9 +666,7 @@ export function OrdersPage() {
                       onChange={(id) => setSelectedRestaurant(id)}
                       placeholder={t('page.selectRestaurant')}
                     />
-                    <p className="text-xs text-[var(--text-muted)]">
-                      {t('page.eligibleRestaurantsHint')}
-                    </p>
+                    <p className="text-xs text-ink-muted">{t('page.eligibleRestaurantsHint')}</p>
                   </div>
 
                   {/* Order Notes */}
@@ -678,7 +675,7 @@ export function OrdersPage() {
                     <textarea
                       id="orderNotes"
                       rows={3}
-                      className="w-full px-3 py-2 border border-[var(--app-border-mid)] rounded-md"
+                      className="w-full px-3 py-2 border border-line-strong rounded-md"
                       placeholder={t('page.orderNotesPlaceholder')}
                       value={orderNotes}
                       onChange={(e) => setOrderNotes(e.target.value)}
@@ -697,7 +694,7 @@ export function OrdersPage() {
                           >
                             <div className="flex-1">
                               <p className="font-medium">{item.productName}</p>
-                              <p className="text-sm text-[var(--text-muted)]">
+                              <p className="text-sm text-ink-muted">
                                 {t('page.priceEach', { price: formatPrice(item.price) })}
                               </p>
                             </div>
@@ -735,7 +732,7 @@ export function OrdersPage() {
                     onClick={() => setShowProductSelection(true)}
                     className="w-full"
                   >
-                    <Plus className="h-4 w-4 mr-2" />
+                    <Plus className="h-4 w-4 me-2" />
                     {t('page.addProducts')}
                   </Button>
                 </div>
@@ -776,12 +773,12 @@ export function OrdersPage() {
               <div className="space-y-4">
                 {/* Search */}
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[var(--text-muted)]" />
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-ink-muted" />
                   <Input
                     placeholder={t('page.searchProductsPlaceholder')}
                     value={productSearch}
                     onChange={(e) => setProductSearch(e.target.value)}
-                    className="pl-10"
+                    className="ps-10"
                   />
                 </div>
 
@@ -794,8 +791,8 @@ export function OrdersPage() {
                     >
                       <div className="flex-1">
                         <p className="font-medium">{product.name}</p>
-                        <p className="text-sm text-[var(--text-muted)]">{product.sku}</p>
-                        <p className="text-sm font-semibold text-[var(--mint)]">
+                        <p className="text-sm text-ink-muted">{product.sku}</p>
+                        <p className="text-sm font-semibold text-mint">
                           ${formatPrice(product.price)} / {product.unit}
                         </p>
                       </div>
@@ -806,14 +803,14 @@ export function OrdersPage() {
                           toast.success(t('toast.productAdded', { name: product.name }))
                         }}
                       >
-                        <Plus className="h-4 w-4 mr-1" />
+                        <Plus className="h-4 w-4 me-1" />
                         {t('page.add')}
                       </Button>
                     </div>
                   ))}
 
                   {(!filteredProducts || filteredProducts.length === 0) && (
-                    <div className="text-center py-8 text-[var(--text-muted)]">
+                    <div className="text-center py-8 text-ink-muted">
                       {t('page.noProductsFound')}
                     </div>
                   )}
@@ -827,7 +824,7 @@ export function OrdersPage() {
                   >
                     {t('page.previous')}
                   </Button>
-                  <span className={'text-xs text-[var(--text-muted)]'}>
+                  <span className={'text-xs text-ink-muted'}>
                     {t('page.paginationShowing', {
                       start: filteredProducts.length ? productOffset + 1 : 0,
                       end: productOffset + filteredProducts.length,

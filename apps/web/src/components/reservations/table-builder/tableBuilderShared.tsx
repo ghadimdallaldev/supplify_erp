@@ -105,18 +105,12 @@ export function getColorPresets() {
   }))
 }
 
-const ZONE_BASE: Array<{ value: TableZone; emoji: string }> = [
-  { value: 'main', emoji: '🍽️' },
-  { value: 'patio', emoji: '☀️' },
-  { value: 'bar', emoji: '🍸' },
-  { value: 'vip', emoji: '⭐' },
-  { value: 'private', emoji: '🔒' },
-]
+const ZONE_BASE: TableZone[] = ['main', 'patio', 'bar', 'vip', 'private']
 
 export function getZones() {
-  return ZONE_BASE.map((zone) => ({
-    ...zone,
-    label: i18n.t(`reservations:tableBuilder.zones.${zone.value}`),
+  return ZONE_BASE.map((value) => ({
+    value,
+    label: i18n.t(`reservations:tableBuilder.zones.${value}`),
   }))
 }
 
@@ -137,11 +131,11 @@ export function getFeatureOptions() {
 }
 
 const SERVICE_STATUS_STYLE_BASE: Record<string, { bg: string; border: string; key: string }> = {
-  SEATED: { bg: '#16a34a18', border: '#16a34a', key: 'SEATED' },
-  CONFIRMED: { bg: '#2563eb18', border: '#2563eb', key: 'CONFIRMED' },
-  PENDING: { bg: '#f9731618', border: '#f97316', key: 'PENDING' },
-  WAITLIST: { bg: '#eab30818', border: '#eab308', key: 'WAITLIST' },
-  available: { bg: '#f8fafc', border: '#cbd5e1', key: 'available' },
+  SEATED: { bg: 'var(--mint-pale)', border: 'var(--mint)', key: 'SEATED' },
+  CONFIRMED: { bg: 'var(--info-pale)', border: 'var(--info)', key: 'CONFIRMED' },
+  PENDING: { bg: 'var(--amber-pale)', border: 'var(--amber)', key: 'PENDING' },
+  WAITLIST: { bg: 'var(--brand-pale)', border: 'var(--brand)', key: 'WAITLIST' },
+  available: { bg: 'var(--surface-muted)', border: 'var(--app-border-mid)', key: 'available' },
 }
 
 export function getServiceStatusStyles() {

@@ -79,7 +79,7 @@ export function ResponsiveDataList<T>({
     <div className={className}>
       <div
         className={cn(
-          'divide-y divide-[var(--app-border)]',
+          'divide-y divide-line',
           responsiveDataListClasses.cardContainer(cardBreakpoint)
         )}
         data-testid="responsive-data-list-cards"

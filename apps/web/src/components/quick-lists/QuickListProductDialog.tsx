@@ -34,12 +34,12 @@ export function QuickListProductDialog(props: any) {
         <div className="space-y-4">
           {/* Search */}
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[var(--text-muted)]" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-ink-muted" />
             <Input
               placeholder={t('quickLists.productDialog.searchPlaceholder')}
               value={productSearch}
               onChange={(e) => setProductSearch(e.target.value)}
-              className="pl-10"
+              className="ps-10"
             />
           </div>
 
@@ -52,20 +52,20 @@ export function QuickListProductDialog(props: any) {
               >
                 <div className="flex-1">
                   <p className="font-medium">{product.name}</p>
-                  <p className="text-sm text-[var(--text-muted)]">{product.sku}</p>
-                  <p className="text-sm font-semibold text-[var(--mint)]">
+                  <p className="text-sm text-ink-muted">{product.sku}</p>
+                  <p className="text-sm font-semibold text-mint">
                     {formatPrice(product.price)} / {product.unit}
                   </p>
                 </div>
                 <Button size="sm" onClick={() => handleAddProductToList(product)}>
-                  <Plus className="h-4 w-4 mr-1" />
+                  <Plus className="h-4 w-4 me-1" />
                   {t('quickLists.productDialog.add')}
                 </Button>
               </div>
             ))}
 
             {(!filteredProducts || filteredProducts.length === 0) && (
-              <div className="text-center py-8 text-[var(--text-muted)]">
+              <div className="text-center py-8 text-ink-muted">
                 {t('quickLists.productDialog.noProducts')}
               </div>
             )}

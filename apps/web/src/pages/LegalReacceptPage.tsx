@@ -85,7 +85,7 @@ export function LegalReacceptPage() {
       <div
         role="status"
         aria-busy="true"
-        className="flex min-h-dvh items-center justify-center bg-[#f7f4ed]"
+        className="flex min-h-dvh items-center justify-center bg-canvas"
       >
         <Loader2 className="h-8 w-8 text-[var(--brand-mid)] motion-safe:animate-spin" aria-hidden />
       </div>
@@ -94,7 +94,7 @@ export function LegalReacceptPage() {
 
   if (meError || !user) {
     return (
-      <main className="flex min-h-dvh items-center justify-center bg-[#f7f4ed] px-4">
+      <main className="flex min-h-dvh items-center justify-center bg-canvas px-4">
         <Card className="w-full max-w-md rounded-2xl">
           <CardContent className="space-y-4 py-6">
             <PageHeader title={t('reaccept.title')} description={t('reaccept.signInRequired')} />
@@ -108,13 +108,13 @@ export function LegalReacceptPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#f7f4ed]">
+    <div className="flex min-h-dvh flex-col bg-canvas">
       <main className="flex flex-1 items-center justify-center px-4 py-6 sm:py-10">
         <Card className="w-full max-w-2xl rounded-2xl">
           <CardContent className="space-y-6 pt-6">
             <PageHeader
               breadcrumb={
-                <span className="grid size-10 place-items-center rounded-xl bg-[var(--brand-pale)] text-[var(--brand-mid)]">
+                <span className="grid size-10 place-items-center rounded-xl bg-brand-pale text-brand-mid">
                   <FileText size={20} aria-hidden />
                 </span>
               }
@@ -160,7 +160,7 @@ export function LegalReacceptPage() {
           </CardContent>
         </Card>
       </main>
-      <footer className="px-4 pb-6 text-center text-xs text-[var(--text-muted)] sm:pb-8">
+      <footer className="px-4 pb-6 text-center text-xs text-ink-muted sm:pb-8">
         <LegalFooterLinks />
       </footer>
     </div>

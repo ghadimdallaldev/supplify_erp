@@ -25,8 +25,7 @@ import { resolveOrderStatusLabel } from './detail/orderDetailShared'
 import { isDisputeReplacementOrder, orderShortId } from '../../lib/orderPlacement'
 import { getActiveDisputeForOrder } from '../../lib/disputeHelpers'
 
-const thClass =
-  'px-3 py-2 text-start text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)]'
+const thClass = 'px-3 py-2 text-start text-[11px] font-semibold text-ink-muted'
 const tdClass = 'px-3 py-2 align-middle text-sm'
 
 type OrdersResponsiveListProps = {
@@ -238,7 +237,7 @@ export function OrdersResponsiveList({
         !isSupplier && canCreateOrders && !hasActiveFilters && activeTab === 'all' ? (
           <Button asChild>
             <Link to="/app/cart">
-              <Plus className="h-4 w-4 mr-2" />
+              <Plus className="h-4 w-4 me-2" />
               {t('page.createFirstOrder')}
             </Link>
           </Button>
@@ -257,20 +256,20 @@ export function OrdersResponsiveList({
       emptyState={emptyState}
       renderCard={(order) => (
         <Card
-          className="m-4 rounded-none border-0 shadow-none first:mt-0 hover:shadow-md transition-shadow sm:m-0 sm:border sm:shadow-sm"
+          className="m-3 rounded-lg border-line shadow-xs sm:m-3"
           data-testid={`order-row-${order.id}`}
         >
           <CardHeader className="pb-4">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex-1 min-w-0">
                 <div className="mb-2 flex flex-wrap items-center gap-2 sm:gap-3">
-                  <CardTitle className="text-lg">
+                  <CardTitle className="font-mono text-lg">
                     {t('page.orderNumber', {
                       id: orderShortId(order.id),
                     })}
                   </CardTitle>
-                  <span className="inline-flex items-center gap-1">
-                    <span className="text-[var(--text-muted)]" aria-hidden>
+                  <span className="inline-flex min-w-0 flex-wrap items-center gap-1">
+                    <span className="text-ink-muted" aria-hidden>
                       {getStatusIcon(order.status)}
                     </span>
                     <StatusBadge
@@ -287,9 +286,9 @@ export function OrdersResponsiveList({
                     {disputesEnabled && getActiveDisputeForOrder(allDisputes, order.id) && (
                       <Badge
                         variant="outline"
-                        className="border-amber-400 bg-amber-50 text-amber-800"
+                        className="border-amber-mid bg-amber-pale text-amber"
                       >
-                        <Scale className="mr-1 h-3 w-3" aria-hidden />
+                        <Scale className="me-1 h-3 w-3" aria-hidden />
                         {t('page.disputeOpen')}
                       </Badge>
                     )}
@@ -297,17 +296,17 @@ export function OrdersResponsiveList({
                       order.status === 'CANCELLED' &&
                       order.cancelled_by === 'SUPPLIER' &&
                       order.cancel_reason && (
-                        <p className="mt-1 max-w-md text-xs text-red-700">{order.cancel_reason}</p>
+                        <p className="mt-1 max-w-md text-xs text-red">{order.cancel_reason}</p>
                       )}
                   </span>
                   {order.status === 'PLACED' && isSupplier && (
                     <Badge variant="destructive">{t('page.actionRequired')}</Badge>
                   )}
                 </div>
-                <div className="space-y-1 text-sm text-[var(--text-muted)]">
-                  <div>
+                <div className="space-y-1 text-sm text-ink-muted">
+                  <div className="[overflow-wrap:anywhere]">
                     {order.customer_type && order.customer_type !== 'RESTAURANT' && (
-                      <Badge variant="outline" className="mr-2">
+                      <Badge variant="outline" className="me-2">
                         {order.customer_type}
                       </Badge>
                     )}
@@ -323,7 +322,7 @@ export function OrdersResponsiveList({
                     })}
                   </div>
                   {!isSupplier && order.status === 'DELIVERED' && (
-                    <div className="mt-2 rounded border border-[var(--app-border)] bg-[var(--brand-ultra)] p-2 text-xs text-[var(--brand-mid)]">
+                    <div className="mt-2 rounded border border-line bg-brand-ultra p-2 text-xs text-brand-mid">
                       {t('page.deliveredReceiveHintBefore')}{' '}
                       <Link to={`/app/receiving?order=${order.id}`} className="underline">
                         {t('page.deliveredReceiveLink')}
@@ -332,17 +331,17 @@ export function OrdersResponsiveList({
                     </div>
                   )}
                   {isSupplier && order.status === 'DELIVERED' && (
-                    <div className="mt-2 rounded border border-[var(--amber-mid)]/35 bg-[var(--amber-pale)] p-2 text-xs text-[var(--amber)]">
+                    <div className="mt-2 rounded border border-amber-mid/35 bg-amber-pale p-2 text-xs text-amber">
                       {t('page.awaitingReceivingHint')}
                     </div>
                   )}
                 </div>
               </div>
-              <div className="shrink-0 text-left sm:text-right">
-                <div className="text-xl font-bold text-[var(--brand-mid)] sm:text-2xl">
+              <div className="min-w-0 text-start sm:text-end">
+                <div className="break-words font-mono text-xl font-semibold text-ink">
                   {formatCurrency(order.total_amount, { currency: order.currency || 'USD' })}
                 </div>
-                <div className="text-sm text-[var(--text-muted)]">
+                <div className="text-sm text-ink-muted">
                   {t('page.itemsCount', { count: order.items?.length || 0 })}
                 </div>
               </div>
@@ -351,7 +350,7 @@ export function OrdersResponsiveList({
           <CardContent>
             <div className="flex flex-col gap-4">
               <div className="min-w-0 flex-1">
-                <div className="mb-2 text-sm text-[var(--text-muted)]">{t('page.itemsLabel')}</div>
+                <div className="mb-2 text-sm text-ink-muted">{t('page.itemsLabel')}</div>
                 <div className="flex flex-wrap gap-2">
                   {order.items?.slice(0, 3).map((item: any, idx: number) => (
                     <Badge key={idx} variant="outline" className="text-xs">
@@ -433,7 +432,7 @@ export function OrdersResponsiveList({
                       <>{t('page.updating')}</>
                     ) : (
                       <>
-                        <CheckCircle className="mr-1 h-4 w-4" />
+                        <CheckCircle className="me-1 h-4 w-4" />
                         {t('page.delivered')}
                       </>
                     )}
@@ -446,7 +445,7 @@ export function OrdersResponsiveList({
                     className={cardActionBtnClass()}
                     onClick={() => onSendReminder(order.id)}
                   >
-                    <AlertCircle className="mr-1 h-4 w-4" />
+                    <AlertCircle className="me-1 h-4 w-4" />
                     {order.reminder_count > 0
                       ? t('page.remindCount', { count: order.reminder_count })
                       : t('page.sendReminder')}
@@ -454,14 +453,14 @@ export function OrdersResponsiveList({
                 )}
                 <Button variant="outline" size="sm" className={cardActionBtnClass()} asChild>
                   <Link to={`/app/orders/${order.id}`}>
-                    <FileText className="mr-1 h-4 w-4" />
+                    <FileText className="me-1 h-4 w-4" />
                     {t('page.viewDetails')}
                   </Link>
                 </Button>
                 {isSupplier && (
                   <Button variant="outline" size="sm" className={cardActionBtnClass()} asChild>
                     <Link to={`/app/orders/${order.id}?tab=packing`}>
-                      <Package className="mr-1 h-4 w-4" />
+                      <Package className="me-1 h-4 w-4" />
                       {t('page.packingSlip')}
                     </Link>
                   </Button>
@@ -472,7 +471,7 @@ export function OrdersResponsiveList({
         </Card>
       )}
       tableHeader={
-        <thead className="bg-[var(--brand-ultra)]/80">
+        <thead className="bg-brand-ultra/80">
           <tr>
             <th className={thClass}>Order</th>
             <th className={cn(thClass, responsiveDataListClasses.columnSecondary)}>
@@ -492,13 +491,13 @@ export function OrdersResponsiveList({
       }
       renderTableRow={(order) => (
         <tr
-          className="border-b border-[var(--app-border)] hover:bg-[var(--brand-ultra)]"
+          className="border-b border-line hover:bg-surface-mid"
           data-testid={`order-table-row-${order.id}`}
         >
           <td className={cn(tdClass, 'whitespace-nowrap')}>
             <Link
               to={`/app/orders/${order.id}`}
-              className="font-medium tabular-nums text-[var(--brand-mid)] hover:underline"
+              className="font-mono font-medium text-brand hover:underline"
               title={t('page.orderNumber', {
                 id: orderShortId(order.id),
               })}
@@ -531,7 +530,7 @@ export function OrdersResponsiveList({
           <td
             className={cn(
               tdClass,
-              'whitespace-nowrap text-[var(--text-muted)]',
+              'whitespace-nowrap text-ink-muted',
               responsiveDataListClasses.columnTertiary
             )}
           >
@@ -549,7 +548,7 @@ export function OrdersResponsiveList({
           <td
             className={cn(
               tdClass,
-              'whitespace-nowrap text-end text-sm font-semibold tabular-nums text-[var(--brand-mid)]'
+              'whitespace-nowrap text-end font-mono text-sm font-semibold text-ink'
             )}
           >
             {formatCurrency(order.total_amount, { currency: order.currency || 'USD' })}

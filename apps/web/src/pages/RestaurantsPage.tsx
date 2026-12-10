@@ -199,13 +199,13 @@ export function RestaurantsPage() {
                 <div className="space-y-2 text-sm min-w-0">
                   {restaurant.contact_email && (
                     <div className="flex items-center gap-2 min-w-0">
-                      <Mail className="h-4 w-4 text-[var(--text-muted)] shrink-0" />
+                      <Mail className="h-4 w-4 text-ink-muted shrink-0" />
                       <span className="truncate">{restaurant.contact_email}</span>
                     </div>
                   )}
                   {restaurant.phone && (
                     <div className="flex items-center gap-2">
-                      <Phone className="h-4 w-4 text-[var(--text-muted)] shrink-0" />
+                      <Phone className="h-4 w-4 text-ink-muted shrink-0" />
                       <span>{restaurant.phone}</span>
                     </div>
                   )}
@@ -235,8 +235,8 @@ export function RestaurantsPage() {
 
         {restaurantsData?.restaurants.length === 0 && (
           <div className="text-center py-12">
-            <Building2 className="h-12 w-12 text-[var(--text-muted)] mx-auto mb-4" />
-            <p className="text-[var(--text-muted)]">{t('list.empty')}</p>
+            <Building2 className="h-12 w-12 text-ink-muted mx-auto mb-4" />
+            <p className="text-ink-muted">{t('list.empty')}</p>
           </div>
         )}
       </PageShell>
@@ -266,7 +266,7 @@ export function RestaurantsPage() {
         title={t('list.titleSupplier')}
         description={t('list.descriptionSupplier')}
         actions={
-          <div className="flex flex-wrap gap-1 rounded-lg border border-[var(--app-border)] bg-[var(--surface)] p-1">
+          <div className="flex flex-wrap gap-1 rounded-lg border border-line bg-surface p-1">
             <Button
               variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
               aria-pressed={viewMode === 'grid'}
@@ -322,11 +322,11 @@ export function RestaurantsPage() {
       )}
 
       {/* Search and Filters */}
-      <div className="min-w-0 space-y-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3 sm:p-4">
+      <div className="min-w-0 space-y-3 rounded-xl border border-line bg-surface p-3 sm:p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative min-w-0 flex-1">
             <Search
-              className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+              className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
               aria-hidden
             />
             <Input
@@ -376,7 +376,7 @@ export function RestaurantsPage() {
           </Button>
           <div className="flex-1" />
           <div className="flex items-center gap-2">
-            <ArrowUpDown className="h-4 w-4 text-[var(--text-muted)]" />
+            <ArrowUpDown className="h-4 w-4 text-ink-muted" />
             <Select value={sortBy} onValueChange={(value) => setSortBy(value as any)}>
               <SelectTrigger className="w-auto" aria-label={t('list.sort.label')}>
                 <option value="name">{t('list.sort.name')}</option>
@@ -394,11 +394,11 @@ export function RestaurantsPage() {
         <Card>
           <CardContent className="py-12">
             <div className="text-center">
-              <Building2 className="h-12 w-12 text-[var(--text-muted)] mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-[var(--text)] mb-2">
+              <Building2 className="h-12 w-12 text-ink-muted mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-ink mb-2">
                 {t('list.emptyFilteredTitle')}
               </h3>
-              <p className="text-[var(--text-muted)] mb-4">
+              <p className="text-ink-muted mb-4">
                 {search || cityFilter || filterBy !== 'all'
                   ? t('list.emptyFilteredDescription')
                   : t('list.emptyDefaultDescription')}
@@ -438,13 +438,13 @@ export function RestaurantsPage() {
                 <CardHeader className="pb-3 space-y-2">
                   <CardStatusBadges>
                     {isActive && (
-                      <Badge className="bg-[var(--mint)] text-white flex items-center gap-1">
+                      <Badge className="bg-mint-solid text-on-brand flex items-center gap-1">
                         <Clock className="h-3 w-3 shrink-0" />
                         {t('list.badges.active')}
                       </Badge>
                     )}
                     {isNew && (
-                      <Badge className="bg-[var(--brand)] text-white flex items-center gap-1">
+                      <Badge className="bg-brand-solid text-on-brand flex items-center gap-1">
                         <Sparkles className="h-3 w-3 shrink-0" />
                         {t('list.badges.new')}
                       </Badge>
@@ -463,7 +463,7 @@ export function RestaurantsPage() {
                         alt={restaurant.name}
                         loading="lazy"
                         decoding="async"
-                        className="h-12 w-12 rounded-lg object-cover border-2 border-[var(--app-border)] shadow-md"
+                        className="h-12 w-12 rounded-lg object-cover border-2 border-line shadow-md"
                         onError={(e) => {
                           const target = e.target as HTMLImageElement
                           target.style.display = 'none'
@@ -473,7 +473,7 @@ export function RestaurantsPage() {
                       />
                     ) : null}
                     <div
-                      className={`h-12 w-12 rounded-lg bg-gradient-to-br from-[var(--amber-mid)] to-[var(--red)] flex items-center justify-center text-white font-bold text-lg shadow-md ${restaurant.logo_url ? 'hidden' : ''}`}
+                      className={`h-12 w-12 rounded-lg bg-surface-mid flex items-center justify-center text-white font-bold text-lg shadow-md ${restaurant.logo_url ? 'hidden' : ''}`}
                     >
                       {restaurant.name.charAt(0).toUpperCase()}
                     </div>
@@ -488,7 +488,7 @@ export function RestaurantsPage() {
                   <div className="space-y-2 text-sm">
                     {restaurant.contact_email && (
                       <div className="flex items-center gap-2">
-                        <Mail className="h-4 w-4 text-[var(--text-muted)] flex-shrink-0" />
+                        <Mail className="h-4 w-4 text-ink-muted flex-shrink-0" />
                         <a
                           href={`mailto:${restaurant.contact_email}`}
                           className="text-[var(--brand-mid)] hover:underline truncate"
@@ -499,10 +499,10 @@ export function RestaurantsPage() {
                     )}
                     {restaurant.phone && (
                       <div className="flex items-center gap-2">
-                        <Phone className="h-4 w-4 text-[var(--text-muted)] flex-shrink-0" />
+                        <Phone className="h-4 w-4 text-ink-muted flex-shrink-0" />
                         <a
                           href={`tel:${restaurant.phone}`}
-                          className="text-[var(--text-mid)] hover:text-[var(--brand-mid)]"
+                          className="text-ink-mid hover:text-brand-mid"
                         >
                           {restaurant.phone}
                         </a>
@@ -510,8 +510,8 @@ export function RestaurantsPage() {
                     )}
                     {locationLine ? (
                       <div className="flex items-center gap-2 min-w-0">
-                        <MapPin className="h-4 w-4 text-[var(--text-muted)] flex-shrink-0" />
-                        <span className="text-[var(--text-mid)] truncate">{locationLine}</span>
+                        <MapPin className="h-4 w-4 text-ink-muted flex-shrink-0" />
+                        <span className="text-ink-mid truncate">{locationLine}</span>
                       </div>
                     ) : null}
                   </div>
@@ -522,7 +522,7 @@ export function RestaurantsPage() {
                       <p className="text-lg sm:text-xl font-bold tabular-nums">
                         {restaurant.totalOrders || 0}
                       </p>
-                      <p className="text-[10px] sm:text-xs text-[var(--text-muted)] mt-0.5">
+                      <p className="text-2xs sm:text-xs text-ink-muted mt-0.5">
                         {t('list.orders')}
                       </p>
                     </div>
@@ -530,7 +530,7 @@ export function RestaurantsPage() {
                       <p className="text-lg sm:text-xl font-bold tabular-nums truncate">
                         {formatCurrency(restaurant.totalSpent, { maximumFractionDigits: 0 })}
                       </p>
-                      <p className="text-[10px] sm:text-xs text-[var(--text-muted)] mt-0.5">
+                      <p className="text-2xs sm:text-xs text-ink-muted mt-0.5">
                         {t('list.revenue')}
                       </p>
                     </div>
@@ -542,7 +542,7 @@ export function RestaurantsPage() {
                             ).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
                           : t('list.notAvailable')}
                       </p>
-                      <p className="text-[10px] sm:text-xs text-[var(--text-muted)] mt-0.5">
+                      <p className="text-2xs sm:text-xs text-ink-muted mt-0.5">
                         {t('list.lastOrder')}
                       </p>
                     </div>
@@ -552,7 +552,7 @@ export function RestaurantsPage() {
                   {restaurant.latestOrder && (
                     <div className="pt-3 border-t">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-medium text-[var(--text-muted)]">
+                        <span className="text-xs font-medium text-ink-muted">
                           {t('list.latestOrder')}
                         </span>
                         <Badge
@@ -565,7 +565,7 @@ export function RestaurantsPage() {
                         </Badge>
                       </div>
                       <div className="flex items-center justify-between text-xs">
-                        <span className="text-[var(--text-muted)]">
+                        <span className="text-ink-muted">
                           {t('list.orderNumber', { id: restaurant.latestOrder.id.substring(0, 8) })}
                         </span>
                         <span className="font-semibold text-[var(--text)]">
@@ -582,7 +582,7 @@ export function RestaurantsPage() {
                       className={cardActionBtnClass()}
                       onClick={() => navigate(`/app/orders?restaurant=${restaurant.id}`)}
                     >
-                      <ShoppingCart className="h-4 w-4 mr-1 shrink-0" />
+                      <ShoppingCart className="h-4 w-4 me-1 shrink-0" />
                       <span className="truncate">{t('list.orders')}</span>
                     </Button>
                     <Button
@@ -590,7 +590,7 @@ export function RestaurantsPage() {
                       className={cardActionBtnClass()}
                       onClick={() => navigate(`/app/restaurants/${restaurant.id}`)}
                     >
-                      <BarChart3 className="h-4 w-4 mr-1 shrink-0" />
+                      <BarChart3 className="h-4 w-4 me-1 shrink-0" />
                       {t('list.details')}
                     </Button>
                   </CardActionGrid>
@@ -615,7 +615,7 @@ export function RestaurantsPage() {
                         alt={restaurant.name}
                         loading="lazy"
                         decoding="async"
-                        className="h-16 w-16 rounded-lg object-cover border-2 border-[var(--app-border)] shadow-md"
+                        className="h-16 w-16 rounded-lg object-cover border-2 border-line shadow-md"
                         onError={(e) => {
                           const target = e.target as HTMLImageElement
                           target.style.display = 'none'
@@ -625,13 +625,13 @@ export function RestaurantsPage() {
                       />
                     ) : null}
                     <div
-                      className={`h-16 w-16 rounded-lg bg-gradient-to-br from-[var(--amber-mid)] to-[var(--red)] flex items-center justify-center text-white font-bold text-xl shadow-md ${restaurant.logo_url ? 'hidden' : ''}`}
+                      className={`h-16 w-16 rounded-lg bg-surface-mid flex items-center justify-center text-white font-bold text-xl shadow-md ${restaurant.logo_url ? 'hidden' : ''}`}
                     >
                       {restaurant.name.charAt(0).toUpperCase()}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
-                        <h3 className="text-lg font-bold text-[var(--text)]">{restaurant.name}</h3>
+                        <h3 className="text-lg font-bold text-ink">{restaurant.name}</h3>
                         {(() => {
                           const thirtyDaysAgo = new Date()
                           thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
@@ -645,20 +645,20 @@ export function RestaurantsPage() {
                           return (
                             <>
                               {isActive && (
-                                <Badge className="bg-[var(--mint)] text-white">
-                                  <Clock className="h-3 w-3 mr-1" />
+                                <Badge className="bg-mint-solid text-on-brand">
+                                  <Clock className="h-3 w-3 me-1" />
                                   {t('list.badges.active')}
                                 </Badge>
                               )}
                               {isNew && (
-                                <Badge className="bg-[var(--brand)] text-white">
-                                  <Sparkles className="h-3 w-3 mr-1" />
+                                <Badge className="bg-brand-solid text-on-brand">
+                                  <Sparkles className="h-3 w-3 me-1" />
                                   {t('list.badges.new')}
                                 </Badge>
                               )}
                               {restaurant.isFollowerOnly && (
                                 <Badge variant="outline">
-                                  <Users className="h-3 w-3 mr-1" />
+                                  <Users className="h-3 w-3 me-1" />
                                   {t('list.badges.following')}
                                 </Badge>
                               )}
@@ -666,23 +666,21 @@ export function RestaurantsPage() {
                           )
                         })()}
                       </div>
-                      <p className="text-sm text-[var(--text-muted)]">{restaurant.slug}</p>
+                      <p className="text-sm text-ink-muted">{restaurant.slug}</p>
                     </div>
                     <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                       <div className="text-center min-w-[4rem]">
-                        <p className="text-xl font-bold text-[var(--text)]">
-                          {restaurant.totalOrders || 0}
-                        </p>
-                        <p className="text-xs text-[var(--text-muted)]">{t('list.orders')}</p>
+                        <p className="text-xl font-bold text-ink">{restaurant.totalOrders || 0}</p>
+                        <p className="text-xs text-ink-muted">{t('list.orders')}</p>
                       </div>
                       <div className="text-center min-w-[4rem]">
-                        <p className="text-xl font-bold text-[var(--text)]">
+                        <p className="text-xl font-bold text-ink">
                           {formatCurrency(restaurant.totalSpent, { maximumFractionDigits: 0 })}
                         </p>
-                        <p className="text-xs text-[var(--text-muted)]">{t('list.revenue')}</p>
+                        <p className="text-xs text-ink-muted">{t('list.revenue')}</p>
                       </div>
                       <div className="text-center min-w-[4rem]">
-                        <p className="text-sm font-semibold text-[var(--text)]">
+                        <p className="text-sm font-semibold text-ink">
                           {restaurant.latestOrder
                             ? new Date(
                                 restaurant.latestOrder.placed_at ||
@@ -690,9 +688,7 @@ export function RestaurantsPage() {
                               ).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
                             : t('list.notAvailable')}
                         </p>
-                        <p className="text-xs text-[var(--text-muted)]">
-                          {t('list.lastOrderList')}
-                        </p>
+                        <p className="text-xs text-ink-muted">{t('list.lastOrderList')}</p>
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-2 w-full lg:w-auto">
@@ -701,14 +697,14 @@ export function RestaurantsPage() {
                         size="sm"
                         onClick={() => navigate(`/app/orders?restaurant=${restaurant.id}`)}
                       >
-                        <ShoppingCart className="h-4 w-4 mr-1" />
+                        <ShoppingCart className="h-4 w-4 me-1" />
                         {t('list.orders')}
                       </Button>
                       <Button
                         size="sm"
                         onClick={() => navigate(`/app/restaurants/${restaurant.id}`)}
                       >
-                        <BarChart3 className="h-4 w-4 mr-1" />
+                        <BarChart3 className="h-4 w-4 me-1" />
                         {t('list.details')}
                       </Button>
                     </div>

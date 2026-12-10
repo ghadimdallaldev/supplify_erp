@@ -85,44 +85,44 @@ export function BranchInviteModal({ open, supplierId, branchName, onClose }: Pro
         {!submitted ? (
           <div className="space-y-3">
             {rolesLoading ? (
-              <p className="text-sm text-[var(--text-muted)]">Loading roles…</p>
+              <p className="text-sm text-ink-muted">Loading roles…</p>
             ) : rolesForbidden ? (
-              <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-3 py-2">
+              <p className="text-sm text-amber bg-amber-pale border border-amber-mid/40 rounded-md px-3 py-2">
                 {rolesErrorMessage ||
                   "You don't have permission to invite team members. Ask an owner or manager."}
               </p>
             ) : rolesError ? (
-              <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-3 py-2">
+              <p className="text-sm text-amber bg-amber-pale border border-amber-mid/40 rounded-md px-3 py-2">
                 {rolesErrorMessage}
               </p>
             ) : roles.length === 0 ? (
-              <p className="text-sm text-[var(--text-muted)]">
+              <p className="text-sm text-ink-muted">
                 No roles are available yet. Refresh and try again, or contact support if this
                 persists.
               </p>
             ) : null}
             <label className="block text-sm">
-              <span className="text-[var(--text-muted)]">Name</span>
+              <span className="text-ink-muted">Name</span>
               <input
-                className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-md border border-line px-3 py-2 text-sm"
                 value={managerName}
                 onChange={(e) => setManagerName(e.target.value)}
               />
             </label>
             <label className="block text-sm">
-              <span className="text-[var(--text-muted)]">
+              <span className="text-ink-muted">
                 Email (required — invitee must sign up with this address)
               </span>
               <input
                 type="email"
                 required
-                className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-md border border-line px-3 py-2 text-sm"
                 value={managerEmail}
                 onChange={(e) => setManagerEmail(e.target.value)}
               />
             </label>
             <label className="block text-sm">
-              <span className="text-[var(--text-muted)]">Role</span>
+              <span className="text-ink-muted">Role</span>
               <Select value={roleId} onValueChange={setRoleId}>
                 <SelectTrigger className="mt-1">
                   {roles.map((role) => (
@@ -134,7 +134,7 @@ export function BranchInviteModal({ open, supplierId, branchName, onClose }: Pro
               </Select>
             </label>
             {selectedRoleName === 'Driver' && (
-              <p className="text-xs text-[var(--text-muted)] rounded-md border border-[var(--app-border)] p-2">
+              <p className="text-xs text-ink-muted rounded-md border border-line p-2">
                 When they accept, a driver delivery profile is created and linked to their login
                 automatically.
               </p>
@@ -153,10 +153,10 @@ export function BranchInviteModal({ open, supplierId, branchName, onClose }: Pro
         ) : (
           <div className="space-y-3">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-green-600 shrink-0" />
+              <CheckCircle2 className="h-5 w-5 text-mint shrink-0" />
               <span className="font-medium">Invitation Sent</span>
             </div>
-            <p className="text-sm text-[var(--text-muted)]">
+            <p className="text-sm text-ink-muted">
               An invitation has been sent to <strong>{managerEmail}</strong>. They&apos;ll receive
               an email with a link to join.
             </p>

@@ -40,15 +40,15 @@ export function PublicPageLayout({
 
   return (
     <div
-      className={cn('min-h-dvh bg-[var(--brand-ultra)]', reservation && 'bg-[#f7f4ed]', className)}
+      className={cn('min-h-dvh bg-[var(--brand-ultra)]', reservation && 'bg-canvas', className)}
       style={style}
       data-testid={testId}
     >
       {showHero && (
         <header
           className={cn(
-            'border-b border-[var(--app-border)] bg-[var(--surface)] pwa-safe-top',
-            reservation && 'border-[#40324d] bg-[#2a2038] text-[#fbf2ed]'
+            'border-b border-line bg-surface pwa-safe-top',
+            reservation && 'border-line bg-surface text-ink'
           )}
         >
           <div
@@ -75,7 +75,7 @@ export function PublicPageLayout({
                 {icon && (
                   <span
                     aria-hidden
-                    className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#d5beef] text-[#442d61] sm:size-12"
+                    className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-pale text-brand sm:size-12"
                   >
                     {icon}
                   </span>
@@ -90,7 +90,7 @@ export function PublicPageLayout({
                   ) : (
                     <div
                       aria-hidden
-                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--brand-pale)] text-xl font-semibold text-[var(--brand-mid)] sm:h-16 sm:w-16 sm:text-2xl"
+                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-pale text-xl font-semibold text-brand-mid sm:h-16 sm:w-16 sm:text-2xl"
                     >
                       {logoInitial}
                     </div>
@@ -99,7 +99,7 @@ export function PublicPageLayout({
                   {title && (
                     <h1
                       className={cn(
-                        'text-pretty text-xl font-semibold text-[var(--text)] sm:text-2xl',
+                        'text-pretty text-xl font-semibold text-ink sm:text-2xl',
                         reservation &&
                           'break-words text-2xl tracking-tight text-inherit sm:text-4xl'
                       )}
@@ -112,7 +112,7 @@ export function PublicPageLayout({
                     <p
                       className={cn(
                         'mt-2 text-base leading-relaxed text-[var(--lead-text-color)]',
-                        reservation && 'max-w-[52ch] text-sm text-[#e1d4e8] sm:text-base'
+                        reservation && 'max-w-[52ch] text-sm text-ink-muted sm:text-base'
                       )}
                     >
                       {subtitle}
@@ -153,15 +153,12 @@ type PublicPanelProps = {
 export function PublicPanel({ children, title, description, className }: PublicPanelProps) {
   return (
     <section
-      className={cn(
-        'min-w-0 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4 sm:p-5',
-        className
-      )}
+      className={cn('min-w-0 rounded-xl border border-line bg-surface p-4 sm:p-5', className)}
     >
       {(title || description) && (
         <div className="mb-4">
-          {title && <h2 className="text-base font-semibold text-[var(--text)]">{title}</h2>}
-          {description && <p className="mt-1 text-sm text-[var(--text-muted)]">{description}</p>}
+          {title && <h2 className="text-base font-semibold text-ink">{title}</h2>}
+          {description && <p className="mt-1 text-sm text-ink-muted">{description}</p>}
         </div>
       )}
       {children}

@@ -65,7 +65,7 @@ export function OrderDeliveryTrackingPanel({ orderId, pollIntervalMs = 15_000 }:
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-[var(--text-muted)]">{t('tracking.panel.notEnabled')}</p>
+          <p className="text-sm text-ink-muted">{t('tracking.panel.notEnabled')}</p>
         </CardContent>
       </Card>
     )
@@ -105,10 +105,7 @@ export function OrderDeliveryTrackingPanel({ orderId, pollIntervalMs = 15_000 }:
           </Badge>
         </div>
         {destinationLabel ? (
-          <p
-            className="text-sm text-[var(--text-primary)]"
-            data-testid="order-delivery-destination"
-          >
+          <p className="text-sm text-ink" data-testid="order-delivery-destination">
             {destinationLabel}
           </p>
         ) : null}

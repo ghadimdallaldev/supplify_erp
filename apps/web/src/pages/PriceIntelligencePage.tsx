@@ -72,7 +72,7 @@ export function PriceIntelligencePage() {
           actions={
             hasAdvanced ? (
               <div
-                className="flex flex-wrap gap-1 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-1"
+                className="flex flex-wrap gap-1 rounded-xl border border-line bg-surface p-1"
                 role="group"
                 aria-label={t('priceIntelligence.windowLabel')}
               >
@@ -169,34 +169,34 @@ export function PriceIntelligencePage() {
                       <table className="w-full min-w-[42rem] text-sm">
                         <thead>
                           <tr className="border-b text-start text-muted-foreground [&_th]:text-start">
-                            <th className="py-2 pr-4">{t('priceIntelligence.changes.product')}</th>
-                            <th className="py-2 pr-4">{t('priceIntelligence.changes.supplier')}</th>
-                            <th className="py-2 pr-4">{t('priceIntelligence.changes.was')}</th>
-                            <th className="py-2 pr-4">{t('priceIntelligence.changes.now')}</th>
-                            <th className="py-2 pr-4">{t('priceIntelligence.changes.change')}</th>
-                            <th className="py-2 pr-4">{t('priceIntelligence.changes.source')}</th>
+                            <th className="py-2 pe-4">{t('priceIntelligence.changes.product')}</th>
+                            <th className="py-2 pe-4">{t('priceIntelligence.changes.supplier')}</th>
+                            <th className="py-2 pe-4">{t('priceIntelligence.changes.was')}</th>
+                            <th className="py-2 pe-4">{t('priceIntelligence.changes.now')}</th>
+                            <th className="py-2 pe-4">{t('priceIntelligence.changes.change')}</th>
+                            <th className="py-2 pe-4">{t('priceIntelligence.changes.source')}</th>
                             <th className="py-2">{t('priceIntelligence.changes.detected')}</th>
                           </tr>
                         </thead>
                         <tbody>
                           {changes.data.alerts.map((alert) => (
                             <tr key={alert.id} className="border-b last:border-0">
-                              <td className="py-2 pr-4 font-medium">{alert.productName ?? '—'}</td>
-                              <td className="py-2 pr-4">{alert.supplierName ?? '—'}</td>
-                              <td className="py-2 pr-4">
+                              <td className="py-2 pe-4 font-medium">{alert.productName ?? '—'}</td>
+                              <td className="py-2 pe-4">{alert.supplierName ?? '—'}</td>
+                              <td className="py-2 pe-4">
                                 {formatObservedPrice(alert.oldPrice, alert.currency)}
                               </td>
-                              <td className="py-2 pr-4">
+                              <td className="py-2 pe-4">
                                 {formatObservedPrice(alert.newPrice, alert.currency)}
                               </td>
-                              <td className="py-2 pr-4">
+                              <td className="py-2 pe-4">
                                 <Badge
                                   variant={alert.severity === 'high' ? 'destructive' : 'secondary'}
                                 >
                                   {formatPct(alert.changePct)}
                                 </Badge>
                               </td>
-                              <td className="py-2 pr-4 text-muted-foreground">{alert.source}</td>
+                              <td className="py-2 pe-4 text-muted-foreground">{alert.source}</td>
                               <td className="py-2 text-muted-foreground">
                                 {formatDate(alert.detectedAt, locale)}
                               </td>
@@ -238,7 +238,7 @@ export function PriceIntelligencePage() {
                       {cheaper.data.options.map((option) => (
                         <li
                           key={option.productId}
-                          className="min-w-0 rounded-xl border border-[var(--app-border)] p-4"
+                          className="min-w-0 rounded-xl border border-line p-4"
                         >
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
                             <span className="font-medium">{option.productName ?? '—'}</span>
@@ -266,7 +266,7 @@ export function PriceIntelligencePage() {
                                 <span className="font-medium">
                                   {formatObservedPrice(alt.price, alt.currency || option.currency)}
                                 </span>
-                                <span className="rounded-full bg-[var(--mint-pale)] px-2 py-0.5 font-medium text-[var(--mint)]">
+                                <span className="rounded-full bg-mint-pale px-2 py-0.5 font-medium text-mint">
                                   {t('priceIntelligence.cheaper.saving')}{' '}
                                   {formatObservedPrice(
                                     alt.savingPerUnit,

@@ -129,7 +129,7 @@ export function AdminTopBar({ selectedTab, canAdminTab, onOpenMobileNav }: Admin
   }, [isDark, t, updatePreferences, user?.adminPreferences])
 
   return (
-    <header className="admin-topbar" data-testid="admin-topbar">
+    <header className="admin-topbar glass-thin" data-testid="admin-topbar">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         {onOpenMobileNav && (
           <button
@@ -154,14 +154,14 @@ export function AdminTopBar({ selectedTab, canAdminTab, onOpenMobileNav }: Admin
                   className="admin-topbar-crumb-sep h-3 w-3 shrink-0 rtl:rotate-180"
                   aria-hidden
                 />
-                <span className="truncate text-[var(--text-mid)]" aria-current="page">
+                <span className="truncate text-ink-mid" aria-current="page">
                   {pageTitle}
                 </span>
               </>
             )}
           </nav>
           <h1
-            className="truncate text-sm font-semibold leading-tight text-[var(--text)] sm:text-[15px]"
+            className="truncate text-sm font-semibold leading-tight text-ink sm:text-base"
             title={pageSubtitle}
           >
             {pageTitle}
@@ -184,7 +184,7 @@ export function AdminTopBar({ selectedTab, canAdminTab, onOpenMobileNav }: Admin
           aria-label={t('nav.aria.openSearch')}
           onClick={() => setCommandOpen(true)}
         >
-          <Search size={14} className="shrink-0 text-[var(--text-mid)]" />
+          <Search size={14} className="shrink-0 text-ink-mid" />
           <span>{t('nav.searchPlaceholder')}</span>
           <kbd className="admin-topbar-kbd">⌘K</kbd>
         </button>
@@ -224,20 +224,18 @@ export function AdminTopBar({ selectedTab, canAdminTab, onOpenMobileNav }: Admin
                 {initials}
               </span>
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-[var(--text)]">
+                <p className="truncate text-sm font-semibold text-ink">
                   {user?.displayName || t('nav.userMenu.platformAdmin')}
                 </p>
-                {user?.email && (
-                  <p className="truncate text-xs text-[var(--text-muted)]">{user.email}</p>
-                )}
+                {user?.email && <p className="truncate text-xs text-ink-muted">{user.email}</p>}
               </div>
             </div>
             <div className="px-2.5 pb-2">
-              <span className="inline-flex items-center rounded-md bg-[var(--brand-pale)] px-2 py-0.5 text-[11px] font-semibold text-[var(--brand)]">
+              <span className="inline-flex items-center rounded-md bg-brand-pale px-2 py-0.5 text-[11px] font-semibold text-brand">
                 {roleLabel}
               </span>
             </div>
-            <div className="my-1 border-t border-[var(--app-border)]" />
+            <div className="my-1 border-t border-line" />
             <Link
               to="/app/settings"
               className="admin-user-menu-item"

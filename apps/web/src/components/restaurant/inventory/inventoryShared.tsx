@@ -4,7 +4,7 @@ import { cn } from '../../../lib/utils'
 export function InventoryTabLoading({ className }: { className?: string }) {
   return (
     <section
-      className={`overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)] ${className ?? ''}`}
+      className={`overflow-hidden rounded-xl border border-line bg-surface ${className ?? ''}`}
       aria-busy="true"
       aria-label="Loading tab"
     >
