@@ -21,33 +21,29 @@ function ProofDetails({ proof }: { proof: ProofOfDelivery }) {
       <div className="grid gap-4 sm:grid-cols-2">
         {photoUrl ? (
           <div>
-            <p className="mb-2 text-sm font-medium text-[var(--text-muted)]">
-              {t('pod.deliveryPhoto')}
-            </p>
+            <p className="mb-2 text-sm font-medium text-ink-muted">{t('pod.deliveryPhoto')}</p>
             <a href={photoUrl} target="_blank" rel="noopener noreferrer">
               <img
                 src={photoUrl}
                 alt={t('pod.deliveryPhotoAlt')}
-                className="max-h-48 rounded-lg border border-[var(--app-border)] object-cover"
+                className="max-h-48 rounded-lg border border-line object-cover"
               />
             </a>
           </div>
         ) : (
-          <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+          <div className="flex items-center gap-2 text-sm text-ink-muted">
             <ImageIcon className="h-4 w-4" />
             {t('pod.noDeliveryPhoto')}
           </div>
         )}
         {signatureUrl ? (
           <div>
-            <p className="mb-2 text-sm font-medium text-[var(--text-muted)]">
-              {t('pod.signature')}
-            </p>
+            <p className="mb-2 text-sm font-medium text-ink-muted">{t('pod.signature')}</p>
             <a href={signatureUrl} target="_blank" rel="noopener noreferrer">
               <img
                 src={signatureUrl}
                 alt={t('pod.signatureAlt')}
-                className="max-h-32 rounded-lg border border-[var(--app-border)] bg-white object-contain"
+                className="max-h-32 rounded-lg border border-line bg-white object-contain"
               />
             </a>
           </div>
@@ -56,15 +52,13 @@ function ProofDetails({ proof }: { proof: ProofOfDelivery }) {
 
       {proof.recipient_name && (
         <p className="text-sm">
-          <span className="text-[var(--text-muted)]">{t('pod.recipient')} </span>
+          <span className="text-ink-muted">{t('pod.recipient')} </span>
           {proof.recipient_name}
         </p>
       )}
-      {proof.notes && (
-        <p className="text-sm text-[var(--text-mid)] whitespace-pre-wrap">{proof.notes}</p>
-      )}
+      {proof.notes && <p className="text-sm text-ink-mid whitespace-pre-wrap">{proof.notes}</p>}
       {proof.delivery_timestamp && (
-        <p className="text-xs text-[var(--text-muted)]">
+        <p className="text-xs text-ink-muted">
           {t('pod.recorded', { date: new Date(proof.delivery_timestamp).toLocaleString() })}
         </p>
       )}

@@ -31,7 +31,7 @@ export function OrderHistoryTimeline({
         return (
           <li key={`${entry.status}-${entry.created_at}-${idx}`} className="flex gap-3">
             <div className="flex flex-col items-center">
-              <div className="h-2.5 w-2.5 rounded-full bg-[var(--brand-mid)]" />
+              <div className="h-2.5 w-2.5 rounded-full bg-brand-mid" />
               {idx < history.length - 1 && (
                 <div className="mt-1 w-px flex-1 bg-[var(--app-border)]" />
               )}

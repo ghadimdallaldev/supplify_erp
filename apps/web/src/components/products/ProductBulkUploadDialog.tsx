@@ -110,13 +110,13 @@ export function ProductBulkUploadDialog({
               disabled={importBusy}
               className="cursor-pointer"
             />
-            <p className="text-sm text-[var(--text-muted)]">{t('bulkUpload.supportedFormats')}</p>
+            <p className="text-sm text-ink-muted">{t('bulkUpload.supportedFormats')}</p>
           </div>
 
           {importPreviewMeta && (
             <div
               data-testid="import-preview-summary"
-              className="rounded-md border border-[var(--app-border)] px-3 py-2 text-sm"
+              className="rounded-md border border-line px-3 py-2 text-sm"
             >
               <Trans
                 i18nKey="bulkUpload.previewSummary"
@@ -134,7 +134,7 @@ export function ProductBulkUploadDialog({
           {uploadedFile && (
             <div className="space-y-2">
               <Label>{t('bulkUpload.fileLabel', { name: uploadedFile.name })}</Label>
-              <p className="text-sm text-[var(--text-muted)]">
+              <p className="text-sm text-ink-muted">
                 {t('bulkUpload.fileSize', {
                   size: formatNumber(uploadedFile.size / 1024, { maximumFractionDigits: 2 }),
                 })}
@@ -144,8 +144,8 @@ export function ProductBulkUploadDialog({
 
           {importJobActive && importJob && (
             <div className="space-y-3" data-testid="product-import-progress">
-              <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
-                <Loader2 className="h-4 w-4 animate-spin" />
+              <div className="flex items-center gap-2 text-sm text-ink-muted">
+                <Loader2 className="size-4 motion-safe:animate-spin" />
                 <span className="font-medium capitalize text-[var(--text)]">
                   {importJob.status}…
                 </span>
@@ -153,10 +153,7 @@ export function ProductBulkUploadDialog({
                   <span>{t('bulkUpload.processingRows', { count: importJob.rowCount })}</span>
                 )}
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-[var(--app-border)]">
-                <div className="h-full w-1/3 animate-pulse bg-[var(--brand)]" />
-              </div>
-              <p className="text-xs text-[var(--text-muted)]">{t('bulkUpload.backgroundHint')}</p>
+              <p className="text-xs text-ink-muted">{t('bulkUpload.backgroundHint')}</p>
             </div>
           )}
 
@@ -164,21 +161,21 @@ export function ProductBulkUploadDialog({
             <div className="space-y-2">
               <Label>{t('bulkUpload.preview')}</Label>
               {reviewCount > 0 ? (
-                <p className="text-xs text-[var(--amber)]">
+                <p className="text-xs text-amber">
                   {t('bulkUpload.reviewHint', { count: reviewCount })}
                 </p>
               ) : null}
               <div className="border rounded-md overflow-x-auto max-h-64">
                 <table className="w-full text-sm" data-testid="import-preview-table">
                   <thead>
-                    <tr className="bg-[var(--brand-ultra)] border-b">
-                      <th className="px-3 py-2 text-left">{t('bulkUpload.row')}</th>
-                      <th className="px-3 py-2 text-left">{t('bulkUpload.status')}</th>
-                      <th className="px-3 py-2 text-left">{t('bulkUpload.sku')}</th>
+                    <tr className="bg-brand-ultra border-b">
+                      <th className="px-3 py-2 text-start">{t('bulkUpload.row')}</th>
+                      <th className="px-3 py-2 text-start">{t('bulkUpload.status')}</th>
+                      <th className="px-3 py-2 text-start">{t('bulkUpload.sku')}</th>
                       <th className="px-3 py-2 text-start">{t('bulkUpload.name')}</th>
                       <th className="px-3 py-2 text-start">{t('bulkUpload.category')}</th>
                       <th className="px-3 py-2 text-start">{t('bulkUpload.shelf')}</th>
-                      <th className="px-3 py-2 text-left">{t('bulkUpload.issues')}</th>
+                      <th className="px-3 py-2 text-start">{t('bulkUpload.issues')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -186,7 +183,7 @@ export function ProductBulkUploadDialog({
                       <tr
                         key={row.rowNumber}
                         data-testid={`import-row-${row.rowNumber}`}
-                        className={row.status === 'valid' ? 'border-b' : 'border-b bg-red-50/50'}
+                        className={row.status === 'valid' ? 'border-b' : 'border-b bg-red-pale/50'}
                       >
                         <td className="px-3 py-2">{row.rowNumber}</td>
                         <td className="px-3 py-2 font-medium">{row.status}</td>
@@ -222,14 +219,14 @@ export function ProductBulkUploadDialog({
                               </SelectTrigger>
                             </Select>
                             {row.needsReview && !categoryOverrides[row.rowNumber] ? (
-                              <span className="whitespace-nowrap rounded-full bg-[var(--amber-pale)] px-2 py-0.5 text-[11px] font-medium text-[var(--amber)]">
+                              <span className="whitespace-nowrap rounded-full bg-amber-pale px-2 py-0.5 text-[11px] font-medium text-amber">
                                 {t('bulkUpload.needsReview')}
                               </span>
                             ) : null}
                           </div>
                         </td>
                         <td className="px-3 py-2 text-xs">{row.shelf || '—'}</td>
-                        <td className="px-3 py-2 text-xs text-[var(--red)]">
+                        <td className="px-3 py-2 text-xs text-red">
                           {(row.errors || []).map((e: { message: string }) => e.message).join('; ')}
                         </td>
                       </tr>
@@ -242,7 +239,7 @@ export function ProductBulkUploadDialog({
 
           {(importErrors.length > 0 || (importSummary && importSummary.failed > 0)) && (
             <div className="flex items-center justify-between gap-2">
-              <p className="text-sm text-[var(--red)]">
+              <p className="text-sm text-red">
                 {t('bulkUpload.rowsNeedAttention', {
                   count: importErrors.length || importSummary?.failed || 0,
                 })}
@@ -260,10 +257,7 @@ export function ProductBulkUploadDialog({
           )}
 
           {importSummary && (
-            <div
-              data-testid="import-summary"
-              className="text-sm rounded-md bg-[var(--mint-pale)] px-3 py-2"
-            >
+            <div data-testid="import-summary" className="text-sm rounded-md bg-mint-pale px-3 py-2">
               {t('bulkUpload.importSummary', {
                 created: importSummary.created,
                 updated: importSummary.updated,
@@ -272,8 +266,8 @@ export function ProductBulkUploadDialog({
             </div>
           )}
 
-          <div className="bg-[var(--brand-ultra)] border border-[var(--app-border)] rounded-md p-4">
-            <p className="text-sm text-[var(--brand-mid)]">
+          <div className="bg-brand-ultra border border-line rounded-md p-4">
+            <p className="text-sm text-brand-mid">
               <Trans i18nKey="bulkUpload.csvFormatExample" ns="products" />
             </p>
           </div>

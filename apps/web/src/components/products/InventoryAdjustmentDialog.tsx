@@ -73,7 +73,7 @@ export function InventoryAdjustmentDialog({
                 onClick={() => setAdjustmentType('ADD')}
                 className="flex-1"
               >
-                <TrendingUp className="h-4 w-4 mr-2" />
+                <TrendingUp className="h-4 w-4 me-2" />
                 {t('inventory.addStock')}
               </Button>
               <Button
@@ -82,7 +82,7 @@ export function InventoryAdjustmentDialog({
                 onClick={() => setAdjustmentType('REMOVE')}
                 className="flex-1"
               >
-                <TrendingDown className="h-4 w-4 mr-2" />
+                <TrendingDown className="h-4 w-4 me-2" />
                 {t('inventory.removeStock')}
               </Button>
             </div>
@@ -119,7 +119,7 @@ export function InventoryAdjustmentDialog({
             <Label htmlFor="notes">{t('inventory.notes')}</Label>
             <textarea
               id="notes"
-              className="w-full px-3 py-2 border border-[var(--app-border-mid)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--brand-mid)]"
+              className="w-full px-3 py-2 border border-line-strong rounded-md focus:outline-none focus:ring-2 focus:ring-brand-mid"
               rows={3}
               value={adjustmentNotes}
               onChange={(e) => setAdjustmentNotes(e.target.value)}
@@ -128,18 +128,16 @@ export function InventoryAdjustmentDialog({
           </div>
 
           {selectedProductForAdjustment && (
-            <div className="bg-[var(--brand-ultra)] p-4 rounded-md">
-              <p className="text-sm font-medium text-[var(--text-mid)]">
-                {t('inventory.currentStock')}
-              </p>
-              <p className="text-lg font-semibold text-[var(--mint)]">
+            <div className="bg-brand-ultra p-4 rounded-md">
+              <p className="text-sm font-medium text-ink-mid">{t('inventory.currentStock')}</p>
+              <p className="text-lg font-semibold text-mint">
                 {formatNumber(selectedProductForAdjustment.available_qty, {
                   maximumFractionDigits: 2,
                 })}{' '}
                 {selectedProductForAdjustment.unit || t('inventory.units')}
               </p>
               {adjustmentQuantity && (
-                <p className="text-sm text-[var(--text-muted)] mt-2">
+                <p className="text-sm text-ink-muted mt-2">
                   {t('inventory.newStock', {
                     qty: formatNumber(
                       parseFloat(String(selectedProductForAdjustment.available_qty || 0)) +

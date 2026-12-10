@@ -147,7 +147,7 @@ export function SupplierContactsTab() {
 
   if (isLoadingSupplier) {
     return (
-      <div className="flex items-center gap-3 py-8 text-sm text-[var(--text-muted)]">
+      <div className="flex items-center gap-3 py-8 text-sm text-ink-muted">
         <Loader2 className="h-4 w-4 animate-spin" />
         {t('contacts.loading')}
       </div>
@@ -173,7 +173,7 @@ export function SupplierContactsTab() {
                 <div className="space-y-2">
                   <Label htmlFor={`${section.key}-email`}>{t('contacts.email')}</Label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transform text-[var(--text-muted)]" />
+                    <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transform text-ink-muted" />
                     <Input
                       id={`${section.key}-email`}
                       type="email"
@@ -182,21 +182,21 @@ export function SupplierContactsTab() {
                       placeholder={t('contacts.emailPlaceholder', {
                         section: sectionTitle.toLowerCase(),
                       })}
-                      className="pl-10"
+                      className="ps-10"
                     />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor={`${section.key}-phone`}>{t('contacts.phone')}</Label>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transform text-[var(--text-muted)]" />
+                    <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transform text-ink-muted" />
                     <Input
                       id={`${section.key}-phone`}
                       type="tel"
                       value={contactForm[section.phoneField]}
                       onChange={(e) => handleFieldChange(section.phoneField, e.target.value)}
                       placeholder={t('contacts.phonePlaceholder')}
-                      className="pl-10"
+                      className="ps-10"
                     />
                   </div>
                 </div>
@@ -213,12 +213,12 @@ export function SupplierContactsTab() {
       >
         {isUpdating ? (
           <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <Loader2 className="me-2 h-4 w-4 animate-spin" />
             {t('contacts.saving')}
           </>
         ) : (
           <>
-            <Save className="mr-2 h-4 w-4" />
+            <Save className="me-2 h-4 w-4" />
             {t('contacts.save')}
           </>
         )}

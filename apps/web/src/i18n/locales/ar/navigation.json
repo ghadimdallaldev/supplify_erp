@@ -84,6 +84,7 @@
     "close": "إغلاق قائمة التنقل"
   },
   "header": {
+    "skipToContent": "الانتقال إلى المحتوى الرئيسي",
     "upgrade": "ترقية",
     "plans": "الخطط",
     "upgradePlan": "ترقية الخطة",
@@ -102,6 +103,12 @@
     "notificationsEmptyHint": "ستظهر تحديثات الطلبات والتنبيهات هنا.",
     "logoutTitle": "{{name}} — انقر لتسجيل الخروج",
     "openUserMenu": "قائمة الحساب لـ {{name}}",
+    "theme": {
+      "label": "المظهر",
+      "light": "فاتح",
+      "dark": "داكن",
+      "system": "النظام"
+    },
     "logout": "تسجيل الخروج",
     "loggedOutSuccess": "تم تسجيل الخروج بنجاح",
     "logoutFailed": "فشل تسجيل الخروج",
@@ -110,6 +117,8 @@
   "command": {
     "searchPages": "ابحث عن صفحة…",
     "noResults": "لا توجد نتائج.",
+    "noResultsFor": "لا توجد نتائج لـ «{{query}}»",
+    "tryAnotherSearch": "جرّب البحث باسم صفحة أخرى.",
     "navigate": "تنقل",
     "select": "فتح",
     "close": "إغلاق",

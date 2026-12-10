@@ -26,24 +26,22 @@ export function OnboardingReviewsTab() {
       >
         <div className="space-y-3">
           {(myReviewsData?.reviews || []).length === 0 ? (
-            <p className="text-sm text-[var(--text-muted)]">{t('restaurantReviews.empty')}</p>
+            <p className="text-sm text-ink-muted">{t('restaurantReviews.empty')}</p>
           ) : (
             (myReviewsData?.reviews || []).map((r: Record<string, unknown>) => (
               <div key={String(r.id)} className="rounded-lg border p-3 text-sm">
-                <div className="flex items-center gap-1 text-amber-600">
+                <div className="flex items-center gap-1 text-amber">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={i}
-                      className={`h-4 w-4 ${i < Number(r.overall_rating || 0) ? 'fill-amber-400' : 'text-amber-200'}`}
+                      className={`h-4 w-4 ${i < Number(r.overall_rating || 0) ? 'fill-amber' : 'text-amber'}`}
                     />
                   ))}
                 </div>
                 <p className="font-medium mt-1">
                   {String(r.supplier_name || t('restaurantReviews.supplierFallback'))}
                 </p>
-                {r.comment ? (
-                  <p className="text-[var(--text-muted)] mt-1">{String(r.comment)}</p>
-                ) : null}
+                {r.comment ? <p className="text-ink-muted mt-1">{String(r.comment)}</p> : null}
               </div>
             ))
           )}

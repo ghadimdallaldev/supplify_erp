@@ -125,12 +125,12 @@ export function MenuBulkImportPanel({ onImported }: MenuBulkImportPanelProps) {
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)] p-3 text-xs text-[var(--text-mid)]">
+        <div className="rounded-lg border border-line bg-brand-ultra p-3 text-xs text-ink-mid">
           <p className="font-medium text-[var(--text)]">CSV columns</p>
           <p className="mt-1 font-mono text-[11px] leading-relaxed">
             category, name, price, description, available, image_url
           </p>
-          <p className="mt-2 text-[var(--text-muted)]">
+          <p className="mt-2 text-ink-muted">
             Optional: category_description, sort_order. Use true/false for available. Rows with the
             same category + item name update existing items when enabled below.
           </p>
@@ -138,7 +138,7 @@ export function MenuBulkImportPanel({ onImported }: MenuBulkImportPanelProps) {
 
         <div className="flex flex-wrap gap-2">
           <Button type="button" variant="outline" size="sm" onClick={handleDownloadTemplate}>
-            <Download className="mr-1.5 h-4 w-4" aria-hidden />
+            <Download className="me-1.5 h-4 w-4" aria-hidden />
             Download template
           </Button>
           <Button
@@ -147,7 +147,7 @@ export function MenuBulkImportPanel({ onImported }: MenuBulkImportPanelProps) {
             size="sm"
             onClick={() => fileInputRef.current?.click()}
           >
-            <FileUp className="mr-1.5 h-4 w-4" aria-hidden />
+            <FileUp className="me-1.5 h-4 w-4" aria-hidden />
             Upload CSV
           </Button>
           <input
@@ -163,7 +163,7 @@ export function MenuBulkImportPanel({ onImported }: MenuBulkImportPanelProps) {
           <Label htmlFor="menuImportCsv">Paste CSV</Label>
           <textarea
             id="menuImportCsv"
-            className="min-h-[140px] w-full rounded-lg border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2 font-mono text-xs text-[var(--text)]"
+            className="min-h-[140px] w-full rounded-lg border border-line bg-surface px-3 py-2 font-mono text-xs text-ink"
             placeholder={MENU_IMPORT_CSV_TEMPLATE.split('\n').slice(0, 3).join('\n')}
             value={csvText}
             onChange={(event) => {
@@ -186,16 +186,16 @@ export function MenuBulkImportPanel({ onImported }: MenuBulkImportPanelProps) {
             type="button"
             onClick={handleImport}
             disabled={importing || !csvText.trim()}
-            className="bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+            className="bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
           >
-            <Upload className="mr-1.5 h-4 w-4" aria-hidden />
+            <Upload className="me-1.5 h-4 w-4" aria-hidden />
             {importing ? 'Importing…' : 'Import menu'}
           </Button>
         </div>
 
         {preview ? (
-          <div className="overflow-hidden rounded-lg border border-[var(--app-border)]">
-            <div className="flex flex-wrap gap-3 border-b border-[var(--app-border)] bg-[var(--brand-ultra)] px-3 py-2 text-xs text-[var(--text-muted)]">
+          <div className="overflow-hidden rounded-lg border border-line">
+            <div className="flex flex-wrap gap-3 border-b border-line bg-brand-ultra px-3 py-2 text-xs text-ink-muted">
               <span>{preview.totalRows} rows</span>
               <span className="text-[var(--mint)]">{preview.validCount} valid</span>
               {preview.errorCount > 0 ? (
@@ -206,10 +206,7 @@ export function MenuBulkImportPanel({ onImported }: MenuBulkImportPanelProps) {
               {preview.preview.map((row) => (
                 <li
                   key={row.rowNumber}
-                  className={cn(
-                    'px-3 py-2 text-xs',
-                    row.status === 'error' && 'bg-[var(--red-pale)]/40'
-                  )}
+                  className={cn('px-3 py-2 text-xs', row.status === 'error' && 'bg-red-pale/40')}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <span className="font-medium text-[var(--text)]">
@@ -224,7 +221,7 @@ export function MenuBulkImportPanel({ onImported }: MenuBulkImportPanelProps) {
                     </span>
                   </div>
                   {row.status === 'valid' ? (
-                    <p className="mt-0.5 text-[var(--text-muted)]">
+                    <p className="mt-0.5 text-ink-muted">
                       {String(row.mapped.category)} · {String(row.mapped.price)}
                     </p>
                   ) : (

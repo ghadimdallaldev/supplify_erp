@@ -191,7 +191,7 @@ export function PublicReservationManage() {
       className="pb-12"
     >
       {waitlistAccepted && (
-        <div className="mx-auto mb-5 max-w-3xl rounded-xl border border-[var(--mint-light)]/40 bg-[var(--mint-pale)] px-4 py-3 text-sm text-[var(--mint)]">
+        <div className="mx-auto mb-5 max-w-3xl rounded-xl border border-mint-light/40 bg-mint-pale px-4 py-3 text-sm text-mint">
           {t('manage.waitlistAcceptedBanner')}
         </div>
       )}
@@ -200,7 +200,7 @@ export function PublicReservationManage() {
         <PublicPanel title={t('manage.currentBooking')} className="rounded-2xl">
           <dl className="space-y-3 text-sm">
             <div>
-              <dt className="text-[var(--text-muted)]">{t('manage.status')}</dt>
+              <dt className="text-ink-muted">{t('manage.status')}</dt>
               <dd className="mt-1">
                 <Badge variant="outline" className="capitalize">
                   {t(`board.columns.${reservation.status}`, { defaultValue: reservation.status })}
@@ -208,13 +208,13 @@ export function PublicReservationManage() {
               </dd>
             </div>
             <div>
-              <dt className="text-[var(--text-muted)]">{t('manage.when')}</dt>
+              <dt className="text-ink-muted">{t('manage.when')}</dt>
               <dd className="mt-1 font-semibold text-[var(--text)]">
                 {formatDateTime(reservation.scheduled_at, i18n.resolvedLanguage ?? i18n.language)}
               </dd>
             </div>
             <div>
-              <dt className="text-[var(--text-muted)]">{t('manage.guests')}</dt>
+              <dt className="text-ink-muted">{t('manage.guests')}</dt>
               <dd className="mt-1 font-semibold text-[var(--text)]">{reservation.party_size}</dd>
             </div>
             <div>
@@ -301,7 +301,7 @@ export function PublicReservationManage() {
             <div className="space-y-2">
               <Label>{t('manage.availableTimes')}</Label>
               {slots.length === 0 ? (
-                <p className="rounded-lg bg-[var(--brand-ultra)] px-3 py-2.5 text-sm text-[var(--text-muted)]">
+                <p className="rounded-lg bg-brand-ultra px-3 py-2.5 text-sm text-ink-muted">
                   {t('manage.noAvailability')}
                 </p>
               ) : (
@@ -316,7 +316,7 @@ export function PublicReservationManage() {
 
             <Button
               type="submit"
-              className="consumer-pressable w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+              className="consumer-pressable w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
               disabled={rescheduling || !rescheduleSlot}
             >
               {rescheduling ? t('manage.updating') : t('manage.confirmNewTime')}
@@ -336,7 +336,7 @@ export function PublicReservationManage() {
                 </p>
                 {existingReview.comment ? <p>{existingReview.comment}</p> : null}
                 {existingReview.staffReply ? (
-                  <p className="rounded-lg bg-[var(--mint-pale)] px-3 py-2 text-[var(--mint)]">
+                  <p className="rounded-lg bg-mint-pale px-3 py-2 text-mint">
                     <span className="font-semibold">{t('manageReview.staffReply')}: </span>
                     {existingReview.staffReply}
                   </p>

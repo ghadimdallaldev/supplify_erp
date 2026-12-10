@@ -76,9 +76,9 @@ export function InvoiceDetailDialog(props: any) {
               }}
             >
               {downloadingPdfId === selectedInvoice?.id ? (
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                <Loader2 className="h-4 w-4 me-2 animate-spin" />
               ) : (
-                <Download className="h-4 w-4 mr-2" />
+                <Download className="h-4 w-4 me-2" />
               )}
               {t('detail.pdf')}
             </Button>
@@ -93,7 +93,7 @@ export function InvoiceDetailDialog(props: any) {
                     handleOpenPaymentDialog(selectedInvoice)
                   }}
                 >
-                  <CreditCard className="h-4 w-4 mr-2" />
+                  <CreditCard className="h-4 w-4 me-2" />
                   {t('detail.makePayment')}
                 </Button>
               )}
@@ -101,7 +101,7 @@ export function InvoiceDetailDialog(props: any) {
         </DialogHeader>
 
         {isErrorDetail && (
-          <div role="alert" className="space-y-3 rounded-lg border border-[var(--red)]/30 p-4">
+          <div role="alert" className="space-y-3 rounded-lg border border-red/30 p-4">
             <p>
               {t('detail.loadFailed', {
                 defaultValue: 'Unable to load this invoice. Please try again.',
@@ -134,33 +134,31 @@ export function InvoiceDetailDialog(props: any) {
                       <h3 className="font-semibold mb-2">{t('detail.billFrom')}</h3>
                       <p className="font-medium">{invoiceDetail.invoice.supplier_name}</p>
                       {formatAddressLine(invoiceDetail.invoice.supplier_address) ? (
-                        <p className="text-sm text-[var(--text-muted)] mt-1">
+                        <p className="text-sm text-ink-muted mt-1">
                           {formatAddressLine(invoiceDetail.invoice.supplier_address)}
                         </p>
                       ) : null}
                       {invoiceDetail.invoice.supplier_phone && (
-                        <p className="text-sm text-[var(--text-muted)]">
+                        <p className="text-sm text-ink-muted">
                           {invoiceDetail.invoice.supplier_phone}
                         </p>
                       )}
                       {invoiceDetail.invoice.supplier_email && (
-                        <p className="text-sm text-[var(--text-muted)]">
+                        <p className="text-sm text-ink-muted">
                           {invoiceDetail.invoice.supplier_email}
                         </p>
                       )}
                     </div>
-                    <div className="text-right">
+                    <div className="text-end">
                       <div className="space-y-3">
                         <div>
-                          <p className="text-sm text-[var(--text-muted)]">
-                            {t('detail.invoiceDate')}
-                          </p>
+                          <p className="text-sm text-ink-muted">{t('detail.invoiceDate')}</p>
                           <p className="font-semibold">
                             {formatCalendarDate(invoiceDetail.invoice.invoice_date)}
                           </p>
                         </div>
                         <div>
-                          <p className="text-sm text-[var(--text-muted)]">{t('detail.dueDate')}</p>
+                          <p className="text-sm text-ink-muted">{t('detail.dueDate')}</p>
                           <p
                             className={`font-semibold ${
                               invoiceIsOverdue({
@@ -176,7 +174,7 @@ export function InvoiceDetailDialog(props: any) {
                         </div>
                         {invoiceDetail.invoice.order_id && (
                           <div>
-                            <p className="text-sm text-[var(--text-muted)]">{t('detail.order')}</p>
+                            <p className="text-sm text-ink-muted">{t('detail.order')}</p>
                             <Link
                               to={`/app/orders/${invoiceDetail.invoice.order_id}`}
                               className="font-semibold text-[var(--brand-mid)] hover:underline"
@@ -196,22 +194,22 @@ export function InvoiceDetailDialog(props: any) {
                       <table className="w-full min-w-[540px]">
                         <thead className="bg-[var(--brand-ultra)]">
                           <tr>
-                            <th className="text-left py-3 px-4 text-sm font-medium">
+                            <th className="text-start py-3 px-4 text-sm font-medium">
                               {t('detail.product')}
                             </th>
-                            <th className="text-left py-3 px-4 text-sm font-medium">
+                            <th className="text-start py-3 px-4 text-sm font-medium">
                               {t('detail.sku')}
                             </th>
-                            <th className="text-right py-3 px-4 text-sm font-medium">
+                            <th className="text-end py-3 px-4 text-sm font-medium">
                               {t('detail.quantity')}
                             </th>
-                            <th className="text-right py-3 px-4 text-sm font-medium">
+                            <th className="text-end py-3 px-4 text-sm font-medium">
                               {t('detail.unitPrice')}
                             </th>
-                            <th className="text-right py-3 px-4 text-sm font-medium">
+                            <th className="text-end py-3 px-4 text-sm font-medium">
                               {t('detail.tax')}
                             </th>
-                            <th className="text-right py-3 px-4 text-sm font-medium">
+                            <th className="text-end py-3 px-4 text-sm font-medium">
                               {t('detail.total')}
                             </th>
                           </tr>
@@ -219,7 +217,7 @@ export function InvoiceDetailDialog(props: any) {
                         <tbody>
                           {!invoiceDetail.lineItems?.length && (
                             <tr>
-                              <td colSpan={6} className="p-4 text-sm text-[var(--text-muted)]">
+                              <td colSpan={6} className="p-4 text-sm text-ink-muted">
                                 {t('detail.noLineItems', {
                                   defaultValue: 'No line items were recorded for this invoice.',
                                 })}
@@ -227,22 +225,22 @@ export function InvoiceDetailDialog(props: any) {
                             </tr>
                           )}
                           {invoiceDetail.lineItems?.map((item: any) => (
-                            <tr key={item.id} className="border-b hover:bg-[var(--brand-ultra)]">
+                            <tr key={item.id} className="border-b hover:bg-brand-ultra">
                               <td className="py-3 px-4">{item.description}</td>
-                              <td className="py-3 px-4 text-sm text-[var(--text-muted)]">
+                              <td className="py-3 px-4 text-sm text-ink-muted">
                                 {item.sku || t('stats.na')}
                               </td>
-                              <td className="py-3 px-4 text-right">{item.quantity}</td>
-                              <td className="py-3 px-4 text-right">{money(item.unit_price)}</td>
-                              <td className="py-3 px-4 text-right">
+                              <td className="py-3 px-4 text-end">{item.quantity}</td>
+                              <td className="py-3 px-4 text-end">{money(item.unit_price)}</td>
+                              <td className="py-3 px-4 text-end">
                                 {parseFloat(item.tax_amount || 0) > 0 && (
-                                  <span className="text-xs text-[var(--text-muted)]">
+                                  <span className="text-xs text-ink-muted">
                                     {money(item.tax_amount)}
                                     {item.tax_rate && ` (${item.tax_rate}%)`}
                                   </span>
                                 )}
                               </td>
-                              <td className="py-3 px-4 text-right font-medium">
+                              <td className="py-3 px-4 text-end font-medium">
                                 {money(item.line_total)}
                               </td>
                             </tr>
@@ -254,14 +252,14 @@ export function InvoiceDetailDialog(props: any) {
 
                   {/* Totals */}
                   <div className="ms-auto w-full max-w-xs">
-                    <div className="space-y-2 border rounded-lg p-4 bg-[var(--brand-ultra)]">
+                    <div className="space-y-2 border rounded-lg p-4 bg-brand-ultra">
                       <div className="flex justify-between">
-                        <span className="text-[var(--text-muted)]">{t('detail.subtotal')}</span>
+                        <span className="text-ink-muted">{t('detail.subtotal')}</span>
                         <span>{money(invoiceDetail.invoice.subtotal)}</span>
                       </div>
                       {parseFloat(invoiceDetail.invoice.tax_amount || 0) > 0 && (
                         <div className="flex justify-between">
-                          <span className="text-[var(--text-muted)]">
+                          <span className="text-ink-muted">
                             {invoiceDetail.invoice.tax_rate
                               ? t('detail.taxWithRate', { rate: invoiceDetail.invoice.tax_rate })
                               : t('detail.tax')}
@@ -274,19 +272,19 @@ export function InvoiceDetailDialog(props: any) {
                         <span>{money(invoiceDetail.invoice.total_amount)}</span>
                       </div>
                       {parseFloat(invoiceDetail.invoice.total_paid || 0) > 0 && (
-                        <div className="flex justify-between text-[var(--mint)] border-t pt-2 mt-2">
+                        <div className="flex justify-between text-mint border-t pt-2 mt-2">
                           <span>{t('detail.paid')}</span>
                           <span>-{money(invoiceDetail.invoice.total_paid)}</span>
                         </div>
                       )}
                       {remainingBalance > 0 && (
-                        <div className="flex justify-between font-semibold text-lg text-[var(--red)] border-t pt-2 mt-2">
+                        <div className="flex justify-between font-semibold text-lg text-red border-t pt-2 mt-2">
                           <span>{t('detail.balanceDue')}</span>
                           <span>{money(remainingBalance)}</span>
                         </div>
                       )}
                       {remainingBalance === 0 && (
-                        <div className="flex justify-between font-semibold text-lg text-[var(--mint)] border-t pt-2 mt-2">
+                        <div className="flex justify-between font-semibold text-lg text-mint border-t pt-2 mt-2">
                           <span>{t('detail.status')}</span>
                           <span>{t('detail.fullyPaid')}</span>
                         </div>
@@ -295,13 +293,9 @@ export function InvoiceDetailDialog(props: any) {
                   </div>
 
                   {invoiceDetail.invoice.notes && (
-                    <div className="border rounded-lg p-4 bg-[var(--brand-ultra)]">
-                      <p className="text-sm font-medium text-[var(--text-mid)] mb-1">
-                        {t('detail.notes')}
-                      </p>
-                      <p className="text-sm text-[var(--text-muted)]">
-                        {invoiceDetail.invoice.notes}
-                      </p>
+                    <div className="border rounded-lg p-4 bg-brand-ultra">
+                      <p className="text-sm font-medium text-ink-mid mb-1">{t('detail.notes')}</p>
+                      <p className="text-sm text-ink-muted">{invoiceDetail.invoice.notes}</p>
                     </div>
                   )}
                 </>
@@ -322,28 +316,26 @@ export function InvoiceDetailDialog(props: any) {
                                 defaultValue: payment.payment_method,
                               })}
                             </p>
-                            <p className="text-sm text-[var(--text-muted)]">
+                            <p className="text-sm text-ink-muted">
                               {formatCalendarDate(payment.payment_date)} •
                               {payment.payment_number && ` ${payment.payment_number}`}
                             </p>
                             {payment.payment_reference && (
-                              <p className="text-xs text-[var(--text-muted)] mt-1">
+                              <p className="text-xs text-ink-muted mt-1">
                                 {t('detail.reference')}: {payment.payment_reference}
                               </p>
                             )}
                             {payment.notes && (
-                              <p className="text-xs text-[var(--text-muted)] mt-1">
-                                {payment.notes}
-                              </p>
+                              <p className="text-xs text-ink-muted mt-1">{payment.notes}</p>
                             )}
                             {payment.bank_name && (
-                              <p className="text-xs text-[var(--text-muted)]">
+                              <p className="text-xs text-ink-muted">
                                 {t('detail.bank')}: {payment.bank_name}
                               </p>
                             )}
                           </div>
-                          <div className="text-right">
-                            <p className="text-lg font-semibold text-[var(--mint)]">
+                          <div className="text-end">
+                            <p className="text-lg font-semibold text-mint">
                               {money(payment.payment_amount)}
                             </p>
                             <StatusBadge status={String(payment.status)} className="mt-1" />
@@ -353,31 +345,29 @@ export function InvoiceDetailDialog(props: any) {
                     </Card>
                   ))}
                   {canRecordPayments && remainingBalance > 0 && (
-                    <div className="border-2 border-[var(--amber-mid)]/40 rounded-lg p-4 bg-[var(--amber-pale)]">
+                    <div className="border-2 border-amber-mid/40 rounded-lg p-4 bg-amber-pale">
                       <div className="flex justify-between items-center">
                         <div>
                           <p className="font-medium text-[var(--amber)]">
                             {t('detail.outstandingBalance')}
                           </p>
-                          <p className="text-sm text-[var(--amber)]">
+                          <p className="text-sm text-amber">
                             {t('detail.due', {
                               date: formatCalendarDate(selectedInvoice.due_date),
                             })}
                           </p>
                         </div>
-                        <div className="text-right">
-                          <p className="text-2xl font-bold text-[var(--red)]">
-                            {money(remainingBalance)}
-                          </p>
+                        <div className="text-end">
+                          <p className="text-2xl font-bold text-red">{money(remainingBalance)}</p>
                         </div>
                       </div>
                     </div>
                   )}
                 </div>
               ) : (
-                <div className="border rounded-lg p-8 text-center bg-[var(--brand-ultra)]">
-                  <CreditCard className="h-12 w-12 text-[var(--text-muted)] mx-auto mb-3" />
-                  <p className="text-[var(--text-muted)]">{t('detail.noPayments')}</p>
+                <div className="border rounded-lg p-8 text-center bg-brand-ultra">
+                  <CreditCard className="h-12 w-12 text-ink-muted mx-auto mb-3" />
+                  <p className="text-ink-muted">{t('detail.noPayments')}</p>
                   {canRecordPayments && remainingBalance > 0 && (
                     <Button
                       className="mt-4"
@@ -401,7 +391,7 @@ export function InvoiceDetailDialog(props: any) {
                     <Link to={`/app/orders/${invoiceDetail.invoice.order_id}`}>
                       <Button variant="outline" size="sm">
                         {t('detail.viewOrder')}
-                        <ArrowRightLeft className="h-4 w-4 ml-2" />
+                        <ArrowRightLeft className="h-4 w-4 ms-2" />
                       </Button>
                     </Link>
                   </div>
@@ -409,20 +399,18 @@ export function InvoiceDetailDialog(props: any) {
                     <CardContent className="pt-4">
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <span className="text-[var(--text-muted)]">{t('detail.orderId')}</span>
+                          <span className="text-ink-muted">{t('detail.orderId')}</span>
                           <span className="font-medium">{invoiceDetail.invoice.order_id}</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-[var(--text-muted)]">
-                            {t('detail.orderStatus')}
-                          </span>
+                          <span className="text-ink-muted">{t('detail.orderStatus')}</span>
                           <StatusBadge
                             status={invoiceDetail.invoice.order_status || t('stats.na')}
                           />
                         </div>
                         {invoiceDetail.invoice.order_placed_at && (
                           <div className="flex justify-between">
-                            <span className="text-[var(--text-muted)]">{t('detail.placed')}</span>
+                            <span className="text-ink-muted">{t('detail.placed')}</span>
                             <span>
                               {new Date(invoiceDetail.invoice.order_placed_at).toLocaleDateString()}
                             </span>
@@ -433,7 +421,7 @@ export function InvoiceDetailDialog(props: any) {
                   </Card>
                 </div>
               ) : (
-                <div className="text-center py-8 text-[var(--text-muted)]">
+                <div className="text-center py-8 text-ink-muted">
                   <FileText className="h-12 w-12 mx-auto mb-2 opacity-50" />
                   <p>{t('detail.noRelatedOrder')}</p>
                 </div>

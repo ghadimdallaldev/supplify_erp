@@ -32,13 +32,9 @@ import { useDebouncedSearch } from '../../hooks/useDebouncedSearch'
 function ShopHeading({ title, description }: { title: string; description?: string }) {
   return (
     <header className="mb-5 space-y-1.5">
-      <h1 className="text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl">
-        {title}
-      </h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-4xl">{title}</h1>
       {description && (
-        <p className="max-w-xl text-sm leading-relaxed text-[var(--text-mid)] sm:text-base">
-          {description}
-        </p>
+        <p className="max-w-xl text-sm leading-relaxed text-ink-mid sm:text-base">{description}</p>
       )}
     </header>
   )
@@ -71,10 +67,10 @@ export function ConsumerDiscoverPage() {
         <Search
           size={17}
           aria-hidden
-          className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
+          className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-ink-muted"
         />
         <Input
-          className="min-h-11 rounded-full bg-[var(--surface)] ps-10 pe-11"
+          className="min-h-11 rounded-full bg-surface ps-10 pe-11"
           aria-label={t('shop.search')}
           placeholder={t('shop.search')}
           value={search}
@@ -111,18 +107,18 @@ export function ConsumerDiscoverPage() {
           <Link
             key={supplier.id}
             to={`/supplier/${encodeURIComponent(supplier.slug || supplier.id)}`}
-            className="consumer-pressable group flex min-h-32 min-w-0 flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] p-4 hover:border-[var(--brand-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]"
+            className="consumer-pressable group flex min-h-32 min-w-0 flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-surface p-4 hover:border-brand-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-mid"
           >
             <span className="flex min-w-0 items-center gap-3 font-semibold text-[var(--text)]">
               <span
-                className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--brand-pale)] text-[var(--brand-mid)]"
+                className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-pale text-brand-mid"
                 aria-hidden
               >
                 <ShoppingBag size={19} />
               </span>
               <span className="min-w-0 break-words">{supplier.name}</span>
             </span>
-            <span className="flex items-center gap-1.5 text-sm font-medium text-[var(--brand-mid)]">
+            <span className="flex items-center gap-1.5 text-sm font-medium text-brand-mid">
               {t('shop.shopCatalog')}{' '}
               <ArrowRight size={15} className="rtl:rotate-180" aria-hidden />
             </span>
@@ -152,11 +148,11 @@ function OrderCard({
   if (shop) {
     const pickupReady = order.fulfillmentMethod === 'PICKUP' && order.status === 'SHIPPED'
     return (
-      <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] p-4 sm:p-5">
+      <div className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="break-words font-semibold text-[var(--text)]">{order.reference}</p>
-            <p className="mt-1 break-words text-sm text-[var(--text-mid)]">{order.supplierName}</p>
+            <p className="mt-1 break-words text-sm text-ink-mid">{order.supplierName}</p>
           </div>
           <Badge variant="secondary" className="max-w-full break-words">
             {pickupReady
@@ -164,8 +160,8 @@ function OrderCard({
               : t('shop.status.' + order.status, { defaultValue: order.status.replace(/_/g, ' ') })}
           </Badge>
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-[var(--app-border)] pt-3 text-sm">
-          <span className="text-[var(--text-mid)]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line pt-3 text-sm">
+          <span className="text-ink-mid">
             {t('shop.method.' + order.fulfillmentMethod, { defaultValue: order.fulfillmentMethod })}
           </span>
           <span className="font-semibold tabular-nums text-[var(--text)]">
@@ -254,7 +250,7 @@ export function ConsumerOrdersPage() {
           <Link
             key={order.id}
             to={`/shop/orders/${encodeURIComponent(order.id)}`}
-            className="consumer-pressable rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]"
+            className="consumer-pressable rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-mid"
           >
             <OrderCard order={order} shop />
           </Link>
@@ -299,7 +295,7 @@ export function ConsumerOrderDetailPage() {
           <OrderCard order={order} shop />
           <section
             aria-label={t('shop.items')}
-            className="mt-4 rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] p-4"
+            className="mt-4 rounded-2xl border border-line bg-surface p-4"
           >
             <h2 className="font-semibold">{t('shop.items')}</h2>
             <ul className="divide-y divide-[var(--app-border)]">
@@ -481,7 +477,7 @@ export function ConsumerAccountPage() {
               {addressQuery.data?.addresses.map((item) => (
                 <li
                   key={item.id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--app-border)] p-3"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line p-3"
                 >
                   <div className="min-w-0 break-words">
                     <p className="flex flex-wrap items-center gap-2 font-medium">
@@ -490,7 +486,7 @@ export function ConsumerAccountPage() {
                         <Badge variant="secondary">{t('shop.defaultAddress')}</Badge>
                       )}
                     </p>
-                    <p className="mt-1 text-sm text-[var(--text-mid)]">
+                    <p className="mt-1 text-sm text-ink-mid">
                       {item.address_json.line1}, {item.address_json.city}
                     </p>
                   </div>
@@ -520,7 +516,7 @@ export function ConsumerAccountPage() {
           )}
           <form
             onSubmit={addAddress}
-            className="grid gap-4 border-t border-[var(--app-border)] pt-4 sm:grid-cols-2"
+            className="grid gap-4 border-t border-line pt-4 sm:grid-cols-2"
           >
             {addressFields.map((field) => (
               <div className="space-y-1.5" key={field}>
@@ -563,10 +559,10 @@ export function ConsumerNotificationsPage() {
         {rows.map((item: { id: string; title?: string; message?: string }) => (
           <li
             key={item.id}
-            className="flex items-start gap-3 rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] p-4"
+            className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-4"
           >
             <span
-              className="grid size-9 shrink-0 place-items-center rounded-xl bg-[var(--brand-pale)] text-[var(--brand-mid)]"
+              className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-pale text-brand-mid"
               aria-hidden
             >
               <Bell size={17} />

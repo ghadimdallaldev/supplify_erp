@@ -107,6 +107,7 @@ export function LoginPage() {
           </Button>
           <Button
             type="button"
+            variant="outline"
             onClick={() => startAuth('register')}
             disabled={pending !== null || inEmbeddedFrame}
             className="entry-secondary"

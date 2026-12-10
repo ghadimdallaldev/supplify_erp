@@ -107,7 +107,7 @@ export function InviteAcceptPage() {
   if (!token || !type) {
     return (
       <InvitePageLayout>
-        <p className="text-[var(--text-muted)]">{t('invite.errors.missingToken')}</p>
+        <p className="text-ink-muted">{t('invite.errors.missingToken')}</p>
       </InvitePageLayout>
     )
   }
@@ -123,7 +123,7 @@ export function InviteAcceptPage() {
   if (isError || !invite) {
     return (
       <InvitePageLayout>
-        <p className="text-[var(--text-muted)]">{t('invite.errors.validateFailed')}</p>
+        <p className="text-ink-muted">{t('invite.errors.validateFailed')}</p>
       </InvitePageLayout>
     )
   }
@@ -132,7 +132,7 @@ export function InviteAcceptPage() {
     return (
       <InvitePageLayout className="max-w-md text-center space-y-2">
         <h1 className="text-xl font-semibold">{t('invite.expired.title')}</h1>
-        <p className="text-[var(--text-muted)]">{t('invite.expired.description')}</p>
+        <p className="text-ink-muted">{t('invite.expired.description')}</p>
       </InvitePageLayout>
     )
   }
@@ -141,7 +141,7 @@ export function InviteAcceptPage() {
     return (
       <InvitePageLayout className="max-w-md text-center space-y-3">
         <h1 className="text-xl font-semibold">{t('invite.invalid.title')}</h1>
-        <p className="text-[var(--text-muted)]">{t('invite.invalid.description')}</p>
+        <p className="text-ink-muted">{t('invite.invalid.description')}</p>
         <Link to={loginHref} className="text-[var(--brand)] underline">
           {t('invite.signIn')}
         </Link>
@@ -232,7 +232,7 @@ export function InviteAcceptPage() {
             />
           ) : (
             <>
-              <p className="text-sm text-[var(--text-muted)]">
+              <p className="text-sm text-ink-muted">
                 {isBranchAccountLink
                   ? `Signed in as ${sessionUser.displayName || sessionUser.email}. ${headline}. Billing for this Branch Account will move to the organization main account.`
                   : t('invite.loggedInAs', {
@@ -241,7 +241,7 @@ export function InviteAcceptPage() {
                     })}
               </p>
               {isBranchAccountLink && invite.billing_impact_snapshot ? (
-                <p className="text-xs text-[var(--text-muted)] rounded-md border border-[var(--app-border)] p-3">
+                <p className="text-xs text-ink-muted rounded-md border border-line p-3">
                   Billing impact was captured when this invite was created. After linking, child
                   auto-renew is suspended while organization billing owns the Branch Account.
                 </p>
@@ -254,7 +254,7 @@ export function InviteAcceptPage() {
                 onElectronicSignedChange={setElectronicSigned}
                 disabled={accepting}
               />
-              {error && <p className="text-sm text-red-600">{error}</p>}
+              {error && <p className="text-sm text-red">{error}</p>}
               <Button
                 type="button"
                 className="w-full"
@@ -263,10 +263,7 @@ export function InviteAcceptPage() {
               >
                 {isBranchAccountLink ? 'Accept link' : t('invite.acceptJoin')}
               </Button>
-              <Link
-                to={loginHref}
-                className="block text-center text-sm text-[var(--brand)] underline"
-              >
+              <Link to={loginHref} className="block text-center text-sm text-brand underline">
                 {t('invite.signInDifferent')}
               </Link>
             </>
@@ -281,8 +278,8 @@ export function InviteAcceptPage() {
       <InvitePageLayout>
         <Card>
           <h1 className="text-xl font-semibold">Branch Account link invitation</h1>
-          <p className="text-sm text-[var(--text-muted)]">{headline}.</p>
-          <p className="text-sm text-[var(--text-muted)]">
+          <p className="text-sm text-ink-muted">{headline}.</p>
+          <p className="text-sm text-ink-muted">
             Sign in as the Branch Account owner to accept. New account signup is not supported for
             link invitations.
           </p>
@@ -300,12 +297,12 @@ export function InviteAcceptPage() {
     <InvitePageLayout>
       <Card>
         <h1 className="text-xl font-semibold">{t('invite.welcome')}</h1>
-        <p className="text-sm text-[var(--text-muted)]">{headline}.</p>
+        <p className="text-sm text-ink-muted">{headline}.</p>
         <form className="space-y-3" onSubmit={(e) => handleCreateAccount(e)}>
           <label className="block text-sm">
             {t('invite.fullName')}
             <input
-              className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2"
+              className="mt-1 w-full rounded-md border border-line px-3 py-2"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               required
@@ -320,7 +317,7 @@ export function InviteAcceptPage() {
             {t('invite.password')}
             <input
               type="password"
-              className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2"
+              className="mt-1 w-full rounded-md border border-line px-3 py-2"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -331,7 +328,7 @@ export function InviteAcceptPage() {
             {t('invite.confirmPassword')}
             <input
               type="password"
-              className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2"
+              className="mt-1 w-full rounded-md border border-line px-3 py-2"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
@@ -346,12 +343,12 @@ export function InviteAcceptPage() {
             onElectronicSignedChange={setElectronicSigned}
             disabled={accepting}
           />
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-sm text-red">{error}</p>}
           <Button type="submit" className="w-full" disabled={accepting || !legalComplete}>
             {t('invite.createAndJoin')}
           </Button>
         </form>
-        <p className="text-xs text-center text-[var(--text-muted)]">
+        <p className="text-xs text-center text-ink-muted">
           {t('invite.alreadyHaveAccount')}{' '}
           <Link to={loginHref} className="underline">
             {t('invite.signInLink')}
@@ -377,9 +374,5 @@ function InvitePageLayout({
 }
 
 function Card({ children }: { children: ReactNode }) {
-  return (
-    <div className="w-full space-y-4 rounded-2xl border bg-[var(--surface)] p-4 sm:p-6">
-      {children}
-    </div>
-  )
+  return <div className="w-full space-y-4 rounded-2xl border bg-surface p-4 sm:p-6">{children}</div>
 }

@@ -155,17 +155,17 @@ export function RestaurantWastePanel({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-[var(--text)] flex items-center gap-2">
+          <h2 className="text-lg font-bold text-ink flex items-center gap-2">
             <Recycle className="h-5 w-5 text-[var(--amber-mid)]" />
             Waste & spoilage
           </h2>
-          <p className="text-sm text-[var(--text-muted)] mt-1">
+          <p className="text-sm text-ink-muted mt-1">
             Log prep waste and spoilage with cost impact. Stock levels update automatically.
           </p>
         </div>
         <div className="flex flex-wrap gap-2 items-center">
           <div>
-            <Label className="text-xs text-[var(--text-muted)]">Period</Label>
+            <Label className="text-xs text-ink-muted">Period</Label>
             <Select value={String(period)} onValueChange={(value) => setPeriod(Number(value))}>
               <SelectTrigger className="mt-1 block">
                 <option value={7}>Last 7 days</option>
@@ -184,29 +184,29 @@ export function RestaurantWastePanel({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card>
           <CardContent className="pt-6">
-            <p className="text-sm text-[var(--text-muted)]">Total waste cost</p>
-            <p className="text-2xl font-bold text-[var(--red)]">{formatCurrency(totalCost)}</p>
-            <p className="text-xs text-[var(--text-muted)] mt-1">{formatNumber(totalQty)} units</p>
+            <p className="text-sm text-ink-muted">Total waste cost</p>
+            <p className="text-2xl font-bold text-red">{formatCurrency(totalCost)}</p>
+            <p className="text-xs text-ink-muted mt-1">{formatNumber(totalQty)} units</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <p className="text-sm text-[var(--text-muted)]">Incidents</p>
+            <p className="text-sm text-ink-muted">Incidents</p>
             <p className="text-2xl font-bold">{formatNumber(incidents)}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <p className="text-sm text-[var(--text-muted)]">Prep wastage</p>
+            <p className="text-sm text-ink-muted">Prep wastage</p>
             <p className="text-2xl font-bold">{formatNumber(wastageQty)}</p>
-            <p className="text-xs text-[var(--text-muted)]">WASTAGE type</p>
+            <p className="text-xs text-ink-muted">WASTAGE type</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="pt-6">
-            <p className="text-sm text-[var(--text-muted)]">Spoilage</p>
+            <p className="text-sm text-ink-muted">Spoilage</p>
             <p className="text-2xl font-bold">{formatNumber(spoilageQty)}</p>
-            <p className="text-xs text-[var(--text-muted)]">SPOILAGE type</p>
+            <p className="text-xs text-ink-muted">SPOILAGE type</p>
           </CardContent>
         </Card>
       </div>
@@ -220,9 +220,9 @@ export function RestaurantWastePanel({
         </CardHeader>
         <CardContent>
           {isLoading ? (
-            <Loader2 className="h-6 w-6 animate-spin text-[var(--text-muted)]" />
+            <Loader2 className="h-6 w-6 animate-spin text-ink-muted" />
           ) : trend.length === 0 ? (
-            <p className="text-sm text-[var(--text-muted)] py-4 text-center">
+            <p className="text-sm text-ink-muted py-4 text-center">
               No waste logged yet. Use &quot;Log waste&quot; from a product row or here.
             </p>
           ) : (
@@ -244,12 +244,12 @@ export function RestaurantWastePanel({
                   >
                     <div className="flex min-h-0 w-full flex-1 flex-col justify-end">
                       <div
-                        className="h-full min-h-[8px] w-full origin-bottom rounded-t bg-[var(--red)]/80 transition-transform duration-200 ease-linear"
+                        className="h-full min-h-[8px] w-full origin-bottom rounded-t bg-red/80 transition-transform duration-200 ease-linear"
                         style={{ transform: `scaleY(${height / 100})` }}
                         title={`${dateLabel}: ${formatCurrency(cost)}`}
                       />
                     </div>
-                    <span className="text-[10px] text-[var(--text-muted)] text-center leading-tight">
+                    <span className="text-2xs text-ink-muted text-center leading-tight">
                       {dateLabel.split(',')[0]}
                     </span>
                   </div>
@@ -268,13 +268,13 @@ export function RestaurantWastePanel({
               <CardDescription>By cost in the selected period</CardDescription>
             </div>
             {isFetching && !isLoading ? (
-              <Loader2 className="h-4 w-4 animate-spin text-[var(--text-muted)]" />
+              <Loader2 className="h-4 w-4 animate-spin text-ink-muted" />
             ) : null}
           </div>
         </CardHeader>
         <CardContent>
           {analytics.length === 0 ? (
-            <div className="text-center py-10 text-sm text-[var(--text-muted)]">
+            <div className="text-center py-10 text-sm text-ink-muted">
               <TrendingDown className="h-10 w-10 mx-auto mb-2 opacity-50" />
               No waste data for this period.
             </div>
@@ -282,38 +282,34 @@ export function RestaurantWastePanel({
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b text-left text-[var(--text-muted)]">
-                    <th className="py-2 pr-4 font-medium">Product</th>
-                    <th className="py-2 pr-4 font-medium">Supplier</th>
-                    <th className="py-2 pr-4 font-medium">Qty</th>
-                    <th className="py-2 pr-4 font-medium">Cost</th>
-                    <th className="py-2 pr-4 font-medium">Incidents</th>
+                  <tr className="border-b text-start text-ink-muted">
+                    <th className="py-2 pe-4 font-medium">Product</th>
+                    <th className="py-2 pe-4 font-medium">Supplier</th>
+                    <th className="py-2 pe-4 font-medium">Qty</th>
+                    <th className="py-2 pe-4 font-medium">Cost</th>
+                    <th className="py-2 pe-4 font-medium">Incidents</th>
                     <th className="py-2 font-medium" />
                   </tr>
                 </thead>
                 <tbody className="divide-y">
                   {analytics.map((row) => (
                     <tr key={String(row.product_id)} className="hover:bg-[var(--brand-ultra)]">
-                      <td className="py-3 pr-4">
+                      <td className="py-3 pe-4">
                         <p className="font-medium">{String(row.product_name)}</p>
-                        <p className="text-xs text-[var(--text-muted)]">
-                          {String(row.product_sku)}
-                        </p>
+                        <p className="text-xs text-ink-muted">{String(row.product_sku)}</p>
                       </td>
-                      <td className="py-3 pr-4">{String(row.supplier_name || '—')}</td>
-                      <td className="py-3 pr-4">
+                      <td className="py-3 pe-4">{String(row.supplier_name || '—')}</td>
+                      <td className="py-3 pe-4">
                         {formatNumber(Number(row.total_waste_qty || 0))}{' '}
-                        <span className="text-[var(--text-muted)]">
-                          {String(row.product_unit || '')}
-                        </span>
+                        <span className="text-ink-muted">{String(row.product_unit || '')}</span>
                       </td>
-                      <td className="py-3 pr-4 font-semibold text-[var(--red)]">
+                      <td className="py-3 pe-4 font-semibold text-red">
                         {formatCurrency(Number(row.total_waste_cost || 0))}
                       </td>
-                      <td className="py-3 pr-4">
+                      <td className="py-3 pe-4">
                         {formatNumber(Number(row.waste_incidents || 0))}
                       </td>
-                      <td className="py-3 text-right">
+                      <td className="py-3 text-end">
                         <Button
                           variant="outline"
                           size="sm"
@@ -423,7 +419,7 @@ export function RestaurantWastePanel({
             </div>
 
             {selectedItem && quantity && unitCost ? (
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-ink-muted">
                 Estimated impact:{' '}
                 <strong>
                   {formatCurrency(parseFloat(quantity) * parseFloat(unitCost || '0'))}

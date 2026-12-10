@@ -63,9 +63,7 @@ export function ActivityLogTab({ canExport = false }: ActivityLogTabProps) {
   if (!tenantAuditEnabled) {
     return (
       <Card>
-        <CardContent className="py-8 text-sm text-[var(--text-muted)]">
-          {t('activityLog.locked')}
-        </CardContent>
+        <CardContent className="py-8 text-sm text-ink-muted">{t('activityLog.locked')}</CardContent>
       </Card>
     )
   }
@@ -138,7 +136,7 @@ export function ActivityLogTab({ canExport = false }: ActivityLogTabProps) {
             </Button>
           )}
           <Button variant="outline" size="sm" onClick={handleQuickCsv}>
-            <Download className="h-4 w-4 mr-1" />
+            <Download className="h-4 w-4 me-1" />
             CSV
           </Button>
           {canExport && (
@@ -193,7 +191,7 @@ export function ActivityLogTab({ canExport = false }: ActivityLogTabProps) {
         {isLoading ? (
           <Loader2 className="h-6 w-6 animate-spin" />
         ) : logs.length === 0 ? (
-          <div className="text-sm text-[var(--text-muted)] space-y-2 py-2">
+          <div className="text-sm text-ink-muted space-y-2 py-2">
             <p>{t('activityLog.empty.title')}</p>
             {hasFilters ? (
               <p>
@@ -221,26 +219,26 @@ export function ActivityLogTab({ canExport = false }: ActivityLogTabProps) {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b text-left text-[var(--text-muted)]">
-                  <th className="py-2 pr-4">{t('activityLog.table.time')}</th>
-                  <th className="py-2 pr-4">{t('activityLog.table.action')}</th>
-                  <th className="py-2 pr-4">{t('activityLog.table.resource')}</th>
+                <tr className="border-b text-start text-ink-muted">
+                  <th className="py-2 pe-4">{t('activityLog.table.time')}</th>
+                  <th className="py-2 pe-4">{t('activityLog.table.action')}</th>
+                  <th className="py-2 pe-4">{t('activityLog.table.resource')}</th>
                   <th className="py-2">{t('activityLog.table.user')}</th>
                 </tr>
               </thead>
               <tbody>
                 {logs.map((row) => (
-                  <tr key={String(row.id)} className="border-b border-[var(--app-border)]">
-                    <td className="py-2 pr-4 whitespace-nowrap">
+                  <tr key={String(row.id)} className="border-b border-line">
+                    <td className="py-2 pe-4 whitespace-nowrap">
                       {row.created_at
                         ? new Date(String(row.created_at)).toLocaleString(i18n.language)
                         : emptyValue}
                     </td>
-                    <td className="py-2 pr-4">{String(row.action_label || row.action || '')}</td>
-                    <td className="py-2 pr-4">
+                    <td className="py-2 pe-4">{String(row.action_label || row.action || '')}</td>
+                    <td className="py-2 pe-4">
                       {String(row.resource_type_label || row.resource_type || emptyValue)}
                       {row.resource_id ? (
-                        <span className="block text-xs text-[var(--text-muted)] truncate max-w-[140px]">
+                        <span className="block text-xs text-ink-muted truncate max-w-[140px]">
                           {String(row.resource_id)}
                         </span>
                       ) : null}
@@ -248,7 +246,7 @@ export function ActivityLogTab({ canExport = false }: ActivityLogTabProps) {
                     <td className="py-2">
                       <span className="font-medium">{String(row.user_name || emptyValue)}</span>
                       {row.user_email ? (
-                        <span className="block text-xs text-[var(--text-muted)]">
+                        <span className="block text-xs text-ink-muted">
                           {String(row.user_email)}
                         </span>
                       ) : null}
@@ -260,7 +258,7 @@ export function ActivityLogTab({ canExport = false }: ActivityLogTabProps) {
           </div>
         )}
         {data?.total != null && data.total > logs.length ? (
-          <p className="text-xs text-[var(--text-muted)]">
+          <p className="text-xs text-ink-muted">
             {t('activityLog.pagination', { shown: logs.length, total: data.total })}
           </p>
         ) : null}

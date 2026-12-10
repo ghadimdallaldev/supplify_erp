@@ -12,7 +12,7 @@ export function LegalFooterLinks({ className = '' }: { className?: string }) {
   }, [])
 
   return (
-    <p className={`text-center text-xs text-[var(--text-muted)] ${className}`}>
+    <p className={`text-center text-xs text-ink-muted ${className}`}>
       <Trans
         i18nKey="hub.footerAgreement"
         ns="legal"

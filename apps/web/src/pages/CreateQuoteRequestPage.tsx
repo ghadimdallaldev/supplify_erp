@@ -267,7 +267,7 @@ export function CreateQuoteRequestPage() {
               data-testid="quote-product-search"
             />
             {loadingProducts ? (
-              <p className="text-sm text-[var(--text-muted)]">{t('create.loadingProducts')}</p>
+              <p className="text-sm text-ink-muted">{t('create.loadingProducts')}</p>
             ) : products.length === 0 ? (
               <EmptyState
                 title={t('create.noProductsTitle')}
@@ -275,7 +275,7 @@ export function CreateQuoteRequestPage() {
               />
             ) : (
               <div className="space-y-2">
-                <div className="flex items-center justify-between gap-3 rounded-lg border border-[var(--app-border)] bg-[var(--app-bg-subtle)]/50 px-3 py-2">
+                <div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-subtle/50 px-3 py-2">
                   <label
                     htmlFor="select-all-products"
                     className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-sm font-medium"
@@ -288,12 +288,12 @@ export function CreateQuoteRequestPage() {
                       aria-label={t('create.selectAllProducts')}
                     />
                     <span>{t('create.selectAllProducts')}</span>
-                    <span className="text-xs font-normal text-[var(--text-muted)]">
+                    <span className="text-xs font-normal text-ink-muted">
                       ({t('create.visibleCount', { count: products.length })})
                     </span>
                   </label>
                 </div>
-                <div className="max-h-80 divide-y divide-[var(--app-border)] overflow-y-auto rounded-lg border border-[var(--app-border)]">
+                <div className="max-h-80 divide-y divide-line overflow-y-auto rounded-lg border border-line">
                   {products.map((product) => {
                     const checked = selectedProductIds.has(product.id)
                     return (
@@ -316,7 +316,7 @@ export function CreateQuoteRequestPage() {
                           >
                             {product.name}
                           </label>
-                          <p className="text-xs text-[var(--text-muted)]">{product.sku}</p>
+                          <p className="text-xs text-ink-muted">{product.sku}</p>
                           {checked && (
                             <div className="mt-2 flex items-center gap-2">
                               <Label htmlFor={`qty-${product.id}`} className="text-xs">
@@ -375,7 +375,7 @@ export function CreateQuoteRequestPage() {
                 data-testid="quote-supplier-search"
               />
               {loadingSuppliers ? (
-                <p className="text-sm text-[var(--text-muted)]">{t('create.loadingSuppliers')}</p>
+                <p className="text-sm text-ink-muted">{t('create.loadingSuppliers')}</p>
               ) : suppliers.length === 0 ? (
                 <EmptyState
                   title={t('create.noSuppliersTitle')}
@@ -383,7 +383,7 @@ export function CreateQuoteRequestPage() {
                 />
               ) : (
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-3 rounded-lg border border-[var(--app-border)] bg-[var(--app-bg-subtle)]/50 px-3 py-2">
+                  <div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-subtle/50 px-3 py-2">
                     <label
                       htmlFor="select-all-suppliers"
                       className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-sm font-medium"
@@ -396,12 +396,12 @@ export function CreateQuoteRequestPage() {
                         aria-label={t('create.selectAllSuppliers')}
                       />
                       <span>{t('create.selectAllSuppliers')}</span>
-                      <span className="text-xs font-normal text-[var(--text-muted)]">
+                      <span className="text-xs font-normal text-ink-muted">
                         ({t('create.visibleCount', { count: suppliers.length })})
                       </span>
                     </label>
                   </div>
-                  <div className="max-h-64 divide-y divide-[var(--app-border)] overflow-y-auto rounded-lg border border-[var(--app-border)]">
+                  <div className="max-h-64 divide-y divide-line overflow-y-auto rounded-lg border border-line">
                     {suppliers.map((supplier) => {
                       const targetId = quoteSupplierId(supplier)
                       const checked = selectedSupplierIds.has(targetId)

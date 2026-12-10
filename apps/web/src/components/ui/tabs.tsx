@@ -79,7 +79,7 @@ const TabsList = React.forwardRef<React.ElementRef<typeof TabsPrimitive.List>, T
       <TabsPrimitive.List
         ref={listRef}
         className={cn(
-          'tabs-scroll inline-flex h-auto min-h-10 w-full max-w-full items-center justify-start rounded-lg border border-[var(--app-border)] bg-[var(--bg)] p-1 text-[var(--text-muted)] sm:w-auto sm:justify-center',
+          'tabs-scroll inline-flex h-auto min-h-10 w-full max-w-full items-center justify-start gap-0.5 rounded-lg border border-line bg-surface-mid p-1 text-ink-muted sm:w-auto sm:justify-center',
           slidingIndicator && 'workspace-segmented-tabs relative isolate gap-0.5',
           className
         )}
@@ -106,7 +106,7 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      'inline-flex min-h-[34px] shrink-0 items-center justify-center whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium ring-offset-[var(--surface)] transition-[background-color,border-color,color,box-shadow] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:border data-[state=active]:border-[var(--app-border-mid)] data-[state=active]:bg-[var(--surface)] data-[state=active]:text-[var(--text)] data-[state=active]:shadow-sm xl:min-h-[36px] xl:px-3 xl:py-2',
+      'inline-flex min-h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-md border border-transparent px-3 py-1.5 text-sm font-medium ring-offset-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:border-line-strong data-[state=active]:bg-surface data-[state=active]:text-brand data-[state=active]:shadow-xs sm:min-h-9',
       className
     )}
     {...props}
@@ -121,7 +121,7 @@ const TabsContent = React.forwardRef<
   <TabsPrimitive.Content
     ref={ref}
     className={cn(
-      'mt-2 ring-offset-[var(--surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+      'mt-2 ring-offset-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
       className
     )}
     {...props}

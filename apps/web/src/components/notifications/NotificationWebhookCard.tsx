@@ -33,15 +33,15 @@ export function NotificationChannelPlanNotice() {
   const hasAll = planValue === 'email_whatsapp_webhook'
 
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-bg-subtle)]/40 p-4">
-      <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)]" />
-      <div className="text-sm text-[var(--text-mid)]">
+    <div className="flex items-start gap-3 rounded-xl border border-line bg-subtle/40 p-4">
+      <Info className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" />
+      <div className="text-sm text-ink-mid">
         <p>
           Your plan delivers notifications via:{' '}
           <span className="font-medium text-[var(--text)]">{channels.join(', ')}</span>.
         </p>
         {!hasAll ? (
-          <p className="mt-1 text-xs text-[var(--text-muted)]">
+          <p className="mt-1 text-xs text-ink-muted">
             Toggles for channels not included in your plan won&rsquo;t take effect until you
             upgrade.
           </p>
@@ -110,9 +110,9 @@ export function NotificationWebhookCard() {
       </CardHeader>
       <CardContent className="space-y-4">
         {!allowed ? (
-          <div className="flex items-start gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-bg-subtle)]/40 p-4">
-            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)]" />
-            <p className="text-sm text-[var(--text-mid)]">
+          <div className="flex items-start gap-3 rounded-xl border border-line bg-subtle/40 p-4">
+            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" />
+            <p className="text-sm text-ink-mid">
               Outbound webhooks are available on Scale. Upgrade to deliver notifications to your own
               systems.
             </p>
@@ -120,7 +120,7 @@ export function NotificationWebhookCard() {
         ) : (
           <>
             <div className="space-y-1.5">
-              <label className="text-sm font-medium text-[var(--text)]">Endpoint URL</label>
+              <label className="text-sm font-medium text-ink">Endpoint URL</label>
               <Input
                 type="url"
                 inputMode="url"
@@ -128,11 +128,11 @@ export function NotificationWebhookCard() {
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
               />
-              <p className="text-xs text-[var(--text-muted)]">Must be an https:// URL.</p>
+              <p className="text-xs text-ink-muted">Must be an https:// URL.</p>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-sm font-medium text-[var(--text)]">Signing secret</label>
+              <label className="text-sm font-medium text-ink">Signing secret</label>
               <Input
                 type="password"
                 autoComplete="off"
@@ -142,21 +142,21 @@ export function NotificationWebhookCard() {
                 value={secret}
                 onChange={(e) => setSecret(e.target.value)}
               />
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-ink-muted">
                 Used to sign payloads with an <code>X-Supplify-Signature</code> HMAC-SHA256 header.
               </p>
             </div>
 
             <div className="flex items-center justify-between rounded-xl border p-4">
-              <span className="text-sm text-[var(--text)]">Enabled</span>
+              <span className="text-sm text-ink">Enabled</span>
               <Switch checked={enabled} onCheckedChange={setEnabled} />
             </div>
 
             <Button onClick={handleSave} disabled={isSaving} className="w-full">
               {isSaving ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="me-2 h-4 w-4 animate-spin" />
               ) : (
-                <Save className="mr-2 h-4 w-4" />
+                <Save className="me-2 h-4 w-4" />
               )}
               {isSaving ? 'Saving…' : 'Save webhook'}
             </Button>

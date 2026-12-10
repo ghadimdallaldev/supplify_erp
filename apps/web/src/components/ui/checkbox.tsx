@@ -14,7 +14,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
       checked={checked}
       onChange={(event) => onCheckedChange?.(event.target.checked)}
       className={cn(
-        'h-4 w-4 shrink-0 rounded border border-[var(--app-border)] accent-[var(--brand)]',
+        'size-4 shrink-0 rounded-sm accent-brand-solid focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface aria-invalid:outline aria-invalid:outline-1 aria-invalid:outline-red disabled:cursor-not-allowed disabled:opacity-50',
         className
       )}
       {...props}

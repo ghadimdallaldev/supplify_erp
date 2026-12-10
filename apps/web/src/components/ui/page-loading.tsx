@@ -14,7 +14,7 @@ export function PageLoading({ label }: { label?: string }) {
 
   return (
     <div
-      className="flex w-full flex-col gap-5 p-4 md:p-6"
+      className="page-stack mx-auto w-full max-w-content p-4 md:p-6"
       role="status"
       aria-live="polite"
       aria-busy="true"
@@ -27,20 +27,22 @@ export function PageLoading({ label }: { label?: string }) {
           <Skeleton className="h-7 w-52 max-w-full" />
           <Skeleton className="h-4 w-72 max-w-full" />
         </div>
-        <Skeleton className="h-9 w-32 shrink-0 rounded-lg" />
+        <Skeleton className="h-10 w-32 shrink-0 rounded-md" />
       </div>
 
       {/* Filter / action bar */}
       <div className="flex flex-wrap gap-2">
-        <Skeleton className="h-9 w-28 rounded-lg" />
-        <Skeleton className="h-9 w-24 rounded-lg" />
-        <Skeleton className="h-9 w-24 rounded-lg" />
+        <Skeleton className="h-10 w-28 rounded-lg" />
+        <Skeleton className="h-10 w-24 rounded-lg" />
+        <Skeleton className="h-10 w-24 rounded-lg" />
       </div>
 
       {/* Table: header strip + rows */}
-      <div className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
-        <Skeleton className="h-11 w-full rounded-none" />
-        <div className="divide-y divide-[var(--app-border)]">
+      <div className="overflow-hidden rounded-lg border border-line bg-surface">
+        <div className="border-b border-line px-4 py-3">
+          <Skeleton className="h-4 w-32" />
+        </div>
+        <div className="divide-y divide-line">
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="flex items-center gap-4 px-4 py-3.5">
               <Skeleton className="h-4 flex-1" />

@@ -147,7 +147,7 @@ export function AdminSidebar({
       data-collapsed={collapsed ? 'true' : 'false'}
       aria-label={t('nav.aria.navigation')}
       className={cn(
-        'admin-sidebar',
+        'admin-sidebar glass-thick lg:glass-thin',
         mobileOpen ? 'admin-sidebar-open' : 'admin-sidebar-closed',
         collapsed && 'admin-sidebar-collapsed'
       )}

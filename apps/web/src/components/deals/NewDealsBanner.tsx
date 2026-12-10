@@ -68,14 +68,14 @@ export function NewDealsBanner() {
         <div className="flex items-center gap-2">
           <Link
             to={`/app/deals?highlight=${primaryDeal.id}`}
-            className="font-medium text-[var(--brand)] underline hover:no-underline text-sm"
+            className="font-medium text-brand underline hover:no-underline text-sm"
           >
             {t('banner.viewDeal', { count: banner.count })}
           </Link>
           <button
             type="button"
             onClick={handleDismiss}
-            className="rounded p-1 text-[var(--text-muted)] hover:bg-[var(--app-border)]"
+            className="rounded p-1 text-ink-muted hover:bg-line"
             aria-label={t('banner.dismiss')}
           >
             <X className="h-4 w-4" />

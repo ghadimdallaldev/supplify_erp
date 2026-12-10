@@ -54,7 +54,7 @@ export function OnboardingTeamTab() {
           onRemoveMember={handleRemoveMember}
           renderInviteForm={() => (
             <Button className="mt-2" onClick={() => setShowAddMemberDialog(true)}>
-              <Plus className="h-4 w-4 mr-2" />
+              <Plus className="h-4 w-4 me-2" />
               {t('restaurantTeam.inviteViaLink')}
             </Button>
           )}

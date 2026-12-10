@@ -150,10 +150,8 @@ function RouteStopCard({
   return (
     <li
       data-testid={`fulfillment-route-stop-${stop.id}`}
-      className={`rounded-xl border border-[var(--app-border)] p-4 sm:flex sm:flex-row sm:justify-between sm:gap-3 sm:p-3 ${
-        isNext
-          ? 'ring-1 ring-[var(--brand-mid)]/30 bg-[var(--brand-ultra)]/30'
-          : 'bg-[var(--surface)]'
+      className={`rounded-xl border border-line p-4 sm:flex sm:flex-row sm:justify-between sm:gap-3 sm:p-3 ${
+        isNext ? 'ring-1 ring-brand-mid/30 bg-brand-ultra/30' : 'bg-[var(--surface)]'
       }`}
     >
       <div className="min-w-0 flex-1">
@@ -161,22 +159,20 @@ function RouteStopCard({
           <div
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold sm:h-8 sm:w-8 sm:text-xs ${
               stop.status === 'DELIVERED'
-                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
+                ? 'bg-mint-pale text-mint'
                 : isNext
-                  ? 'bg-[var(--brand-mid)] text-white'
-                  : 'bg-[var(--brand-ultra)] text-[var(--text-muted)]'
+                  ? 'bg-brand-solid text-on-brand'
+                  : 'bg-brand-ultra text-ink-muted'
             }`}
           >
             {stop.sequenceNumber}
           </div>
           <div className="min-w-0 flex-1 space-y-1">
             {isNext ? (
-              <p className="text-[10px] font-bold uppercase tracking-wide text-[var(--brand-mid)]">
-                {t('routeDetail.nextStop')}
-              </p>
+              <p className="text-2xs font-bold text-brand-mid">{t('routeDetail.nextStop')}</p>
             ) : null}
             <p className="font-semibold leading-snug">{stop.restaurantName}</p>
-            <p className="text-sm text-[var(--text-muted)]">
+            <p className="text-sm text-ink-muted">
               <Link
                 to={`/app/orders/${stop.orderId}`}
                 className="text-[var(--brand-mid)] hover:underline"
@@ -188,12 +184,12 @@ function RouteStopCard({
               <Badge variant={badge.variant}>{badge.label}</Badge>
             </div>
             {etaLabel ? (
-              <p className="text-sm font-medium text-[var(--text)]" data-testid="stop-eta">
+              <p className="text-sm font-medium text-ink" data-testid="stop-eta">
                 {etaLabel}
               </p>
             ) : null}
             {gpsLabel ? (
-              <p className="text-xs text-[var(--text-muted)]" data-testid="stop-gps">
+              <p className="text-xs text-ink-muted" data-testid="stop-gps">
                 {gpsLabel}
               </p>
             ) : null}
@@ -204,7 +200,7 @@ function RouteStopCard({
           <div className="mt-3 sm:mt-2">
             <button
               type="button"
-              className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-[var(--brand-mid)] sm:min-h-0 sm:text-xs"
+              className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-brand-mid sm:min-h-0 sm:text-xs"
               onClick={onToggleDetails}
               aria-expanded={expanded}
               data-testid={`stop-details-toggle-${stop.id}`}
@@ -217,7 +213,7 @@ function RouteStopCard({
             </button>
             {expanded ? (
               <div
-                className="mt-2 space-y-1 text-sm text-[var(--text-muted)]"
+                className="mt-2 space-y-1 text-sm text-ink-muted"
                 data-testid={`stop-details-${stop.id}`}
               >
                 {stop.deliveryArea ? <p>{stop.deliveryArea}</p> : null}
@@ -269,7 +265,7 @@ function RouteStopCard({
               <Button
                 size="lg"
                 variant="outline"
-                className={`${mobileActionClass} border-red-200 text-red-700`}
+                className={`${mobileActionClass} border-red-mid/40 text-red`}
                 disabled={updatingStop}
                 onClick={() => onSetStatus(stop.id, 'FAILED')}
               >
@@ -286,7 +282,7 @@ function RouteStopCard({
                     disabled={settingNext}
                     onClick={() => onSetNext(stop.orderId)}
                   >
-                    <Star className="mr-1 h-4 w-4" aria-hidden />
+                    <Star className="me-1 h-4 w-4" aria-hidden />
                     {t('routeDetail.next')}
                   </Button>
                 ) : (
@@ -300,7 +296,7 @@ function RouteStopCard({
                   onClick={() => onMoveStop(index, -1)}
                   aria-label={t('routeDetail.moveUp')}
                 >
-                  <ArrowUp className="mr-1 h-4 w-4" aria-hidden />
+                  <ArrowUp className="me-1 h-4 w-4" aria-hidden />
                   {t('routeDetail.up')}
                 </Button>
                 <Button
@@ -311,7 +307,7 @@ function RouteStopCard({
                   onClick={() => onMoveStop(index, 1)}
                   aria-label={t('routeDetail.moveDown')}
                 >
-                  <ArrowDown className="mr-1 h-4 w-4" aria-hidden />
+                  <ArrowDown className="me-1 h-4 w-4" aria-hidden />
                   {t('routeDetail.down')}
                 </Button>
               </div>
@@ -432,14 +428,14 @@ export function FulfillmentRouteDetailPanel({ route, onClose, onViewTracking }: 
         <div className="min-w-0 flex-1">
           {isDesktop ? (
             <>
-              <SheetHeader className="space-y-1 p-0 text-left">
+              <SheetHeader className="space-y-1 p-0 text-start">
                 <SheetTitle className="text-lg leading-snug">{route.routeLabel}</SheetTitle>
                 <SheetDescription>
                   {route.routeNumber} · {route.driverName}
                   {route.area ? ` · ${route.area}` : ''}
                 </SheetDescription>
               </SheetHeader>
-              <p className="text-xs text-[var(--text-muted)] mt-2">
+              <p className="text-xs text-ink-muted mt-2">
                 {t('routeDetail.metaSummary', {
                   date: new Date(route.scheduledDate).toLocaleDateString(),
                   stops: route.stops.length,
@@ -451,11 +447,11 @@ export function FulfillmentRouteDetailPanel({ route, onClose, onViewTracking }: 
           ) : (
             <>
               <h3 className="font-semibold text-lg leading-snug">{route.routeLabel}</h3>
-              <p className="text-sm text-[var(--text-muted)]">
+              <p className="text-sm text-ink-muted">
                 {route.routeNumber} · {route.driverName}
                 {route.area ? ` · ${route.area}` : ''}
               </p>
-              <p className="text-xs text-[var(--text-muted)] mt-1">
+              <p className="text-xs text-ink-muted mt-1">
                 {t('routeDetail.metaSummary', {
                   date: new Date(route.scheduledDate).toLocaleDateString(),
                   stops: route.stops.length,
@@ -486,7 +482,7 @@ export function FulfillmentRouteDetailPanel({ route, onClose, onViewTracking }: 
           onClick={() => handleOptimize(false)}
           disabled={optimizing}
         >
-          {optimizing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+          {optimizing ? <Loader2 className="me-2 h-4 w-4 animate-spin" /> : null}
           {t('routeDetail.optimizeStopOrder')}
         </Button>
       )}
@@ -501,7 +497,7 @@ export function FulfillmentRouteDetailPanel({ route, onClose, onViewTracking }: 
           >
             {t('routeDetail.activateReadyOrders')}
           </Button>
-          <p className="text-xs text-[var(--text-muted)]">{t('routeDetail.activateHint')}</p>
+          <p className="text-xs text-ink-muted">{t('routeDetail.activateHint')}</p>
         </div>
       )}
 
@@ -536,9 +532,9 @@ export function FulfillmentRouteDetailPanel({ route, onClose, onViewTracking }: 
           disabled={cancelling}
         >
           {cancelling ? (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <Loader2 className="me-2 h-4 w-4 animate-spin" />
           ) : (
-            <XCircle className="mr-2 h-4 w-4" />
+            <XCircle className="me-2 h-4 w-4" />
           )}
           {t('routeDetail.cancelRoute')}
         </Button>
@@ -568,7 +564,7 @@ export function FulfillmentRouteDetailPanel({ route, onClose, onViewTracking }: 
   return (
     <div
       data-testid="fulfillment-route-detail"
-      className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4 space-y-4"
+      className="overflow-hidden rounded-xl border border-line bg-surface p-4 space-y-4"
     >
       {detailContent}
     </div>

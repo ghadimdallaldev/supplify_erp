@@ -65,24 +65,43 @@ const STATUS_TONE_MAP: Record<string, StatusTone> = {
 
 /** Token-based tones so badges survive light/dark theme flips. */
 const TONE_CLASSES: Record<StatusTone, string> = {
-  success:
-    'bg-[var(--mint-pale)] text-[var(--mint)] border-[color-mix(in_srgb,var(--mint)_35%,transparent)]',
-  warning:
-    'bg-[var(--amber-pale)] text-[var(--amber)] border-[color-mix(in_srgb,var(--amber)_35%,transparent)]',
-  danger:
-    'bg-[var(--red-pale)] text-[var(--red)] border-[color-mix(in_srgb,var(--red)_35%,transparent)]',
-  info: 'bg-[var(--brand-ultra)] text-[var(--brand-mid)] border-[var(--app-border-mid)]',
-  neutral: 'bg-[var(--app-bg-subtle)] text-[var(--text)] border-[var(--app-border)]',
-  muted: 'bg-[var(--app-border)]/40 text-[var(--text-muted)] border-[var(--app-border)]',
+  success: 'bg-[var(--tone-success-bg)] text-[var(--tone-success-fg)]',
+  warning: 'bg-[var(--tone-warning-bg)] text-[var(--tone-warning-fg)]',
+  danger: 'bg-[var(--tone-danger-bg)] text-[var(--tone-danger-fg)]',
+  info: 'bg-[var(--tone-info-bg)] text-[var(--tone-info-fg)]',
+  neutral: 'bg-[var(--tone-neutral-bg)] text-[var(--tone-neutral-fg)]',
+  muted: 'bg-[var(--tone-neutral-bg)] text-ink-muted',
+}
+
+const WORKFLOW_STATUS_CLASSES: Record<string, string> = {
+  DRAFT: 'text-[var(--status-draft)]',
+  PENDING: 'text-[var(--status-pending)]',
+  PLACED: 'text-[var(--status-pending)]',
+  PARTIALLY_PAID: 'text-[var(--status-pending)]',
+  ACKNOWLEDGED: 'text-[var(--status-confirmed)]',
+  CONFIRMED: 'bg-[var(--tone-info-bg)] text-[var(--status-confirmed)]',
+  ISSUED: 'text-[var(--status-confirmed)]',
+  PROCESSING: 'bg-[var(--tone-brand-bg)] text-[var(--status-preparing)]',
+  PREPARING: 'bg-[var(--tone-brand-bg)] text-[var(--status-preparing)]',
+  SHIPPED: 'text-[var(--status-in-transit)]',
+  IN_TRANSIT: 'bg-[var(--tone-info-bg)] text-[var(--status-in-transit)]',
+  DELIVERED: 'text-[var(--status-delivered)]',
+  RECEIVED_FULL: 'text-[var(--status-delivered)]',
+  CANCELLED: 'text-[var(--status-cancelled)]',
+  VOID: 'text-[var(--status-cancelled)]',
+  DISPUTED: 'bg-[var(--tone-danger-bg)] text-[var(--status-disputed)]',
+  PAID: 'text-[var(--status-paid)]',
+  OVERDUE: 'text-[var(--status-overdue)]',
+  PAST_DUE: 'text-[var(--status-overdue)]',
 }
 
 const TONE_DOT_CLASSES: Record<StatusTone, string> = {
-  success: 'bg-[var(--mint)]',
-  warning: 'bg-[var(--amber)]',
-  danger: 'bg-[var(--red)]',
-  info: 'bg-[var(--brand-mid)]',
-  neutral: 'bg-[var(--text-muted)]',
-  muted: 'bg-[var(--app-border-mid)]',
+  success: 'bg-mint-mid',
+  warning: 'bg-amber-mid',
+  danger: 'bg-red-mid',
+  info: 'bg-info-mid',
+  neutral: 'bg-ink-muted',
+  muted: 'bg-line-strong',
 }
 
 export function StatusDot({ tone, className = '' }: { tone: StatusTone; className?: string }) {
@@ -212,7 +231,7 @@ export function StatusBadge({
   status,
   className = '',
   label,
-  showDot = true,
+  showDot = false,
 }: {
   status: string
   className?: string
@@ -225,8 +244,9 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-xs font-semibold',
+        'inline-flex items-center gap-1.5 rounded-full border border-transparent px-2 py-0.5 text-xs font-medium',
         TONE_CLASSES[tone],
+        WORKFLOW_STATUS_CLASSES[status?.trim().toUpperCase()],
         className
       )}
       title={displayLabel}

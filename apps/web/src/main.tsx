@@ -7,16 +7,22 @@ import { Toaster } from './components/ui/sonner.tsx'
 import App from './App.tsx'
 import { ErrorBoundary } from './components/ErrorBoundary.tsx'
 import { store } from './store/index.ts'
+import '@fontsource-variable/geist/wght.css'
+import '@fontsource-variable/geist-mono/wght.css'
+import '@fontsource-variable/noto-sans-arabic/wght.css'
 import './index.css'
 import 'sonner/dist/styles.css'
 import { registerServiceWorker } from './lib/registerServiceWorker'
 import { assertHostedWebConfig } from './lib/env'
 import { perfLog } from './lib/perfLog'
+import { applyThemePreference, watchSystemTheme } from './lib/theme'
 import './i18n/index.ts'
 
 assertHostedWebConfig()
 setupListeners(store.dispatch)
 registerServiceWorker()
+applyThemePreference()
+watchSystemTheme()
 
 const PRELOAD_RELOAD_KEY = 'vite-preload-reload'
 

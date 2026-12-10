@@ -22,7 +22,7 @@ export function InvoiceAnomaliesCard() {
       </CardHeader>
       <CardContent>
         {invoices.length === 0 ? (
-          <p className="text-sm text-[var(--text-muted)]">{t('anomalies.empty')}</p>
+          <p className="text-sm text-ink-muted">{t('anomalies.empty')}</p>
         ) : (
           <ul className="grid gap-3">
             {invoices.map((invoice) => (

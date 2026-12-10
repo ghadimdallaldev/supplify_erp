@@ -59,7 +59,7 @@ export function ConsumerAccountPage() {
     <PageShell className="mx-auto max-w-md space-y-4 p-4">
       <Button variant="ghost" size="sm" asChild>
         <Link to={`/order/${slug}`}>
-          <ArrowLeft className="mr-1 h-4 w-4" />
+          <ArrowLeft className="me-1 h-4 w-4" />
           {t('common.back')}
         </Link>
       </Button>

@@ -118,7 +118,7 @@ export function FeaturedPlacementPaymentDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-amber-500" />
+            <Sparkles className="h-5 w-5 text-amber" />
             Pay for featured placement
           </DialogTitle>
           <DialogDescription>
@@ -128,19 +128,19 @@ export function FeaturedPlacementPaymentDialog({
         </DialogHeader>
 
         <div className="space-y-4">
-          <div className="rounded-lg border border-[var(--app-border)] p-3">
+          <div className="rounded-lg border border-line p-3">
             <p className="font-medium">
               {selectedPackage?.display_name ||
                 selectedPackage?.pricing_key ||
                 pendingPlacement?.pricing_key}
             </p>
-            <p className="text-sm text-[var(--text-muted)]">
+            <p className="text-sm text-ink-muted">
               {selectedPackage?.duration_days ? `${selectedPackage.duration_days} days · ` : ''}
               {formatCurrency(amount)}
             </p>
           </div>
 
-          <div className="flex items-center gap-2 rounded-lg bg-[var(--brand-ultra)] p-3 text-xs">
+          <div className="flex items-center gap-2 rounded-lg bg-brand-ultra p-3 text-xs">
             <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--brand-mid)]" />
             Card details are tokenized by the configured payment provider.
           </div>
@@ -151,7 +151,7 @@ export function FeaturedPlacementPaymentDialog({
               <select
                 value={selectedMethodId || ''}
                 onChange={(event) => setSelectedMethodId(event.target.value)}
-                className="w-full rounded-md border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2 text-sm"
+                className="w-full rounded-md border border-line bg-surface px-3 py-2 text-sm"
               >
                 {methods.map((method) => (
                   <option key={method.id} value={method.id}>

@@ -149,12 +149,12 @@ export function OnboardingProfileTab() {
           <Button onClick={handleSaveProfile} disabled={isUpdating || !can('SETTINGS_EDIT')}>
             {isUpdating ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="me-2 h-4 w-4 animate-spin" />
                 {t('restaurantProfile.actions.saving')}
               </>
             ) : (
               <>
-                <Save className="mr-2 h-4 w-4" />
+                <Save className="me-2 h-4 w-4" />
                 {t('restaurantProfile.actions.saveChanges')}
               </>
             )}
@@ -231,7 +231,7 @@ export function OnboardingProfileTab() {
             <div className="space-y-2">
               <Label htmlFor="contact-email">{t('restaurantProfile.fields.contactEmail')} *</Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[var(--text-muted)]" />
+                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-ink-muted" />
                 <Input
                   id="contact-email"
                   type="email"
@@ -240,21 +240,21 @@ export function OnboardingProfileTab() {
                   onChange={(e) =>
                     setProfileForm({ ...profileForm, contact_email: e.target.value })
                   }
-                  className="pl-10"
+                  className="ps-10"
                 />
               </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="contact-phone">{t('restaurantProfile.fields.phone')}</Label>
               <div className="relative">
-                <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[var(--text-muted)]" />
+                <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-ink-muted" />
                 <Input
                   id="contact-phone"
                   type="tel"
                   placeholder="+1 (555) 123-4567"
                   value={profileForm.phone}
                   onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
-                  className="pl-10"
+                  className="ps-10"
                 />
               </div>
             </div>
@@ -302,9 +302,7 @@ export function OnboardingProfileTab() {
                   })
                 }
               />
-              <p className="text-xs text-[var(--text-muted)]">
-                {t('restaurantProfile.hints.area')}
-              </p>
+              <p className="text-xs text-ink-muted">{t('restaurantProfile.hints.area')}</p>
             </div>
             <div className="space-y-2">
               <Label htmlFor="region">{t('restaurantProfile.fields.region')}</Label>

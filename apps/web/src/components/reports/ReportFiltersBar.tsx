@@ -48,14 +48,11 @@ export function ReportFiltersBar({
   }, [])
 
   return (
-    <section
-      className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4"
-      data-testid="report-filters"
-    >
+    <section className="rounded-xl border border-line bg-surface p-4" data-testid="report-filters">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Filter className="h-4 w-4 text-[var(--brand-mid)]" aria-hidden />
-          <p className="text-sm font-semibold text-[var(--text)]">{t('filters.title')}</p>
+          <p className="text-sm font-semibold text-ink">{t('filters.title')}</p>
         </div>
         <div className="flex flex-wrap gap-1">
           {DATE_PRESET_KEYS.map((preset) => (
@@ -80,7 +77,7 @@ export function ReportFiltersBar({
         )}
       >
         <div>
-          <Label htmlFor="report-from" className="text-xs font-medium text-[var(--text-mid)]">
+          <Label htmlFor="report-from" className="text-xs font-medium text-ink-mid">
             {t('filters.from')}
           </Label>
           <Input
@@ -92,7 +89,7 @@ export function ReportFiltersBar({
           />
         </div>
         <div>
-          <Label htmlFor="report-to" className="text-xs font-medium text-[var(--text-mid)]">
+          <Label htmlFor="report-to" className="text-xs font-medium text-ink-mid">
             {t('filters.to')}
           </Label>
           <Input
@@ -104,10 +101,7 @@ export function ReportFiltersBar({
           />
         </div>
         <div>
-          <Label
-            htmlFor="report-granularity"
-            className="text-xs font-medium text-[var(--text-mid)]"
-          >
+          <Label htmlFor="report-granularity" className="text-xs font-medium text-ink-mid">
             {t('filters.granularity')}
           </Label>
           <Select value={granularity} onValueChange={onGranularityChange}>
@@ -120,7 +114,7 @@ export function ReportFiltersBar({
         </div>
         {showBranchFilter ? (
           <div>
-            <Label htmlFor="report-branch" className="text-xs font-medium text-[var(--text-mid)]">
+            <Label htmlFor="report-branch" className="text-xs font-medium text-ink-mid">
               {t('filters.branch')}
             </Label>
             <Select value={branchId} onValueChange={onBranchChange}>

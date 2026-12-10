@@ -200,22 +200,22 @@ export function LoyaltyProgramPage() {
               <Skeleton className="h-10 w-full" />
             </div>
           ) : balances.length === 0 ? (
-            <p className="text-sm text-[var(--text-mid)]">{t('balances.empty')}</p>
+            <p className="text-sm text-ink-mid">{t('balances.empty')}</p>
           ) : (
             <TableScroll aria-label={t('balances.title')}>
-              <table className="w-full min-w-[32rem] text-left text-sm">
+              <table className="w-full min-w-[32rem] text-start text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--app-border)] text-xs text-[var(--text-mid)]">
-                    <th className="pb-2 pr-4 font-medium">{t('balances.columns.restaurant')}</th>
-                    <th className="pb-2 pr-4 font-medium">{t('balances.columns.balance')}</th>
-                    <th className="pb-2 pr-4 font-medium">{t('balances.columns.earned')}</th>
+                  <tr className="border-b border-line text-xs text-ink-mid">
+                    <th className="pb-2 pe-4 font-medium">{t('balances.columns.restaurant')}</th>
+                    <th className="pb-2 pe-4 font-medium">{t('balances.columns.balance')}</th>
+                    <th className="pb-2 pe-4 font-medium">{t('balances.columns.earned')}</th>
                     <th className="pb-2 font-medium">{t('balances.columns.redeemed')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {balances.map((row) => (
-                    <tr key={row.id} className="border-b border-[var(--app-border)] last:border-0">
-                      <td className="py-2.5 pr-4">
+                    <tr key={row.id} className="border-b border-line last:border-0">
+                      <td className="py-2.5 pe-4">
                         <Link
                           to={`/app/restaurants/${row.restaurant_id}`}
                           className="font-medium text-[var(--brand-mid)] hover:underline"
@@ -223,10 +223,10 @@ export function LoyaltyProgramPage() {
                           {row.restaurant_name}
                         </Link>
                       </td>
-                      <td className="py-2.5 pr-4 tabular-nums">
+                      <td className="py-2.5 pe-4 tabular-nums">
                         {formatNumber(row.points_balance)}
                       </td>
-                      <td className="py-2.5 pr-4 tabular-nums">
+                      <td className="py-2.5 pe-4 tabular-nums">
                         {formatNumber(row.lifetime_earned)}
                       </td>
                       <td className="py-2.5 tabular-nums">{formatNumber(row.lifetime_redeemed)}</td>

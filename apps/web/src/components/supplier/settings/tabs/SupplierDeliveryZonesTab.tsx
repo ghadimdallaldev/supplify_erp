@@ -21,7 +21,7 @@ function WarehouseZoneCount({ warehouseId }: { warehouseId: string }) {
 
   if (isLoading) {
     return (
-      <span className="inline-flex items-center gap-1 text-sm text-[var(--text-muted)]">
+      <span className="inline-flex items-center gap-1 text-sm text-ink-muted">
         <Loader2 className="h-3.5 w-3.5 animate-spin" />
         {t('deliveryZones.loading')}
       </span>
@@ -29,7 +29,7 @@ function WarehouseZoneCount({ warehouseId }: { warehouseId: string }) {
   }
 
   if (isError) {
-    return <span className="text-sm text-[var(--text-muted)]">—</span>
+    return <span className="text-sm text-ink-muted">—</span>
   }
 
   const count = data?.zones?.length ?? 0
@@ -70,7 +70,7 @@ export function SupplierDeliveryZonesTab() {
       <div className="space-y-4">
         <Card>
           <CardContent className="py-8 text-center">
-            <p className="mb-3 text-[var(--text-muted)]">{t('deliveryZones.upgradeRequired')}</p>
+            <p className="mb-3 text-ink-muted">{t('deliveryZones.upgradeRequired')}</p>
             <Button
               variant="outline"
               onClick={() =>
@@ -100,16 +100,14 @@ export function SupplierDeliveryZonesTab() {
         </CardHeader>
         <CardContent>
           {isLoadingWarehouses ? (
-            <div className="flex justify-center py-12 text-[var(--text-muted)]">
+            <div className="flex justify-center py-12 text-ink-muted">
               <Loader2 className="h-8 w-8 animate-spin" />
             </div>
           ) : warehouses.length === 0 ? (
-            <div className="rounded-lg border-2 border-dashed border-[var(--app-border-mid)] py-12 text-center">
-              <Warehouse className="mx-auto mb-2 h-12 w-12 text-[var(--text-muted)]" />
-              <p className="text-[var(--text-muted)]">{t('deliveryZones.noWarehouses')}</p>
-              <p className="mt-1 text-sm text-[var(--text-muted)]">
-                {t('deliveryZones.noWarehousesHint')}
-              </p>
+            <div className="rounded-lg border-2 border-dashed border-line-strong py-12 text-center">
+              <Warehouse className="mx-auto mb-2 h-12 w-12 text-ink-muted" />
+              <p className="text-ink-muted">{t('deliveryZones.noWarehouses')}</p>
+              <p className="mt-1 text-sm text-ink-muted">{t('deliveryZones.noWarehousesHint')}</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -117,7 +115,7 @@ export function SupplierDeliveryZonesTab() {
                 (wh: { id: string; name: string; code?: string; address?: string }) => (
                   <div
                     key={wh.id}
-                    className="flex items-center justify-between gap-4 rounded-lg border p-4 transition-colors hover:bg-[var(--brand-ultra)]"
+                    className="flex items-center justify-between gap-4 rounded-lg border p-4 transition-colors hover:bg-brand-ultra"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="mb-1 flex flex-wrap items-center gap-2">
@@ -126,7 +124,7 @@ export function SupplierDeliveryZonesTab() {
                         <WarehouseZoneCount warehouseId={wh.id} />
                       </div>
                       {formatAddressLine(wh.address) && (
-                        <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+                        <div className="flex items-center gap-2 text-sm text-ink-muted">
                           <MapPin className="h-4 w-4 shrink-0" />
                           <span className="truncate">{formatAddressLine(wh.address)}</span>
                         </div>
@@ -138,7 +136,7 @@ export function SupplierDeliveryZonesTab() {
                       className="shrink-0"
                       onClick={() => setZonesWarehouse({ id: wh.id, name: wh.name })}
                     >
-                      <MapPinned className="mr-2 h-4 w-4" />
+                      <MapPinned className="me-2 h-4 w-4" />
                       {t('deliveryZones.manageZones')}
                     </Button>
                   </div>
@@ -159,7 +157,7 @@ export function SupplierDeliveryZonesTab() {
           side="right"
           className="flex w-full flex-col gap-4 overflow-hidden sm:max-w-lg"
         >
-          <SheetHeader className="shrink-0 text-left">
+          <SheetHeader className="shrink-0 text-start">
             <SheetTitle>{t('deliveryZones.sheetTitle')}</SheetTitle>
             <SheetDescription>
               {zonesWarehouse

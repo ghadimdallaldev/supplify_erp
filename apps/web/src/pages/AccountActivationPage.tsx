@@ -94,8 +94,8 @@ export function AccountActivationPage() {
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-2xl items-center justify-center p-6">
       <Card className="w-full overflow-hidden rounded-2xl border shadow-lg">
-        <CardHeader className="mb-4 bg-[#2a2038] text-[#fbf2ed]">
-          <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-[#f4e2ff]">
+        <CardHeader className="mb-4 bg-surface text-ink">
+          <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-surface-mid text-brand">
             <Lock className="h-7 w-7" aria-hidden />
           </div>
           <PageHeader
@@ -105,11 +105,11 @@ export function AccountActivationPage() {
                 ? t('activation.descriptionSupplier')
                 : t('activation.descriptionRestaurant')
             }
-            className="[&_h1]:!text-[#fbf2ed] [&_p]:!text-[#eee3f3]"
+            className="[&_h1]:!text-ink [&_p]:!text-ink-muted"
           />
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)]/50 p-4 text-sm text-[var(--text-mid)]">
+          <div className="rounded-lg border border-line bg-brand-ultra/50 p-4 text-sm text-ink-mid">
             <p className="flex items-start gap-2">
               <CreditCard className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-mid)]" />
               {t('activation.paidPlanHint')}
@@ -131,8 +131,8 @@ export function AccountActivationPage() {
                     aria-pressed={selected}
                     className={`flex w-full items-center justify-between gap-3 rounded-lg border p-3 text-start transition ${
                       selected
-                        ? 'border-[var(--brand-mid)] bg-[var(--brand-ultra)] text-[var(--text-strong)]'
-                        : 'border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-mid)] hover:border-[var(--brand-mid)]'
+                        ? 'border-brand-mid bg-brand-ultra text-ink'
+                        : 'border-line bg-surface text-ink-mid hover:border-brand-mid'
                     }`}
                     onClick={() => setSelectedTrialPlanId(plan.id)}
                   >
@@ -140,7 +140,7 @@ export function AccountActivationPage() {
                       <span className="block truncate text-sm font-semibold">
                         {plan.display_name || plan.name || plan.code}
                       </span>
-                      <span className="block text-xs text-[var(--text-muted)]">
+                      <span className="block text-xs text-ink-muted">
                         {formatMonthlyPrice(plan.price_per_month)} {t('activation.afterTrial')}
                       </span>
                     </span>
@@ -178,7 +178,7 @@ export function AccountActivationPage() {
             {t('activation.comparePlans')}
           </Button>
           {pending && billing?.subscription?.planName && (
-            <p className="text-center text-xs text-[var(--text-muted)]">
+            <p className="text-center text-xs text-ink-muted">
               {t('activation.pendingPlan', { planName: billing.subscription.planName })}
             </p>
           )}

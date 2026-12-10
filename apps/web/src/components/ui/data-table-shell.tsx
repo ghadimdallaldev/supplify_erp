@@ -3,6 +3,7 @@ import { Rows } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '../../lib/utils'
 import { Button } from './button'
+import { tableSurfaceClass } from './table-scroll'
 
 /**
  * Consistent wrapper for data tables: a toolbar row with search, filters, and
@@ -42,14 +43,14 @@ export function DataTableShell({
   return (
     <div
       className={cn(
-        'workspace-data-table min-w-0 overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]',
+        'workspace-data-table min-w-0 overflow-hidden rounded-lg border border-line bg-surface',
         className
       )}
       data-testid={testId}
       data-density={compact ? 'compact' : 'comfortable'}
     >
       {hasToolbar && (
-        <div className="flex flex-wrap items-end gap-2.5 border-b border-[var(--app-border)] p-3 sm:gap-3">
+        <div className="flex flex-wrap items-end gap-2.5 border-b border-line p-3 sm:gap-3">
           {search && (
             <div className="min-w-0 basis-full sm:min-w-48 sm:max-w-sm sm:flex-1">{search}</div>
           )}
@@ -70,7 +71,7 @@ export function DataTableShell({
                   aria-pressed={compact}
                   onClick={() => setCompact((value) => !value)}
                 >
-                  <Rows size={16} aria-hidden className="me-1.5" />
+                  <Rows aria-hidden className="me-1.5 size-4" />
                   {t('tableDensity.compact')}
                 </Button>
               )}
@@ -79,17 +80,8 @@ export function DataTableShell({
         </div>
       )}
       <div
-        className={cn(
-          'overflow-x-auto',
-          '[&_th]:bg-[var(--app-bg-subtle)] [&_th]:text-xs [&_th]:font-semibold [&_th]:text-[var(--text-muted)]',
-          '[&_tbody_tr]:border-b [&_tbody_tr]:border-[var(--app-border)]',
-          '[&_tbody_tr]:transition-colors [&_tbody_tr]:hover:bg-[var(--brand-ultra)]',
-          '[&_tbody_tr[data-state=selected]]:bg-[var(--brand-pale)]',
-          stickyHeader && [
-            '[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10',
-            '[&_thead_th]:bg-[var(--surface)] [&_thead_th]:shadow-[0_1px_0_var(--app-border)]',
-          ]
-        )}
+        className={cn('overflow-x-auto', tableSurfaceClass)}
+        data-sticky-table={stickyHeader || undefined}
       >
         {children}
       </div>

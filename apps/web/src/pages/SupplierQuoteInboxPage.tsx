@@ -90,7 +90,7 @@ function InboxCard({
           <CardTitle className="flex items-center gap-2 text-base">
             {isUnread && (
               <span
-                className="h-2 w-2 shrink-0 rounded-full bg-[var(--brand)]"
+                className="h-2 w-2 shrink-0 rounded-full bg-brand"
                 aria-label={t('inbox.unread')}
               />
             )}
@@ -120,7 +120,7 @@ function InboxCard({
       </CardHeader>
       <CardContent className="space-y-3">
         {entry.status === 'declined' && entry.declineReason && (
-          <p className="text-sm text-[var(--text-muted)]">
+          <p className="text-sm text-ink-muted">
             {t('inbox.declinedReason', { reason: entry.declineReason })}
           </p>
         )}
@@ -232,7 +232,7 @@ export function SupplierQuoteInboxPage() {
               }}
             >
               {t(`inbox.tabs.${key}`)}
-              {count !== null && <span className="ml-1.5 opacity-70">{count}</span>}
+              {count !== null && <span className="ms-1.5 opacity-70">{count}</span>}
             </Button>
           )
         })}
@@ -241,7 +241,7 @@ export function SupplierQuoteInboxPage() {
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative min-w-[220px] flex-1">
           <Search
-            className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+            className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
             aria-hidden
           />
           <Input
@@ -249,7 +249,7 @@ export function SupplierQuoteInboxPage() {
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder={t('inbox.searchPlaceholder')}
             aria-label={t('inbox.searchPlaceholder')}
-            className="pl-8"
+            className="ps-8"
             data-testid="quote-inbox-search"
           />
         </div>
@@ -318,9 +318,7 @@ export function SupplierQuoteInboxPage() {
 
       {pageCount > 1 && (
         <div className="flex items-center justify-between gap-3">
-          <p className="text-sm text-[var(--text-muted)]">
-            {t('inbox.pageOf', { page, pageCount, total })}
-          </p>
+          <p className="text-sm text-ink-muted">{t('inbox.pageOf', { page, pageCount, total })}</p>
           <div className="flex gap-2">
             <Button
               size="sm"

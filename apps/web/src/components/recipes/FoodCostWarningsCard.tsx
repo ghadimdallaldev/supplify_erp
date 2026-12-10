@@ -36,7 +36,7 @@ export function FoodCostWarningsCard() {
       </CardHeader>
       <CardContent className="space-y-3">
         {warnings.length === 0 ? (
-          <p className="text-sm text-[var(--text-muted)]">{t('foodCostWarnings.empty')}</p>
+          <p className="text-sm text-ink-muted">{t('foodCostWarnings.empty')}</p>
         ) : (
           <ul className="grid gap-3">
             {warnings.map((warning) => (
@@ -49,14 +49,14 @@ export function FoodCostWarningsCard() {
                       : '—'}
                   </Badge>
                 </div>
-                <p className="mt-1 text-xs text-[var(--text-muted)]">
+                <p className="mt-1 text-xs text-ink-muted">
                   {t('foodCostWarnings.actualVsTarget', {
                     actual: warning.foodCostPct?.toFixed(1) ?? '—',
                     target: warning.targetFoodCostPct?.toFixed(1) ?? '—',
                   })}
                 </p>
                 {warning.lastIngredientChange ? (
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                  <p className="mt-1 text-xs text-ink-muted">
                     {t('foodCostWarnings.drivenBy', {
                       ingredient: warning.lastIngredientChange.ingredientName ?? '—',
                       pct: warning.lastIngredientChange.costDiffPct?.toFixed(1) ?? '—',
@@ -70,7 +70,7 @@ export function FoodCostWarningsCard() {
 
         {/* An empty list is not the same as "everything is healthy". */}
         {coverage && (coverage.withoutTarget > 0 || coverage.missingCostData > 0) ? (
-          <p className="text-xs text-[var(--text-muted)]">
+          <p className="text-xs text-ink-muted">
             {t('foodCostWarnings.coverage', {
               withoutTarget: coverage.withoutTarget,
               missingCostData: coverage.missingCostData,

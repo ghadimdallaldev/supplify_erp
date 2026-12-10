@@ -24,36 +24,31 @@ export function SupplierDemandForecastPanel() {
 
   return (
     <section
-      className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5"
+      className="rounded-xl border border-line bg-surface p-3.5"
       data-testid="supplier-demand-forecast"
     >
-      <h2 className="text-[15px] font-extrabold text-[var(--text)]">
+      <h2 className="text-base font-extrabold text-[var(--text)]">
         {t('commandCenter.demandForecast.title')}
       </h2>
-      <p className="mt-1 text-xs text-[var(--text-muted)]">
+      <p className="mt-1 text-xs text-ink-muted">
         {t('commandCenter.demandForecast.description', {
           horizon: data?.horizonDays ?? 14,
           observation: data?.observationDays ?? 90,
         })}
       </p>
       {isLoading ? (
-        <p className="mt-3 text-xs text-[var(--text-muted)]">
-          {t('commandCenter.demandForecast.loading')}
-        </p>
+        <p className="mt-3 text-xs text-ink-muted">{t('commandCenter.demandForecast.loading')}</p>
       ) : data?.forecasts?.length ? (
         <ul className="mt-3 list-none space-y-2 p-0">
           {data.forecasts.map((forecast) => (
-            <li
-              key={forecast.productId}
-              className="rounded-lg border border-[var(--app-border)] p-2.5"
-            >
+            <li key={forecast.productId} className="rounded-lg border border-line p-2.5">
               <Link
                 to={`/app/products/${forecast.productId}`}
-                className="text-sm font-semibold text-[var(--brand)] hover:underline"
+                className="text-sm font-semibold text-brand hover:underline"
               >
                 {forecast.productName}
               </Link>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">
+              <p className="mt-1 text-xs text-ink-muted">
                 {t('commandCenter.demandForecast.item', {
                   quantity: forecast.projectedDemandQty,
                   horizon: data.horizonDays,

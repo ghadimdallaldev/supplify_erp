@@ -65,10 +65,10 @@ export function CreateRouteDialog({ open, onClose, selectedOrders }: Props) {
         <DialogHeader>
           <DialogTitle>{t('createRoute.title')}</DialogTitle>
         </DialogHeader>
-        <p className="text-sm text-[var(--text-muted)]">
+        <p className="text-sm text-ink-muted">
           {t('createRoute.description', { count: selectedOrders.length })}
         </p>
-        <ul className="max-h-32 overflow-y-auto rounded-md border border-[var(--app-border)] p-2 text-xs space-y-1">
+        <ul className="max-h-32 overflow-y-auto rounded-md border border-line p-2 text-xs space-y-1">
           {selectedOrders.map((o) => (
             <li key={o.id}>
               {o.restaurant_name} · {formatOrderRef(o.id)}
@@ -79,15 +79,12 @@ export function CreateRouteDialog({ open, onClose, selectedOrders }: Props) {
           <div>
             <Label htmlFor="route-driver">{t('createRoute.driverLabel')}</Label>
             {driversLoading ? (
-              <p
-                className="mt-1 text-sm text-[var(--text-muted)]"
-                data-testid="create-route-drivers-loading"
-              >
+              <p className="mt-1 text-sm text-ink-muted" data-testid="create-route-drivers-loading">
                 {t('createRoute.loadingDrivers')}
               </p>
             ) : driversError ? (
               <p
-                className="mt-1 text-sm text-red-600"
+                className="mt-1 text-sm text-red"
                 data-testid="create-route-drivers-error"
                 role="alert"
               >
@@ -152,7 +149,7 @@ export function CreateRouteDialog({ open, onClose, selectedOrders }: Props) {
             onClick={handleCreate}
             disabled={isLoading || !driverId}
           >
-            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {isLoading && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
             {t('createRoute.submit')}
           </Button>
         </DialogFooter>

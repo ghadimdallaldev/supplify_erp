@@ -69,7 +69,7 @@ export function TenantBrandingPanel({
         </CardHeader>
         <CardContent className="space-y-4">
           {!brandingAllowed && (
-            <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="rounded-lg border border-amber-mid/40 bg-amber-pale px-4 py-3 text-sm text-amber flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <span>
                 {customBrandingUpgradeMessage(entitlements?.plan?.name, entitlements?.plan?.code)}
               </span>
@@ -104,12 +104,12 @@ export function TenantBrandingPanel({
                 className="h-24 w-24 rounded-lg border object-contain bg-white"
               />
             ) : (
-              <p className="text-sm text-[var(--text-muted)]">
+              <p className="text-sm text-ink-muted">
                 {customBrandingUpgradeMessage(entitlements?.plan?.name, entitlements?.plan?.code)}
               </p>
             )
           ) : (
-            <p className="text-sm text-[var(--text-muted)]">Loading tenant information...</p>
+            <p className="text-sm text-ink-muted">Loading tenant information...</p>
           )}
         </CardContent>
       </Card>

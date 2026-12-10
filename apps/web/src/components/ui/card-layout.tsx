@@ -29,7 +29,7 @@ export function CardActionGrid({
   return (
     <div
       className={cn(
-        'grid w-full gap-2 border-t border-[var(--app-border)] pt-3',
+        'grid w-full gap-2 border-t border-line pt-3',
         columns === 3 ? 'grid-cols-3' : 'grid-cols-2',
         className
       )}
@@ -42,7 +42,7 @@ export function CardActionGrid({
 /** Apply to buttons inside CardActionGrid (overrides default button nowrap) */
 export function cardActionBtnClass(opts?: { iconOnly?: boolean; span?: 'full' }) {
   return cn(
-    'h-auto min-h-9 w-full justify-center whitespace-normal px-2 py-2 text-xs leading-snug',
+    'h-auto min-h-10 w-full sm:min-h-9 justify-center whitespace-normal px-2 py-2 text-xs leading-snug',
     opts?.span === 'full' && 'col-span-2',
     opts?.iconOnly && 'px-2.5'
   )
@@ -74,11 +74,11 @@ export function CardMetaLine({
     <div
       className={cn(
         'flex min-w-0 items-center gap-2 text-sm',
-        muted ? 'text-[var(--text-muted)]' : 'text-[var(--text-mid)]',
+        muted ? 'text-ink-muted' : 'text-ink-mid',
         className
       )}
     >
-      <Icon className="h-4 w-4 shrink-0 text-[var(--text-muted)]" aria-hidden />
+      <Icon className="size-4 shrink-0 text-ink-muted" aria-hidden />
       <span className="min-w-0 truncate">{children}</span>
     </div>
   )
@@ -94,12 +94,7 @@ export function CardFooterMeta({
   className?: string
 }) {
   return (
-    <div
-      className={cn(
-        'border-t border-[var(--app-border)] pt-2 text-xs text-[var(--text-muted)]',
-        className
-      )}
-    >
+    <div className={cn('border-t border-line pt-2 text-xs text-ink-muted', className)}>
       <div className={splitRowClass}>
         {left != null ? <span className="min-w-0 truncate">{left}</span> : <span />}
         {right ? (

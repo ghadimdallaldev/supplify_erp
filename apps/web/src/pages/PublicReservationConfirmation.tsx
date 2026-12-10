@@ -73,15 +73,15 @@ export function PublicReservationConfirmation() {
         ) : isError || !reservation ? (
           <p
             role={token ? 'alert' : undefined}
-            className="py-4 text-center text-sm leading-relaxed text-[var(--text-muted)]"
+            className="py-4 text-center text-sm leading-relaxed text-ink-muted"
           >
             {token ? t('confirmation.loadErrorWithToken') : t('confirmation.loadErrorNoToken')}
           </p>
         ) : (
           <div className="space-y-4">
-            <dl className="divide-y divide-[var(--app-border)] text-sm">
+            <dl className="divide-y divide-line text-sm">
               <div className="flex items-center justify-between gap-3 py-2.5">
-                <dt className="text-[var(--text-muted)]">{t('confirmation.status')}</dt>
+                <dt className="text-ink-muted">{t('confirmation.status')}</dt>
                 <dd>
                   <Badge variant="outline" className="capitalize">
                     {status ? t(`board.columns.${status}`, { defaultValue: status }) : '—'}
@@ -91,24 +91,24 @@ export function PublicReservationConfirmation() {
               {when ? (
                 <>
                   <div className="flex justify-between gap-4 py-2.5">
-                    <dt className="text-[var(--text-muted)]">{t('confirmation.date')}</dt>
-                    <dd className="text-end font-medium text-[var(--text)]">{when.date}</dd>
+                    <dt className="text-ink-muted">{t('confirmation.date')}</dt>
+                    <dd className="text-end font-medium text-ink">{when.date}</dd>
                   </div>
                   <div className="flex justify-between gap-4 py-2.5">
-                    <dt className="text-[var(--text-muted)]">{t('confirmation.time')}</dt>
+                    <dt className="text-ink-muted">{t('confirmation.time')}</dt>
                     <dd className="font-medium tabular-nums text-[var(--text)]">{when.time}</dd>
                   </div>
                 </>
               ) : null}
               <div className="flex justify-between gap-4 py-2.5">
-                <dt className="text-[var(--text-muted)]">{t('confirmation.partySize')}</dt>
+                <dt className="text-ink-muted">{t('confirmation.partySize')}</dt>
                 <dd className="font-medium text-[var(--text)]">
                   {t('confirmation.guests', { count: partySize ?? 0 })}
                 </dd>
               </div>
               <div className="flex justify-between gap-4 py-2.5">
-                <dt className="text-[var(--text-muted)]">{t('confirmation.name')}</dt>
-                <dd className="min-w-0 break-words text-end font-medium text-[var(--text)]">
+                <dt className="text-ink-muted">{t('confirmation.name')}</dt>
+                <dd className="min-w-0 break-words text-end font-medium text-ink">
                   {customerName}
                 </dd>
               </div>
@@ -130,13 +130,11 @@ export function PublicReservationConfirmation() {
             <>
               <Button
                 asChild
-                className="consumer-pressable w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+                className="consumer-pressable w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
               >
                 <Link to={manageHref}>{t('confirmation.manageOrCancel')}</Link>
               </Button>
-              <p className="text-center text-xs text-[var(--text-muted)]">
-                {t('confirmation.manageHint')}
-              </p>
+              <p className="text-center text-xs text-ink-muted">{t('confirmation.manageHint')}</p>
             </>
           ) : null}
 

@@ -58,7 +58,7 @@ function globalModeTone(globalOverride: boolean | null): string {
   if (globalOverride === false) {
     return 'bg-[var(--red-pale)] text-[var(--red)] border-[color-mix(in_srgb,var(--red)_35%,transparent)]'
   }
-  return 'bg-[var(--app-bg-subtle)] text-[var(--text-mid)] border-[var(--app-border)]'
+  return 'bg-subtle text-ink-mid border-line'
 }
 
 function sourceLabel(t: TFunction<'admin'>, source: EffectiveFeature['source']) {
@@ -75,13 +75,11 @@ function sourceTone(source: EffectiveFeature['source']): string {
   const map: Record<EffectiveFeature['source'], string> = {
     tenant_override:
       'bg-[var(--amber-pale)] text-[var(--amber)] border-[color-mix(in_srgb,var(--amber)_35%,transparent)]',
-    global: 'bg-[var(--app-bg-subtle)] text-[var(--text)] border-[var(--app-border-mid)]',
-    plan: 'bg-[var(--brand-ultra)] text-[var(--brand-mid)] border-[var(--app-border-mid)]',
-    default: 'bg-[var(--app-bg-subtle)] text-[var(--text-mid)] border-[var(--app-border)]',
+    global: 'bg-subtle text-ink border-line-strong',
+    plan: 'bg-brand-ultra text-brand-mid border-line-strong',
+    default: 'bg-subtle text-ink-mid border-line',
   }
-  return (
-    map[source] ?? 'bg-[var(--app-bg-subtle)] text-[var(--text-mid)] border-[var(--app-border)]'
-  )
+  return map[source] ?? 'bg-subtle text-ink-mid border-line'
 }
 
 function matchesFeatureSearch(
@@ -313,8 +311,8 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
         </div>
       )}
 
-      <div className="mb-4 rounded-md border border-[var(--app-border)] bg-[var(--surface)] p-4">
-        <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+      <div className="mb-4 rounded-md border border-line bg-surface p-4">
+        <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-ink-muted">
           <Filter className="h-3.5 w-3.5" />
           {t('features.globalFlagsFilter')}
         </div>
@@ -322,11 +320,11 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative min-w-0 flex-1">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
                 aria-hidden
               />
               <Input
-                className="h-10 pl-9"
+                className="h-10 ps-9"
                 placeholder={t('features.searchGlobalPlaceholder')}
                 value={globalSearch}
                 onChange={(e) => setGlobalSearch(e.target.value)}
@@ -334,7 +332,7 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
               />
             </div>
             <select
-              className="h-10 w-full min-w-[160px] cursor-pointer appearance-none rounded-lg border border-[var(--app-border-mid)] bg-[var(--surface)] px-3 py-2 text-sm sm:w-auto"
+              className="h-10 w-full min-w-[160px] cursor-pointer appearance-none rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm sm:w-auto"
               value={globalModeFilter}
               onChange={(e) => setGlobalModeFilter(e.target.value as GlobalModeFilter)}
               aria-label={t('features.filterGlobalModeAriaLabel')}
@@ -350,10 +348,10 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
               type="button"
               variant="ghost"
               size="sm"
-              className="h-10 shrink-0 text-[var(--text-mid)]"
+              className="h-10 shrink-0 text-ink-mid"
               onClick={clearGlobalFilters}
             >
-              <X className="mr-1.5 h-4 w-4" />
+              <X className="me-1.5 h-4 w-4" />
               {t('common.clearFilters')}
             </Button>
           )}
@@ -375,7 +373,7 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
         className="mb-4"
         footer={
           flagsFetching && !flagsLoading ? (
-            <p className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+            <p className="flex items-center gap-2 text-xs text-ink-muted">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
               {t('features.updatingFlags')}
             </p>
@@ -392,7 +390,7 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
           />
         ) : filteredGlobalFlags.length === 0 ? (
           <AdminEmptyState
-            icon={<Flag className="h-8 w-8 text-[var(--text-muted)]" />}
+            icon={<Flag className="h-8 w-8 text-ink-muted" />}
             title={
               hasGlobalFilters
                 ? t('features.empty.noFlagsMatchTitle')
@@ -417,12 +415,12 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
               {filteredGlobalFlags.map((flag) => (
                 <article
                   key={flag.featureKey}
-                  className="rounded-md border border-[var(--app-border)] p-4 space-y-2"
+                  className="rounded-md border border-line p-4 space-y-2"
                 >
                   <p className="font-medium">
                     {featureDisplayLabel(t, flag.featureKey, flag.featureName)}
                   </p>
-                  <p className="font-mono text-xs text-[var(--text-muted)]">{flag.featureKey}</p>
+                  <p className="font-mono text-xs text-ink-muted">{flag.featureKey}</p>
                   <Badge
                     variant="outline"
                     className={cn('text-xs font-medium', globalModeTone(flag.globalOverride))}
@@ -438,25 +436,20 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
             >
               <table className="w-full min-w-[640px] text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <tr className="border-b border-line bg-subtle/60 text-start text-xs font-semibold text-ink-muted">
                     <th className="px-4 py-3">{t('features.table.feature')}</th>
                     <th className="px-4 py-3">{t('features.table.globalMode')}</th>
-                    <th className="px-4 py-3 text-right">{t('common.table.actions')}</th>
+                    <th className="px-4 py-3 text-end">{t('common.table.actions')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--app-border)]">
                   {filteredGlobalFlags.map((flag) => (
-                    <tr
-                      key={flag.featureKey}
-                      className="transition-colors hover:bg-[var(--brand-ultra)]/35"
-                    >
+                    <tr key={flag.featureKey} className="transition-colors hover:bg-brand-ultra/35">
                       <td className="px-4 py-3.5">
                         <p className="font-medium text-[var(--text)]">
                           {featureDisplayLabel(t, flag.featureKey, flag.featureName)}
                         </p>
-                        <p className="mt-0.5 font-mono text-xs text-[var(--text-muted)]">
-                          {flag.featureKey}
-                        </p>
+                        <p className="mt-0.5 font-mono text-xs text-ink-muted">{flag.featureKey}</p>
                       </td>
                       <td className="px-4 py-3.5">
                         <Badge
@@ -496,8 +489,8 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
         )}
       </AppPanel>
 
-      <div className="mb-4 rounded-md border border-[var(--app-border)] bg-[var(--surface)] p-4">
-        <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+      <div className="mb-4 rounded-md border border-line bg-surface p-4">
+        <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-ink-muted">
           <Filter className="h-3.5 w-3.5" />
           {t('features.tenantOverridesFilter')}
         </div>
@@ -513,16 +506,16 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
           loading={tenantsLoading}
         />
         <div className="mt-4">
-          <label className="mb-1.5 block text-xs font-medium text-[var(--text-mid)]">
+          <label className="mb-1.5 block text-xs font-medium text-ink-mid">
             {t('features.featureSearch')}
           </label>
           <div className="relative max-w-md">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
               aria-hidden
             />
             <Input
-              className="h-10 pl-9"
+              className="h-10 ps-9"
               placeholder={t('features.searchTenantPlaceholder')}
               value={tenantFeatureSearch}
               onChange={(e) => setTenantFeatureSearch(e.target.value)}
@@ -549,7 +542,7 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
         testId="admin-tenant-feature-overrides-panel"
         footer={
           tenantFetching && !tenantLoading && selectedTenantId ? (
-            <p className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+            <p className="flex items-center gap-2 text-xs text-ink-muted">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
               {t('features.updatingOverrides')}
             </p>
@@ -558,7 +551,7 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
       >
         {!selectedTenantId ? (
           <AdminEmptyState
-            icon={<Flag className="h-8 w-8 text-[var(--text-muted)]" />}
+            icon={<Flag className="h-8 w-8 text-ink-muted" />}
             title={t('features.noTenantSelectedTitle')}
             description={t('features.noTenantSelectedDescription')}
           />
@@ -572,7 +565,7 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
           />
         ) : filteredEffectiveFeatures.length === 0 ? (
           <AdminEmptyState
-            icon={<Flag className="h-8 w-8 text-[var(--text-muted)]" />}
+            icon={<Flag className="h-8 w-8 text-ink-muted" />}
             title={
               hasTenantFeatureFilter
                 ? t('features.empty.noFeaturesMatchTitle')
@@ -605,12 +598,12 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
               {filteredEffectiveFeatures.map((feature) => (
                 <article
                   key={feature.featureKey}
-                  className="rounded-md border border-[var(--app-border)] p-4 space-y-2"
+                  className="rounded-md border border-line p-4 space-y-2"
                 >
                   <p className="font-medium">
                     {featureDisplayLabel(t, feature.featureKey, feature.featureName)}
                   </p>
-                  <p className="font-mono text-xs text-[var(--text-muted)]">{feature.featureKey}</p>
+                  <p className="font-mono text-xs text-ink-muted">{feature.featureKey}</p>
                   <StatusBadge status={feature.enabled ? 'ACTIVE' : 'INACTIVE'} />
                 </article>
               ))}
@@ -621,11 +614,11 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
             >
               <table className="w-full min-w-[720px] text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  <tr className="border-b border-line bg-subtle/60 text-start text-xs font-semibold text-ink-muted">
                     <th className="px-4 py-3">{t('features.table.feature')}</th>
                     <th className="px-4 py-3">{t('features.table.effective')}</th>
                     <th className="px-4 py-3">{t('features.table.source')}</th>
-                    <th className="px-4 py-3 text-right">{t('common.table.actions')}</th>
+                    <th className="px-4 py-3 text-end">{t('common.table.actions')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--app-border)]">
@@ -634,13 +627,13 @@ export function AdminFeatureFlagsPanel({ tenants, tenantsLoading }: AdminFeature
                     return (
                       <tr
                         key={feature.featureKey}
-                        className="transition-colors hover:bg-[var(--brand-ultra)]/35"
+                        className="transition-colors hover:bg-brand-ultra/35"
                       >
                         <td className="px-4 py-3.5">
                           <p className="font-medium text-[var(--text)]">
                             {featureDisplayLabel(t, feature.featureKey, feature.featureName)}
                           </p>
-                          <p className="mt-0.5 font-mono text-xs text-[var(--text-muted)]">
+                          <p className="mt-0.5 font-mono text-xs text-ink-muted">
                             {feature.featureKey}
                           </p>
                         </td>

@@ -50,8 +50,8 @@ export function ReservationAssignmentsSummary({
 
   if (!rows.length) {
     return (
-      <Card className="border-dashed border-[var(--app-border)] bg-[var(--brand-ultra)]/50">
-        <CardContent className="py-4 text-sm text-[var(--text-muted)]">
+      <Card className="border-dashed border-line bg-brand-ultra/50">
+        <CardContent className="py-4 text-sm text-ink-muted">
           <Trans
             i18nKey="assignments.empty"
             ns="reservations"
@@ -77,11 +77,11 @@ export function ReservationAssignmentsSummary({
         {assigned.map((row) => (
           <div
             key={row.id}
-            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--mint)]/30 bg-[var(--mint-pale)] px-3 py-2 text-sm"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-mint/30 bg-mint-pale px-3 py-2 text-sm"
           >
             <div>
               <span className="font-semibold text-[var(--text)]">{row.name}</span>
-              <span className="ms-2 text-xs text-[var(--text-muted)]">{row.when}</span>
+              <span className="ms-2 text-xs text-ink-muted">{row.when}</span>
             </div>
             <div className="flex items-center gap-2">
               <Badge variant="secondary">{row.tableNames}</Badge>
@@ -90,7 +90,7 @@ export function ReservationAssignmentsSummary({
           </div>
         ))}
         {unassigned.length > 0 ? (
-          <p className="text-xs text-[var(--text-muted)]">
+          <p className="text-xs text-ink-muted">
             {t('assignments.unassignedList', {
               names: unassigned.map((r) => r.name).join(', '),
             })}

@@ -30,8 +30,8 @@ export function LanguageSwitcher({ compact = false, className }: LanguageSwitche
             'rounded-md border text-xs font-medium transition-colors',
             compact ? 'px-2 py-1' : 'px-3 py-1.5',
             active === lang.code
-              ? 'border-[var(--brand)] bg-[var(--brand-pale)] text-[var(--brand)]'
-              : 'border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)]'
+              ? 'border-[var(--brand)] bg-brand-pale text-brand'
+              : 'border-line bg-surface text-ink-muted hover:text-ink'
           )}
         >
           {lang.label}

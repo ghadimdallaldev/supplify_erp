@@ -2,12 +2,14 @@ import type { ReactNode } from 'react'
 import { cn } from '../../lib/utils'
 
 /** Standard typography for data table header cells. */
-export const tableHeadCellClass =
-  'bg-[var(--app-bg-subtle)] text-xs font-semibold text-[var(--text-muted)]'
+export const tableHeadCellClass = 'bg-subtle text-xs font-medium text-ink-muted'
 
 /** Standard row affordances for selectable data tables. */
 export const tableBodyRowClass =
-  'border-b border-[var(--app-border)] transition-colors hover:bg-[var(--brand-ultra)] data-[state=selected]:bg-[var(--brand-pale)]'
+  'border-b border-line transition-colors duration-ui hover:bg-surface-mid data-[state=selected]:bg-brand-pale'
+
+export const tableSurfaceClass =
+  'bg-surface [&_th]:text-xs [&_th]:font-medium [&_th]:text-ink-muted [&_tbody_tr]:border-b [&_tbody_tr]:border-line [&_tbody_tr]:transition-colors [&_tbody_tr]:duration-ui [&_tbody_tr]:hover:bg-surface-mid [&_tbody_tr[data-state=selected]]:bg-brand-pale'
 
 /** Horizontal scroll wrapper for data tables on narrow viewports. */
 export function TableScroll({
@@ -27,24 +29,18 @@ export function TableScroll({
   return (
     <div
       className={cn(
-        'table-scroll mx-0 w-full min-w-0 overflow-x-auto rounded-lg border border-[var(--app-border)]',
-        '[&_th]:px-3 [&_th]:py-2.5 [&_td]:px-3 [&_td]:py-2.5 xl:[&_th]:px-4 xl:[&_td]:px-4',
-        '[&_th]:bg-[var(--app-bg-subtle)] [&_th]:text-xs [&_th]:font-semibold [&_th]:text-[var(--text-muted)]',
-        '[&_tbody_tr]:border-b [&_tbody_tr]:border-[var(--app-border)]',
-        '[&_tbody_tr]:transition-colors [&_tbody_tr]:hover:bg-[var(--brand-ultra)]',
-        '[&_tbody_tr[data-state=selected]]:bg-[var(--brand-pale)]',
+        'table-scroll mx-0 w-full min-w-0 overflow-x-auto rounded-lg border border-line',
+        tableSurfaceClass,
+        '[&_th]:px-3 [&_th]:py-3 [&_td]:px-3 [&_td]:py-3 xl:[&_th]:px-4 xl:[&_td]:px-4',
         '[&_th:first-child]:ps-4 [&_td:first-child]:ps-4 xl:[&_th:first-child]:ps-5 xl:[&_td:first-child]:ps-5',
         '[&_th:last-child]:pe-4 [&_td:last-child]:pe-4 xl:[&_th:last-child]:pe-5 xl:[&_td:last-child]:pe-5',
-        'overscroll-x-contain focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--brand-action)]',
-        stickyHeader && [
-          '[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10',
-          '[&_thead_th]:bg-[var(--surface)] [&_thead_th]:shadow-[0_1px_0_var(--app-border)]',
-        ],
+        'overscroll-x-contain focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
         className
       )}
       role="region"
       aria-label={ariaLabel}
       data-testid={testId}
+      data-sticky-table={stickyHeader || undefined}
       tabIndex={0}
     >
       {children}

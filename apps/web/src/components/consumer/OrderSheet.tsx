@@ -162,7 +162,7 @@ export function OrderSheet({
         {imageUrl && (
           <div className="relative h-40 w-full overflow-hidden rounded-t-xl">
             <img src={imageUrl} alt="" className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+            <div className="absolute inset-0 bg-surface-mid" />
           </div>
         )}
 
@@ -276,7 +276,7 @@ export function OrderSheet({
             </div>
             <Button
               type="button"
-              className="consumer-pressable w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+              className="consumer-pressable w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
               onClick={handleAdd}
               disabled={!canAdd}
             >

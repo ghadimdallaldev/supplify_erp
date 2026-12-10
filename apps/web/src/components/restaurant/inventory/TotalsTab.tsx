@@ -25,8 +25,8 @@ export function TotalsTab() {
         description="Current stock per product and last update source"
       >
         {inventory.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[var(--app-border-mid)] py-12 text-center">
-            <p className="text-[var(--text-muted)]">No inventory yet.</p>
+          <div className="rounded-lg border border-dashed border-line-strong py-12 text-center">
+            <p className="text-ink-muted">No inventory yet.</p>
           </div>
         ) : (
           <>
@@ -36,27 +36,22 @@ export function TotalsTab() {
                 const lastMovement = history.find((m: any) => m.product_id === item.product_id)
                 const source = lastMovement ? getMovementSource(lastMovement) : '—'
                 return (
-                  <div
-                    key={item.id}
-                    className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4"
-                  >
+                  <div key={item.id} className="rounded-xl border border-line bg-surface p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-[var(--text)]">
                           {item.product_name}
                         </p>
-                        <p className="truncate text-xs text-[var(--text-muted)]">
-                          {item.product_sku}
-                        </p>
+                        <p className="truncate text-xs text-ink-muted">{item.product_sku}</p>
                       </div>
-                      <p className="shrink-0 text-right text-lg font-bold text-[var(--text)]">
+                      <p className="shrink-0 text-end text-lg font-bold text-ink">
                         {item.quantity}{' '}
-                        <span className="text-sm font-medium text-[var(--text-muted)]">
+                        <span className="text-sm font-medium text-ink-muted">
                           {item.product_unit}
                         </span>
                       </p>
                     </div>
-                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--text-muted)]">
+                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted">
                       <span>
                         Last source: <span className="text-[var(--text)]">{source}</span>
                       </span>
@@ -74,19 +69,19 @@ export function TotalsTab() {
               <table className="w-full">
                 <thead className="bg-[var(--brand-ultra)]">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase">
+                    <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                       Product
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase">
+                    <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                       Current Total
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase">
+                    <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                       Unit
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase">
+                    <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                       Last Source
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase">
+                    <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                       Last Change
                     </th>
                   </tr>
@@ -100,15 +95,13 @@ export function TotalsTab() {
                         <td className="px-4 py-4">
                           <div>
                             <p className="font-medium text-[var(--text)]">{item.product_name}</p>
-                            <p className="text-sm text-[var(--text-muted)]">{item.product_sku}</p>
+                            <p className="text-sm text-ink-muted">{item.product_sku}</p>
                           </div>
                         </td>
                         <td className="px-4 py-4 font-semibold">{item.quantity}</td>
-                        <td className="px-4 py-4 text-sm text-[var(--text-muted)]">
-                          {item.product_unit}
-                        </td>
-                        <td className="px-4 py-4 text-sm text-[var(--text)]">{source}</td>
-                        <td className="px-4 py-4 text-sm text-[var(--text-muted)]">
+                        <td className="px-4 py-4 text-sm text-ink-muted">{item.product_unit}</td>
+                        <td className="px-4 py-4 text-sm text-ink">{source}</td>
+                        <td className="px-4 py-4 text-sm text-ink-muted">
                           {lastMovement ? new Date(lastMovement.created_at).toLocaleString() : '—'}
                         </td>
                       </tr>

@@ -9,9 +9,5 @@ export function ContentContainer({
   children: ReactNode
   className?: string
 }) {
-  return (
-    <div className={cn('mx-auto w-full min-w-0 max-w-[var(--content-max-focused)]', className)}>
-      {children}
-    </div>
-  )
+  return <div className={cn('mx-auto w-full min-w-0 max-w-content', className)}>{children}</div>
 }

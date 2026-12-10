@@ -81,11 +81,9 @@ export function CustomDomainCard({ allowed, planName, planCode }: Props) {
       </CardHeader>
       <CardContent className="space-y-4">
         {!allowed ? (
-          <div className="flex items-start gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-bg-subtle)]/40 p-4">
-            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)]" />
-            <p className="text-sm text-[var(--text-mid)]">
-              {customDomainUpgradeMessage(planName, planCode)}
-            </p>
+          <div className="flex items-start gap-3 rounded-xl border border-line bg-subtle/40 p-4">
+            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-ink-muted" />
+            <p className="text-sm text-ink-mid">{customDomainUpgradeMessage(planName, planCode)}</p>
           </div>
         ) : (
           <>
@@ -99,16 +97,16 @@ export function CustomDomainCard({ allowed, planName, planCode }: Props) {
             </div>
 
             {instructions && (
-              <div className="rounded-lg border border-[var(--app-border)] bg-[var(--app-bg-subtle)]/40 p-4 text-sm space-y-2">
+              <div className="rounded-lg border border-line bg-subtle/40 p-4 text-sm space-y-2">
                 <p className="font-medium text-[var(--text)]">DNS verification</p>
-                <p className="text-[var(--text-muted)]">{instructions.note}</p>
+                <p className="text-ink-muted">{instructions.note}</p>
                 <p>
-                  <span className="text-[var(--text-muted)]">TXT </span>
+                  <span className="text-ink-muted">TXT </span>
                   <code className="text-xs">{instructions.txtRecord.name}</code> ={' '}
                   <code className="text-xs">{instructions.txtRecord.value}</code>
                 </p>
                 <p>
-                  <span className="text-[var(--text-muted)]">CNAME </span>
+                  <span className="text-ink-muted">CNAME </span>
                   <code className="text-xs">{instructions.cnameRecord.name}</code> →{' '}
                   <code className="text-xs">{instructions.cnameRecord.value}</code>
                 </p>
@@ -116,7 +114,7 @@ export function CustomDomainCard({ allowed, planName, planCode }: Props) {
             )}
 
             {isVerified && domain && (
-              <div className="flex items-center gap-2 text-sm text-emerald-700">
+              <div className="flex items-center gap-2 text-sm text-mint">
                 <ShieldCheck className="h-4 w-4" />
                 Verified — catalog is served at {domain.hostname}
               </div>
@@ -125,15 +123,15 @@ export function CustomDomainCard({ allowed, planName, planCode }: Props) {
             <div className="flex flex-wrap gap-2">
               <Button onClick={handleSave} disabled={saving}>
                 {saving ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="me-2 h-4 w-4 animate-spin" />
                 ) : (
-                  <Save className="mr-2 h-4 w-4" />
+                  <Save className="me-2 h-4 w-4" />
                 )}
                 Save hostname
               </Button>
               {domain && !isVerified && (
                 <Button variant="outline" onClick={handleVerify} disabled={verifying}>
-                  {verifying ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                  {verifying ? <Loader2 className="me-2 h-4 w-4 animate-spin" /> : null}
                   Verify DNS
                 </Button>
               )}

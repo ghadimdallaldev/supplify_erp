@@ -51,9 +51,9 @@ export function OrderStatusStepper({
                 <div
                   className={cn(
                     'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-semibold transition-colors',
-                    done && 'border-[var(--brand-mid)] bg-[var(--brand-mid)] text-white',
+                    done && 'border-brand-mid bg-brand-solid text-on-brand',
                     active &&
-                      'border-[var(--brand-mid)] bg-background text-[var(--brand-mid)] ring-2 ring-[var(--brand-pale)]',
+                      'border-brand-mid bg-background text-brand-mid ring-2 ring-brand-pale',
                     upcoming && 'border-muted bg-background text-muted-foreground',
                     cancelled && 'border-muted bg-muted text-muted-foreground'
                   )}
@@ -69,7 +69,7 @@ export function OrderStatusStepper({
               </div>
               <span
                 className={cn(
-                  'mt-1.5 max-w-[4.5rem] text-center text-[10px] font-medium leading-tight sm:max-w-none sm:text-xs',
+                  'mt-1.5 max-w-[4.5rem] text-center text-2xs font-medium leading-tight sm:max-w-none sm:text-xs',
                   active && 'text-[var(--brand-mid)]',
                   done && 'text-foreground',
                   (upcoming || cancelled) && 'text-muted-foreground'

@@ -51,13 +51,13 @@ export function AdminTabScrollRow({
       {fade.left && (
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 w-8 rounded-l-lg bg-gradient-to-r from-[var(--bg)] to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 w-8 rounded-s-lg bg-surface-mid"
         />
       )}
       {fade.right && (
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 w-8 rounded-r-lg bg-gradient-to-l from-[var(--bg)] to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 w-8 rounded-e-lg bg-surface-mid"
         />
       )}
     </div>
@@ -69,14 +69,14 @@ export function AdminTabLoading({ className = 'py-4' }: { className?: string }) 
     <div className={`space-y-5 ${className}`} data-testid="admin-tab-loading">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="space-y-2 rounded-lg border border-[var(--app-border)] p-4">
+          <div key={i} className="space-y-2 rounded-lg border border-line p-4">
             <Skeleton className="h-3 w-16" />
             <Skeleton className="h-8 w-14" />
             <Skeleton className="h-3 w-24" />
           </div>
         ))}
       </div>
-      <div className="space-y-3 rounded-lg border border-[var(--app-border)] p-4">
+      <div className="space-y-3 rounded-lg border border-line p-4">
         <Skeleton className="h-4 w-52" />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           {Array.from({ length: 5 }).map((_, i) => (
@@ -85,7 +85,7 @@ export function AdminTabLoading({ className = 'py-4' }: { className?: string }) 
         </div>
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="space-y-3 rounded-lg border border-[var(--app-border)] p-5">
+        <div className="space-y-3 rounded-lg border border-line p-5">
           <Skeleton className="h-4 w-40" />
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="space-y-1.5">
@@ -97,7 +97,7 @@ export function AdminTabLoading({ className = 'py-4' }: { className?: string }) 
             </div>
           ))}
         </div>
-        <div className="space-y-3 rounded-lg border border-[var(--app-border)] p-5">
+        <div className="space-y-3 rounded-lg border border-line p-5">
           <Skeleton className="h-4 w-44" />
           <Skeleton className="h-24 w-full rounded-lg" />
         </div>
