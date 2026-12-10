@@ -33,12 +33,11 @@ export function EntryLayout({
       )}
     >
       <section className="entry-story" aria-labelledby="entry-story-title">
-        <SupplifyLogo size={40} theme="dark" tagline={false} />
+        <SupplifyLogo size={40} tagline={false} />
         <div className="entry-story-copy">
           <h2 id="entry-story-title">{t('entry.headline')}</h2>
           <p>{t('entry.story')}</p>
         </div>
-        <img className="entry-art" src="/brand/supply-line.svg" alt="" width="640" height="372" />
         <ul className="entry-stages" aria-label={t('entry.supplyLine')}>
           <li>{t('entry.warehouse')}</li>
           <li>{t('entry.delivery')}</li>

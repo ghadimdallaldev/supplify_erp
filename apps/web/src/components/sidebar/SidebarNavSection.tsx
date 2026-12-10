@@ -58,7 +58,7 @@ export function SidebarNavSection({
         aria-expanded={expanded}
         aria-controls={contentId}
         onClick={() => setExpanded((value) => !value)}
-        className="workspace-nav-heading flex min-h-8 w-full items-center justify-between gap-2 rounded-md px-2 text-start text-xs font-semibold text-[var(--text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)]"
+        className="workspace-nav-heading flex min-h-10 w-full items-center justify-between gap-2 rounded-md px-2 text-start text-xs font-semibold text-ink-muted focus-visible:ring-2 focus-visible:ring-ring lg:min-h-8"
       >
         {sectionLabel}
         <ChevronDown
@@ -134,17 +134,13 @@ function SidebarNavLink({
       onClick={() => onNavigate?.()}
       data-testid={item.testId || `nav-${label.toLowerCase().replace(/\s+/g, '-')}`}
       className={cn(
-        'sidebar-nav-item relative mb-0.5 flex min-h-10 items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] no-underline lg:min-h-9',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)]/30 focus-visible:ring-offset-1',
-        isActive ? 'font-semibold text-[var(--text)]' : 'font-medium text-[var(--text-muted)]'
+        'sidebar-nav-item relative mb-0.5 flex min-h-10 items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm no-underline lg:min-h-9',
+        'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1',
+        isActive ? 'font-semibold text-ink' : 'font-medium text-ink-muted'
       )}
     >
       <item.icon
-        size={15}
-        className={cn(
-          'shrink-0',
-          isActive ? 'text-[var(--brand-action)]' : 'text-[var(--text-muted)]'
-        )}
+        className={cn('size-5 shrink-0', isActive ? 'text-brand-action' : 'text-ink-muted')}
         aria-hidden
       />
       <span className="workspace-nav-label min-w-0 flex-1 break-words">{label}</span>
@@ -170,12 +166,12 @@ function SidebarNavLink({
         <span
           title={t('badge.dailyOrdersUsed')}
           className={cn(
-            'workspace-nav-badge min-w-[18px] rounded-md px-1.5 py-px text-center text-[10px] font-semibold',
+            'workspace-nav-badge min-w-5 rounded-full px-1.5 py-px text-center font-mono text-2xs font-medium',
             orderUsageBadge.atLimit
-              ? 'bg-[var(--red)] text-white'
+              ? 'bg-red-pale text-red'
               : orderUsageBadge.nearLimit
-                ? 'bg-[var(--amber-mid)] text-black'
-                : 'bg-[var(--brand-ultra)] text-[var(--text-muted)]'
+                ? 'bg-amber-pale text-amber'
+                : 'bg-surface-mid text-ink-muted'
           )}
         >
           {orderUsageBadge.label}
@@ -200,8 +196,8 @@ function NavCountBadge({
     <span
       title={title}
       className={cn(
-        'workspace-nav-badge min-w-[18px] rounded-md px-1.5 py-px text-center text-[10px] font-semibold',
-        variant === 'red' ? 'bg-[var(--red)] text-white' : 'bg-[var(--amber-mid)] text-black'
+        'workspace-nav-badge min-w-5 rounded-full px-1.5 py-px text-center font-mono text-2xs font-medium',
+        variant === 'red' ? 'bg-red-pale text-red' : 'bg-amber-pale text-amber'
       )}
     >
       {count > cap ? `${cap}+` : count}

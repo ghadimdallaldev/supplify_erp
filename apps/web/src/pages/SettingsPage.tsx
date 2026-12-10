@@ -96,12 +96,12 @@ function LanguageSettingsPanel() {
       data-testid="admin-settings-language"
       className={cn(
         splitRowClass,
-        'overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4 sm:items-center sm:gap-6 sm:p-5'
+        'overflow-hidden rounded-xl border border-line bg-surface p-4 sm:items-center sm:gap-6 sm:p-5'
       )}
     >
       <div className="min-w-0">
-        <h2 className="text-base font-medium text-[var(--text)]">{t('language.title')}</h2>
-        <p className="mt-0.5 text-sm text-[var(--text-mid)]">{t('language.description')}</p>
+        <h2 className="text-base font-medium text-ink">{t('language.title')}</h2>
+        <p className="mt-0.5 text-sm text-ink-mid">{t('language.description')}</p>
       </div>
       <LanguageSwitcher className="shrink-0" />
     </section>
@@ -110,11 +110,9 @@ function LanguageSettingsPanel() {
 
 function SettingsField({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="rounded-lg border border-[var(--app-border)] bg-[var(--app-bg-subtle)]/40 px-3 py-2.5">
-      <p className="text-[11px] font-medium uppercase tracking-wide text-[var(--text-muted)]">
-        {label}
-      </p>
-      <p className="mt-1 text-sm text-[var(--text)]">{value}</p>
+    <div className="rounded-lg border border-line bg-subtle/40 px-3 py-2.5">
+      <p className="text-[11px] font-medium text-ink-muted">{label}</p>
+      <p className="mt-1 text-sm text-ink">{value}</p>
     </div>
   )
 }
@@ -142,9 +140,9 @@ function SettingsToggleRow({
     >
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="text-sm font-medium text-[var(--text)]">{label}</p>
+          <p className="text-sm font-medium text-ink">{label}</p>
         </div>
-        <p className="mt-0.5 text-xs text-[var(--text-muted)]">{description}</p>
+        <p className="mt-0.5 text-xs text-ink-muted">{description}</p>
       </div>
       <Switch
         className="shrink-0"
@@ -214,7 +212,7 @@ function AdminSettingsContent({
           description={t('security.adminDescription')}
           testId="admin-settings-security"
         >
-          <p className="mb-4 text-sm text-[var(--text-mid)]">{t('security.portalHint')}</p>
+          <p className="mb-4 text-sm text-ink-mid">{t('security.portalHint')}</p>
           <Button
             variant="outline"
             size="sm"
@@ -242,10 +240,7 @@ function AdminSettingsContent({
             <SettingsField
               label={t('admin.session.accountStatus')}
               value={
-                <Badge
-                  variant="outline"
-                  className="border-emerald-200 bg-emerald-50 text-emerald-700"
-                >
+                <Badge variant="outline" className="border-mint-mid/40 bg-mint-pale text-mint">
                   {t('admin.session.active')}
                 </Badge>
               }
@@ -408,8 +403,8 @@ export function SettingsPage() {
       data-testid="settings-page"
     >
       <>
-        <h1 className="text-2xl font-semibold text-[var(--text)]">{header.title}</h1>
-        <p className="mt-1 mb-4 text-sm text-[var(--text-mid)]">{header.subtitle}</p>
+        <h1 className="text-2xl font-semibold text-ink">{header.title}</h1>
+        <p className="mt-1 mb-4 text-sm text-ink-mid">{header.subtitle}</p>
       </>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -425,23 +420,19 @@ export function SettingsPage() {
           </CardHeader>
           <CardContent className="space-y-3 px-4 pb-4 pt-0 text-sm">
             <div>
-              <p className="text-xs font-medium text-[var(--text-mid)]">
-                {t('profile.displayName')}
-              </p>
+              <p className="text-xs font-medium text-ink-mid">{t('profile.displayName')}</p>
               <p>{user?.displayName}</p>
             </div>
             <div>
-              <p className="text-xs font-medium text-[var(--text-mid)]">{t('profile.email')}</p>
+              <p className="text-xs font-medium text-ink-mid">{t('profile.email')}</p>
               <p>{user?.email}</p>
             </div>
             <div>
-              <p className="text-xs font-medium text-[var(--text-mid)]">{t('profile.role')}</p>
+              <p className="text-xs font-medium text-ink-mid">{t('profile.role')}</p>
               <p className="capitalize">{user?.role?.toLowerCase()}</p>
             </div>
             <div>
-              <p className="text-xs font-medium text-[var(--text-mid)]">
-                {t('profile.memberSince')}
-              </p>
+              <p className="text-xs font-medium text-ink-mid">{t('profile.memberSince')}</p>
               <p>
                 {user?.createdAt
                   ? new Date(user.createdAt).toLocaleDateString()
@@ -460,7 +451,7 @@ export function SettingsPage() {
             <CardDescription className="text-xs">{t('security.description')}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 px-4 pb-4 pt-0">
-            <p className="text-sm text-[var(--text-muted)]">{t('security.keycloakManaged')}</p>
+            <p className="text-sm text-ink-muted">{t('security.keycloakManaged')}</p>
             <Button
               variant="outline"
               size="sm"
@@ -483,7 +474,7 @@ export function SettingsPage() {
           </CardHeader>
           <CardContent className="space-y-4 px-4 pb-4 pt-0">
             {isLoadingNotificationPrefs ? (
-              <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+              <div className="flex items-center gap-2 text-sm text-ink-muted">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 {t('notifications.loading')}
               </div>
@@ -494,16 +485,13 @@ export function SettingsPage() {
                   {NOTIFICATION_FIELD_KEYS.map((key) => (
                     <div
                       key={key}
-                      className={cn(
-                        splitRowClass,
-                        'items-start rounded-lg border border-[var(--app-border)] p-3'
-                      )}
+                      className={cn(splitRowClass, 'items-start rounded-lg border border-line p-3')}
                     >
                       <div>
-                        <p className="text-sm font-medium text-[var(--text)]">
+                        <p className="text-sm font-medium text-ink">
                           {t(`notifications.fields.${key}.label`)}
                         </p>
-                        <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                        <p className="mt-0.5 text-xs text-ink-muted">
                           {t(`notifications.fields.${key}.description`)}
                         </p>
                       </div>
@@ -549,17 +537,13 @@ export function SettingsPage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 px-4 pb-4 pt-0 text-sm">
-            <p className="text-[var(--text-muted)]">{t('session.authenticatedVia')}</p>
+            <p className="text-ink-muted">{t('session.authenticatedVia')}</p>
             <p>
-              <span className="text-xs font-medium text-[var(--text-mid)]">
-                {t('session.role')}:{' '}
-              </span>
+              <span className="text-xs font-medium text-ink-mid">{t('session.role')}: </span>
               <span className="capitalize">{user?.role?.toLowerCase()}</span>
             </p>
             <p>
-              <span className="text-xs font-medium text-[var(--text-mid)]">
-                {t('session.account')}:{' '}
-              </span>
+              <span className="text-xs font-medium text-ink-mid">{t('session.account')}: </span>
               {t('session.active')}
             </p>
           </CardContent>

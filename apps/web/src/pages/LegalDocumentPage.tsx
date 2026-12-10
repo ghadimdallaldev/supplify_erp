@@ -85,10 +85,7 @@ export function LegalDocumentPage() {
             className="text-center sm:flex-col sm:items-center [&_p]:mx-auto"
           />
           <div className="mt-6 text-center">
-            <Link
-              to="/legal"
-              className="text-sm font-medium text-[var(--brand-mid)] hover:underline"
-            >
+            <Link to="/legal" className="text-sm font-medium text-brand-mid hover:underline">
               {t('document.viewAll')}
             </Link>
           </div>
@@ -124,16 +121,16 @@ export function LegalDocumentPage() {
         }
         className="mb-2 print:hidden"
       />
-      <p className="mb-8 text-xs text-[var(--text-muted)] print:hidden">
+      <p className="mb-8 text-xs text-ink-muted print:hidden">
         {t('document.effective', {
           date: LEGAL_OPERATOR.effectiveDate,
           version: LEGAL_PACK_VERSION,
         })}
       </p>
 
-      <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] print:rounded-none print:border-0">
-        <div className="border-b border-[var(--app-border)] px-4 py-4 sm:px-6 print:hidden">
-          <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+      <div className="rounded-2xl border border-line bg-surface print:rounded-none print:border-0">
+        <div className="border-b border-line px-4 py-4 sm:px-6 print:hidden">
+          <p className="text-xs leading-relaxed text-ink-muted">
             {t('document.providedBy', { company: LEGAL_OPERATOR.companyLegalName })}{' '}
             <a
               href={`mailto:${LEGAL_OPERATOR.supportEmail}`}
@@ -198,7 +195,7 @@ export function LegalHubPage() {
           <a
             key={key}
             href={'#legal-' + key}
-            className="consumer-pressable inline-flex min-h-10 items-center rounded-full border border-[var(--app-border)] bg-[var(--surface)] px-3.5 text-sm font-medium text-[var(--brand-mid)] hover:bg-[var(--brand-ultra)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--brand-mid)]"
+            className="consumer-pressable inline-flex min-h-10 items-center rounded-full border border-line bg-surface px-3.5 text-sm font-medium text-brand-mid hover:bg-brand-ultra focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-mid"
           >
             {label}
           </a>
@@ -215,10 +212,7 @@ export function LegalHubPage() {
               className="scroll-mt-20"
               aria-labelledby={'legal-heading-' + key}
             >
-              <h2
-                id={'legal-heading-' + key}
-                className="mb-3 text-base font-semibold text-[var(--text)]"
-              >
+              <h2 id={'legal-heading-' + key} className="mb-3 text-base font-semibold text-ink">
                 {label}
               </h2>
               <ul className="grid gap-3 sm:grid-cols-2">
@@ -226,17 +220,17 @@ export function LegalHubPage() {
                   <li key={doc.slug}>
                     <Link
                       to={`/legal/${doc.slug}`}
-                      className="consumer-pressable group flex h-full min-w-0 items-start gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--brand)]/40 hover:bg-[var(--brand-ultra)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-mid)]"
+                      className="consumer-pressable group flex h-full min-w-0 items-start gap-3 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-brand/40 hover:bg-brand-ultra focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-mid"
                     >
                       <FileText
                         className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-mid)]"
                         aria-hidden
                       />
                       <span>
-                        <span className="block text-sm font-semibold text-[var(--text)] group-hover:text-[var(--brand-mid)]">
+                        <span className="block text-sm font-semibold text-ink group-hover:text-brand-mid">
                           {t(legalDocumentTitleKey(doc.slug))}
                         </span>
-                        <span className="mt-0.5 block text-xs text-[var(--text-muted)]">
+                        <span className="mt-0.5 block text-xs text-ink-muted">
                           {t(legalDocumentDescriptionKey(doc.slug))}
                         </span>
                       </span>
@@ -249,7 +243,7 @@ export function LegalHubPage() {
         })}
       </div>
 
-      <footer className="mt-12 rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)] px-6 py-5 text-center text-xs text-[var(--text-muted)]">
+      <footer className="mt-12 rounded-xl border border-line bg-brand-ultra px-6 py-5 text-center text-xs text-ink-muted">
         {t('hub.footerInquiries')}{' '}
         <a
           href={`mailto:${LEGAL_OPERATOR.supportEmail}`}
@@ -274,13 +268,13 @@ function LegalShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation('legal')
 
   return (
-    <div className="min-h-dvh bg-[#f7f4ed] print:bg-white">
-      <header className="sticky top-0 z-10 border-b border-[var(--app-border)] bg-[var(--surface)] print:hidden">
+    <div className="min-h-dvh bg-canvas print:bg-white">
+      <header className="sticky top-0 z-10 border-b border-line bg-surface print:hidden">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
           <Link to="/login">
             <SupplifyLogo size={32} variant="lockup" theme="light" />
           </Link>
-          <Link to="/login" className="text-sm font-medium text-[var(--brand-mid)] hover:underline">
+          <Link to="/login" className="text-sm font-medium text-brand-mid hover:underline">
             {t('document.signIn')}
           </Link>
         </div>

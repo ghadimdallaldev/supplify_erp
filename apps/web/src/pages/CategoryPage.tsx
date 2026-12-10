@@ -108,10 +108,7 @@ export function CategoryPage() {
   return (
     <PageShell>
       <div dir={dir} className="space-y-4">
-        <nav
-          aria-label={t('categories.breadcrumbLabel')}
-          className="text-sm text-[var(--text-muted)]"
-        >
+        <nav aria-label={t('categories.breadcrumbLabel')} className="text-sm text-ink-muted">
           <Link to="/app/products" className="hover:underline">
             {t('categories.allCategories')}
           </Link>
@@ -133,9 +130,9 @@ export function CategoryPage() {
             tintKey={resolved.kind === 'department' ? resolved.node.slug : resolved.department.slug}
           />
           <div>
-            <h1 className="text-2xl font-semibold text-[var(--text)]">{name}</h1>
+            <h1 className="text-2xl font-semibold text-ink">{name}</h1>
             {!showEmpty && total != null ? (
-              <p className="text-sm tabular-nums text-[var(--text-muted)]">
+              <p className="text-sm tabular-nums text-ink-muted">
                 {t('categories.resultsSummary', { count: total })}
               </p>
             ) : null}
@@ -146,7 +143,7 @@ export function CategoryPage() {
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative min-w-[220px] flex-1">
-            <Search className="pointer-events-none absolute start-2.5 top-2.5 h-4 w-4 text-[var(--text-muted)]" />
+            <Search className="pointer-events-none absolute start-2.5 top-2.5 h-4 w-4 text-ink-muted" />
             <Input
               aria-label={t('categories.searchInCategory', { name })}
               placeholder={t('categories.searchInCategory', { name })}
@@ -155,7 +152,7 @@ export function CategoryPage() {
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
-          <label className="inline-flex items-center gap-2 text-sm text-[var(--text-mid)]">
+          <label className="inline-flex items-center gap-2 text-sm text-ink-mid">
             <input
               type="checkbox"
               checked={inStock}
@@ -193,7 +190,7 @@ export function CategoryPage() {
                 <div
                   key={product.id}
                   data-testid={`category-product-${product.id}`}
-                  className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3"
+                  className="rounded-xl border border-line bg-surface p-3"
                 >
                   <ProductCatalogRow
                     product={product}
@@ -236,7 +233,7 @@ function CategoryResultsSkeleton() {
   return (
     <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {Array.from({ length: 6 }).map((_, i) => (
-        <div key={i} className="space-y-2 rounded-xl border border-[var(--app-border)] p-3">
+        <div key={i} className="space-y-2 rounded-xl border border-line p-3">
           <div className="flex gap-3">
             <Skeleton className="h-14 w-14 rounded" />
             <div className="flex-1 space-y-2">

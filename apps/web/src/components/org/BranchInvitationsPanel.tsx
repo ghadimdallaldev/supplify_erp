@@ -46,11 +46,11 @@ export function BranchInvitationsPanel({ supplierId, branchName }: Props) {
         </Button>
       </div>
 
-      {isLoading && <p className="text-sm text-[var(--text-muted)]">Loading invitations…</p>}
+      {isLoading && <p className="text-sm text-ink-muted">Loading invitations…</p>}
 
-      <div className="overflow-x-auto rounded-lg border border-[var(--app-border)]">
+      <div className="overflow-x-auto rounded-lg border border-line">
         <table className="w-full text-sm">
-          <thead className="bg-[var(--surface-muted)] text-left">
+          <thead className="bg-surface-muted text-start">
             <tr>
               <th className="px-3 py-2">Name</th>
               <th className="px-3 py-2">Email</th>
@@ -62,7 +62,7 @@ export function BranchInvitationsPanel({ supplierId, branchName }: Props) {
           </thead>
           <tbody>
             {invitations.map((inv) => (
-              <tr key={inv.id} className="border-t border-[var(--app-border)]">
+              <tr key={inv.id} className="border-t border-line">
                 <td className="px-3 py-2">{inv.invited_name || '—'}</td>
                 <td className="px-3 py-2">{inv.invited_email || '—'}</td>
                 <td className="px-3 py-2">{inv.role_name}</td>
@@ -82,7 +82,7 @@ export function BranchInvitationsPanel({ supplierId, branchName }: Props) {
                       </button>
                       <button
                         type="button"
-                        className="text-red-600 hover:underline"
+                        className="text-red hover:underline"
                         onClick={() => revoke(inv.id).catch(() => {})}
                       >
                         Revoke
@@ -90,9 +90,7 @@ export function BranchInvitationsPanel({ supplierId, branchName }: Props) {
                     </div>
                   )}
                   {inv.status === 'accepted' && (
-                    <span className="text-[var(--text-muted)]">
-                      {inv.accepted_by_name || 'Accepted'}
-                    </span>
+                    <span className="text-ink-muted">{inv.accepted_by_name || 'Accepted'}</span>
                   )}
                   {(inv.status === 'expired' || inv.status === 'revoked') && (
                     <button
@@ -108,7 +106,7 @@ export function BranchInvitationsPanel({ supplierId, branchName }: Props) {
             ))}
             {!isLoading && invitations.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-3 py-6 text-center text-[var(--text-muted)]">
+                <td colSpan={6} className="px-3 py-6 text-center text-ink-muted">
                   No invitations yet.
                 </td>
               </tr>
@@ -133,11 +131,11 @@ export function BranchInvitationsPanel({ supplierId, branchName }: Props) {
           <Button type="button" variant="outline" onClick={() => handleCopy().catch(() => {})}>
             {copied ? (
               <>
-                <Check className="h-4 w-4 mr-1 inline" /> Copied!
+                <Check className="h-4 w-4 me-1 inline" /> Copied!
               </>
             ) : (
               <>
-                <Copy className="h-4 w-4 mr-1 inline" /> Copy Link
+                <Copy className="h-4 w-4 me-1 inline" /> Copy Link
               </>
             )}
           </Button>

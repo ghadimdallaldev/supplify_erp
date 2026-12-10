@@ -7,7 +7,7 @@ const barColors: Record<UsageStatus, string> = {
   near_limit: 'bg-[var(--amber)]',
   over_limit: 'bg-[var(--red)]',
   unlimited: 'bg-[var(--brand-mid)]',
-  unknown: 'bg-[var(--text-muted)]',
+  unknown: 'bg-ink-muted',
 }
 
 export function UsageProgressBar({
@@ -24,7 +24,7 @@ export function UsageProgressBar({
   const width = status === 'unlimited' ? 0 : usagePercent(used, limit)
   return (
     <div
-      className={cn('h-1.5 overflow-hidden rounded-full bg-[var(--app-border-mid)]', className)}
+      className={cn('h-1.5 overflow-hidden rounded-full bg-line-strong', className)}
       role="progressbar"
       aria-valuenow={used}
       aria-valuemin={0}

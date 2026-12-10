@@ -44,20 +44,20 @@ export function OrderDeliveryTab({ orderId }: OrderDeliveryTabProps) {
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <p className="text-sm font-medium text-[var(--text-muted)] mb-1">
+              <p className="text-sm font-medium text-ink-muted mb-1">
                 {t('deliveryTab.deliveryTimeWindow')}
               </p>
               <p className="text-sm">{operatingHoursLabel || t('deliveryTab.notSpecified')}</p>
             </div>
             <div>
-              <p className="text-sm font-medium text-[var(--text-muted)] mb-1">
+              <p className="text-sm font-medium text-ink-muted mb-1">
                 {t('deliveryTab.accessInstructions')}
               </p>
               <p className="text-sm">{deliveryInstructions || t('deliveryTab.notSpecified')}</p>
             </div>
             {deliveryPhone && (
               <div>
-                <p className="text-sm font-medium text-[var(--text-muted)] mb-1">
+                <p className="text-sm font-medium text-ink-muted mb-1">
                   {t('deliveryTab.contact')}
                 </p>
                 <p className="text-sm">{deliveryPhone}</p>
@@ -77,12 +77,12 @@ export function OrderDeliveryTab({ orderId }: OrderDeliveryTabProps) {
             <div className="space-y-2">
               <p className="font-medium">{order.restaurant_name}</p>
               {(order as any).branch_name && (
-                <p className="text-sm text-[var(--text-muted)]">
+                <p className="text-sm text-ink-muted">
                   {t('deliveryTab.branch', { name: (order as any).branch_name })}
                 </p>
               )}
               {addressLines.length > 0 ? (
-                <p className="text-sm text-[var(--text-muted)]">
+                <p className="text-sm text-ink-muted">
                   {addressLines.map((line) => (
                     <span key={line} className="block">
                       {line}
@@ -90,7 +90,7 @@ export function OrderDeliveryTab({ orderId }: OrderDeliveryTabProps) {
                   ))}
                 </p>
               ) : (
-                <p className="text-sm text-[var(--text-muted)]">{t('deliveryTab.noAddress')}</p>
+                <p className="text-sm text-ink-muted">{t('deliveryTab.noAddress')}</p>
               )}
             </div>
           </CardContent>

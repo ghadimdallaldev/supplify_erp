@@ -111,6 +111,6 @@
     "failedDeleteConversation": "Failed to delete conversation",
     "fileTooLarge": "{{fileName}} is too large (max 10MB)",
     "failedSendMessage": "Failed to send message",
-    "orderReferenceMessage": "📦 Order #{{id}}"
+    "orderReferenceMessage": "Order #{{id}}"
   }
 }

@@ -15,10 +15,8 @@ export function SectionHeader({
   return (
     <div className={cn('mb-3 flex flex-wrap items-start justify-between gap-2', className)}>
       <div>
-        <p className="text-sm font-medium text-[var(--text)]">{title}</p>
-        {description ? (
-          <p className="mt-0.5 text-sm text-[var(--text-mid)]">{description}</p>
-        ) : null}
+        <p className="text-base font-semibold text-ink">{title}</p>
+        {description ? <p className="mt-0.5 text-sm text-ink-muted">{description}</p> : null}
       </div>
       {action}
     </div>

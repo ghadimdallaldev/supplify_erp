@@ -180,14 +180,12 @@ export function ProductShelvesDialog({
             {inUse ? (
               <div
                 role="alert"
-                className="rounded-md border border-[var(--amber)] bg-[var(--amber-pale)] p-3 text-sm"
+                className="rounded-md border border-amber bg-amber-pale p-3 text-sm"
               >
                 <p className="font-medium text-[var(--text)]">
                   {t('shelves.inUseTitle', { name: inUse.shelfName })}
                 </p>
-                <p className="mt-0.5 text-xs text-[var(--text-mid)]">
-                  {t('shelves.inUseDescription')}
-                </p>
+                <p className="mt-0.5 text-xs text-ink-mid">{t('shelves.inUseDescription')}</p>
                 {inUse.deals.length > 0 ? (
                   <>
                     <p className="mt-2 text-xs font-semibold">{t('shelves.inUseDeals')}</p>
@@ -214,9 +212,9 @@ export function ProductShelvesDialog({
             {isLoading ? (
               <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
             ) : shelves.length === 0 ? (
-              <p className="text-sm text-[var(--text-muted)]">{t('shelves.empty')}</p>
+              <p className="text-sm text-ink-muted">{t('shelves.empty')}</p>
             ) : (
-              <ul className="divide-y rounded-md border border-[var(--app-border)]">
+              <ul className="divide-y rounded-md border border-line">
                 {shelves.map((shelf, index) => {
                   const name = localizedName(shelf, i18n.language)
                   return (
@@ -263,7 +261,7 @@ export function ProductShelvesDialog({
                         <>
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-sm font-medium">{name}</p>
-                            <p className="text-xs tabular-nums text-[var(--text-muted)]">
+                            <p className="text-xs tabular-nums text-ink-muted">
                               {t('categories.productCount', { count: shelf.product_count })}
                             </p>
                           </div>
@@ -418,28 +416,28 @@ function ShelfProductsPicker({ shelf, onDone }: { shelf: SupplierShelf; onDone: 
         onChange={(e) => setSearch(e.target.value)}
       />
       <div
-        className="max-h-72 space-y-1 overflow-y-auto rounded-md border border-[var(--app-border)] p-2"
+        className="max-h-72 space-y-1 overflow-y-auto rounded-md border border-line p-2"
         aria-busy={isFetching}
       >
         {membersLoading ? (
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
         ) : candidates.length === 0 ? (
-          <p className="text-xs text-[var(--text-muted)]">{t('shelves.noProducts')}</p>
+          <p className="text-xs text-ink-muted">{t('shelves.noProducts')}</p>
         ) : (
           candidates.map((p) => (
             <label
               key={p.id}
-              className="flex cursor-pointer items-center gap-2 rounded px-1 py-1 text-sm hover:bg-[var(--app-bg-subtle)]"
+              className="flex cursor-pointer items-center gap-2 rounded px-1 py-1 text-sm hover:bg-subtle"
             >
               <input type="checkbox" checked={isChosen(p.id)} onChange={() => toggle(p.id)} />
               <span className="flex-1 truncate">{p.name}</span>
-              <span className="text-xs text-[var(--text-muted)]">{p.sku}</span>
+              <span className="text-xs text-ink-muted">{p.sku}</span>
             </label>
           ))
         )}
       </div>
       <div className="flex items-center justify-between">
-        <span className="text-xs tabular-nums text-[var(--text-muted)]">
+        <span className="text-xs tabular-nums text-ink-muted">
           {t('shelves.selectedCount', { count: chosenCount })}
         </span>
         <div className="flex gap-2">

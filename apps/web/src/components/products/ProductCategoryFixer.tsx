@@ -35,7 +35,7 @@ export function ProductCategoryFixer({ product }: { product: FixableProduct }) {
         <button
           type="button"
           data-testid={`product-needs-category-${product.id}`}
-          className="inline-flex items-center rounded-full bg-[var(--amber-pale)] px-2 py-0.5 text-xs font-medium text-[var(--amber)] hover:underline"
+          className="inline-flex items-center rounded-full bg-amber-pale px-2 py-0.5 text-xs font-medium text-amber hover:underline"
         >
           {t('categories.needsReviewBadge')}
         </button>

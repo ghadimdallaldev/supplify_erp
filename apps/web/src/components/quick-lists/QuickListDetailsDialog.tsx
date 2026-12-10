@@ -59,7 +59,7 @@ export function QuickListDetailsDialog(props: any) {
                 </CardHeader>
                 <CardContent className="space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-sm text-[var(--text-muted)]">
+                    <span className="text-sm text-ink-muted">
                       {t('quickLists.detailsDialog.status')}
                     </span>
                     <Badge
@@ -69,7 +69,7 @@ export function QuickListDetailsDialog(props: any) {
                     </Badge>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-sm text-[var(--text-muted)]">
+                    <span className="text-sm text-ink-muted">
                       {t('quickLists.detailsDialog.frequency')}
                     </span>
                     <span className="text-sm font-medium">
@@ -84,7 +84,7 @@ export function QuickListDetailsDialog(props: any) {
                     if (!detailDays.length) return null
                     return (
                       <div className="flex justify-between">
-                        <span className="text-sm text-[var(--text-muted)]">
+                        <span className="text-sm text-ink-muted">
                           {t('quickLists.detailsDialog.days')}
                         </span>
                         <span className="text-sm font-medium">{formatDaysLabel(detailDays)}</span>
@@ -93,7 +93,7 @@ export function QuickListDetailsDialog(props: any) {
                   })()}
                   {selectedListDetails.preferred_time && (
                     <div className="flex justify-between">
-                      <span className="text-sm text-[var(--text-muted)]">
+                      <span className="text-sm text-ink-muted">
                         {t('quickLists.detailsDialog.preferredTime')}
                       </span>
                       <span className="text-sm font-medium">
@@ -104,7 +104,7 @@ export function QuickListDetailsDialog(props: any) {
                   {selectedListDetails.next_execution_date &&
                     formatNextExecution(selectedListDetails) && (
                       <div className="flex justify-between">
-                        <span className="text-sm text-[var(--text-muted)]">
+                        <span className="text-sm text-ink-muted">
                           {t('quickLists.detailsDialog.nextExecution')}
                         </span>
                         <span className="text-sm font-medium">
@@ -114,7 +114,7 @@ export function QuickListDetailsDialog(props: any) {
                     )}
                   {selectedListDetails.last_execution_date && (
                     <div className="flex justify-between">
-                      <span className="text-sm text-[var(--text-muted)]">
+                      <span className="text-sm text-ink-muted">
                         {t('quickLists.detailsDialog.lastExecution')}
                       </span>
                       <span className="text-sm font-medium">
@@ -125,7 +125,7 @@ export function QuickListDetailsDialog(props: any) {
                     </div>
                   )}
                   <div className="flex justify-between">
-                    <span className="text-sm text-[var(--text-muted)]">
+                    <span className="text-sm text-ink-muted">
                       {t('quickLists.detailsDialog.autoCreateOrder')}
                     </span>
                     <Badge
@@ -165,17 +165,17 @@ export function QuickListDetailsDialog(props: any) {
                               {product?.name || t('quickLists.detailsDialog.productNotFound')}
                             </p>
                             {product?.sku && (
-                              <p className="text-sm text-[var(--text-muted)]">
+                              <p className="text-sm text-ink-muted">
                                 {t('quickLists.detailsDialog.sku', { sku: product.sku })}
                               </p>
                             )}
                           </div>
-                          <div className="text-right">
+                          <div className="text-end">
                             <p className="font-semibold">
                               {t('quickLists.detailsDialog.qty', { quantity: item.quantity })}
                             </p>
                             {product?.price && (
-                              <p className="text-sm text-[var(--text-muted)]">
+                              <p className="text-sm text-ink-muted">
                                 {formatPrice(Number(product.price) * item.quantity)}
                               </p>
                             )}
@@ -185,8 +185,8 @@ export function QuickListDetailsDialog(props: any) {
                     })}
                   </div>
                 ) : (
-                  <div className="text-center py-8 text-[var(--text-muted)]">
-                    <Package className="h-12 w-12 mx-auto mb-2 text-[var(--text-muted)]" />
+                  <div className="text-center py-8 text-ink-muted">
+                    <Package className="h-12 w-12 mx-auto mb-2 text-ink-muted" />
                     <p>{t('quickLists.detailsDialog.noItems')}</p>
                     <Button
                       variant="outline"
@@ -197,7 +197,7 @@ export function QuickListDetailsDialog(props: any) {
                         handleAddProducts(selectedListForDetails.id)
                       }}
                     >
-                      <Plus className="h-4 w-4 mr-1" />
+                      <Plus className="h-4 w-4 me-1" />
                       {t('quickLists.detailsDialog.addItems')}
                     </Button>
                   </div>
@@ -223,7 +223,7 @@ export function QuickListDetailsDialog(props: any) {
                 selectedListDetails.items.length === 0
               }
             >
-              <ShoppingCart className="h-4 w-4 mr-2" />
+              <ShoppingCart className="h-4 w-4 me-2" />
               {t('quickLists.detailsDialog.orderNow')}
             </Button>
           )}

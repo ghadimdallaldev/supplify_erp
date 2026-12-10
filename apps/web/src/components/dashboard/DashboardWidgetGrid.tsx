@@ -633,20 +633,16 @@ export function DashboardWidgetGrid(props: any) {
                 </Link>
               }
             >
-              <div style={{ display: 'flex', gap: 16, fontSize: 13 }}>
+              <div className="flex gap-4">
                 <div>
-                  <div style={{ color: 'var(--text-muted)', fontSize: 11 }}>
-                    {t('widgets.expiry.expiringSoon')}
-                  </div>
-                  <div style={{ fontWeight: 800, fontSize: 20 }}>
+                  <div className="text-2xs text-ink-muted">{t('widgets.expiry.expiringSoon')}</div>
+                  <div className="font-mono text-xl font-bold">
                     {expirySummaryData.summary.expiringSoonCount ?? 0}
                   </div>
                 </div>
                 <div>
-                  <div style={{ color: 'var(--text-muted)', fontSize: 11 }}>
-                    {t('widgets.expiry.expired')}
-                  </div>
-                  <div style={{ fontWeight: 800, fontSize: 20, color: 'var(--danger, #b91c1c)' }}>
+                  <div className="text-2xs text-ink-muted">{t('widgets.expiry.expired')}</div>
+                  <div className="font-mono text-xl font-bold text-red">
                     {expirySummaryData.summary.expiredCount ?? 0}
                   </div>
                 </div>
@@ -754,27 +750,19 @@ export function DashboardWidgetGrid(props: any) {
             >
               <div className="grid grid-cols-2 gap-2 text-sm">
                 <div>
-                  <span className="text-[var(--text-muted)]">
-                    {t('widgets.customerGrowth.imported')}
-                  </span>
+                  <span className="text-ink-muted">{t('widgets.customerGrowth.imported')}</span>
                   <div className="font-semibold">{growthMetrics.importedCustomers}</div>
                 </div>
                 <div>
-                  <span className="text-[var(--text-muted)]">
-                    {t('widgets.customerGrowth.converted')}
-                  </span>
+                  <span className="text-ink-muted">{t('widgets.customerGrowth.converted')}</span>
                   <div className="font-semibold">{growthMetrics.convertedCustomers}</div>
                 </div>
                 <div>
-                  <span className="text-[var(--text-muted)]">
-                    {t('widgets.customerGrowth.invited')}
-                  </span>
+                  <span className="text-ink-muted">{t('widgets.customerGrowth.invited')}</span>
                   <div className="font-semibold">{growthMetrics.invitedCustomers}</div>
                 </div>
                 <div>
-                  <span className="text-[var(--text-muted)]">
-                    {t('widgets.customerGrowth.rewards')}
-                  </span>
+                  <span className="text-ink-muted">{t('widgets.customerGrowth.rewards')}</span>
                   <div className="font-semibold flex items-center gap-1">
                     <Users className="h-3 w-3" />
                     {t('widgets.customerGrowth.freeMonths', {

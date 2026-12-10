@@ -167,15 +167,15 @@ export function ReportSummaryStrip({ metrics }: { metrics: ReportSummaryMetric[]
   return (
     <div
       data-testid="report-summary"
-      className="mb-4 flex flex-wrap items-end gap-x-6 gap-y-3 rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)]/40 px-4 py-3"
+      className="mb-4 flex flex-wrap items-end gap-x-6 gap-y-3 rounded-xl border border-line bg-brand-ultra/40 px-4 py-3"
     >
       {metrics.map((metric) => (
         <div key={metric.label}>
-          <p className="text-xs text-[var(--text-mid)]">{metric.label}</p>
+          <p className="text-xs text-ink-mid">{metric.label}</p>
           <p
             className={
               metric.emphasis
-                ? 'mt-0.5 text-lg font-semibold tabular-nums text-[var(--text)]'
+                ? 'mt-0.5 text-lg font-semibold tabular-nums text-ink'
                 : 'mt-0.5 font-medium tabular-nums text-[var(--text)]'
             }
           >
@@ -229,11 +229,11 @@ export function ReportDataTable({
   const displayRows = rows.slice(0, 20)
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[var(--app-border)]">
+    <div className="overflow-hidden rounded-xl border border-line">
       <TableScroll aria-label="Report data" className="rounded-none border-0">
         <table className="w-full min-w-[480px] text-sm" data-testid="report-data-table">
           <thead>
-            <tr className="border-b border-[var(--app-border)] bg-[var(--brand-ultra)]/30 text-left text-[var(--text-mid)]">
+            <tr className="border-b border-line bg-brand-ultra/30 text-start text-ink-mid">
               {columns.map((col) => (
                 <th key={col.key} className="px-4 py-2.5 font-medium">
                   {col.label}
@@ -245,7 +245,7 @@ export function ReportDataTable({
             {displayRows.map((row, idx) => (
               <tr
                 key={idx}
-                className="border-b border-[var(--app-border)] transition-colors last:border-0 hover:bg-[var(--brand-ultra)]/50"
+                className="border-b border-line transition-colors last:border-0 hover:bg-brand-ultra/50"
               >
                 {columns.map((col, colIdx) => (
                   <td
@@ -263,7 +263,7 @@ export function ReportDataTable({
         </table>
       </TableScroll>
       {rows.length > 20 ? (
-        <p className="border-t border-[var(--app-border)] px-4 py-2 text-xs text-[var(--text-muted)]">
+        <p className="border-t border-line px-4 py-2 text-xs text-ink-muted">
           {t('table.showingRows', { total: rows.length })}
         </p>
       ) : null}

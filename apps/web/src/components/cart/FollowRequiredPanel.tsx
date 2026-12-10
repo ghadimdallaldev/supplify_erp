@@ -37,14 +37,14 @@ export function FollowRequiredPanel({ suppliers, onFollowed }: Props) {
     >
       <div>
         <p className="font-medium text-[var(--text)]">{t('marketplace.followRequiredTitle')}</p>
-        <p className="mt-1 text-sm text-[var(--text-mid)]">{t('marketplace.followRequiredBody')}</p>
+        <p className="mt-1 text-sm text-ink-mid">{t('marketplace.followRequiredBody')}</p>
       </div>
       <ul className="space-y-2">
         {suppliers.map((supplier) => (
           <li
             key={supplier.id}
             data-testid={`follow-required-row-${supplier.id}`}
-            className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-line bg-surface px-3 py-2"
           >
             <span className="min-w-0 truncate font-medium">{supplier.name}</span>
             <Button

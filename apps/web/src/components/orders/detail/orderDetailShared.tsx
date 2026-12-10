@@ -62,7 +62,7 @@ export function getOrderStatusColor(status: string) {
 
 export function OrderDetailTabLoading({ className = 'py-12' }: { className?: string }) {
   return (
-    <div className={`flex justify-center text-[var(--text-muted)] ${className}`}>
+    <div className={`flex justify-center text-ink-muted ${className}`}>
       <Loader2 className="h-8 w-8 animate-spin" />
     </div>
   )

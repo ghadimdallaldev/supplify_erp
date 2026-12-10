@@ -104,7 +104,7 @@ export function CategoryRequestSheet({
               </SelectTrigger>
             </Select>
           </div>
-          <p className="text-xs text-[var(--text-muted)]">{t('categoryRequest.interimNote')}</p>
+          <p className="text-xs text-ink-muted">{t('categoryRequest.interimNote')}</p>
           <SheetFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               {t('form.cancel')}

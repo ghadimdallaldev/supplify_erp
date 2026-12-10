@@ -87,7 +87,7 @@ export function SupplierNotificationsTab() {
         </CardHeader>
         <CardContent className="space-y-6">
           {isLoadingNotificationPrefs ? (
-            <div className="flex items-center gap-3 text-sm text-[var(--text-muted)]">
+            <div className="flex items-center gap-3 text-sm text-ink-muted">
               <Loader2 className="h-4 w-4 animate-spin" />
               {t('notifications.loading')}
             </div>
@@ -98,17 +98,17 @@ export function SupplierNotificationsTab() {
                 {SUPPLIER_NOTIFICATION_FIELD_KEYS.map((key) => (
                   <label
                     key={key}
-                    className="flex flex-col gap-2 rounded-xl border p-4 hover:bg-[var(--brand-ultra)] cursor-pointer"
+                    className="flex flex-col gap-2 rounded-xl border p-4 hover:bg-brand-ultra cursor-pointer"
                   >
                     <div className={splitRowClass}>
-                      <span className="text-sm font-medium text-[var(--text)]">
+                      <span className="text-sm font-medium text-ink">
                         {t(`notifications.fields.${key}.label`)}
                       </span>
                       {notificationPrefs[key] && (
                         <CheckCircle2 className="h-5 w-5 text-[var(--mint)] shrink-0" />
                       )}
                     </div>
-                    <p className="text-xs text-[var(--text-muted)]">
+                    <p className="text-xs text-ink-muted">
                       {t(`notifications.fields.${key}.description`)}
                     </p>
                     <input
@@ -123,24 +123,24 @@ export function SupplierNotificationsTab() {
 
               {pushNotificationsEnabled ? (
                 <div className="border-t pt-6">
-                  <h4 className="text-sm font-semibold text-[var(--text-mid)]">
+                  <h4 className="text-sm font-semibold text-ink-mid">
                     {t('notifications.browserPush')}
                   </h4>
-                  <p className="text-xs text-[var(--text-muted)] mt-1 mb-3">
+                  <p className="text-xs text-ink-muted mt-1 mb-3">
                     {t('notifications.browserPushHint')}
                   </p>
                   {push.pushAvailable ? (
                     <div className="space-y-3">
                       {push.pushPermissionBlocked ? (
-                        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100">
+                        <div className="rounded-xl border border-amber-mid/40 bg-amber-pale p-4 text-xs text-amber dark:border-amber-mid dark:bg-amber-mid/40 dark:text-amber">
                           <p className="font-medium">{t('notifications.blockedTitle')}</p>
                           <p className="mt-1">{push.pushPermissionBlockedReason}</p>
-                          <ol className="mt-2 list-decimal space-y-1 pl-4">
+                          <ol className="mt-2 list-decimal space-y-1 ps-4">
                             <li>{t('notifications.blockedSteps.step1')}</li>
                             <li>{t('notifications.blockedSteps.step2')}</li>
                             <li>{t('notifications.blockedSteps.step3')}</li>
                           </ol>
-                          <p className="mt-2 text-[var(--text-muted)]">
+                          <p className="mt-2 text-ink-muted">
                             {t('notifications.blockedEdgeHint')}
                           </p>
                         </div>
@@ -174,13 +174,13 @@ export function SupplierNotificationsTab() {
                       </div>
                     </div>
                   ) : (
-                    <p className="text-xs text-amber-800 dark:text-amber-200">
+                    <p className="text-xs text-amber dark:text-amber">
                       {push.pushUnavailableReason || t('notifications.pushNotConfigured')}
                     </p>
                   )}
                 </div>
               ) : (
-                <p className="text-xs text-[var(--text-muted)] border-t pt-6">
+                <p className="text-xs text-ink-muted border-t pt-6">
                   {t('notifications.pushNotOnPlan')}
                 </p>
               )}
@@ -191,9 +191,9 @@ export function SupplierNotificationsTab() {
                 disabled={isSavingNotificationPrefs}
               >
                 {isSavingNotificationPrefs ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="me-2 h-4 w-4 animate-spin" />
                 ) : (
-                  <Save className="h-4 w-4 mr-2" />
+                  <Save className="h-4 w-4 me-2" />
                 )}
                 {isSavingNotificationPrefs
                   ? t('notifications.saving')

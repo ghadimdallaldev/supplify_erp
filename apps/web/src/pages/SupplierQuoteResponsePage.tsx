@@ -197,7 +197,7 @@ export function SupplierQuoteResponsePage() {
         breadcrumb={
           <Button variant="ghost" size="sm" className="-ml-2" asChild>
             <Link to="/app/quote-requests/supplier">
-              <ArrowLeft className="h-4 w-4 mr-1" />
+              <ArrowLeft className="h-4 w-4 me-1" />
               {t('response.backToInbox')}
             </Link>
           </Button>
@@ -208,16 +208,14 @@ export function SupplierQuoteResponsePage() {
         <div
           role="status"
           data-testid="quote-response-locked"
-          className="rounded-lg border border-[var(--app-border)] bg-[var(--surface-muted,transparent)] px-3 py-2 text-sm text-[var(--text-mid)]"
+          className="rounded-lg border border-line bg-[var(--surface-muted,transparent)] px-3 py-2 text-sm text-ink-mid"
         >
           {lockedReason}
           {data.declineReason ? ` — ${data.declineReason}` : ''}
         </div>
       )}
 
-      {data.quoteRequestNote && (
-        <p className="text-sm text-[var(--text)]">{data.quoteRequestNote}</p>
-      )}
+      {data.quoteRequestNote && <p className="text-sm text-ink">{data.quoteRequestNote}</p>}
 
       <div className="space-y-4">
         {data.items.map((item) => {
@@ -308,7 +306,7 @@ export function SupplierQuoteResponsePage() {
           />
           <div className="flex flex-wrap gap-2">
             <Button disabled={readOnly || submitting} onClick={handleSubmit}>
-              <Send className="h-4 w-4 mr-2" />
+              <Send className="h-4 w-4 me-2" />
               {submitting ? t('common.sending') : t('response.sendResponse')}
             </Button>
             {!readOnly && data.status === 'pending' && (

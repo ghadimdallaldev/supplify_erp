@@ -306,11 +306,8 @@ export function PublicReservationPortal() {
           <div className="space-y-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="min-w-0">
-                <Label
-                  htmlFor="partySize"
-                  className="flex items-center gap-1.5 text-[var(--text-mid)]"
-                >
-                  <Users className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden />
+                <Label htmlFor="partySize" className="flex items-center gap-1.5 text-ink-mid">
+                  <Users className="h-3.5 w-3.5 text-ink-muted" aria-hidden />
                   {t('portal.partySize')}
                 </Label>
                 <Input
@@ -330,11 +327,8 @@ export function PublicReservationPortal() {
                 />
               </div>
               <div className="min-w-0">
-                <Label
-                  htmlFor="resDate"
-                  className="flex items-center gap-1.5 text-[var(--text-mid)]"
-                >
-                  <CalendarDays className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden />
+                <Label htmlFor="resDate" className="flex items-center gap-1.5 text-ink-mid">
+                  <CalendarDays className="h-3.5 w-3.5 text-ink-muted" aria-hidden />
                   {t('portal.date')}
                 </Label>
                 <Input
@@ -354,18 +348,18 @@ export function PublicReservationPortal() {
               variant="default"
               onClick={handleCheckAvailability}
               disabled={loadingAvailability}
-              className="consumer-pressable min-h-11 w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+              className="consumer-pressable min-h-11 w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
             >
               {loadingAvailability ? t('portal.checking') : t('portal.checkAvailability')}
             </Button>
 
             <div className="space-y-2" aria-live="polite" aria-busy={loadingAvailability}>
-              <Label className="flex items-center gap-1.5 text-[var(--text-mid)]">
-                <Clock3 className="h-3.5 w-3.5 text-[var(--text-muted)]" aria-hidden />
+              <Label className="flex items-center gap-1.5 text-ink-mid">
+                <Clock3 className="h-3.5 w-3.5 text-ink-muted" aria-hidden />
                 {t('portal.availableTimes')}
               </Label>
               {bookingWindow?.openTime && bookingWindow?.closeTime && !bookingWindow.closed ? (
-                <p className="text-xs text-[var(--text-muted)]">
+                <p className="text-xs text-ink-muted">
                   {t('portal.bookingWindow', {
                     open: bookingWindow.openTime,
                     close: bookingWindow.closeTime,
@@ -379,7 +373,7 @@ export function PublicReservationPortal() {
               {onlineBookingUnavailable ? (
                 <div
                   role="status"
-                  className="space-y-3 rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)] p-3 text-sm"
+                  className="space-y-3 rounded-lg border border-line bg-brand-ultra p-3 text-sm"
                 >
                   <p>{t('portal.onlineUnavailable')}</p>
                   {restaurant.phone && (
@@ -389,11 +383,11 @@ export function PublicReservationPortal() {
                   )}
                 </div>
               ) : slots.length === 0 ? (
-                <p className="rounded-lg bg-[var(--brand-ultra)] px-3 py-2.5 text-sm text-[var(--text-muted)]">
+                <p className="rounded-lg bg-brand-ultra px-3 py-2.5 text-sm text-ink-muted">
                   {!availabilityChecked ? t('portal.pickDateHint') : t('portal.noSlotsHint')}
                 </p>
               ) : !hasBookableSlot ? (
-                <p className="rounded-lg bg-[var(--amber-pale)] px-3 py-2.5 text-sm text-[var(--amber)]">
+                <p className="rounded-lg bg-amber-pale px-3 py-2.5 text-sm text-amber">
                   {t('portal.allTimesFullHint')}
                 </p>
               ) : (
@@ -412,19 +406,19 @@ export function PublicReservationPortal() {
             waitlistSlot &&
             totalCapacity != null &&
             form.partySize <= totalCapacity ? (
-              <div className="space-y-2 rounded-xl border border-[var(--amber-mid)]/30 bg-[var(--amber-pale)] p-3">
-                <p className="flex items-center gap-1.5 text-sm font-medium text-[var(--amber)]">
+              <div className="space-y-2 rounded-xl border border-amber-mid/30 bg-amber-pale p-3">
+                <p className="flex items-center gap-1.5 text-sm font-medium text-amber">
                   <Sparkles className="h-4 w-4" aria-hidden />
                   {t('portal.joinWaitlistTitle')}
                 </p>
-                <p className="text-xs leading-relaxed text-[var(--text-mid)]">
+                <p className="text-xs leading-relaxed text-ink-mid">
                   {t('portal.joinWaitlistDescription')}
                 </p>
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="consumer-pressable w-full border-[var(--amber-mid)]/40"
+                  className="consumer-pressable w-full border-amber-mid/40"
                   disabled={
                     joiningWaitlist || !form.customerName.trim() || !form.customerPhone.trim()
                   }
@@ -438,7 +432,7 @@ export function PublicReservationPortal() {
             {!onlineBookingUnavailable &&
             totalCapacity != null &&
             form.partySize > totalCapacity ? (
-              <p className="text-sm text-[var(--red)]">
+              <p className="text-sm text-red">
                 {t('portal.partyExceedsCapacity', {
                   partySize: form.partySize,
                   capacity: totalCapacity,
@@ -458,8 +452,8 @@ export function PublicReservationPortal() {
               className={cn(
                 'rounded-xl border px-3 py-2.5 text-sm',
                 selectedSlotDetails
-                  ? 'border-[var(--brand-light)]/40 bg-[var(--brand-pale)]/50 text-[var(--text)]'
-                  : 'border-[var(--app-border)] bg-[var(--brand-ultra)] text-[var(--text-muted)]'
+                  ? 'border-brand-light/40 bg-brand-pale/50 text-ink'
+                  : 'border-line bg-brand-ultra text-ink-muted'
               )}
             >
               {selectedSlotDetails
@@ -520,7 +514,7 @@ export function PublicReservationPortal() {
               </div>
               <div className="sm:col-span-2">
                 <Label>{t('portal.selectedTime')}</Label>
-                <div className="mt-1.5 flex min-h-[44px] items-center rounded-lg border border-[var(--app-border)] px-3 text-sm">
+                <div className="mt-1.5 flex min-h-[44px] items-center rounded-lg border border-line px-3 text-sm">
                   {selectedSlotDetails ? (
                     <div className="flex items-center gap-2">
                       <Badge variant="outline">
@@ -529,7 +523,7 @@ export function PublicReservationPortal() {
                       <span>{new Date(form.date).toLocaleDateString()}</span>
                     </div>
                   ) : (
-                    <span className="text-[var(--text-muted)]">{t('portal.noTimeSelected')}</span>
+                    <span className="text-ink-muted">{t('portal.noTimeSelected')}</span>
                   )}
                 </div>
               </div>
@@ -582,7 +576,7 @@ export function PublicReservationPortal() {
             </div>
 
             {depositRequired ? (
-              <div className="space-y-2 rounded-lg border border-[var(--app-border)] bg-[var(--brand-ultra)] px-3 py-2 text-xs text-[var(--text-muted)]">
+              <div className="space-y-2 rounded-lg border border-line bg-brand-ultra px-3 py-2 text-xs text-ink-muted">
                 <p>
                   {availabilityData?.depositMode === 'percent'
                     ? t('portal.depositPercent', {
@@ -618,22 +612,20 @@ export function PublicReservationPortal() {
             <Button
               type="submit"
               disabled={creatingReservation || !canConfirm}
-              className="consumer-pressable w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+              className="consumer-pressable w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
             >
               {creatingReservation ? t('portal.reserving') : t('portal.confirmReservation')}
             </Button>
 
             {!canConfirm && !creatingReservation ? (
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-ink-muted">
                 {!form.selectedSlot
                   ? t('portal.selectTimeToConfirm')
                   : t('portal.enterContactToConfirm')}
               </p>
             ) : null}
 
-            <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-              {t('portal.bookingAgreement')}
-            </p>
+            <p className="text-xs leading-relaxed text-ink-muted">{t('portal.bookingAgreement')}</p>
           </form>
         </PublicPanel>
       </div>

@@ -37,23 +37,23 @@ export function RestaurantPendingInvitations() {
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-[var(--text-muted)] border-b">
-              <th className="py-2 pr-3">Name</th>
-              <th className="py-2 pr-3">Email</th>
-              <th className="py-2 pr-3">Role</th>
-              <th className="py-2 pr-3">Status</th>
-              <th className="py-2 pr-3">Expires</th>
+            <tr className="text-start text-ink-muted border-b">
+              <th className="py-2 pe-3">Name</th>
+              <th className="py-2 pe-3">Email</th>
+              <th className="py-2 pe-3">Role</th>
+              <th className="py-2 pe-3">Status</th>
+              <th className="py-2 pe-3">Expires</th>
               <th className="py-2">Actions</th>
             </tr>
           </thead>
           <tbody>
             {invitations.map((inv) => (
-              <tr key={inv.id} className="border-b border-[var(--app-border)]">
-                <td className="py-2 pr-3">{inv.invited_name || '—'}</td>
-                <td className="py-2 pr-3">{inv.invited_email || '—'}</td>
-                <td className="py-2 pr-3">{inv.role_name}</td>
-                <td className="py-2 pr-3 capitalize">{inv.status}</td>
-                <td className="py-2 pr-3">{new Date(inv.expires_at).toLocaleDateString()}</td>
+              <tr key={inv.id} className="border-b border-line">
+                <td className="py-2 pe-3">{inv.invited_name || '—'}</td>
+                <td className="py-2 pe-3">{inv.invited_email || '—'}</td>
+                <td className="py-2 pe-3">{inv.role_name}</td>
+                <td className="py-2 pe-3 capitalize">{inv.status}</td>
+                <td className="py-2 pe-3">{new Date(inv.expires_at).toLocaleDateString()}</td>
                 <td className="py-2">
                   {inv.status === 'pending' && (
                     <div className="flex gap-2">
@@ -67,7 +67,7 @@ export function RestaurantPendingInvitations() {
                           refetch()
                         }}
                       >
-                        <Copy className="h-3 w-3 mr-1" />
+                        <Copy className="h-3 w-3 me-1" />
                         {copiedId === inv.id ? 'Copied!' : 'Copy Link'}
                       </Button>
                       <Button
@@ -97,9 +97,7 @@ export function RestaurantPendingInvitations() {
                     </Button>
                   )}
                   {inv.status === 'accepted' && (
-                    <span className="text-[var(--text-muted)]">
-                      {inv.accepted_by_name || 'Accepted'}
-                    </span>
+                    <span className="text-ink-muted">{inv.accepted_by_name || 'Accepted'}</span>
                   )}
                 </td>
               </tr>

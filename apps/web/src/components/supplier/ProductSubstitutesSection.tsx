@@ -44,11 +44,11 @@ export function ProductSubstitutesSection({ productId }: { productId: string }) 
         {t('substitutes.description')}
       </p>
       {isLoading ? (
-        <p className="text-xs text-[var(--text-muted)]" data-testid="substitutes-loading">
+        <p className="text-xs text-ink-muted" data-testid="substitutes-loading">
           {t('substitutes.loading')}
         </p>
       ) : isError ? (
-        <p className="text-xs text-[var(--red)]" data-testid="substitutes-error">
+        <p className="text-xs text-red" data-testid="substitutes-error">
           {t('substitutes.loadError')}{' '}
           <button type="button" className="underline" onClick={() => refetch()}>
             {t('substitutes.retry')}

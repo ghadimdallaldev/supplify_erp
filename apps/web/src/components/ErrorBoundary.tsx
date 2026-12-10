@@ -1,5 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { CircleAlert } from 'lucide-react'
+import { Button } from './ui/button'
 
 type Props = {
   children: ReactNode
@@ -15,18 +17,17 @@ function DefaultErrorFallback() {
 
   return (
     <div
-      className="flex min-h-[40vh] flex-col items-center justify-center gap-4 p-8 text-center"
+      className="mx-auto flex min-h-[40vh] w-full max-w-content items-center justify-center p-4 sm:p-8"
       role="alert"
     >
-      <h2 className="text-lg font-semibold">{t('error.title')}</h2>
-      <p className="max-w-md text-sm text-[var(--text-muted)]">{t('error.description')}</p>
-      <button
-        type="button"
-        className="rounded-md bg-[var(--primary)] px-4 py-2 text-sm text-white"
-        onClick={() => window.location.reload()}
-      >
-        {t('actions.reload')}
-      </button>
+      <section className="w-full max-w-md rounded-lg border border-line bg-surface p-5 shadow-xs sm:p-6">
+        <CircleAlert className="mb-3 size-5 text-red" />
+        <h2 className="text-lg font-semibold text-ink">{t('error.title')}</h2>
+        <p className="mt-1 text-sm text-ink-muted">{t('error.description')}</p>
+        <Button type="button" className="mt-4" onClick={() => window.location.reload()}>
+          {t('actions.reload')}
+        </Button>
+      </section>
     </div>
   )
 }

@@ -74,7 +74,7 @@ export function AdminCatalogTab({ active }: AdminCatalogTabProps) {
             <h2 id="admin-category-requests" className="text-lg font-semibold">
               {t('catalog.requests.title')}
             </h2>
-            <p className="text-sm text-[var(--text-muted)]">{t('catalog.requests.description')}</p>
+            <p className="text-sm text-ink-muted">{t('catalog.requests.description')}</p>
           </div>
           <div className="w-44">
             <Label htmlFor="admin-request-status" className="sr-only">
@@ -95,11 +95,11 @@ export function AdminCatalogTab({ active }: AdminCatalogTabProps) {
         {requestsLoading ? (
           <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
         ) : requests.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-[var(--app-border)] p-6 text-center text-sm text-[var(--text-muted)]">
+          <p className="rounded-lg border border-dashed border-line p-6 text-center text-sm text-ink-muted">
             {t('catalog.requests.empty')}
           </p>
         ) : (
-          <ul className="divide-y rounded-lg border border-[var(--app-border)]">
+          <ul className="divide-y rounded-lg border border-line">
             {requests.map((request) => (
               <li
                 key={request.id}
@@ -110,12 +110,12 @@ export function AdminCatalogTab({ active }: AdminCatalogTabProps) {
                   <p className="font-medium">
                     {request.proposed_name}
                     {request.proposed_name_ar ? (
-                      <span className="ms-2 text-sm text-[var(--text-muted)]" dir="rtl">
+                      <span className="ms-2 text-sm text-ink-muted" dir="rtl">
                         {request.proposed_name_ar}
                       </span>
                     ) : null}
                   </p>
-                  <p className="text-xs text-[var(--text-muted)]">
+                  <p className="text-xs text-ink-muted">
                     {t('catalog.requests.meta', {
                       supplier: request.supplier_name ?? '—',
                       department:
@@ -124,7 +124,7 @@ export function AdminCatalogTab({ active }: AdminCatalogTabProps) {
                     })}
                   </p>
                   {request.status !== 'pending' && request.resolved_category_name ? (
-                    <p className="text-xs text-[var(--text-mid)]">
+                    <p className="text-xs text-ink-mid">
                       {t('catalog.requests.resolvedTo', {
                         name: localizedName(
                           {
@@ -173,7 +173,7 @@ export function AdminCatalogTab({ active }: AdminCatalogTabProps) {
           <h2 id="admin-category-tree" className="text-lg font-semibold">
             {t('catalog.tree.title')}
           </h2>
-          <p className="text-sm text-[var(--text-muted)]">{t('catalog.tree.description')}</p>
+          <p className="text-sm text-ink-muted">{t('catalog.tree.description')}</p>
         </div>
         {treeLoading ? (
           <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
@@ -425,12 +425,12 @@ function DepartmentEditor({ dept }: { dept: CategoryDepartment }) {
   return (
     <div
       data-testid={`admin-dept-${dept.id}`}
-      className="rounded-lg border border-[var(--app-border)] bg-[var(--surface)] p-3"
+      className="rounded-lg border border-line bg-surface p-3"
     >
       <div className="mb-2 flex items-center gap-2">
         <CategoryIconBadge iconKey={dept.icon_key} tintKey={dept.slug} size="sm" />
         <h3 className="flex-1 font-medium">{deptName}</h3>
-        <span className="text-xs tabular-nums text-[var(--text-muted)]">{dept.product_count}</span>
+        <span className="text-xs tabular-nums text-ink-muted">{dept.product_count}</span>
       </div>
       <ul className="space-y-0.5">
         {dept.categories.map((leaf, index) => {
@@ -438,7 +438,7 @@ function DepartmentEditor({ dept }: { dept: CategoryDepartment }) {
           return (
             <li
               key={leaf.id}
-              className="flex items-center gap-1 rounded px-1 py-0.5 text-sm hover:bg-[var(--app-bg-subtle)]"
+              className="flex items-center gap-1 rounded px-1 py-0.5 text-sm hover:bg-subtle"
             >
               {editingId === leaf.id ? (
                 <form
@@ -476,9 +476,7 @@ function DepartmentEditor({ dept }: { dept: CategoryDepartment }) {
               ) : (
                 <>
                   <span className="flex-1 truncate">{leafName}</span>
-                  <span className="text-xs tabular-nums text-[var(--text-muted)]">
-                    {leaf.product_count}
-                  </span>
+                  <span className="text-xs tabular-nums text-ink-muted">{leaf.product_count}</span>
                   <Button
                     type="button"
                     size="icon"

@@ -56,7 +56,7 @@ export function ChatThread({
   }
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col bg-[var(--brand-ultra)]/40">
+    <div className="relative flex min-h-0 flex-1 flex-col bg-brand-ultra/40">
       <div
         ref={messagesContainerRef}
         className="chat-thread-scroll min-h-0 flex-1 space-y-1 overflow-y-auto px-4 py-4 sm:px-5"
@@ -71,14 +71,14 @@ export function ChatThread({
           </div>
         ) : isEmpty ? (
           <div className="flex h-full min-h-[200px] flex-col items-center justify-center gap-3 px-6 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--brand-pale)] text-[var(--brand-mid)]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-pale text-brand-mid">
               <MessageSquare className="h-6 w-6" aria-hidden />
             </div>
             <div>
-              <p className="text-sm font-medium text-[var(--text)]">
+              <p className="text-sm font-medium text-ink">
                 {searchQuery ? t('thread.noSearchResults') : t('thread.emptyTitle')}
               </p>
-              <p className="mt-1 text-sm text-[var(--text-mid)]">
+              <p className="mt-1 text-sm text-ink-mid">
                 {searchQuery ? t('thread.noSearchHint') : t('thread.emptyHint')}
               </p>
             </div>
@@ -89,7 +89,7 @@ export function ChatThread({
               <div key={group.date} className="pb-2">
                 <div className="relative my-5 flex items-center gap-3">
                   <div className="h-px flex-1 bg-[var(--app-border)]" aria-hidden />
-                  <span className="shrink-0 text-xs font-medium text-[var(--text-mid)]">
+                  <span className="shrink-0 text-xs font-medium text-ink-mid">
                     {formatDateLabel(group.date)}
                   </span>
                   <div className="h-px flex-1 bg-[var(--app-border)]" aria-hidden />
@@ -143,7 +143,7 @@ export function ChatThread({
                               className={`mb-2 rounded-lg px-2.5 py-1.5 text-xs ${
                                 isMyMessage
                                   ? 'bg-white/15 text-white/90'
-                                  : 'border border-[var(--app-border)] bg-[var(--brand-ultra)] text-[var(--text-mid)]'
+                                  : 'border border-line bg-brand-ultra text-ink-mid'
                               }`}
                             >
                               <div className="flex items-start gap-1.5">
@@ -231,7 +231,7 @@ export function ChatThread({
                           {!groupedWithNext ? (
                             <div
                               className={`mt-1.5 flex items-center gap-1.5 text-[11px] ${
-                                isMyMessage ? 'text-white/75' : 'text-[var(--text-muted)]'
+                                isMyMessage ? 'text-white/75' : 'text-ink-muted'
                               }`}
                             >
                               <span>{formatMessageDate(String(msg.created_at))}</span>
@@ -252,7 +252,7 @@ export function ChatThread({
                           <button
                             type="button"
                             onClick={() => onReply(msg)}
-                            className="mt-1 px-1 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--brand-mid)]"
+                            className="mt-1 px-1 text-xs font-medium text-ink-muted transition-colors hover:text-brand-mid"
                           >
                             {t('thread.reply')}
                           </button>
@@ -268,12 +268,10 @@ export function ChatThread({
               <div className="mb-2 flex justify-start">
                 <div className="chat-bubble-in rounded-2xl rounded-bl-sm px-4 py-3">
                   <div className="flex items-center gap-1.5" aria-live="polite">
-                    <span className="chat-typing-dot h-1.5 w-1.5 rounded-full bg-[var(--brand-mid)]" />
-                    <span className="chat-typing-dot h-1.5 w-1.5 rounded-full bg-[var(--brand-mid)]" />
-                    <span className="chat-typing-dot h-1.5 w-1.5 rounded-full bg-[var(--brand-mid)]" />
-                    <span className="ms-1.5 text-xs text-[var(--text-mid)]">
-                      {t('thread.typing')}
-                    </span>
+                    <span className="chat-typing-dot h-1.5 w-1.5 rounded-full bg-brand-mid" />
+                    <span className="chat-typing-dot h-1.5 w-1.5 rounded-full bg-brand-mid" />
+                    <span className="chat-typing-dot h-1.5 w-1.5 rounded-full bg-brand-mid" />
+                    <span className="ms-1.5 text-xs text-ink-mid">{t('thread.typing')}</span>
                   </div>
                 </div>
               </div>

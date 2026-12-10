@@ -98,22 +98,18 @@ export function InvoicePaymentDialog(props: any) {
               <CardContent className="pt-4">
                 <div className="flex justify-between items-center">
                   <div>
-                    <p className="text-sm text-[var(--text)]">
+                    <p className="text-sm text-ink">
                       {t('payment.invoiceLabel', { number: selectedInvoice.invoice_number })}
                     </p>
-                    <p className="text-sm text-[var(--brand-mid)]">
+                    <p className="text-sm text-brand-mid">
                       {t('payment.due', {
                         date: formatCalendarDate(selectedInvoice.due_date),
                       })}
                     </p>
                   </div>
-                  <div className="text-right">
-                    <p className="text-sm text-[var(--brand-mid)]">
-                      {t('payment.remainingBalance')}
-                    </p>
-                    <p className="text-2xl font-bold text-[var(--text)]">
-                      {money(remainingBalance)}
-                    </p>
+                  <div className="text-end">
+                    <p className="text-sm text-brand-mid">{t('payment.remainingBalance')}</p>
+                    <p className="text-2xl font-bold text-ink">{money(remainingBalance)}</p>
                   </div>
                 </div>
               </CardContent>
@@ -136,9 +132,9 @@ export function InvoicePaymentDialog(props: any) {
             {/* Full Payment Mode */}
             {paymentMode === 'full' && (
               <div className="space-y-4">
-                <div className="bg-[var(--mint-pale)] border border-[var(--mint)]/35 rounded-lg p-4">
-                  <p className="text-sm text-[var(--mint)]">
-                    <CheckCircle className="h-4 w-4 inline mr-2" />
+                <div className="bg-mint-pale border border-mint/35 rounded-lg p-4">
+                  <p className="text-sm text-mint">
+                    <CheckCircle className="h-4 w-4 inline me-2" />
                     {t('payment.fullBalanceNote')} <strong>{money(remainingBalance)}</strong>
                   </p>
                 </div>
@@ -218,7 +214,7 @@ export function InvoicePaymentDialog(props: any) {
                     }}
                     onBlur={() => setPaymentAmountText(null)}
                   />
-                  <p className="text-xs text-[var(--text-muted)] mt-1">
+                  <p className="text-xs text-ink-muted mt-1">
                     {t('payment.remainingAfter', {
                       amount: money(roundMoney(remainingBalance - paymentAmount)),
                     })}
@@ -277,7 +273,7 @@ export function InvoicePaymentDialog(props: any) {
 
                 {/* Credit Option in Partial Payment */}
                 {creditNotes.length > 0 && (
-                  <div className="border rounded-lg p-4 bg-[var(--brand-ultra)]">
+                  <div className="border rounded-lg p-4 bg-brand-ultra">
                     <Label className="mb-2 block">{t('payment.applyCreditOptional')}</Label>
                     <Select value={selectedCreditNoteId} onValueChange={setSelectedCreditNoteId}>
                       <SelectTrigger placeholder={t('payment.selectCreditNote')}>
@@ -396,7 +392,7 @@ export function InvoicePaymentDialog(props: any) {
                           }}
                           onBlur={() => setCreditAmountText(null)}
                         />
-                        <p className="text-xs text-[var(--text-muted)] mt-1">
+                        <p className="text-xs text-ink-muted mt-1">
                           {t('payment.available', {
                             amount: money(
                               creditNotes.find((cn: any) => cn.id === selectedCreditNoteId)
@@ -429,12 +425,10 @@ export function InvoicePaymentDialog(props: any) {
                     </div>
                   </>
                 ) : (
-                  <div className="border rounded-lg p-8 text-center bg-[var(--brand-ultra)]">
-                    <CreditCard className="h-12 w-12 text-[var(--text-muted)] mx-auto mb-3" />
-                    <p className="text-[var(--text-muted)] mb-2">{t('payment.noCreditNotes')}</p>
-                    <p className="text-xs text-[var(--text-muted)]">
-                      {t('payment.switchToPayment')}
-                    </p>
+                  <div className="border rounded-lg p-8 text-center bg-brand-ultra">
+                    <CreditCard className="h-12 w-12 text-ink-muted mx-auto mb-3" />
+                    <p className="text-ink-muted mb-2">{t('payment.noCreditNotes')}</p>
+                    <p className="text-xs text-ink-muted">{t('payment.switchToPayment')}</p>
                   </div>
                 )}
               </div>
@@ -468,20 +462,18 @@ export function InvoicePaymentDialog(props: any) {
 
             {/* Payment Summary */}
             {(paymentAmount > 0 || creditAmount > 0) && (
-              <Card className="bg-[var(--mint-pale)] border-[var(--mint)]/35">
+              <Card className="bg-mint-pale border-mint/35">
                 <CardContent className="pt-4">
                   <div className="space-y-2">
                     {paymentAmount > 0 && (
                       <div className="flex justify-between">
-                        <span className="text-[var(--text-muted)]">{t('payment.cashPayment')}</span>
+                        <span className="text-ink-muted">{t('payment.cashPayment')}</span>
                         <span className="font-medium">{money(paymentAmount)}</span>
                       </div>
                     )}
                     {creditAmount > 0 && (
                       <div className="flex justify-between">
-                        <span className="text-[var(--text-muted)]">
-                          {t('payment.creditApplied')}
-                        </span>
+                        <span className="text-ink-muted">{t('payment.creditApplied')}</span>
                         <span className="font-medium text-[var(--mint)]">
                           {money(creditAmount)}
                         </span>
@@ -526,12 +518,12 @@ export function InvoicePaymentDialog(props: any) {
           >
             {isProcessingAnyPayment ? (
               <>
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                <Loader2 className="h-4 w-4 me-2 animate-spin" />
                 {t('payment.processing')}
               </>
             ) : (
               <>
-                <CreditCard className="h-4 w-4 mr-2" />
+                <CreditCard className="h-4 w-4 me-2" />
                 {t('payment.recordPayment')}
               </>
             )}

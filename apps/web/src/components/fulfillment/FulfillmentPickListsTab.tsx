@@ -76,16 +76,16 @@ export function FulfillmentPickListsTab() {
   return (
     <section
       data-testid="fulfillment-picklists-tab"
-      className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]"
+      className="overflow-hidden rounded-xl border border-line bg-surface"
     >
-      <header className="border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
+      <header className="border-b border-line px-4 py-4 sm:px-5">
         <div className={splitRowClass}>
           <div className="min-w-0">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
               <ClipboardList className="h-4 w-4 shrink-0 text-[var(--brand-mid)]" aria-hidden />
               {t('pickLists.title')}
             </h2>
-            <p className="mt-0.5 text-xs text-[var(--text-mid)]">{t('pickLists.subtitle')}</p>
+            <p className="mt-0.5 text-xs text-ink-mid">{t('pickLists.subtitle')}</p>
           </div>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             {(warehousesData?.warehouses?.length ?? 0) > 0 && (
@@ -121,7 +121,7 @@ export function FulfillmentPickListsTab() {
           </div>
         ) : isError ? (
           <div className="py-10 text-center" data-testid="picklists-error" role="alert">
-            <p className="text-sm text-[var(--text-muted)]">{t('pickLists.loadFailed')}</p>
+            <p className="text-sm text-ink-muted">{t('pickLists.loadFailed')}</p>
             <Button
               type="button"
               variant="outline"
@@ -134,26 +134,21 @@ export function FulfillmentPickListsTab() {
           </div>
         ) : pickOrders.length === 0 ? (
           <div
-            className="rounded-xl border border-dashed border-[var(--app-border)] bg-[var(--brand-ultra)] py-12 text-center"
+            className="rounded-xl border border-dashed border-line bg-brand-ultra py-12 text-center"
             data-testid="picklists-empty"
           >
-            <ClipboardList className="mx-auto mb-3 h-9 w-9 text-[var(--text-muted)]" aria-hidden />
-            <p className="text-sm font-medium text-[var(--text)]">{t('pickLists.emptyTitle')}</p>
-            <p className="mt-1 text-xs text-[var(--text-mid)]">{t('pickLists.emptyDescription')}</p>
+            <ClipboardList className="mx-auto mb-3 h-9 w-9 text-ink-muted" aria-hidden />
+            <p className="text-sm font-medium text-ink">{t('pickLists.emptyTitle')}</p>
+            <p className="mt-1 text-xs text-ink-mid">{t('pickLists.emptyDescription')}</p>
           </div>
         ) : (
           <>
             <div className="space-y-3 lg:hidden" data-testid="picklists-cards">
               {pickOrders.map((order) => (
-                <article
-                  key={order.id}
-                  className="rounded-xl border border-[var(--app-border)] p-4 space-y-3"
-                >
+                <article key={order.id} className="rounded-xl border border-line p-4 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="font-mono text-xs text-[var(--text-muted)]">
-                        #{order.orderRef}
-                      </p>
+                      <p className="font-mono text-xs text-ink-muted">#{order.orderRef}</p>
                       <p className="font-medium">{order.restaurantName}</p>
                     </div>
                     <Badge variant={order.status === 'SHIPPED' ? 'default' : 'secondary'}>
@@ -162,21 +157,15 @@ export function FulfillmentPickListsTab() {
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-sm">
                     <div>
-                      <p className="text-xs text-[var(--text-muted)]">
-                        {t('pickLists.table.items')}
-                      </p>
+                      <p className="text-xs text-ink-muted">{t('pickLists.table.items')}</p>
                       <p>{order.itemCount}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-[var(--text-muted)]">
-                        {t('pickLists.table.total')}
-                      </p>
+                      <p className="text-xs text-ink-muted">{t('pickLists.table.total')}</p>
                       <p>{formatPrice(order.totalAmount)}</p>
                     </div>
                     <div className="col-span-2">
-                      <p className="text-xs text-[var(--text-muted)]">
-                        {t('pickLists.table.warehouse')}
-                      </p>
+                      <p className="text-xs text-ink-muted">{t('pickLists.table.warehouse')}</p>
                       <p>{order.warehouseName || '—'}</p>
                     </div>
                   </div>
@@ -189,7 +178,7 @@ export function FulfillmentPickListsTab() {
             <TableScroll aria-label={t('pickLists.title')} className="hidden lg:block">
               <table className="w-full min-w-[560px] text-sm" data-testid="picklists-table">
                 <thead>
-                  <tr className="border-b text-left text-[var(--text-muted)]">
+                  <tr className="border-b text-start text-ink-muted">
                     <th className="p-2 font-medium">{t('pickLists.table.order')}</th>
                     <th
                       className={cn('p-2 font-medium', responsiveDataListClasses.columnSecondary)}
@@ -214,15 +203,12 @@ export function FulfillmentPickListsTab() {
                     >
                       {t('pickLists.table.status')}
                     </th>
-                    <th className="p-2 font-medium text-right">{t('pickLists.table.action')}</th>
+                    <th className="p-2 font-medium text-end">{t('pickLists.table.action')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {pickOrders.map((order) => (
-                    <tr
-                      key={order.id}
-                      className="border-b border-[var(--app-border)] hover:bg-[var(--brand-ultra)]"
-                    >
+                    <tr key={order.id} className="border-b border-line hover:bg-brand-ultra">
                       <td className="p-2 font-mono text-xs">#{order.orderRef}</td>
                       <td className={cn('p-2', responsiveDataListClasses.columnSecondary)}>
                         {order.restaurantName}
@@ -245,7 +231,7 @@ export function FulfillmentPickListsTab() {
                       </td>
                       <td
                         className={cn(
-                          'p-2 text-[var(--text-muted)]',
+                          'p-2 text-ink-muted',
                           responsiveDataListClasses.columnTertiary
                         )}
                       >
@@ -256,7 +242,7 @@ export function FulfillmentPickListsTab() {
                           {order.status}
                         </Badge>
                       </td>
-                      <td className="p-2 text-right">
+                      <td className="p-2 text-end">
                         <Button variant="outline" size="sm" asChild>
                           <Link
                             to={`/app/orders/${order.id}`}

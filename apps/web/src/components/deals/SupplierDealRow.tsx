@@ -54,29 +54,27 @@ export function SupplierDealRow({
   }, [])
 
   return (
-    <article className="group px-4 py-4 transition-colors hover:bg-[var(--brand-ultra)]/50 sm:px-5">
+    <article className="group px-4 py-4 transition-colors hover:bg-brand-ultra/50 sm:px-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="flex min-w-0 flex-1 gap-3">
           <div
             aria-hidden
-            className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-[var(--brand-pale)] text-[var(--brand-mid)]"
+            className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-brand-pale text-brand-mid"
           >
             <span className="text-xs font-bold leading-none">{discountChip}</span>
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="truncate text-sm font-semibold text-[var(--text)]">
-                {String(p.name)}
-              </h3>
+              <h3 className="truncate text-sm font-semibold text-ink">{String(p.name)}</h3>
               <StatusBadge status={status} label={formatDealStatusLabel(p.status)} />
               {p.is_promoted ? (
-                <Badge variant="secondary" className="gap-1 text-[10px]">
+                <Badge variant="secondary" className="gap-1 text-2xs">
                   <Megaphone className="h-3 w-3" />
                   {t('supplierRow.sponsored')}
                 </Badge>
               ) : null}
             </div>
-            <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-mid)]">
+            <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-ink-mid">
               <Tag className="h-3 w-3 shrink-0 opacity-70" aria-hidden />
               <span>{formatDealTypeLabel(p.type)}</span>
               {p.discount_value != null ? (
@@ -91,13 +89,13 @@ export function SupplierDealRow({
               ) : null}
             </p>
             {status === 'rejected' && p.rejection_reason ? (
-              <p className="mt-2 text-xs text-[var(--red)]">
+              <p className="mt-2 text-xs text-red">
                 {t('supplierRow.rejected', { reason: String(p.rejection_reason) })}
               </p>
             ) : null}
             {p.boost_pricing_key &&
             (status === 'pending_approval' || status === 'pending_admin_approval') ? (
-              <p className="mt-1 text-xs text-[var(--text-muted)]">
+              <p className="mt-1 text-xs text-ink-muted">
                 {t('supplierRow.boostPrice', {
                   price: Number(p.boost_price_snapshot || 0).toFixed(0),
                   count: Number(p.boost_duration_days),
@@ -105,7 +103,7 @@ export function SupplierDealRow({
               </p>
             ) : null}
             {status === 'approved_pending_payment' ? (
-              <p className="mt-1 text-xs font-medium text-[var(--amber)]">
+              <p className="mt-1 text-xs font-medium text-amber">
                 {t('supplierRow.awaitingPayment')}
               </p>
             ) : null}
@@ -117,11 +115,11 @@ export function SupplierDealRow({
             {status === 'draft' && (
               <>
                 <Button size="sm" onClick={() => onSubmit(id, String(p.name))}>
-                  <Send className="mr-1.5 h-3.5 w-3.5" />
+                  <Send className="me-1.5 h-3.5 w-3.5" />
                   {t('supplierRow.submitWithBoost')}
                 </Button>
                 <Button size="sm" variant="outline" onClick={() => onDelete(id)}>
-                  <Trash2 className="mr-1.5 h-3.5 w-3.5" />
+                  <Trash2 className="me-1.5 h-3.5 w-3.5" />
                   {t('supplierRow.delete')}
                 </Button>
               </>
@@ -223,8 +221,8 @@ export function DealsStatusFilter({
             className={cn(
               'shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition-colors',
               active
-                ? 'bg-[var(--brand-mid)] text-white'
-                : 'text-[var(--text-mid)] hover:bg-[var(--brand-ultra)] hover:text-[var(--text)]'
+                ? 'bg-brand-solid text-on-brand'
+                : 'text-ink-mid hover:bg-brand-ultra hover:text-ink'
             )}
           >
             {filter.label}

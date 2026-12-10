@@ -238,9 +238,9 @@ export function StaffPtoTab() {
 
         <CardContent>
           {ptoLoading ? (
-            <p className="text-sm text-[var(--text-muted)]">{t('pto.loadingRequests')}</p>
+            <p className="text-sm text-ink-muted">{t('pto.loadingRequests')}</p>
           ) : ptoRequests.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[var(--app-border-mid)] bg-[var(--brand-ultra)] p-6 text-center text-sm text-[var(--text-muted)]">
+            <div className="rounded-lg border border-dashed border-line-strong bg-brand-ultra p-6 text-center text-sm text-ink-muted">
               <p>{t('pto.noRequests')}</p>
             </div>
           ) : (
@@ -248,16 +248,16 @@ export function StaffPtoTab() {
               {ptoRequests.map((request) => (
                 <div
                   key={request.id}
-                  className="rounded-xl border border-[var(--app-border)] bg-white p-4 shadow-sm"
+                  className="rounded-xl border border-line bg-white p-4 shadow-sm"
                 >
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-semibold text-[var(--text)]">
+                      <p className="text-sm font-semibold text-ink">
                         {request.staff?.name || t('shared.teamMember')} ·{' '}
                         {t(`shared.ptoType.${request.type}`)}
                       </p>
 
-                      <p className="text-xs text-[var(--text-muted)]">
+                      <p className="text-xs text-ink-muted">
                         {format(new Date(request.startDate), 'MMM d, yyyy')} →{' '}
                         {format(new Date(request.endDate), 'MMM d, yyyy')}
                       </p>
@@ -268,8 +268,8 @@ export function StaffPtoTab() {
                         request.status === 'APPROVED'
                           ? 'bg-[var(--mint-pale)] text-[var(--mint)]'
                           : request.status === 'PENDING'
-                            ? 'bg-amber-100 text-amber-700'
-                            : 'bg-[var(--app-border-mid)] text-[var(--text-mid)]'
+                            ? 'bg-amber-pale text-amber'
+                            : 'bg-line-strong text-ink-mid'
                       }
                     >
                       {t(`shared.ptoStatus.${request.status}`)}
@@ -277,13 +277,13 @@ export function StaffPtoTab() {
                   </div>
 
                   {request.reason ? (
-                    <p className="mt-2 text-xs text-[var(--text-muted)]">
+                    <p className="mt-2 text-xs text-ink-muted">
                       {t('shared.reasonPrefix', { reason: request.reason })}
                     </p>
                   ) : null}
 
                   {request.managerNote ? (
-                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    <p className="mt-1 text-xs text-ink-muted">
                       {t('shared.managerNotePrefix', { note: request.managerNote })}
                     </p>
                   ) : null}
@@ -520,23 +520,23 @@ export function StaffPtoTab() {
           </fieldset>
 
           {availability.length ? (
-            <div className="rounded-xl border border-[var(--app-border)] bg-white shadow-sm">
-              <table className="min-w-full divide-y divide-[var(--app-border)] text-sm">
+            <div className="rounded-xl border border-line bg-white shadow-sm">
+              <table className="min-w-full divide-y divide-line text-sm">
                 <thead className="bg-[var(--brand-ultra)]">
                   <tr>
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('shared.staff')}
                     </th>
 
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('shared.day')}
                     </th>
 
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('shared.window')}
                     </th>
 
-                    <th className="px-4 py-2 text-left font-semibold text-[var(--text-muted)]">
+                    <th className="px-4 py-2 text-start font-semibold text-ink-muted">
                       {t('shared.notes')}
                     </th>
                   </tr>
@@ -545,11 +545,11 @@ export function StaffPtoTab() {
                 <tbody className="divide-y divide-[var(--app-border)]">
                   {availability.map((item) => (
                     <tr key={item.id}>
-                      <td className="px-4 py-2 text-[var(--text-mid)]">{item.staffName}</td>
+                      <td className="px-4 py-2 text-ink-mid">{item.staffName}</td>
 
-                      <td className="px-4 py-2 text-[var(--text-mid)]">{weekdays[item.weekday]}</td>
+                      <td className="px-4 py-2 text-ink-mid">{weekdays[item.weekday]}</td>
 
-                      <td className="px-4 py-2 text-[var(--text-mid)]">
+                      <td className="px-4 py-2 text-ink-mid">
                         {(item.availability?.blocks || defaultAvailabilityBlocks.blocks)
 
                           .map((block) => `${block.start} – ${block.end}`)
@@ -557,7 +557,7 @@ export function StaffPtoTab() {
                           .join(', ')}
                       </td>
 
-                      <td className="px-4 py-2 text-[var(--text-muted)]">
+                      <td className="px-4 py-2 text-ink-muted">
                         {item.notes || t('shared.emDash')}
                       </td>
                     </tr>

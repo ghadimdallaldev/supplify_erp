@@ -15,7 +15,7 @@ export function DealsPerformanceSummary({ title, days = 30 }: Props) {
   if (isLoading) {
     return (
       <div
-        className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4 sm:p-5"
+        className="rounded-xl border border-line bg-surface p-4 sm:p-5"
         data-testid="deals-performance-summary"
       >
         <Skeleton className="mb-4 h-5 w-48" />
@@ -62,16 +62,16 @@ export function DealsPerformanceSummary({ title, days = 30 }: Props) {
 
   return (
     <section
-      className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4 sm:p-5"
+      className="rounded-xl border border-line bg-surface p-4 sm:p-5"
       data-testid="deals-performance-summary"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text)]">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
             <TrendingUp className="h-4 w-4 text-[var(--brand-mid)]" aria-hidden />
             {title}
           </h2>
-          <p className="mt-0.5 text-xs text-[var(--text-mid)]">Last {days} days</p>
+          <p className="mt-0.5 text-xs text-ink-mid">Last {days} days</p>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-3">
           {primaryMetrics.map((metric) => (
@@ -80,10 +80,10 @@ export function DealsPerformanceSummary({ title, days = 30 }: Props) {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--app-border)] pt-4 text-sm">
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4 text-sm">
         {secondaryMetrics.map((metric) => (
-          <span key={metric.label} className="text-[var(--text-mid)]">
-            <span className="text-[var(--text-muted)]">{metric.label}</span>{' '}
+          <span key={metric.label} className="text-ink-mid">
+            <span className="text-ink-muted">{metric.label}</span>{' '}
             <span className="font-medium tabular-nums text-[var(--text)]">
               {metric.value != null && metric.value !== '' ? String(metric.value) : '0'}
             </span>
@@ -92,9 +92,9 @@ export function DealsPerformanceSummary({ title, days = 30 }: Props) {
       </div>
 
       {topDeals.length > 0 ? (
-        <div className="mt-4 border-t border-[var(--app-border)] pt-4">
-          <p className="mb-2 text-sm font-medium text-[var(--text)]">Top performers</p>
-          <ul className="divide-y divide-[var(--app-border)] rounded-lg border border-[var(--app-border)]">
+        <div className="mt-4 border-t border-line pt-4">
+          <p className="mb-2 text-sm font-medium text-ink">Top performers</p>
+          <ul className="divide-y divide-line rounded-lg border border-line">
             {topDeals.map((deal, index) => (
               <li
                 key={String(deal.id)}
@@ -103,13 +103,13 @@ export function DealsPerformanceSummary({ title, days = 30 }: Props) {
                 <span className="flex min-w-0 items-center gap-2 font-medium text-[var(--text)]">
                   <span
                     aria-hidden
-                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--brand-pale)] text-[10px] font-semibold text-[var(--brand-mid)]"
+                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-pale text-2xs font-semibold text-brand-mid"
                   >
                     {index + 1}
                   </span>
                   <span className="truncate">{String(deal.name)}</span>
                 </span>
-                <span className="text-xs tabular-nums text-[var(--text-muted)]">
+                <span className="text-xs tabular-nums text-ink-muted">
                   {Number(deal.views || 0)} views · {Number(deal.clicks || 0)} clicks ·{' '}
                   {Number(deal.orders_influenced || 0)} orders
                 </span>
@@ -133,11 +133,11 @@ function Metric({
 }) {
   return (
     <div>
-      <p className="text-xs text-[var(--text-mid)]">{label}</p>
+      <p className="text-xs text-ink-mid">{label}</p>
       <p
         className={
           emphasis
-            ? 'mt-0.5 text-xl font-semibold tabular-nums text-[var(--text)]'
+            ? 'mt-0.5 text-xl font-semibold tabular-nums text-ink'
             : 'mt-0.5 font-medium tabular-nums text-[var(--text)]'
         }
       >

@@ -67,7 +67,7 @@ export function DeclineOrderDialog({
             maxLength={2000}
             disabled={isSubmitting}
           />
-          <p className="text-xs text-[var(--text-muted)]">{t('declineDialog.minChars')}</p>
+          <p className="text-xs text-ink-muted">{t('declineDialog.minChars')}</p>
         </div>
         <DialogFooter>
           <Button

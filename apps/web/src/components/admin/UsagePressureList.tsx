@@ -21,8 +21,8 @@ function tenantInitials(name: string): string {
 
 function tenantTypeTone(type: 'SUPPLIER' | 'RESTAURANT'): string {
   return type === 'SUPPLIER'
-    ? 'border-[var(--brand-light)]/40 bg-[var(--brand-pale)] text-[var(--brand)]'
-    : 'border-[var(--mint-light)]/50 bg-[var(--mint-pale)] text-[var(--mint)]'
+    ? 'border-brand-light/40 bg-brand-pale text-brand'
+    : 'border-mint-light/50 bg-mint-pale text-mint'
 }
 
 export function UsagePressureList({
@@ -53,13 +53,13 @@ export function UsagePressureList({
     <TableScroll aria-label={t('usage.pressureTableAriaLabel')}>
       <table className="w-full min-w-[720px] text-sm" data-testid="admin-usage-pressure-list">
         <thead>
-          <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+          <tr className="border-b border-line bg-subtle/60 text-start text-xs font-semibold text-ink-muted">
             <th className="px-4 py-3">{t('common.table.tenant')}</th>
             <th className="px-4 py-3">Type</th>
             <th className="hidden px-4 py-3 sm:table-cell">{t('common.table.plan')}</th>
             <th className="px-4 py-3">Top pressure</th>
             <th className="px-4 py-3">{t('common.table.status')}</th>
-            <th className="px-4 py-3 text-right">{t('common.table.actions')}</th>
+            <th className="px-4 py-3 text-end">{t('common.table.actions')}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-[var(--app-border)]">
@@ -68,19 +68,19 @@ export function UsagePressureList({
             return (
               <tr
                 key={`${entry.tenantType}-${entry.id}`}
-                className="transition-colors hover:bg-[var(--brand-ultra)]/35"
+                className="transition-colors hover:bg-brand-ultra/35"
               >
                 <td className="px-4 py-3.5">
                   <div className="flex items-center gap-3">
                     <span
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--brand-pale)] text-xs font-semibold text-[var(--brand)]"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-pale text-xs font-semibold text-brand"
                       aria-hidden
                     >
                       {tenantInitials(entry.name)}
                     </span>
                     <div className="min-w-0">
                       <p className="truncate font-medium text-[var(--text)]">{entry.name}</p>
-                      <p className="truncate text-xs text-[var(--text-mid)]">{entry.topMetric}</p>
+                      <p className="truncate text-xs text-ink-mid">{entry.topMetric}</p>
                     </div>
                   </div>
                 </td>
@@ -95,7 +95,7 @@ export function UsagePressureList({
                     {entry.tenantType.toLowerCase()}
                   </Badge>
                 </td>
-                <td className="hidden px-4 py-3.5 text-sm text-[var(--text-mid)] sm:table-cell">
+                <td className="hidden px-4 py-3.5 text-sm text-ink-mid sm:table-cell">
                   {entry.planLabel}
                 </td>
                 <td className="px-4 py-3.5">
@@ -111,7 +111,7 @@ export function UsagePressureList({
                             ? 'text-[var(--red)]'
                             : entry.status === 'near_limit'
                               ? 'text-[var(--amber)]'
-                              : 'text-[var(--text-mid)]'
+                              : 'text-ink-mid'
                         )}
                       >
                         {pct}%
@@ -128,7 +128,7 @@ export function UsagePressureList({
                 <td className="px-4 py-3.5">
                   <UsageStatusBadge status={entry.status} />
                 </td>
-                <td className="px-4 py-3.5 text-right">
+                <td className="px-4 py-3.5 text-end">
                   <div className="flex justify-end gap-1.5">
                     {onDiagnostics && (
                       <Button
@@ -152,7 +152,7 @@ export function UsagePressureList({
                         type="button"
                         variant="outline"
                         size="sm"
-                        className="h-8 px-2.5 text-xs text-[var(--brand-mid)]"
+                        className="h-8 px-2.5 text-xs text-brand-mid"
                         onClick={() => onChangePlan(entry.id, entry.name, entry.tenantType)}
                       >
                         Upgrade

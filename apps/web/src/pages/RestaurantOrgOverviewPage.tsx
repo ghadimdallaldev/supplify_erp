@@ -173,27 +173,27 @@ export function RestaurantOrgOverviewPage() {
 
       {kpis ? (
         <div className="grid gap-3 sm:grid-cols-3 mb-6">
-          <div className="rounded-lg border border-[var(--app-border)] p-4">
-            <p className="text-xs text-[var(--text-muted)]">Orders (period)</p>
+          <div className="rounded-lg border border-line p-4">
+            <p className="text-xs text-ink-muted">Orders (period)</p>
             <p className="text-2xl font-semibold mt-1">{kpis.order_count}</p>
           </div>
-          <div className="rounded-lg border border-[var(--app-border)] p-4">
-            <p className="text-xs text-[var(--text-muted)]">Spend (period)</p>
+          <div className="rounded-lg border border-line p-4">
+            <p className="text-xs text-ink-muted">Spend (period)</p>
             <p className="text-2xl font-semibold mt-1">
               {formatCurrencyTotals(kpis.spend_by_currency, kpis.total_spend, kpis.currency)}
             </p>
           </div>
-          <div className="rounded-lg border border-[var(--app-border)] p-4">
-            <p className="text-xs text-[var(--text-muted)]">Active Branch Accounts</p>
+          <div className="rounded-lg border border-line p-4">
+            <p className="text-xs text-ink-muted">Active Branch Accounts</p>
             <p className="text-2xl font-semibold mt-1">{kpis.active_branch_accounts}</p>
           </div>
         </div>
       ) : null}
 
       {advancedAnalytics?.months?.length ? (
-        <section className="mb-6 rounded-lg border border-[var(--app-border)] p-4">
+        <section className="mb-6 rounded-lg border border-line p-4">
           <h2 className="font-semibold">Advanced branch analytics</h2>
-          <p className="mt-1 text-xs text-[var(--text-muted)]">
+          <p className="mt-1 text-xs text-ink-muted">
             Monthly stored order trends; the API accepts any valid historical date range.
           </p>
           <ul className="mt-3 space-y-1 text-sm">
@@ -212,11 +212,9 @@ export function RestaurantOrgOverviewPage() {
         </section>
       ) : null}
       {transferSuggestions?.suggestions?.length ? (
-        <section className="mb-6 rounded-lg border border-[var(--app-border)] p-4">
+        <section className="mb-6 rounded-lg border border-line p-4">
           <h2 className="font-semibold">Stock-transfer suggestions</h2>
-          <p className="mt-1 text-xs text-[var(--text-muted)]">
-            Review-only: no stock is reserved or moved.
-          </p>
+          <p className="mt-1 text-xs text-ink-muted">Review-only: no stock is reserved or moved.</p>
           <ul className="mt-3 space-y-1 text-sm">
             {transferSuggestions.suggestions.slice(0, 6).map((s) => (
               <li
@@ -230,9 +228,9 @@ export function RestaurantOrgOverviewPage() {
         </section>
       ) : null}
       {purchasingInsights?.signals?.length ? (
-        <section className="mb-6 rounded-lg border border-[var(--app-border)] p-4">
+        <section className="mb-6 rounded-lg border border-line p-4">
           <h2 className="font-semibold">Cross-branch purchase price ranges</h2>
-          <p className="mt-1 text-xs text-[var(--text-muted)]">
+          <p className="mt-1 text-xs text-ink-muted">
             Latest stored order-line prices for the same catalog product and supplier. This is a
             comparison only; it does not create or recommend purchases.
           </p>
@@ -245,7 +243,7 @@ export function RestaurantOrgOverviewPage() {
                 <p className="font-medium">
                   {signal.productName} · {signal.supplierName ?? 'Supplier'}
                 </p>
-                <p className="mt-1 text-xs text-[var(--text-muted)]">
+                <p className="mt-1 text-xs text-ink-muted">
                   {formatMoney(signal.minUnitPrice, signal.currency || 'USD')}–
                   {formatMoney(signal.maxUnitPrice, signal.currency || 'USD')} per{' '}
                   {signal.productUnit} across {signal.branchCount} Branch Accounts ·{' '}
@@ -257,20 +255,17 @@ export function RestaurantOrgOverviewPage() {
         </section>
       ) : null}
       {demandForecast?.branches?.length ? (
-        <section className="mb-6 rounded-lg border border-[var(--app-border)] p-4">
+        <section className="mb-6 rounded-lg border border-line p-4">
           <h2 className="font-semibold">Branch demand forecasts</h2>
-          <p className="mt-1 text-xs text-[var(--text-muted)]">
+          <p className="mt-1 text-xs text-ink-muted">
             Current cached restaurant-account forecasts only. Stale and legacy intra-tenant branch
             forecasts are excluded.
           </p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {demandForecast.branches.map((branch) => (
-              <div
-                key={branch.branchAccountId}
-                className="rounded border border-[var(--app-border)] p-3 text-sm"
-              >
+              <div key={branch.branchAccountId} className="rounded border border-line p-3 text-sm">
                 <p className="font-medium">{branch.branchAccountName}</p>
-                <p className="mt-1 text-xs text-[var(--text-muted)]">
+                <p className="mt-1 text-xs text-ink-muted">
                   {branch.coverage.freshForecasts} current forecasts ·{' '}
                   {branch.coverage.highOrUrgentForecasts} high or urgent
                 </p>
@@ -284,9 +279,7 @@ export function RestaurantOrgOverviewPage() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="mt-2 text-xs text-[var(--text-muted)]">
-                    No current forecast cache.
-                  </p>
+                  <p className="mt-2 text-xs text-ink-muted">No current forecast cache.</p>
                 )}
               </div>
             ))}
@@ -294,7 +287,7 @@ export function RestaurantOrgOverviewPage() {
         </section>
       ) : null}
       {comparison?.coverage?.foodCost?.available === false ? (
-        <p className="mb-4 text-xs text-[var(--text-muted)]">
+        <p className="mb-4 text-xs text-ink-muted">
           Food-cost comparison is unavailable because branch accounts do not share a comparable
           recipe/menu identity.
         </p>
@@ -304,10 +297,10 @@ export function RestaurantOrgOverviewPage() {
           {comparison.branches.map((branch) => (
             <div
               key={String(branch.branchAccountId)}
-              className="rounded-lg border border-[var(--app-border)] p-4 text-sm"
+              className="rounded-lg border border-line p-4 text-sm"
             >
               <p className="font-medium">{String(branch.branchAccountName)}</p>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">
+              <p className="mt-1 text-xs text-ink-muted">
                 Spend{' '}
                 {branch.purchasing?.spend == null
                   ? '—'
@@ -330,13 +323,13 @@ export function RestaurantOrgOverviewPage() {
             key={String(branch.id)}
             type="button"
             onClick={() => handleOpenBranch(String(branch.id)).catch(() => {})}
-            className="text-left border border-[var(--app-border)] rounded-lg p-4 hover:bg-[var(--brand-ultra)] transition-colors"
+            className="text-start border border-line rounded-lg p-4 hover:bg-brand-ultra transition-colors"
           >
             <div className="flex items-start gap-3">
-              <Building2 className="h-5 w-5 text-[var(--text-muted)] mt-0.5" />
+              <Building2 className="h-5 w-5 text-ink-muted mt-0.5" />
               <div>
                 <p className="font-medium">{String(branch.name)}</p>
-                <p className="text-xs text-[var(--text-muted)] mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   {t('org.staffOrdersThisMonth', {
                     staff: Number(branch.staff_count ?? 0),
                     orders: Number(branch.orders_this_month ?? 0),

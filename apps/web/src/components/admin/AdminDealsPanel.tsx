@@ -199,7 +199,7 @@ export function AdminDealsPanel() {
             ) : (
               <RefreshCw className="h-4 w-4" />
             )}
-            <span className="ml-2 hidden sm:inline">{t('common.refresh')}</span>
+            <span className="ms-2 hidden sm:inline">{t('common.refresh')}</span>
           </Button>
         }
       />
@@ -244,7 +244,7 @@ export function AdminDealsPanel() {
           ].map(({ label, value }) => (
             <Card key={label}>
               <CardContent className="pt-4 pb-3">
-                <p className="text-xs text-[var(--text-muted)]">{label}</p>
+                <p className="text-xs text-ink-muted">{label}</p>
                 <p className="text-xl font-bold">{value ?? 0}</p>
               </CardContent>
             </Card>
@@ -264,7 +264,7 @@ export function AdminDealsPanel() {
                 className="h-8"
                 onClick={clearFilters}
               >
-                <FilterX className="h-3.5 w-3.5 mr-1" />
+                <FilterX className="h-3.5 w-3.5 me-1" />
                 {t('common.clearFilters')}
               </Button>
             )}
@@ -280,8 +280,8 @@ export function AdminDealsPanel() {
                 className={cn(
                   'rounded-full px-3 py-1 text-xs font-medium border transition-colors',
                   statusFilter === value
-                    ? 'bg-[var(--brand)] text-white border-[var(--brand)]'
-                    : 'bg-[var(--surface)] text-[var(--text-muted)] border-[var(--app-border)] hover:border-[var(--brand-mid)] hover:text-[var(--text)]'
+                    ? 'bg-brand-solid text-on-brand border-brand'
+                    : 'bg-surface text-ink-muted border-line hover:border-brand-mid hover:text-ink'
                 )}
               >
                 {t(labelKey)}
@@ -339,9 +339,9 @@ export function AdminDealsPanel() {
             <div className="space-y-1.5 sm:col-span-2 lg:col-span-1">
               <Label className="text-xs">Search</Label>
               <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-[var(--text-muted)]" />
+                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-ink-muted" />
                 <Input
-                  className="pl-8 h-9"
+                  className="ps-8 h-9"
                   placeholder={t('deals.searchPlaceholder')}
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
@@ -369,20 +369,15 @@ export function AdminDealsPanel() {
               }
             />
           ) : (
-            <div className="overflow-hidden rounded-lg border border-[var(--app-border)]">
+            <div className="overflow-hidden rounded-lg border border-line">
               <div className="space-y-3 p-4 lg:hidden">
                 {pageDeals.map((deal) => (
-                  <article
-                    key={deal.id}
-                    className="rounded-lg border border-[var(--app-border)] p-3 space-y-2"
-                  >
+                  <article key={deal.id} className="rounded-lg border border-line p-3 space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <p className="font-medium">{String(deal.name || deal.title || 'Deal')}</p>
                       <AdminStatusBadge status={String(deal.status || '')} />
                     </div>
-                    <p className="text-xs text-[var(--text-muted)]">
-                      {String(deal.supplier_name || '—')}
-                    </p>
+                    <p className="text-xs text-ink-muted">{String(deal.supplier_name || '—')}</p>
                     <p className="text-sm">{formatDealValue(deal)}</p>
                   </article>
                 ))}
@@ -393,7 +388,7 @@ export function AdminDealsPanel() {
               >
                 <table className="w-full min-w-[720px] text-sm">
                   <thead>
-                    <tr className="border-b bg-[var(--app-bg-subtle)]/80 text-left text-xs">
+                    <tr className="border-b bg-subtle/80 text-start text-xs">
                       <th className="w-8 px-2 py-2.5" aria-label={t('common.expandRowAriaLabel')} />
                       <DealSortableHeader
                         label={t('common.table.deal')}
@@ -423,7 +418,7 @@ export function AdminDealsPanel() {
                         direction={sortDir}
                         onSort={handleSort}
                       />
-                      <th className="px-3 py-2.5 font-medium text-[var(--text-muted)]">Payment</th>
+                      <th className="px-3 py-2.5 font-medium text-ink-muted">Payment</th>
                       <DealSortableHeader
                         label={t('common.table.start')}
                         sortKey="starts_at"
@@ -445,9 +440,7 @@ export function AdminDealsPanel() {
                         direction={sortDir}
                         onSort={handleSort}
                       />
-                      <th className="px-3 py-2.5 font-medium text-[var(--text-muted)] text-right">
-                        Actions
-                      </th>
+                      <th className="px-3 py-2.5 font-medium text-ink-muted text-end">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--app-border)]">
@@ -464,15 +457,13 @@ export function AdminDealsPanel() {
                           <tr
                             className={cn(
                               'transition-colors',
-                              isExpanded
-                                ? 'bg-[var(--brand-ultra)]/50'
-                                : 'hover:bg-[var(--brand-ultra)]/30'
+                              isExpanded ? 'bg-brand-ultra/50' : 'hover:bg-brand-ultra/30'
                             )}
                           >
                             <td className="px-2 py-2.5">
                               <button
                                 type="button"
-                                className="p-1 rounded-md text-[var(--text-muted)] hover:bg-[var(--app-bg-subtle)] hover:text-[var(--text)]"
+                                className="p-1 rounded-md text-ink-muted hover:bg-subtle hover:text-ink"
                                 onClick={() => setExpandedId(isExpanded ? null : id)}
                                 aria-expanded={isExpanded}
                                 aria-label={isExpanded ? 'Collapse details' : 'Expand details'}
@@ -490,15 +481,13 @@ export function AdminDealsPanel() {
                                 {String(deal.name)}
                               </p>
                               {valueLabel && (
-                                <p className="text-xs text-[var(--brand-mid)] mt-0.5">
-                                  {valueLabel}
-                                </p>
+                                <p className="text-xs text-brand-mid mt-0.5">{valueLabel}</p>
                               )}
                             </td>
-                            <td className="px-3 py-2.5 text-[var(--text-muted)] max-w-[10rem] truncate">
+                            <td className="px-3 py-2.5 text-ink-muted max-w-[10rem] truncate">
                               {String(deal.supplier_name || '—')}
                             </td>
-                            <td className="px-3 py-2.5 text-[var(--text-muted)] whitespace-nowrap">
+                            <td className="px-3 py-2.5 text-ink-muted whitespace-nowrap">
                               {formatDealType(deal.type)}
                             </td>
                             <td className="px-3 py-2.5">
@@ -509,13 +498,13 @@ export function AdminDealsPanel() {
                                 status={String(deal.payment_status || 'not_required')}
                               />
                             </td>
-                            <td className="px-3 py-2.5 text-[var(--text-muted)] whitespace-nowrap tabular-nums">
+                            <td className="px-3 py-2.5 text-ink-muted whitespace-nowrap tabular-nums">
                               {formatAdminDate(deal.starts_at)}
                             </td>
-                            <td className="px-3 py-2.5 text-[var(--text-muted)] whitespace-nowrap tabular-nums">
+                            <td className="px-3 py-2.5 text-ink-muted whitespace-nowrap tabular-nums">
                               {formatAdminDate(deal.ends_at)}
                             </td>
-                            <td className="px-3 py-2.5 text-[var(--text-muted)] whitespace-nowrap tabular-nums">
+                            <td className="px-3 py-2.5 text-ink-muted whitespace-nowrap tabular-nums">
                               {formatAdminDate(deal.created_at)}
                             </td>
                             <td className="px-3 py-2.5">
@@ -523,20 +512,20 @@ export function AdminDealsPanel() {
                                 {isPending && (
                                   <>
                                     <Button size="sm" onClick={() => handleApprove(id)}>
-                                      <Check className="h-3 w-3 mr-1" /> Approve & publish
+                                      <Check className="h-3 w-3 me-1" /> Approve & publish
                                     </Button>
                                     <Button
                                       size="sm"
                                       variant="outline"
                                       onClick={() => setRejectingId(rejectingId === id ? null : id)}
                                     >
-                                      <X className="h-3 w-3 mr-1" /> Reject
+                                      <X className="h-3 w-3 me-1" /> Reject
                                     </Button>
                                   </>
                                 )}
                                 {status === 'approved_pending_payment' && (
                                   <Button size="sm" onClick={() => handleMarkBoostPaid(id)}>
-                                    <Check className="h-3 w-3 mr-1" /> Mark paid
+                                    <Check className="h-3 w-3 me-1" /> Mark paid
                                   </Button>
                                 )}
                                 {(status === 'active' || status === 'scheduled') &&
@@ -555,18 +544,15 @@ export function AdminDealsPanel() {
                                     variant="outline"
                                     onClick={() => handlePause(id)}
                                   >
-                                    <Pause className="h-3 w-3 mr-1" /> Pause
+                                    <Pause className="h-3 w-3 me-1" /> Pause
                                   </Button>
                                 )}
                               </div>
                             </td>
                           </tr>
                           {isExpanded && (
-                            <tr className="bg-[var(--app-bg-subtle)]/40">
-                              <td
-                                colSpan={10}
-                                className="px-4 py-3 text-xs text-[var(--text-muted)]"
-                              >
+                            <tr className="bg-subtle/40">
+                              <td colSpan={10} className="px-4 py-3 text-xs text-ink-muted">
                                 <dl className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
                                   <div>
                                     <dt className="font-medium text-[var(--text)]">Deal ID</dt>
@@ -649,7 +635,7 @@ export function AdminDealsPanel() {
                             <tr>
                               <td
                                 colSpan={10}
-                                className="px-3 py-3 bg-[var(--amber-pale)]/80 border-t border-[color-mix(in_srgb,var(--amber)_35%,transparent)]"
+                                className="px-3 py-3 bg-amber-pale/80 border-t border-[color-mix(in_srgb,var(--amber)_35%,transparent)]"
                               >
                                 <div className="flex flex-wrap gap-2 items-end">
                                   <div className="flex-1 min-w-[12rem]">
@@ -688,7 +674,7 @@ export function AdminDealsPanel() {
                   </tbody>
                 </table>
               </TableScroll>
-              <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 border-t bg-[var(--app-bg-subtle)]/30 text-xs text-[var(--text-muted)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 border-t bg-subtle/30 text-xs text-ink-muted">
                 <p>
                   Showing {(safePage - 1) * pageSize + 1}–
                   {Math.min(safePage * pageSize, sortedDeals.length)} of {sortedDeals.length} deal

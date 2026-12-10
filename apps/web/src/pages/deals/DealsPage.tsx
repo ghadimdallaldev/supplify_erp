@@ -98,13 +98,13 @@ export function DealsPage() {
         <PageHeader title={t('page.title')} description={t('page.description')} />
         {!canRedeem ? (
           <div
-            className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+            className="rounded-lg border border-amber-mid/40 bg-amber-pale px-4 py-3 text-sm text-amber"
             role="status"
           >
             {dealRedeemGate.message || redeemCopy.value}
           </div>
         ) : dealRedeemGate.limit != null ? (
-          <p className="text-sm text-[var(--text-muted)]">
+          <p className="text-sm text-ink-muted">
             {t('page.redemptionsToday', {
               current: dealRedeemGate.current,
               limit: dealRedeemGate.limit,
@@ -150,9 +150,7 @@ export function DealsPage() {
         </Card>
 
         {sponsoredCount > 0 ? (
-          <p className="text-xs text-[var(--text-muted)]">
-            {t('page.sponsored', { count: sponsoredCount })}
-          </p>
+          <p className="text-xs text-ink-muted">{t('page.sponsored', { count: sponsoredCount })}</p>
         ) : null}
 
         {isError ? (
@@ -170,10 +168,7 @@ export function DealsPage() {
         ) : isLoading ? (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3" aria-busy="true">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div
-                key={i}
-                className="space-y-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4"
-              >
+              <div key={i} className="space-y-3 rounded-xl border border-line bg-surface p-4">
                 <div className="flex items-center justify-between gap-3">
                   <Skeleton className="h-5 w-32" />
                   <Skeleton className="h-6 w-16" />
@@ -203,7 +198,7 @@ export function DealsPage() {
                 id={`deal-card-${String(p.id)}`}
                 className={
                   highlightDealId && String(p.id) === highlightDealId
-                    ? 'ring-2 ring-[var(--brand)] rounded-xl'
+                    ? 'ring-2 ring-brand rounded-xl'
                     : undefined
                 }
               >

@@ -47,24 +47,16 @@ export function DriverDeliveryCard({
   return (
     <article
       data-testid={`driver-delivery-${order.orderId}`}
-      className={`overflow-hidden rounded-2xl border bg-[var(--surface)] shadow-sm ${
-        isNext
-          ? 'border-[var(--brand-mid)] ring-2 ring-[var(--brand-mid)]/20'
-          : 'border-[var(--app-border)]'
+      className={`overflow-hidden rounded-2xl border bg-surface shadow-sm ${
+        isNext ? 'border-brand-mid ring-2 ring-brand-mid/20' : 'border-[var(--app-border)]'
       }`}
     >
-      <div className="border-b border-[var(--app-border)] bg-[var(--brand-ultra)]/40 px-4 py-3">
+      <div className="border-b border-line bg-brand-ultra/40 px-4 py-3">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 space-y-1">
-            {isNext ? (
-              <p className="text-xs font-bold uppercase tracking-wide text-[var(--brand-mid)]">
-                Next stop
-              </p>
-            ) : null}
-            <h2 className="truncate text-lg font-semibold text-[var(--text)]">
-              {order.restaurantName}
-            </h2>
-            <p className="text-xs text-[var(--text-muted)]">{formatOrderRef(order.orderId)}</p>
+            {isNext ? <p className="text-xs font-bold text-brand-mid">Next stop</p> : null}
+            <h2 className="truncate text-lg font-semibold text-ink">{order.restaurantName}</h2>
+            <p className="text-xs text-ink-muted">{formatOrderRef(order.orderId)}</p>
           </div>
           <span
             className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${driverStatusBadgeClass(tone)}`}
@@ -75,13 +67,13 @@ export function DriverDeliveryCard({
       </div>
 
       <div className="space-y-3 px-4 py-3">
-        <p className="flex items-start gap-2 text-sm text-[var(--text-mid)]">
+        <p className="flex items-start gap-2 text-sm text-ink-mid">
           <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-mid)]" aria-hidden />
           <span>{order.deliveryArea || 'Delivery area not set'}</span>
         </p>
 
         {order.scheduledAt ? (
-          <p className="text-xs text-[var(--text-muted)]">
+          <p className="text-xs text-ink-muted">
             Scheduled{' '}
             {new Date(order.scheduledAt).toLocaleString(undefined, {
               month: 'short',
@@ -96,7 +88,7 @@ export function DriverDeliveryCard({
           href={`https://maps.google.com/?q=${encodeURIComponent(order.deliveryArea || order.restaurantName)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] px-3 text-base font-semibold text-[var(--brand-mid)]"
+          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface px-3 text-base font-semibold text-brand-mid"
           aria-label="Open Maps"
         >
           <Navigation className="h-5 w-5" aria-hidden />
@@ -104,7 +96,7 @@ export function DriverDeliveryCard({
         </a>
 
         <textarea
-          className="min-h-[52px] w-full rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3 text-base sm:text-sm"
+          className="min-h-[52px] w-full rounded-xl border border-line bg-surface p-3 text-base sm:text-sm"
           placeholder="Notes (optional)"
           value={notes}
           onChange={(e) => onNotesChange(e.target.value)}
@@ -114,7 +106,7 @@ export function DriverDeliveryCard({
           <Button
             size="lg"
             className={`${actionClass} ${
-              primary.variant === 'success' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : ''
+              primary.variant === 'success' ? 'bg-mint-solid hover:bg-mint-solid text-on-brand' : ''
             }`}
             variant={primary.variant === 'outline' ? 'outline' : 'default'}
             disabled={disabled}
@@ -133,7 +125,7 @@ export function DriverDeliveryCard({
                 variant={action.variant === 'danger' ? 'outline' : 'outline'}
                 className={`${actionClass} ${
                   action.variant === 'danger'
-                    ? 'border-red-200 text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300'
+                    ? 'border-red-mid/40 text-red hover:bg-red-pale dark:border-red-mid dark:text-red'
                     : ''
                 }`}
                 disabled={disabled}
@@ -146,7 +138,7 @@ export function DriverDeliveryCard({
         ) : null}
 
         {order.hasPod ? (
-          <p className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+          <p className="flex items-center gap-1.5 text-xs text-ink-muted">
             <Package className="h-3.5 w-3.5" aria-hidden />
             Proof of delivery on file
           </p>

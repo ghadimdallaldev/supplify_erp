@@ -74,7 +74,7 @@ export function BranchInviteAcceptPage() {
   if (!token) {
     return (
       <InvitePageLayout>
-        <p className="text-[var(--text-muted)]">{t('invite.missingToken')}</p>
+        <p className="text-ink-muted">{t('invite.missingToken')}</p>
       </InvitePageLayout>
     )
   }
@@ -90,7 +90,7 @@ export function BranchInviteAcceptPage() {
   if (isError || !invite) {
     return (
       <InvitePageLayout>
-        <p className="text-[var(--text-muted)]">{t('invite.validateError')}</p>
+        <p className="text-ink-muted">{t('invite.validateError')}</p>
       </InvitePageLayout>
     )
   }
@@ -202,7 +202,7 @@ export function BranchInviteAcceptPage() {
             />
           ) : (
             <>
-              <p className="text-sm text-[var(--text-muted)]">
+              <p className="text-sm text-ink-muted">
                 {t('invite.loggedInAs', {
                   name: sessionUser.displayName || sessionUser.email,
                   branch: invite.branch_name,
@@ -218,7 +218,7 @@ export function BranchInviteAcceptPage() {
                 onElectronicSignedChange={setElectronicSigned}
                 disabled={accepting}
               />
-              {error && <p className="text-sm text-red-600">{error}</p>}
+              {error && <p className="text-sm text-red">{error}</p>}
               <Button
                 type="button"
                 className="w-full"
@@ -227,10 +227,7 @@ export function BranchInviteAcceptPage() {
               >
                 {t('invite.acceptJoin')}
               </Button>
-              <Link
-                to={loginHref}
-                className="block text-center text-sm text-[var(--brand)] underline"
-              >
+              <Link to={loginHref} className="block text-center text-sm text-brand underline">
                 {t('invite.signInDifferent')}
               </Link>
             </>
@@ -244,7 +241,7 @@ export function BranchInviteAcceptPage() {
     <InvitePageLayout>
       <Card>
         <PageHeader title={t('invite.welcomeTitle')} size="compact" />
-        <p className="text-sm text-[var(--text-muted)]">
+        <p className="text-sm text-ink-muted">
           {t('invite.invitedToJoin', {
             branch: invite.branch_name,
             org: invite.org_name,
@@ -255,7 +252,7 @@ export function BranchInviteAcceptPage() {
           <label className="block text-sm">
             {t('invite.fullName')}
             <input
-              className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2"
+              className="mt-1 w-full rounded-md border border-line px-3 py-2"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               required
@@ -270,7 +267,7 @@ export function BranchInviteAcceptPage() {
             {t('invite.password')}
             <input
               type="password"
-              className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2"
+              className="mt-1 w-full rounded-md border border-line px-3 py-2"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -281,7 +278,7 @@ export function BranchInviteAcceptPage() {
             {t('invite.confirmPassword')}
             <input
               type="password"
-              className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2"
+              className="mt-1 w-full rounded-md border border-line px-3 py-2"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
@@ -296,12 +293,12 @@ export function BranchInviteAcceptPage() {
             onElectronicSignedChange={setElectronicSigned}
             disabled={accepting}
           />
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-sm text-red">{error}</p>}
           <Button type="submit" className="w-full" disabled={accepting || !legalComplete}>
             {t('invite.createJoin')}
           </Button>
         </form>
-        <p className="text-xs text-center text-[var(--text-muted)]">
+        <p className="text-xs text-center text-ink-muted">
           {t('invite.alreadyHaveAccount')}{' '}
           <Link to="/login" className="underline">
             {t('invite.signInLink')}
@@ -327,9 +324,5 @@ function InvitePageLayout({
 }
 
 function Card({ children }: { children: ReactNode }) {
-  return (
-    <div className="w-full space-y-4 rounded-2xl border bg-[var(--surface)] p-4 sm:p-6">
-      {children}
-    </div>
-  )
+  return <div className="w-full space-y-4 rounded-2xl border bg-surface p-4 sm:p-6">{children}</div>
 }

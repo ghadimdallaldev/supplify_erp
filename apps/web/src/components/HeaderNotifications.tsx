@@ -32,7 +32,7 @@ export function HeaderNotifications({ isSupplier }: { isSupplier: boolean }) {
         >
           <Bell size={17} aria-hidden />
           {unreadCount > 0 && (
-            <span className="absolute end-1.5 top-1.5 size-2 rounded-full border border-[var(--surface)] bg-[var(--red)]" />
+            <span className="absolute end-1.5 top-1.5 size-2 rounded-full border border-surface bg-red" />
           )}
         </button>
       </PopoverTrigger>
@@ -49,7 +49,7 @@ export function HeaderNotifications({ isSupplier }: { isSupplier: boolean }) {
           {unreadCount > 0 && (
             <button
               type="button"
-              className="min-h-8 rounded-md px-1.5 text-xs font-semibold text-[var(--brand-action)] hover:bg-[var(--brand-pale)]"
+              className="min-h-8 rounded-md px-1.5 text-xs font-semibold text-brand-action hover:bg-brand-pale"
               disabled={markingRead}
               onClick={() => {
                 void markAllAsRead()
@@ -63,17 +63,17 @@ export function HeaderNotifications({ isSupplier }: { isSupplier: boolean }) {
         </div>
         <div className="workspace-notifications-list overflow-y-auto overscroll-contain">
           {listLoading ? (
-            <p className="px-4 py-5 text-sm text-[var(--text-muted)]" role="status">
+            <p className="px-4 py-5 text-sm text-ink-muted" role="status">
               {t('header.loadingNotifications')}
             </p>
           ) : listError ? (
             <div className="px-4 py-5">
-              <p className="text-sm text-[var(--text-muted)]" role="status">
+              <p className="text-sm text-ink-muted" role="status">
                 {t('header.notificationsFailed')}
               </p>
               <button
                 type="button"
-                className="mt-2 min-h-8 text-sm font-semibold text-[var(--brand-action)] underline"
+                className="mt-2 min-h-8 text-sm font-semibold text-brand-action underline"
                 onClick={() => void refetchList()}
               >
                 {t('header.retryNotifications')}
@@ -82,12 +82,10 @@ export function HeaderNotifications({ isSupplier }: { isSupplier: boolean }) {
           ) : notifications.length === 0 ? (
             <div className="px-4 py-6 text-center">
               <p className="text-sm font-medium">{t('header.allCaughtUp')}</p>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">
-                {t('header.notificationsEmptyHint')}
-              </p>
+              <p className="mt-1 text-xs text-ink-muted">{t('header.notificationsEmptyHint')}</p>
             </div>
           ) : (
-            <ul className="divide-y divide-[var(--app-border)]">
+            <ul className="divide-y divide-line">
               {notifications.map((notification) => (
                 <li key={notification.id}>
                   <Link
@@ -98,17 +96,17 @@ export function HeaderNotifications({ isSupplier }: { isSupplier: boolean }) {
                     }
                     onClick={() => setOpen(false)}
                     className={cn(
-                      'flex items-start gap-2 px-4 py-3 hover:bg-[var(--surface-mid)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2',
-                      !notification.is_read && 'bg-[var(--app-bg-subtle)]'
+                      'flex items-start gap-2 px-4 py-3 hover:bg-surface-mid focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2',
+                      !notification.is_read && 'bg-subtle'
                     )}
                   >
                     <span className="min-w-0 flex-1 break-words">
                       <span className="block text-sm font-semibold">{notification.title}</span>
-                      <span className="mt-0.5 block text-xs leading-relaxed text-[var(--text-muted)]">
+                      <span className="mt-0.5 block text-xs leading-relaxed text-ink-muted">
                         {notification.message}
                       </span>
                       <time
-                        className="mt-1 block text-[11px] text-[var(--text-muted)]"
+                        className="mt-1 block text-2xs text-ink-muted"
                         dateTime={notification.created_at}
                       >
                         {new Date(notification.created_at).toLocaleString(i18n.language)}

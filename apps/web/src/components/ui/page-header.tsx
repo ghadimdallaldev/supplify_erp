@@ -31,35 +31,23 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        'flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between',
+        'flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between',
         isCompact && 'mb-4',
         className
       )}
       data-testid={testId ?? (isCompact ? 'admin-page-header' : undefined)}
     >
       <div className="min-w-0">
-        {breadcrumb && <div className="mb-1.5 text-xs text-[var(--text-muted)]">{breadcrumb}</div>}
-        <h1
-          className={cn(
-            'break-words text-[1.5rem] font-semibold leading-tight tracking-[-0.025em] text-[var(--text)] sm:text-[1.875rem]',
-            isCompact && 'text-lg sm:text-xl'
-          )}
-        >
+        {breadcrumb && <div className="mb-1.5 text-xs text-ink-muted">{breadcrumb}</div>}
+        <h1 className={cn('break-words text-2xl font-semibold text-ink', isCompact && 'text-xl')}>
           {title}
         </h1>
-        {body && (
-          <p
-            className={cn(
-              'max-w-3xl leading-relaxed text-[var(--lead-text-color)]',
-              isCompact ? 'mt-1 text-sm' : 'mt-1.5 text-sm sm:text-[15px]'
-            )}
-          >
-            {body}
-          </p>
-        )}
+        {body && <p className="mt-1.5 max-w-prose text-sm text-ink-muted">{body}</p>}
       </div>
       {headerActions && (
-        <div className="flex shrink-0 flex-wrap items-center gap-2">{headerActions}</div>
+        <div className="flex min-w-0 flex-wrap items-center gap-2 sm:justify-end">
+          {headerActions}
+        </div>
       )}
     </div>
   )

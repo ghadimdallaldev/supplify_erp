@@ -474,7 +474,7 @@ export function ReservationTableBuilder({
             : '18px'
 
     let bgColor = `${table.color}20`
-    let borderColor = 'rgba(255,255,255,0.8)'
+    let borderColor = 'var(--app-border-mid)'
     const serviceInfo =
       findReservationForTable(table, reservations) ??
       lookupTableAssignment(tableAssignmentMap, table.id)
@@ -486,7 +486,7 @@ export function ReservationTableBuilder({
         bgColor = style.bg
         borderColor = style.border
       } else {
-        bgColor = 'color-mix(in srgb, var(--brand) 12%, white)'
+        bgColor = 'var(--brand-pale)'
         borderColor = 'var(--brand-mid)'
       }
     } else if (serviceMode) {
@@ -534,7 +534,7 @@ export function ReservationTableBuilder({
 
         <div
           className={`relative flex h-full w-full select-none flex-col items-center justify-center border-2 text-xs font-semibold shadow-lg transition ${
-            isSelected ? 'ring-2 ring-[var(--brand-mid)]/40' : ''
+            isSelected ? 'ring-2 ring-brand-mid/40' : ''
           }`}
           style={{
             backgroundColor: bgColor,
@@ -546,7 +546,7 @@ export function ReservationTableBuilder({
         >
           {serviceInfo ? (
             <span
-              className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white shadow"
+              className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 rounded-full px-2 py-0.5 text-2xs font-bold text-white shadow"
               style={{ backgroundColor: borderColor }}
             >
               {serviceStatusStyles[serviceInfo.status]?.label ?? serviceInfo.status}
@@ -555,26 +555,26 @@ export function ReservationTableBuilder({
 
           {/* Inactive overlay */}
           {isInactive && (
-            <span className="absolute inset-0 flex items-center justify-center rounded-[inherit] bg-gray-200/60 text-[10px] font-bold uppercase tracking-widest text-gray-500">
+            <span className="absolute inset-0 flex items-center justify-center rounded-[inherit] bg-line-strong/60 text-2xs font-bold text-ink-mid">
               {t('common.inactive')}
             </span>
           )}
 
           {serviceInfo ? (
             <>
-              <span className="max-w-full truncate rounded-full bg-white/90 px-2 py-1 text-[11px] font-semibold text-[var(--text)] shadow">
+              <span className="max-w-full truncate rounded-full bg-white/90 px-2 py-1 text-[11px] font-semibold text-ink shadow">
                 {serviceInfo.customerName}
               </span>
-              <span className="mt-1 text-[10px] font-medium text-[var(--text-muted)]">
+              <span className="mt-1 text-2xs font-medium text-ink-muted">
                 {t('tableBuilder.tableGuests', { count: serviceInfo.partySize, name: table.name })}
               </span>
             </>
           ) : (
             <>
-              <span className="rounded-full bg-white/80 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-[var(--text-mid)] shadow">
+              <span className="rounded-full bg-white/80 px-2 py-1 text-[11px] font-semibold text-ink-mid shadow">
                 {table.name}
               </span>
-              <span className="mt-1 text-[10px] font-medium text-[var(--text-muted)]">
+              <span className="mt-1 text-2xs font-medium text-ink-muted">
                 {t('common.guests', { count: table.capacity })}
               </span>
             </>
@@ -585,7 +585,7 @@ export function ReservationTableBuilder({
               <Badge
                 key={f}
                 variant="outline"
-                className="border-white/60 bg-white/80 text-[9px] font-medium text-[var(--text-muted)]"
+                className="border-white/60 bg-white/80 text-2xs font-medium text-ink-muted"
               >
                 {featureLabel(f)}
               </Badge>
@@ -599,9 +599,7 @@ export function ReservationTableBuilder({
   // ── Details panel content ───────────────────────────────────────────────────
   const renderDetailsPanel = () => {
     if (!selectedTable) {
-      return (
-        <p className="mt-3 text-sm text-[var(--text-muted)]">{t('tableBuilder.selectTableHint')}</p>
-      )
+      return <p className="mt-3 text-sm text-ink-muted">{t('tableBuilder.selectTableHint')}</p>
     }
 
     if (serviceMode) {
@@ -610,19 +608,19 @@ export function ReservationTableBuilder({
         lookupTableAssignment(tableAssignmentMap, selectedTable.id)
       return (
         <div className="mt-4 space-y-3">
-          <p className="text-sm font-semibold text-[var(--text)]">{selectedTable.name}</p>
-          <div className="rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)] p-3 space-y-1">
+          <p className="text-sm font-semibold text-ink">{selectedTable.name}</p>
+          <div className="rounded-xl border border-line bg-brand-ultra p-3 space-y-1">
             {svcInfo ? (
               <>
-                <p className="text-xs text-[var(--text-muted)]">
+                <p className="text-xs text-ink-muted">
                   {t('tableBuilder.guest')}{' '}
                   <span className="font-semibold text-[var(--text)]">{svcInfo.customerName}</span>
                 </p>
-                <p className="text-xs text-[var(--text-muted)]">
+                <p className="text-xs text-ink-muted">
                   {t('tableBuilder.partySize')}{' '}
                   <span className="font-semibold text-[var(--text)]">{svcInfo.partySize}</span>
                 </p>
-                <p className="text-xs text-[var(--text-muted)]">
+                <p className="text-xs text-ink-muted">
                   {t('tableBuilder.status')}{' '}
                   <span
                     className="font-semibold"
@@ -633,12 +631,10 @@ export function ReservationTableBuilder({
                 </p>
               </>
             ) : (
-              <p className="text-xs text-[var(--text-muted)]">
-                {t('tableBuilder.availableNoReservation')}
-              </p>
+              <p className="text-xs text-ink-muted">{t('tableBuilder.availableNoReservation')}</p>
             )}
           </div>
-          <p className="text-xs text-[var(--text-muted)]">
+          <p className="text-xs text-ink-muted">
             {t('tableBuilder.capacityZone', {
               capacity: selectedTable.capacity,
               zone: zones.find((z) => z.value === selectedTable.zone)?.label ?? selectedTable.zone,
@@ -652,18 +648,14 @@ export function ReservationTableBuilder({
       <div className="mt-4 space-y-4">
         <div className="grid gap-3">
           <div>
-            <Label className="text-xs uppercase text-[var(--text-muted)]">
-              {t('tableBuilder.tableName')}
-            </Label>
+            <Label className="text-xs text-ink-muted">{t('tableBuilder.tableName')}</Label>
             <Input
               value={selectedTable.name}
               onChange={(e) => updateTable(selectedTable.localId, { name: e.target.value })}
             />
           </div>
           <div>
-            <Label className="text-xs uppercase text-[var(--text-muted)]">
-              {t('tableBuilder.capacity')}
-            </Label>
+            <Label className="text-xs text-ink-muted">{t('tableBuilder.capacity')}</Label>
             <Input
               type="number"
               min={1}
@@ -673,12 +665,10 @@ export function ReservationTableBuilder({
               }
             />
           </div>
-          <div className="flex items-center justify-between rounded-xl border border-[var(--app-border)] bg-[var(--brand-ultra)] px-3 py-2">
+          <div className="flex items-center justify-between rounded-xl border border-line bg-brand-ultra px-3 py-2">
             <div>
-              <p className="text-xs uppercase text-[var(--text-muted)]">
-                {t('tableBuilder.active')}
-              </p>
-              <p className="text-sm text-[var(--text-mid)]">{t('tableBuilder.activeHint')}</p>
+              <p className="text-xs text-ink-muted">{t('tableBuilder.active')}</p>
+              <p className="text-sm text-ink-mid">{t('tableBuilder.activeHint')}</p>
             </div>
             <Switch
               checked={selectedTable.isActive}
@@ -688,9 +678,7 @@ export function ReservationTableBuilder({
         </div>
 
         <div className="space-y-2">
-          <Label className="text-xs uppercase text-[var(--text-muted)]">
-            {t('tableBuilder.shape')}
-          </Label>
+          <Label className="text-xs text-ink-muted">{t('tableBuilder.shape')}</Label>
           <div className="flex flex-wrap gap-2">
             {shapePresets.map(({ value, label, Icon }) => {
               const active = selectedTable.shape === value
@@ -701,7 +689,7 @@ export function ReservationTableBuilder({
                   className={`flex items-center gap-2 rounded-full border px-3 py-1 text-xs transition ${
                     active
                       ? 'border-[var(--brand)] bg-[var(--brand-pale)] text-[var(--brand-mid)]'
-                      : 'border-[var(--app-border)] text-[var(--text-muted)] hover:border-[var(--brand)]/40 hover:text-[var(--brand-mid)]'
+                      : 'border-line text-ink-muted hover:border-brand/40 hover:text-brand-mid'
                   }`}
                   onClick={() => handleShapeChange(selectedTable, value)}
                 >
@@ -714,11 +702,9 @@ export function ReservationTableBuilder({
         </div>
 
         <div className="space-y-2">
-          <Label className="text-xs uppercase text-[var(--text-muted)]">
-            {t('tableBuilder.zone')}
-          </Label>
+          <Label className="text-xs text-ink-muted">{t('tableBuilder.zone')}</Label>
           <div className="grid grid-cols-2 gap-2">
-            {zones.map(({ value, label, emoji }) => {
+            {zones.map(({ value, label }) => {
               const active = selectedTable.zone === value
               return (
                 <button
@@ -727,11 +713,11 @@ export function ReservationTableBuilder({
                   className={`rounded-xl border px-3 py-2 text-xs font-medium transition ${
                     active
                       ? 'border-[var(--brand)] bg-[var(--brand-pale)] text-[var(--brand-mid)]'
-                      : 'border-[var(--app-border)] text-[var(--text-muted)] hover:border-[var(--brand)]/40 hover:text-[var(--brand-mid)]'
+                      : 'border-line text-ink-muted hover:border-brand/40 hover:text-brand-mid'
                   }`}
                   onClick={() => updateTable(selectedTable.localId, { zone: value })}
                 >
-                  {emoji} {label}
+                  {label}
                 </button>
               )
             })}
@@ -739,9 +725,7 @@ export function ReservationTableBuilder({
         </div>
 
         <div className="space-y-2">
-          <Label className="text-xs uppercase text-[var(--text-muted)]">
-            {t('tableBuilder.signatureColor')}
-          </Label>
+          <Label className="text-xs text-ink-muted">{t('tableBuilder.signatureColor')}</Label>
           <div className="flex flex-wrap gap-2">
             {colorPresets.map(({ value, label }) => {
               const active = selectedTable.color === value
@@ -750,7 +734,7 @@ export function ReservationTableBuilder({
                   key={value}
                   type="button"
                   title={label}
-                  className={`relative h-8 w-8 rounded-full border-2 transition ${active ? 'border-[var(--brand)] ring-2 ring-[var(--brand-mid)]/40' : 'border-white shadow'}`}
+                  className={`relative h-8 w-8 rounded-full border-2 transition ${active ? 'border-brand ring-2 ring-brand-mid/40' : 'border-white shadow'}`}
                   style={{ backgroundColor: value }}
                   onClick={() => updateTable(selectedTable.localId, { color: value })}
                 >
@@ -764,9 +748,7 @@ export function ReservationTableBuilder({
         </div>
 
         <div className="space-y-2">
-          <Label className="text-xs uppercase text-[var(--text-muted)]">
-            {t('tableBuilder.featuresLabel')}
-          </Label>
+          <Label className="text-xs text-ink-muted">{t('tableBuilder.featuresLabel')}</Label>
           <div className="flex flex-wrap gap-2">
             {featureOptions.map(({ value, label }) => {
               const active = selectedTable.features.includes(value)
@@ -777,7 +759,7 @@ export function ReservationTableBuilder({
                   className={`rounded-full border px-3 py-1 text-xs transition ${
                     active
                       ? 'border-[var(--brand)] bg-[var(--brand-pale)] text-[var(--brand-mid)]'
-                      : 'border-[var(--app-border)] text-[var(--text-muted)] hover:border-[var(--brand)]/40 hover:text-[var(--brand-mid)]'
+                      : 'border-line text-ink-muted hover:border-brand/40 hover:text-brand-mid'
                   }`}
                   onClick={() => toggleFeature(selectedTable, value)}
                 >
@@ -790,12 +772,10 @@ export function ReservationTableBuilder({
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <Label className="text-xs uppercase text-[var(--text-muted)]">
-              {t('tableBuilder.rotation')}
-            </Label>
+            <Label className="text-xs text-ink-muted">{t('tableBuilder.rotation')}</Label>
             <button
               type="button"
-              className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[var(--brand-mid)]"
+              className="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-brand-mid"
               onClick={() => updateTable(selectedTable.localId, { rotation: 0 })}
             >
               <RotateCcw className="h-3 w-3" />
@@ -812,13 +792,11 @@ export function ReservationTableBuilder({
             }
             className="w-full accent-primary"
           />
-          <p className="text-xs text-[var(--text-muted)]">{Math.round(selectedTable.rotation)}°</p>
+          <p className="text-xs text-ink-muted">{Math.round(selectedTable.rotation)}°</p>
         </div>
 
         <div>
-          <Label className="text-xs uppercase text-[var(--text-muted)]">
-            {t('tableBuilder.specialNotes')}
-          </Label>
+          <Label className="text-xs text-ink-muted">{t('tableBuilder.specialNotes')}</Label>
           <Textarea
             value={selectedTable.notes ?? ''}
             onChange={(e) => updateTable(selectedTable.localId, { notes: e.target.value })}
@@ -831,13 +809,13 @@ export function ReservationTableBuilder({
 
   // ── Legend ──────────────────────────────────────────────────────────────────
   const canvasLegend = (
-    <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">
+    <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted">
       <span className="inline-flex items-center gap-1">
-        <span className="inline-flex h-2 w-2 rounded-full bg-[var(--brand)]" />{' '}
+        <span className="inline-flex h-2 w-2 rounded-full bg-brand" />{' '}
         {t('tableBuilder.legend.dragDrop')}
       </span>
       <span className="inline-flex items-center gap-1">
-        <span className="inline-flex h-2 w-2 rounded-sm border border-[var(--app-border-mid)] bg-[var(--surface)]" />{' '}
+        <span className="inline-flex h-2 w-2 rounded-sm border border-line-strong bg-surface" />{' '}
         {t('tableBuilder.legend.resize')}
       </span>
       <span>{t('tableBuilder.legend.keyboard')}</span>
@@ -862,7 +840,7 @@ export function ReservationTableBuilder({
             <Button
               variant={serviceMode ? 'default' : 'outline'}
               size="sm"
-              className={`shrink-0 flex items-center gap-2 rounded-full ${serviceMode ? 'bg-[var(--brand)] text-white hover:bg-[var(--brand-mid)]' : ''}`}
+              className={`shrink-0 flex items-center gap-2 rounded-full ${serviceMode ? 'bg-brand-solid text-on-brand hover:bg-brand-solid-hover' : ''}`}
               onClick={() => setServiceMode((v) => !v)}
             >
               <Eye className="h-4 w-4" />
@@ -874,16 +852,12 @@ export function ReservationTableBuilder({
 
       <CardContent className="space-y-6 lg:space-y-10">
         <div className="relative">
-          <div className="rounded-3xl border border-dashed border-[var(--app-border)] bg-[var(--brand-ultra)] p-6 lg:pe-[420px]">
+          <div className="rounded-3xl border border-dashed border-line bg-brand-ultra p-6 lg:pe-[420px]">
             {/* Shape add buttons */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs uppercase tracking-wide text-[var(--text-muted)]">
-                  {t('tableBuilder.virtualFloor')}
-                </p>
-                <p className="text-sm text-[var(--text-muted)]">
-                  {t('tableBuilder.virtualFloorHint')}
-                </p>
+                <p className="text-xs text-ink-muted">{t('tableBuilder.virtualFloor')}</p>
+                <p className="text-sm text-ink-muted">{t('tableBuilder.virtualFloorHint')}</p>
               </div>
               {!readOnly ? (
                 <div className="flex flex-wrap gap-2">
@@ -892,7 +866,7 @@ export function ReservationTableBuilder({
                       key={value}
                       variant="outline"
                       size="sm"
-                      className="flex items-center gap-1 rounded-full border-[var(--app-border)] bg-[var(--surface)] px-3 py-1 text-xs text-[var(--text-muted)] hover:border-[var(--brand)] hover:text-[var(--brand-mid)]"
+                      className="flex items-center gap-1 rounded-full border-line bg-surface px-3 py-1 text-xs text-ink-muted hover:border-brand hover:text-brand-mid"
                       onClick={() => handleAddTable(value)}
                     >
                       <Icon className="h-3 w-3" />
@@ -906,23 +880,23 @@ export function ReservationTableBuilder({
             {/* ── Toolbar ── */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
               {/* Zone filter pills */}
-              <div className="flex items-center gap-1 rounded-full border border-[var(--app-border)] bg-[var(--surface)] p-1">
+              <div className="flex items-center gap-1 rounded-full border border-line bg-surface p-1">
                 <button
                   type="button"
-                  className={`rounded-full px-3 py-1 text-xs font-medium transition ${zoneFilter === 'all' ? 'bg-[var(--brand)] text-white' : 'text-[var(--text-muted)] hover:text-[var(--brand-mid)]'}`}
+                  className={`rounded-full px-3 py-1 text-xs font-medium transition ${zoneFilter === 'all' ? 'bg-brand-solid text-on-brand' : 'text-ink-muted hover:text-brand-mid'}`}
                   onClick={() => setZoneFilter('all')}
                 >
                   {t('common.all')}
                 </button>
-                {zones.map(({ value, emoji, label }) => (
+                {zones.map(({ value, label }) => (
                   <button
                     key={value}
                     type="button"
                     title={label}
-                    className={`rounded-full px-3 py-1 text-xs font-medium transition ${zoneFilter === value ? 'bg-[var(--brand)] text-white' : 'text-[var(--text-muted)] hover:text-[var(--brand-mid)]'}`}
+                    className={`rounded-full px-3 py-1 text-xs font-medium transition ${zoneFilter === value ? 'bg-brand-solid text-on-brand' : 'text-ink-muted hover:text-brand-mid'}`}
                     onClick={() => setZoneFilter((prev) => (prev === value ? 'all' : value))}
                   >
-                    {emoji} {label}
+                    {label}
                   </button>
                 ))}
               </div>
@@ -930,12 +904,12 @@ export function ReservationTableBuilder({
               {/* Right-side controls */}
               <div className="flex items-center gap-2">
                 {/* Undo / Redo */}
-                <div className="flex items-center gap-0.5 rounded-full border border-[var(--app-border)] bg-[var(--surface)] p-1">
+                <div className="flex items-center gap-0.5 rounded-full border border-line bg-surface p-1">
                   <button
                     type="button"
                     title={t('tableBuilder.toolbar.undo')}
                     disabled={history.length === 0}
-                    className="rounded-full p-1.5 text-[var(--text-muted)] transition hover:text-[var(--brand-mid)] disabled:opacity-30"
+                    className="rounded-full p-1.5 text-ink-muted transition hover:text-brand-mid disabled:opacity-30"
                     onClick={handleUndo}
                   >
                     <Undo2 className="h-3.5 w-3.5" />
@@ -944,7 +918,7 @@ export function ReservationTableBuilder({
                     type="button"
                     title={t('tableBuilder.toolbar.redo')}
                     disabled={future.length === 0}
-                    className="rounded-full p-1.5 text-[var(--text-muted)] transition hover:text-[var(--brand-mid)] disabled:opacity-30"
+                    className="rounded-full p-1.5 text-ink-muted transition hover:text-brand-mid disabled:opacity-30"
                     onClick={handleRedo}
                   >
                     <Redo2 className="h-3.5 w-3.5" />
@@ -958,7 +932,7 @@ export function ReservationTableBuilder({
                   className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                     gridSnap
                       ? 'border-[var(--brand)] bg-[var(--brand-pale)] text-[var(--brand-mid)]'
-                      : 'border-[var(--app-border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--brand)]/40 hover:text-[var(--brand-mid)]'
+                      : 'border-line bg-surface text-ink-muted hover:border-brand/40 hover:text-brand-mid'
                   }`}
                   onClick={() => setGridSnap((v) => !v)}
                 >
@@ -967,12 +941,12 @@ export function ReservationTableBuilder({
                 </button>
 
                 {/* Zoom controls */}
-                <div className="flex items-center gap-0 rounded-full border border-[var(--app-border)] bg-[var(--surface)] p-1">
+                <div className="flex items-center gap-0 rounded-full border border-line bg-surface p-1">
                   <button
                     type="button"
                     title={t('tableBuilder.toolbar.zoomOut')}
                     disabled={zoom <= MIN_ZOOM}
-                    className="rounded-full p-1.5 text-[var(--text-muted)] transition hover:text-[var(--brand-mid)] disabled:opacity-30"
+                    className="rounded-full p-1.5 text-ink-muted transition hover:text-brand-mid disabled:opacity-30"
                     onClick={zoomOut}
                   >
                     <Minus className="h-3.5 w-3.5" />
@@ -980,7 +954,7 @@ export function ReservationTableBuilder({
                   <button
                     type="button"
                     title={t('tableBuilder.toolbar.resetZoom')}
-                    className="min-w-[3.5rem] rounded-full px-2 py-1 text-xs font-medium text-[var(--text-muted)] transition hover:text-[var(--brand-mid)]"
+                    className="min-w-[3.5rem] rounded-full px-2 py-1 text-xs font-medium text-ink-muted transition hover:text-brand-mid"
                     onClick={zoomReset}
                   >
                     {Math.round(zoom * 100)}%
@@ -989,7 +963,7 @@ export function ReservationTableBuilder({
                     type="button"
                     title={t('tableBuilder.toolbar.zoomIn')}
                     disabled={zoom >= MAX_ZOOM}
-                    className="rounded-full p-1.5 text-[var(--text-muted)] transition hover:text-[var(--brand-mid)] disabled:opacity-30"
+                    className="rounded-full p-1.5 text-ink-muted transition hover:text-brand-mid disabled:opacity-30"
                     onClick={zoomIn}
                   >
                     <Plus className="h-3.5 w-3.5" />
@@ -1000,10 +974,8 @@ export function ReservationTableBuilder({
 
             {/* Service mode legend strip */}
             {serviceMode && (
-              <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl border border-[var(--app-border)] bg-white/80 px-4 py-2 text-xs">
-                <span className="font-semibold text-[var(--text-mid)]">
-                  {t('tableBuilder.liveStatus')}
-                </span>
+              <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl border border-line bg-white/80 px-4 py-2 text-xs">
+                <span className="font-semibold text-ink-mid">{t('tableBuilder.liveStatus')}</span>
                 {Object.entries(serviceStatusStyles).map(([key, { border, label }]) => (
                   <span key={key} className="inline-flex items-center gap-1">
                     <span
@@ -1019,7 +991,7 @@ export function ReservationTableBuilder({
             {/* ── Canvas OUTER (ResizeObserver, overflow) ── */}
             <div
               ref={canvasRef}
-              className="table-builder-canvas relative mt-4 w-full rounded-2xl border border-[var(--app-border)]"
+              className="table-builder-canvas relative mt-4 w-full rounded-2xl border border-line"
               style={{
                 height: 560,
                 overflow: zoom > 1 ? 'auto' : 'hidden',
@@ -1027,7 +999,7 @@ export function ReservationTableBuilder({
             >
               {/* ── Canvas INNER (zoomed content) ── */}
               <div
-                className="relative bg-gradient-to-br from-white via-[var(--brand-ultra)] to-[var(--brand-ultra)]"
+                className="relative bg-surface-mid"
                 style={{
                   width: displayW,
                   height: displayH,
@@ -1039,17 +1011,17 @@ export function ReservationTableBuilder({
                   className="absolute inset-0 opacity-70"
                   style={{
                     backgroundImage: gridSnap
-                      ? `linear-gradient(to right, rgba(99,102,241,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(99,102,241,0.2) 1px, transparent 1px)`
-                      : 'radial-gradient(circle at 1px 1px, #e5e7eb 1px, transparent 0)',
+                      ? 'linear-gradient(to right, var(--app-border-mid) 1px, transparent 1px), linear-gradient(to bottom, var(--app-border-mid) 1px, transparent 1px)'
+                      : 'radial-gradient(circle at 1px 1px, var(--app-border) 1px, transparent 0)',
                     backgroundSize: `${GRID_PX * zoom}px ${GRID_PX * zoom}px`,
                   }}
                 />
-                <div className="pointer-events-none absolute inset-0 rounded-2xl border border-white/60 shadow-inner" />
+                <div className="pointer-events-none absolute inset-0 rounded-2xl border border-line" />
 
                 {editableTables.map((table) => renderTableShape(table))}
 
                 {!editableTables.length && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center text-sm text-[var(--text-muted)]">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-sm text-ink-muted">
                     <p className="font-medium">{t('tableBuilder.noTablesTitle')}</p>
                     <p className="text-xs">{t('tableBuilder.noTablesHint')}</p>
                   </div>
@@ -1060,8 +1032,8 @@ export function ReservationTableBuilder({
             <div className="mt-4">{canvasLegend}</div>
 
             {/* ── Footer stats row ── */}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/60 bg-white/80 px-5 py-4 shadow-sm backdrop-blur">
-              <div className="flex flex-col gap-2 text-sm text-[var(--text-muted)] sm:flex-row sm:items-center sm:gap-6">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface px-5 py-4 shadow-xs">
+              <div className="flex flex-col gap-2 text-sm text-ink-muted sm:flex-row sm:items-center sm:gap-6">
                 <span>
                   {t('tableBuilder.stats.activeTables', {
                     active: activeTableCount,
@@ -1102,18 +1074,16 @@ export function ReservationTableBuilder({
 
           {/* ── Details panel ── */}
           {isDetailsOpen ? (
-            <div className="mt-6 rounded-2xl border border-[var(--app-border)] bg-[var(--surface)] p-5 shadow-lg transition-[box-shadow,opacity,transform] duration-200 ease-out lg:absolute lg:top-6 lg:end-6 lg:mt-0 lg:w-[360px] lg:max-h-[calc(100vh-140px)] lg:overflow-y-auto lg:bg-white/95 lg:backdrop-blur">
+            <div className="mt-6 rounded-lg border border-line bg-surface p-5 shadow-xs lg:absolute lg:top-6 lg:end-6 lg:mt-0 lg:w-[360px] lg:max-h-[calc(100vh-140px)] lg:overflow-y-auto lg:shadow-lg">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-[var(--text)]">
-                  {t('tableBuilder.tableDetails')}
-                </h3>
+                <h3 className="text-sm font-semibold text-ink">{t('tableBuilder.tableDetails')}</h3>
                 <div className="flex gap-2">
                   {selectedTable && !serviceMode && (
                     <>
                       <Button
                         size="icon"
                         variant="ghost"
-                        className="h-8 w-8 text-[var(--text-muted)] hover:text-[var(--brand-mid)]"
+                        className="h-8 w-8 text-ink-muted hover:text-brand-mid"
                         onClick={() => {
                           pushHistoryRef.current(editableTables)
                           handleDuplicateTable(selectedTable)
@@ -1125,7 +1095,7 @@ export function ReservationTableBuilder({
                       <Button
                         size="icon"
                         variant="ghost"
-                        className="h-8 w-8 text-[var(--text-muted)] hover:text-[var(--red)]"
+                        className="h-8 w-8 text-ink-muted hover:text-red"
                         onClick={() => {
                           pushHistoryRef.current(editableTables)
                           handleDeleteTable(selectedTable.localId)
@@ -1139,7 +1109,7 @@ export function ReservationTableBuilder({
                   <Button
                     size="icon"
                     variant="ghost"
-                    className="h-8 w-8 text-[var(--text-muted)]"
+                    className="h-8 w-8 text-ink-muted"
                     onClick={() => setIsDetailsOpen(false)}
                     aria-label={t('tableBuilder.hideTableDetails')}
                   >
@@ -1155,7 +1125,7 @@ export function ReservationTableBuilder({
                 variant="outline"
                 size="sm"
                 onClick={() => setIsDetailsOpen(true)}
-                className="flex items-center gap-2 rounded-full border-[var(--app-border-mid)] text-[var(--text-muted)] hover:text-[var(--brand-mid)]"
+                className="flex items-center gap-2 rounded-full border-line-strong text-ink-muted hover:text-brand-mid"
               >
                 <ChevronRight className="h-4 w-4 rtl:rotate-180" />
                 {t('tableBuilder.showTableDetails')}
@@ -1164,7 +1134,7 @@ export function ReservationTableBuilder({
           )}
         </div>
 
-        <div className="rounded-2xl border border-dashed border-[var(--app-border)] bg-white/80 p-5 text-xs text-[var(--text-muted)]">
+        <div className="rounded-2xl border border-dashed border-line bg-white/80 p-5 text-xs text-ink-muted">
           <p className="font-semibold text-[var(--text)]">{t('tableBuilder.expertTipTitle')}</p>
           <p className="mt-1">{t('tableBuilder.expertTipBody')}</p>
         </div>

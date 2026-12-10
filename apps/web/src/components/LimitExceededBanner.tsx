@@ -76,7 +76,7 @@ export function LimitExceededBanner({
         <Button
           size="sm"
           variant="outline"
-          className="shrink-0 whitespace-normal border-amber-300 bg-[var(--surface)] hover:bg-amber-100"
+          className="shrink-0 whitespace-normal bg-surface hover:bg-surface-mid"
           onClick={() =>
             dispatch(
               showMonetizationBlock({

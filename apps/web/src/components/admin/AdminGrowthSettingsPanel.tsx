@@ -132,7 +132,7 @@ export function AdminGrowthSettingsPanel() {
       </CardHeader>
       <CardContent className="space-y-4 max-w-md">
         {isLoading ? (
-          <Loader2 className="h-5 w-5 animate-spin text-[var(--text-muted)]" />
+          <Loader2 className="h-5 w-5 animate-spin text-ink-muted" />
         ) : (
           <>
             <div>
@@ -162,7 +162,7 @@ export function AdminGrowthSettingsPanel() {
               <Label htmlFor="supplierReward">{t('growth.supplierReward')}</Label>
               <select
                 id="supplierReward"
-                className="mt-1 w-full rounded-md border border-[var(--app-border)] bg-transparent px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-md border border-line bg-transparent px-3 py-2 text-sm"
                 value={rewardType}
                 onChange={(e) => setRewardType(e.target.value as 'free_month' | 'account_credit')}
               >
@@ -195,7 +195,7 @@ export function AdminGrowthSettingsPanel() {
               <Label htmlFor="discountApplies">{t('growth.discountApplies')}</Label>
               <select
                 id="discountApplies"
-                className="mt-1 w-full rounded-md border border-[var(--app-border)] bg-transparent px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-md border border-line bg-transparent px-3 py-2 text-sm"
                 value={referralDiscountAppliesTo}
                 onChange={(e) =>
                   setReferralDiscountAppliesTo(
@@ -221,12 +221,10 @@ export function AdminGrowthSettingsPanel() {
               <Label htmlFor="requirePm">{t('growth.requirePm')}</Label>
             </div>
             <fieldset className="space-y-3">
-              <legend className="text-sm font-medium text-[var(--text)]">
+              <legend className="text-sm font-medium text-ink">
                 {t('growth.sponsorshipLimitsTitle')}
               </legend>
-              <p className="text-xs text-[var(--text-muted)]">
-                {t('growth.sponsorshipLimitsDescription')}
-              </p>
+              <p className="text-xs text-ink-muted">{t('growth.sponsorshipLimitsDescription')}</p>
               {SPONSORSHIP_PLAN_KEYS.map((planKey) => (
                 <div key={planKey}>
                   <Label htmlFor={`sponsorship-${planKey}`}>

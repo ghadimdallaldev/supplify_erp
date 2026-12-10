@@ -86,10 +86,7 @@ export function StaffTabLoading({ className }: { className?: string }) {
 
   return (
     <section
-      className={cn(
-        'overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]',
-        className
-      )}
+      className={cn('overflow-hidden rounded-xl border border-line bg-surface', className)}
       aria-busy="true"
       aria-label={t('shared.loadingTab')}
     >
@@ -118,17 +115,13 @@ export function StaffPanel({
   footer?: ReactNode
 }) {
   return (
-    <section className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
-      <header className="border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
-        <h2 className="text-sm font-semibold text-[var(--text)]">{title}</h2>
-        {description ? (
-          <p className="mt-0.5 text-xs text-[var(--text-mid)]">{description}</p>
-        ) : null}
+    <section className="overflow-hidden rounded-xl border border-line bg-surface">
+      <header className="border-b border-line px-4 py-4 sm:px-5">
+        <h2 className="text-sm font-semibold text-ink">{title}</h2>
+        {description ? <p className="mt-0.5 text-xs text-ink-mid">{description}</p> : null}
       </header>
       <div className="p-4 sm:p-5">{children}</div>
-      {footer ? (
-        <div className="border-t border-[var(--app-border)] px-4 py-3 sm:px-5">{footer}</div>
-      ) : null}
+      {footer ? <div className="border-t border-line px-4 py-3 sm:px-5">{footer}</div> : null}
     </section>
   )
 }
@@ -165,14 +158,10 @@ export function renderStaffStatus(status: StaffMember['status'], t: TFunction<'s
         </Badge>
       )
     case 'INACTIVE':
-      return (
-        <Badge className="bg-amber-100 text-amber-700">{t('shared.staffStatus.INACTIVE')}</Badge>
-      )
+      return <Badge className="bg-amber-pale text-amber">{t('shared.staffStatus.INACTIVE')}</Badge>
     case 'ARCHIVED':
       return (
-        <Badge className="bg-[var(--app-border-mid)] text-[var(--text-mid)]">
-          {t('shared.staffStatus.ARCHIVED')}
-        </Badge>
+        <Badge className="bg-line-strong text-ink-mid">{t('shared.staffStatus.ARCHIVED')}</Badge>
       )
     default:
       return null

@@ -86,23 +86,21 @@ export function DisputeListCards({
                   {orderId ? (
                     <Link
                       to={`/app/orders/${orderId}`}
-                      className="font-mono text-sm font-semibold text-[var(--brand-mid)] hover:underline"
+                      className="font-mono text-sm font-semibold text-brand-mid hover:underline"
                     >
                       {formatOrderRef(orderId)}
                     </Link>
                   ) : (
-                    <span className="text-sm text-[var(--text-muted)]">
-                      {t('list.noOrderLinked')}
-                    </span>
+                    <span className="text-sm text-ink-muted">{t('list.noOrderLinked')}</span>
                   )}
                   {isSupplier && (
-                    <p className="text-sm text-[var(--text-muted)] truncate">
+                    <p className="text-sm text-ink-muted truncate">
                       {String(dispute.restaurantName ?? dispute.restaurant_name ?? '—')}
                     </p>
                   )}
                   <Link
                     to={`/app/disputes/${dispute.id}`}
-                    className="text-sm capitalize text-[var(--text-mid)] hover:underline"
+                    className="text-sm capitalize text-ink-mid hover:underline"
                   >
                     {formatDisputeType(String(dispute.type || ''), t)}
                   </Link>
@@ -112,8 +110,8 @@ export function DisputeListCards({
                 </Badge>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--app-border)] pt-3">
-                <span className="text-sm font-medium text-[var(--text)]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+                <span className="text-sm font-medium text-ink">
                   {disputedAmount != null
                     ? formatAmount(
                         Number(disputedAmount),

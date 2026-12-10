@@ -30,15 +30,14 @@ export function FeatureLockedCard({
 
   return (
     <div
-      className={`rounded-xl border border-amber-200 p-4 ${className}`}
-      style={{ background: 'var(--amber-pale)' }}
+      className={`rounded-lg border border-line bg-surface p-4 ${className}`}
       title={valueProp ?? undefined}
     >
       <div className="mb-3 flex items-start gap-2.5">
-        <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden />
+        <Lock className="mt-0.5 size-4 shrink-0 text-ink-muted" aria-hidden />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold capitalize text-[var(--text)]">{displayName}</p>
-          <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-muted)]">
+          <p className="text-sm font-semibold text-ink">{displayName}</p>
+          <p className="mt-0.5 text-sm text-ink-muted">
             {valueProp ? (
               valueProp
             ) : (
@@ -55,9 +54,7 @@ export function FeatureLockedCard({
       </div>
       {children && <div className="mb-3">{children}</div>}
       <Button
-        variant="outline"
         size="sm"
-        className="border-amber-300 text-amber-900 hover:bg-amber-100 hover:border-amber-400"
         onClick={() => navigate(upgradeUrl)}
         title={valueProp ?? `Upgrade to ${planToUnlock} to unlock ${displayName}`}
       >

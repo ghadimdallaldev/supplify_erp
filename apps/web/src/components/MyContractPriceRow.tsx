@@ -39,35 +39,33 @@ export function MyContractPriceRow({ row }: { row: MyContractPriceRowData }) {
   return (
     <article
       data-testid={`contract-price-row-${row.id}`}
-      className="px-4 py-4 transition-colors hover:bg-[var(--brand-ultra)]/50 sm:px-5"
+      className="px-4 py-4 transition-colors hover:bg-brand-ultra/50 sm:px-5"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-medium text-[var(--brand-mid)]">
+          <p className="text-xs font-medium text-brand-mid">
             {String(row.supplier_name ?? 'Supplier')}
           </p>
-          <h3 className="mt-0.5 truncate text-sm font-semibold text-[var(--text)]">
+          <h3 className="mt-0.5 truncate text-sm font-semibold text-ink">
             {String(row.product_name ?? 'Product')}
           </h3>
           {row.product_sku ? (
-            <p className="mt-0.5 font-mono text-xs text-[var(--text-mid)]">{row.product_sku}</p>
+            <p className="mt-0.5 font-mono text-xs text-ink-mid">{row.product_sku}</p>
           ) : null}
           <div className="mt-2 flex flex-wrap items-center gap-2">
             {row.agreement_type ? (
-              <Badge variant="outline" className="text-[10px]">
+              <Badge variant="outline" className="text-2xs">
                 {String(row.agreement_type)}
               </Badge>
             ) : null}
             {row.min_order_quantity != null ? (
-              <Badge variant="outline" className="text-[10px]">
+              <Badge variant="outline" className="text-2xs">
                 Min {row.min_order_quantity}
               </Badge>
             ) : null}
-            {savings ? (
-              <span className="text-xs font-medium text-[var(--mint)]">{savings}</span>
-            ) : null}
+            {savings ? <span className="text-xs font-medium text-mint">{savings}</span> : null}
           </div>
-          <p className="mt-2 text-xs text-[var(--text-mid)]">
+          <p className="mt-2 text-xs text-ink-mid">
             Valid {formatValidity(row.contract_start_date, row.contract_end_date)}
           </p>
         </div>
@@ -81,7 +79,7 @@ export function MyContractPriceRow({ row }: { row: MyContractPriceRowData }) {
             currency={row.currency || 'USD'}
           />
           {catalogPrice != null ? (
-            <p className="text-xs text-[var(--text-mid)]">
+            <p className="text-xs text-ink-mid">
               Catalog {formatCurrency(catalogPrice, { currency: row.currency || 'USD' })}
             </p>
           ) : null}
@@ -99,13 +97,13 @@ export function MyContractPriceTableRow({ row }: { row: MyContractPriceRowData }
   return (
     <tr
       data-testid={`contract-price-row-${row.id}`}
-      className="border-b border-[var(--app-border)] transition-colors hover:bg-[var(--brand-ultra)]/50"
+      className="border-b border-line transition-colors hover:bg-brand-ultra/50"
     >
-      <td className="px-4 py-3 text-sm text-[var(--text)]">{String(row.supplier_name)}</td>
+      <td className="px-4 py-3 text-sm text-ink">{String(row.supplier_name)}</td>
       <td className="px-4 py-3">
-        <div className="text-sm font-medium text-[var(--text)]">{String(row.product_name)}</div>
+        <div className="text-sm font-medium text-ink">{String(row.product_name)}</div>
         {row.product_sku ? (
-          <div className="font-mono text-xs text-[var(--text-mid)]">{row.product_sku}</div>
+          <div className="font-mono text-xs text-ink-mid">{row.product_sku}</div>
         ) : null}
       </td>
       <td className="px-4 py-3">
@@ -116,13 +114,11 @@ export function MyContractPriceTableRow({ row }: { row: MyContractPriceRowData }
           pricingSource="CONTRACT_PRICE"
           currency={row.currency || 'USD'}
         />
-        {savings ? (
-          <p className="mt-0.5 text-xs font-medium text-[var(--mint)]">{savings}</p>
-        ) : null}
+        {savings ? <p className="mt-0.5 text-xs font-medium text-mint">{savings}</p> : null}
       </td>
       <td
         className={cn(
-          'px-4 py-3 text-sm text-[var(--text-mid)] tabular-nums',
+          'px-4 py-3 text-sm text-ink-mid tabular-nums',
           responsiveDataListClasses.columnSecondary
         )}
       >
@@ -132,7 +128,7 @@ export function MyContractPriceTableRow({ row }: { row: MyContractPriceRowData }
       </td>
       <td
         className={cn(
-          'px-4 py-3 text-xs text-[var(--text-mid)] whitespace-nowrap',
+          'px-4 py-3 text-xs text-ink-mid whitespace-nowrap',
           responsiveDataListClasses.columnTertiary
         )}
       >
@@ -141,12 +137,12 @@ export function MyContractPriceTableRow({ row }: { row: MyContractPriceRowData }
       <td className={cn('px-4 py-3', responsiveDataListClasses.columnTertiary)}>
         <div className="flex flex-wrap gap-1">
           {row.agreement_type ? (
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-2xs">
               {String(row.agreement_type)}
             </Badge>
           ) : null}
           {row.min_order_quantity != null ? (
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-2xs">
               Min {row.min_order_quantity}
             </Badge>
           ) : null}
@@ -187,8 +183,8 @@ export function SupplierPriceFilter({
         className={cn(
           'shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition-colors',
           !selectedSupplierId
-            ? 'bg-[var(--brand-mid)] text-white'
-            : 'text-[var(--text-mid)] hover:bg-[var(--brand-ultra)] hover:text-[var(--text)]'
+            ? 'bg-brand-solid text-on-brand'
+            : 'text-ink-mid hover:bg-brand-ultra hover:text-ink'
         )}
       >
         All suppliers
@@ -206,12 +202,12 @@ export function SupplierPriceFilter({
             className={cn(
               'shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition-colors',
               active
-                ? 'bg-[var(--brand-mid)] text-white'
-                : 'text-[var(--text-mid)] hover:bg-[var(--brand-ultra)] hover:text-[var(--text)]'
+                ? 'bg-brand-solid text-on-brand'
+                : 'text-ink-mid hover:bg-brand-ultra hover:text-ink'
             )}
           >
             {String(row.supplier_name)}
-            <span className="ml-1.5 tabular-nums opacity-80">{Number(row.product_count ?? 0)}</span>
+            <span className="ms-1.5 tabular-nums opacity-80">{Number(row.product_count ?? 0)}</span>
           </button>
         )
       })}
@@ -229,17 +225,15 @@ export function ContractPricesSummaryStrip({
   return (
     <section
       data-testid="contract-prices-summary"
-      className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] px-4 py-3"
+      className="rounded-xl border border-line bg-surface px-4 py-3"
     >
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
         <div>
-          <p className="text-xs text-[var(--text-mid)]">Negotiated products</p>
-          <p className="mt-0.5 text-xl font-semibold tabular-nums text-[var(--text)]">
-            {productCount}
-          </p>
+          <p className="text-xs text-ink-mid">Negotiated products</p>
+          <p className="mt-0.5 text-xl font-semibold tabular-nums text-ink">{productCount}</p>
         </div>
         <div>
-          <p className="text-xs text-[var(--text-mid)]">Suppliers</p>
+          <p className="text-xs text-ink-mid">Suppliers</p>
           <p className="mt-0.5 font-medium tabular-nums text-[var(--text)]">{supplierCount}</p>
         </div>
       </div>

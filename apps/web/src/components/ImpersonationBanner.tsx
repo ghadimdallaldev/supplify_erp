@@ -31,7 +31,7 @@ export function ImpersonationBanner() {
 
   return (
     <div
-      className="sticky top-0 z-50 border-b border-[var(--amber-mid)]/35"
+      className="sticky top-0 z-50 border-b border-amber-mid/35"
       role="status"
       aria-live="polite"
     >
@@ -53,7 +53,7 @@ export function ImpersonationBanner() {
             size="sm"
             onClick={handleStop}
             disabled={stopping}
-            className="shrink-0 border-amber-800/25 bg-amber-900/5 text-amber-950 hover:bg-amber-900/10"
+            className="shrink-0 border-control bg-surface text-ink hover:bg-surface-mid"
           >
             {stopping ? 'Exiting…' : 'Exit impersonation'}
           </Button>

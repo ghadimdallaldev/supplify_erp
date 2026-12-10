@@ -29,7 +29,7 @@ export function HistoryTab() {
         description="Recent inventory changes and adjustments"
       >
         <div className="mb-4 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
-          <label htmlFor="history-source-filter" className="text-sm text-[var(--text-muted)]">
+          <label htmlFor="history-source-filter" className="text-sm text-ink-muted">
             Source
           </label>
           <Select value={historySource} onValueChange={setHistorySource}>
@@ -44,12 +44,12 @@ export function HistoryTab() {
           <div className="text-center py-12">Loading history...</div>
         ) : history.length === 0 ? (
           <div className="text-center py-12">
-            <FileText className="h-16 w-16 text-[var(--text-muted)] mx-auto mb-4" />
-            <p className="text-[var(--text-muted)]">No inventory movements yet</p>
+            <FileText className="h-16 w-16 text-ink-muted mx-auto mb-4" />
+            <p className="text-ink-muted">No inventory movements yet</p>
           </div>
         ) : filteredHistory.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[var(--app-border-mid)] py-12 text-center">
-            <p className="text-[var(--text-muted)]">No movements match this filter.</p>
+          <div className="rounded-lg border border-dashed border-line-strong py-12 text-center">
+            <p className="text-ink-muted">No movements match this filter.</p>
           </div>
         ) : (
           <>
@@ -59,16 +59,13 @@ export function HistoryTab() {
                 const source = getMovementSource(movement)
                 const typeLabel = getMovementTypeLabel(movement, source)
                 return (
-                  <div
-                    key={movement.id}
-                    className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4"
-                  >
+                  <div key={movement.id} className="rounded-xl border border-line bg-surface p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-[var(--text)]">
                           {movement.product_name}
                         </p>
-                        <p className="truncate text-xs text-[var(--text-muted)]">
+                        <p className="truncate text-xs text-ink-muted">
                           {movement.product_sku} · {source}
                         </p>
                       </div>
@@ -81,15 +78,15 @@ export function HistoryTab() {
                         {movement.quantity > 0 ? '+' : ''}
                         {movement.quantity}
                       </span>
-                      <span className="text-[var(--text-muted)]">
+                      <span className="text-ink-muted">
                         {movement.balance_before} → {movement.balance_after}
                       </span>
                     </div>
-                    <p className="mt-2 text-xs text-[var(--text-muted)]">
+                    <p className="mt-2 text-xs text-ink-muted">
                       {new Date(movement.created_at).toLocaleString()}
                     </p>
                     {movement.reason ? (
-                      <p className="mt-1 text-xs text-[var(--text-mid)]">{movement.reason}</p>
+                      <p className="mt-1 text-xs text-ink-mid">{movement.reason}</p>
                     ) : null}
                   </div>
                 )
@@ -101,28 +98,28 @@ export function HistoryTab() {
               <table className="w-full">
                 <thead className="bg-[var(--brand-ultra)]">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase">
+                    <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                       Date
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase">
+                    <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                       Product
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase">
+                    <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                       Type
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase">
+                    <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                       Source
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase">
+                    <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                       Quantity
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase">
+                    <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                       Balance Before
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase">
+                    <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                       Balance After
                     </th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-[var(--text-muted)] uppercase">
+                    <th className="px-4 py-3 text-start text-xs font-medium text-ink-muted">
                       Reason
                     </th>
                   </tr>
@@ -133,7 +130,7 @@ export function HistoryTab() {
                     const typeLabel = getMovementTypeLabel(movement, source)
                     return (
                       <tr key={movement.id} className="hover:bg-[var(--brand-ultra)]">
-                        <td className="px-4 py-4 text-sm text-[var(--text)]">
+                        <td className="px-4 py-4 text-sm text-ink">
                           {new Date(movement.created_at).toLocaleString()}
                         </td>
                         <td className="px-4 py-4">
@@ -141,9 +138,7 @@ export function HistoryTab() {
                             <p className="font-medium text-[var(--text)]">
                               {movement.product_name}
                             </p>
-                            <p className="text-sm text-[var(--text-muted)]">
-                              {movement.product_sku}
-                            </p>
+                            <p className="text-sm text-ink-muted">{movement.product_sku}</p>
                           </div>
                         </td>
                         <td className="px-4 py-4">
@@ -151,18 +146,18 @@ export function HistoryTab() {
                             {getMovementTypeText(typeLabel)}
                           </Badge>
                         </td>
-                        <td className="px-4 py-4 text-sm text-[var(--text)]">{source}</td>
-                        <td className="px-4 py-4 text-sm text-[var(--text)]">
+                        <td className="px-4 py-4 text-sm text-ink">{source}</td>
+                        <td className="px-4 py-4 text-sm text-ink">
                           {movement.quantity > 0 ? '+' : ''}
                           {movement.quantity}
                         </td>
-                        <td className="px-4 py-4 text-sm text-[var(--text-muted)]">
+                        <td className="px-4 py-4 text-sm text-ink-muted">
                           {movement.balance_before}
                         </td>
-                        <td className="px-4 py-4 text-sm font-medium text-[var(--text)]">
+                        <td className="px-4 py-4 text-sm font-medium text-ink">
                           {movement.balance_after}
                         </td>
-                        <td className="px-4 py-4 text-sm text-[var(--text-muted)]">
+                        <td className="px-4 py-4 text-sm text-ink-muted">
                           {movement.reason || '-'}
                         </td>
                       </tr>

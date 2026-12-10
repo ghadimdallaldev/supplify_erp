@@ -76,14 +76,14 @@ export function AdminFeaturedPlacementsPanel() {
         {isLoading ? (
           <Skeleton className="h-20 w-full" />
         ) : placements.length === 0 ? (
-          <p className="text-sm text-[var(--text-muted)]">{t('placements.empty')}</p>
+          <p className="text-sm text-ink-muted">{t('placements.empty')}</p>
         ) : (
           <ul className="divide-y divide-[var(--app-border)]">
             {placements.map((p: any) => (
               <li key={p.id} className="py-2 flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-sm font-medium truncate">{p.supplier_name}</p>
-                  <p className="text-xs text-[var(--text-muted)]">
+                  <p className="text-xs text-ink-muted">
                     {p.status === 'pending'
                       ? p.payment_status === 'paid' || p.payment_status === 'waived'
                         ? t('placements.awaitingReview')

@@ -366,7 +366,7 @@ export function UpgradeModal() {
           <DialogHeader className="pe-8">
             <DialogTitle className="flex items-center gap-2">
               {type === 'limit' || (!isBrowseUpgrade && type === 'feature') ? (
-                <TrendingUp className="h-5 w-5 text-amber-600" />
+                <TrendingUp className="h-5 w-5 text-amber" />
               ) : (
                 <TrendingUp className="h-5 w-5 text-[var(--brand-mid)]" />
               )}
@@ -388,19 +388,19 @@ export function UpgradeModal() {
           <div className="space-y-4 py-2">
             {/* Context banner */}
             {type === 'limit' && 'limitKey' in payload && (
-              <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm">
-                <p className="font-medium text-amber-900">
+              <div className="rounded-lg border border-amber-mid/40 bg-amber-pale px-4 py-3 text-sm">
+                <p className="font-medium text-amber">
                   {LIMIT_KEY_LABELS[(payload as any).limitKey] || (payload as any).limitKey}:{' '}
                   {(payload as any).currentUsage} / {(payload as any).limitValue} used
                 </p>
-                <p className="mt-0.5 text-xs text-amber-800">
+                <p className="mt-0.5 text-xs text-amber">
                   You're on the <span className="font-semibold">{currentPlanName}</span> plan.
                 </p>
               </div>
             )}
             {type === 'feature' && 'featureKey' in payload && !isBrowseUpgrade && (
-              <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm">
-                <p className="font-medium text-amber-900">
+              <div className="rounded-lg border border-amber-mid/40 bg-amber-pale px-4 py-3 text-sm">
+                <p className="font-medium text-amber">
                   <span className="font-semibold">
                     {FEATURE_KEY_LABELS[(payload as any).featureKey] ??
                       (payload as any).featureKey.replace(/_/g, ' ')}
@@ -415,12 +415,12 @@ export function UpgradeModal() {
             {recommendation?.recommendedPlanCode &&
               recommendation.reasonCode !== 'CURRENT_BEST' &&
               recommendedCode !== currentCode && (
-                <div className="rounded-lg border border-[var(--brand-pale)] bg-[var(--brand-ultra)] px-4 py-3 text-sm">
+                <div className="rounded-lg border border-brand-pale bg-brand-ultra px-4 py-3 text-sm">
                   <p className="font-medium text-[var(--brand-mid)]">
                     We recommend: <span className="font-semibold">{recommendedPlanName}</span>
                   </p>
                   {(recommendation.reasonText ?? (recommendation as any).reason ?? '').trim() && (
-                    <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                    <p className="mt-0.5 text-xs text-ink-muted">
                       {recommendation.reasonText ?? (recommendation as any).reason}
                     </p>
                   )}
@@ -429,25 +429,25 @@ export function UpgradeModal() {
 
             {/* Loading / error states */}
             {plansLoadingState && (
-              <div className="flex flex-col items-center gap-3 py-8 text-sm text-[var(--text-muted)]">
-                <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--brand-mid)] border-t-transparent" />
+              <div className="flex flex-col items-center gap-3 py-8 text-sm text-ink-muted">
+                <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-mid border-t-transparent" />
                 Loading plans...
               </div>
             )}
             {!plansLoadingState && plansError && (
-              <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+              <p className="rounded-lg border border-amber-mid/40 bg-amber-pale px-4 py-3 text-sm text-amber">
                 We could not load plan options. Try again in a moment or contact support.
               </p>
             )}
             {!plansLoadingState && !plansError && plans.length === 0 && (
-              <p className="rounded-lg border border-[var(--app-border)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--text-muted)]">
+              <p className="rounded-lg border border-line bg-canvas px-4 py-3 text-sm text-ink-muted">
                 No plans are available for your account type yet.
               </p>
             )}
 
             {/* Real table grid — CSS display:contents was breaking row borders */}
             {showPlans && (
-              <div className="overflow-x-auto rounded-xl border border-[var(--app-border)]">
+              <div className="overflow-x-auto rounded-xl border border-line">
                 <table className="w-full min-w-[40rem] table-fixed border-collapse">
                   <colgroup>
                     <col style={{ width: '11.5rem' }} />
@@ -459,11 +459,9 @@ export function UpgradeModal() {
                     <tr>
                       <th
                         scope="col"
-                        className="border-b border-e border-[var(--app-border)] bg-[var(--bg)] p-3 text-start align-bottom sm:p-4"
+                        className="border-b border-e border-line bg-canvas p-3 text-start align-bottom sm:p-4"
                       >
-                        <span className="text-[10px] font-medium uppercase tracking-wide text-[var(--text-muted)]">
-                          Compare
-                        </span>
+                        <span className="text-2xs font-medium text-ink-muted">Compare</span>
                       </th>
                       {plans.map((plan, i) => {
                         const code = (plan.code || '').toLowerCase()
@@ -481,7 +479,7 @@ export function UpgradeModal() {
                             key={plan.id ?? plan.code}
                             scope="col"
                             className={cn(
-                              'border-b border-[var(--app-border)] p-3 text-start align-top font-normal sm:p-4',
+                              'border-b border-line p-3 text-start align-top font-normal sm:p-4',
                               !isLast && 'border-e',
                               isCurrent && 'bg-[var(--brand-ultra)]'
                             )}
@@ -497,22 +495,20 @@ export function UpgradeModal() {
                                   {planLabel}
                                 </span>
                                 {isCurrent && (
-                                  <span className="rounded-full bg-[var(--brand)] px-2 py-0.5 text-[10px] font-semibold text-white">
+                                  <span className="rounded-full bg-brand-solid px-2 py-0.5 text-2xs font-semibold text-on-brand">
                                     Your plan
                                   </span>
                                 )}
                                 {isRecommended && (
-                                  <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold text-white">
+                                  <span className="rounded-full bg-mint-solid px-2 py-0.5 text-2xs font-semibold text-on-brand">
                                     Recommended
                                   </span>
                                 )}
                               </div>
                               {blurb ? (
-                                <p className="text-[11px] leading-snug text-[var(--text-muted)]">
-                                  {blurb}
-                                </p>
+                                <p className="text-[11px] leading-snug text-ink-muted">{blurb}</p>
                               ) : null}
-                              <p className="text-xl font-bold tracking-tight text-[var(--text)]">
+                              <p className="text-xl font-bold tracking-tight text-ink">
                                 {getPlanPrice(plan)}
                               </p>
                               <div className="mt-auto pt-1">
@@ -520,7 +516,7 @@ export function UpgradeModal() {
                                   <button
                                     type="button"
                                     disabled
-                                    className="touch-target w-full cursor-default rounded-md border border-[var(--app-border)] bg-[var(--bg)] py-2 text-xs text-[var(--text-muted)]"
+                                    className="touch-target w-full cursor-default rounded-md border border-line bg-canvas py-2 text-xs text-ink-muted"
                                   >
                                     Current plan
                                   </button>
@@ -528,7 +524,7 @@ export function UpgradeModal() {
                                   <button
                                     type="button"
                                     disabled
-                                    className="touch-target w-full cursor-default rounded-md border border-[var(--app-border)] py-2 text-xs text-[var(--text-muted)]"
+                                    className="touch-target w-full cursor-default rounded-md border border-line py-2 text-xs text-ink-muted"
                                   >
                                     Ask owner
                                   </button>
@@ -550,7 +546,7 @@ export function UpgradeModal() {
                                 ) : isBelow ? (
                                   <button
                                     type="button"
-                                    className="touch-target relative z-10 w-full cursor-pointer rounded-md border border-[var(--app-border)] py-2 text-xs text-[var(--text-muted)] hover:bg-[var(--bg)]"
+                                    className="touch-target relative z-10 w-full cursor-pointer rounded-md border border-line py-2 text-xs text-ink-muted hover:bg-canvas"
                                     onClick={() => handleUpgrade(code)}
                                   >
                                     Downgrade to {planLabel}
@@ -566,10 +562,10 @@ export function UpgradeModal() {
                   {showComparison && (
                     <tbody>
                       {limitKeys.map((key) => (
-                        <tr key={`limit-${key}`} className="border-b border-[var(--app-border)]">
+                        <tr key={`limit-${key}`} className="border-b border-line">
                           <th
                             scope="row"
-                            className="border-e border-[var(--app-border)] bg-[var(--surface)] px-3 py-2.5 text-start text-xs font-medium text-[var(--text-mid)]"
+                            className="border-e border-line bg-surface px-3 py-2.5 text-start text-xs font-medium text-ink-mid"
                           >
                             {LIMIT_KEY_LABELS[key] ?? key}
                           </th>
@@ -591,11 +587,11 @@ export function UpgradeModal() {
                                 key={`${plan.code}-${key}`}
                                 className={cn(
                                   'px-3 py-2.5 text-center text-sm tabular-nums',
-                                  !isLast && 'border-e border-[var(--app-border)]',
+                                  !isLast && 'border-e border-line',
                                   isCurrent &&
                                     'bg-[var(--brand-ultra)] font-semibold text-[var(--brand-mid)]',
-                                  better && 'font-medium text-emerald-700',
-                                  worse && !isCurrent && 'text-[var(--text-muted)]',
+                                  better && 'font-medium text-mint',
+                                  worse && !isCurrent && 'text-ink-muted',
                                   !isCurrent && !better && !worse && 'text-[var(--text)]'
                                 )}
                               >
@@ -610,11 +606,11 @@ export function UpgradeModal() {
                         return (
                           <tr
                             key={`feature-${key}`}
-                            className={cn(!isLastRow && 'border-b border-[var(--app-border)]')}
+                            className={cn(!isLastRow && 'border-b border-line')}
                           >
                             <th
                               scope="row"
-                              className="border-e border-[var(--app-border)] bg-[var(--surface)] px-3 py-2.5 text-start text-xs font-medium text-[var(--text-mid)]"
+                              className="border-e border-line bg-surface px-3 py-2.5 text-start text-xs font-medium text-ink-mid"
                             >
                               {FEATURE_KEY_LABELS[key] ?? key}
                             </th>
@@ -631,7 +627,7 @@ export function UpgradeModal() {
                                   key={`${plan.code}-f-${key}`}
                                   className={cn(
                                     'px-3 py-2.5 text-center',
-                                    !isLast && 'border-e border-[var(--app-border)]',
+                                    !isLast && 'border-e border-line',
                                     isCurrent && 'bg-[var(--brand-ultra)]'
                                   )}
                                 >
@@ -641,20 +637,18 @@ export function UpgradeModal() {
                                         <Check
                                           className={cn(
                                             'h-4 w-4',
-                                            isCurrent
-                                              ? 'text-[var(--brand-mid)]'
-                                              : 'text-emerald-600'
+                                            isCurrent ? 'text-[var(--brand-mid)]' : 'text-mint'
                                           )}
                                           strokeWidth={2.5}
                                         />
                                         {cell.caption && (
-                                          <span className="max-w-[7rem] text-center text-[10px] leading-tight text-[var(--text-muted)]">
+                                          <span className="max-w-[7rem] text-center text-2xs leading-tight text-ink-muted">
                                             {cell.caption}
                                           </span>
                                         )}
                                       </>
                                     ) : (
-                                      <Minus className="h-4 w-4 text-[var(--app-border-mid)]" />
+                                      <Minus className="h-4 w-4 text-line-strong" />
                                     )}
                                   </div>
                                 </td>
@@ -670,7 +664,7 @@ export function UpgradeModal() {
             )}
 
             {!canUpgrade && (
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-ink-muted">
                 Plan changes require workspace owner permissions. Ask your account owner to upgrade.
               </p>
             )}
@@ -678,7 +672,7 @@ export function UpgradeModal() {
         </DialogBody>
 
         {/* Bottom actions outside scroll so taps are not blocked on mobile */}
-        <div className="action-bar shrink-0 flex-col border-t border-[var(--app-border)] bg-[var(--surface)] px-4 py-4 sm:flex-row sm:px-6">
+        <div className="action-bar shrink-0 flex-col border-t border-line bg-surface px-4 py-4 sm:flex-row sm:px-6">
           {canUpgrade && recommendedCode && recommendedCode !== currentCode && (
             <Button
               type="button"

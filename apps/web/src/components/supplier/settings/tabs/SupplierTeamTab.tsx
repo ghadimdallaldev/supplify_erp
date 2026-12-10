@@ -22,7 +22,7 @@ export function SupplierTeamTab() {
         tenantType="SUPPLIER"
         renderInviteForm={
           can('STAFF_INVITE') && supplier?.id
-            ? () => <p className="text-sm text-[var(--text-muted)] mt-2">{t('team.inviteHint')}</p>
+            ? () => <p className="text-sm text-ink-muted mt-2">{t('team.inviteHint')}</p>
             : undefined
         }
       />

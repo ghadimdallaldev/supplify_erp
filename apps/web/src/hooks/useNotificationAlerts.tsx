@@ -33,7 +33,7 @@ function showNotificationToast(
     (id) => (
       <button
         type="button"
-        className="pointer-events-auto flex w-[min(100vw-2rem,380px)] gap-3 rounded-xl border border-[var(--brand)]/25 bg-[var(--surface)] p-4 text-left shadow-lg transition-[transform,opacity] duration-200 ease-out"
+        className="pointer-events-auto flex w-[min(100vw-2rem,380px)] gap-3 rounded-xl border border-brand/25 bg-[var(--surface)] p-4 text-left shadow-lg transition-[transform,opacity] duration-200 ease-out"
         onClick={() => {
           toast.dismiss(id)
           onNavigate(path)

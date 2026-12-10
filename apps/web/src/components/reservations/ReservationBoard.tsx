@@ -25,11 +25,11 @@ import { toast } from 'sonner'
 import { GripVertical } from 'lucide-react'
 
 const STATUS_COLUMN_META: Array<{ id: ReservationStatus; tone: string }> = [
-  { id: 'PENDING', tone: 'border-[var(--amber-mid)]/35 bg-[var(--amber-pale)]' },
-  { id: 'CONFIRMED', tone: 'border-[var(--mint)]/35 bg-[var(--mint-pale)]' },
+  { id: 'PENDING', tone: 'border-amber-mid/35 bg-amber-pale' },
+  { id: 'CONFIRMED', tone: 'border-mint/35 bg-mint-pale' },
   { id: 'SEATED', tone: 'border-[var(--app-border)] bg-[var(--brand-ultra)]' },
-  { id: 'WAITLIST', tone: 'border-amber-200 bg-amber-50' },
-  { id: 'NO_SHOW', tone: 'border-rose-200 bg-rose-50' },
+  { id: 'WAITLIST', tone: 'border-amber-mid/40 bg-amber-pale' },
+  { id: 'NO_SHOW', tone: 'border-red-mid/40 bg-red-pale' },
 ]
 
 interface ReservationBoardProps {
@@ -125,13 +125,13 @@ function SortableReservationCard({
     <div
       ref={setNodeRef}
       style={style}
-      className="group rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3 shadow-sm transition hover:shadow-md"
+      className="group rounded-xl border border-line bg-surface p-3 shadow-sm transition hover:shadow-md"
     >
       <div className="flex gap-2">
         {!readOnly ? (
           <button
             type="button"
-            className="mt-0.5 flex h-11 w-8 shrink-0 touch-none items-center justify-center cursor-grab rounded text-[var(--text-muted)] hover:bg-[var(--brand-ultra)] active:cursor-grabbing"
+            className="mt-0.5 flex h-11 w-8 shrink-0 touch-none items-center justify-center cursor-grab rounded text-ink-muted hover:bg-brand-ultra active:cursor-grabbing"
             aria-label={t('board.dragAriaLabel')}
             {...attributes}
             {...listeners}
@@ -142,10 +142,10 @@ function SortableReservationCard({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="min-w-0 flex-1 basis-28">
-              <p className="break-words text-sm font-semibold text-[var(--text)]">
+              <p className="break-words text-sm font-semibold text-ink">
                 {reservation.customer_name}
               </p>
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-ink-muted">
                 {new Date(reservation.scheduled_at).toLocaleString([], {
                   weekday: 'short',
                   month: 'short',
@@ -159,7 +159,7 @@ function SortableReservationCard({
               {t('common.guests', { count: reservation.party_size })}
             </Badge>
           </div>
-          <div className="mt-2 space-y-1 text-xs text-[var(--text-muted)]">
+          <div className="mt-2 space-y-1 text-xs text-ink-muted">
             <p className={assignedTables ? 'font-medium text-[var(--brand-mid)]' : ''}>
               {assignedTables || t('board.unassigned')}
             </p>
@@ -236,14 +236,14 @@ function WaitlistCard({ entry }: { entry: ReservationWaitlist }) {
   const { t } = useTranslation('reservations')
 
   return (
-    <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-700 shadow-sm">
+    <div className="rounded-xl border border-amber-mid/40 bg-amber-pale p-3 text-xs text-amber shadow-sm">
       <div className="flex items-center justify-between">
-        <span className="font-semibold text-amber-900">{entry.customer_name}</span>
-        <Badge variant="outline" className="border-amber-300 text-amber-700">
+        <span className="font-semibold text-amber">{entry.customer_name}</span>
+        <Badge variant="outline" className="border-amber-mid text-amber">
           {t('board.pax', { count: entry.party_size })}
         </Badge>
       </div>
-      <div className="mt-1 space-y-1 text-amber-800">
+      <div className="mt-1 space-y-1 text-amber">
         <p>
           {t('board.requested')}{' '}
           {new Date(entry.requested_at).toLocaleTimeString([], {
@@ -358,7 +358,7 @@ export function ReservationBoard({
             <CardTitle className="text-xl">{t('board.title')}</CardTitle>
             <CardDescription>{t('board.description')}</CardDescription>
           </div>
-          <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-ink-muted">
             <Badge variant="secondary" className="bg-[var(--brand-pale)] text-[var(--brand-mid)]">
               {t('board.totalSeats', { count: totalCapacity })}
             </Badge>
@@ -374,16 +374,11 @@ export function ReservationBoard({
             {columns.map((column) => (
               <div
                 key={column.id}
-                className="flex min-w-0 flex-col rounded-2xl border border-[var(--app-border)] bg-[var(--brand-ultra)]/70 p-3 sm:p-4"
+                className="flex min-w-0 flex-col rounded-2xl border border-line bg-brand-ultra/70 p-3 sm:p-4"
               >
                 <div className="mb-3 flex items-center justify-between">
-                  <h3 className="text-sm font-semibold uppercase tracking-wide text-[var(--text-muted)]">
-                    {column.title}
-                  </h3>
-                  <Badge
-                    variant="secondary"
-                    className="bg-[var(--surface)] text-[var(--text-muted)] shadow"
-                  >
+                  <h3 className="text-sm font-semibold text-ink-muted">{column.title}</h3>
+                  <Badge variant="secondary" className="bg-surface text-ink-muted shadow">
                     {column.reservations.length}
                   </Badge>
                 </div>
@@ -407,17 +402,13 @@ export function ReservationBoard({
                         />
                       ))
                     ) : (
-                      <p className="text-xs italic text-[var(--text-muted)]">
-                        {t('board.dropHere')}
-                      </p>
+                      <p className="text-xs italic text-ink-muted">{t('board.dropHere')}</p>
                     )}
                   </SortableContext>
                 </ColumnDropZone>
                 {column.id === 'WAITLIST' && waitlist.length > 0 ? (
                   <div className="mt-4 space-y-2">
-                    <p className="text-xs font-semibold uppercase text-amber-600">
-                      {t('board.liveWaitlist')}
-                    </p>
+                    <p className="text-xs font-semibold text-amber">{t('board.liveWaitlist')}</p>
                     {waitlist.map((entry) => (
                       <WaitlistCard key={entry.id} entry={entry} />
                     ))}
@@ -427,9 +418,7 @@ export function ReservationBoard({
             ))}
           </div>
         </DndContext>
-        {updating ? (
-          <p className="mt-4 text-sm text-[var(--text-muted)]">{t('common.saving')}</p>
-        ) : null}
+        {updating ? <p className="mt-4 text-sm text-ink-muted">{t('common.saving')}</p> : null}
       </CardContent>
     </Card>
   )
@@ -447,7 +436,7 @@ function ColumnDropZone({
   return (
     <div
       ref={setNodeRef}
-      className={`flex-1 space-y-3 rounded-xl border border-dashed border-[var(--app-border)] bg-white/40 p-3 transition ${
+      className={`flex-1 space-y-3 rounded-xl border border-dashed border-line bg-white/40 p-3 transition ${
         isOver ? 'border-[var(--brand)] bg-[var(--brand-pale)]' : ''
       }`}
     >

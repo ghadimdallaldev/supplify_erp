@@ -43,12 +43,10 @@ export const InventoryStockBar = memo(function InventoryStockBar({
         <div className="flex items-baseline justify-between gap-2 text-xs">
           <span className="font-semibold tabular-nums text-[var(--text)]">
             {quantity}
-            {unit ? (
-              <span className="ml-0.5 font-medium text-[var(--text-muted)]">{unit}</span>
-            ) : null}
+            {unit ? <span className="ms-0.5 font-medium text-ink-muted">{unit}</span> : null}
           </span>
           {threshold > 0 ? (
-            <span className="text-[var(--text-muted)] tabular-nums">
+            <span className="text-ink-muted tabular-nums">
               min {threshold}
               {unit ? ` ${unit}` : ''}
             </span>
@@ -56,7 +54,7 @@ export const InventoryStockBar = memo(function InventoryStockBar({
         </div>
       ) : null}
       <div
-        className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--app-border)]"
+        className="h-1.5 w-full overflow-hidden rounded-full bg-line"
         role="progressbar"
         aria-valuenow={fill}
         aria-valuemin={0}

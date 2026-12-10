@@ -123,12 +123,12 @@ export function OrgOverviewPage() {
 
         {kpis ? (
           <div className="grid gap-3 sm:grid-cols-3 mb-6">
-            <div className="rounded-lg border border-[var(--app-border)] p-4">
-              <p className="text-xs text-[var(--text-muted)]">Orders (period)</p>
+            <div className="rounded-lg border border-line p-4">
+              <p className="text-xs text-ink-muted">Orders (period)</p>
               <p className="text-2xl font-semibold mt-1">{kpis.order_count}</p>
             </div>
-            <div className="rounded-lg border border-[var(--app-border)] p-4">
-              <p className="text-xs text-[var(--text-muted)]">Revenue (period)</p>
+            <div className="rounded-lg border border-line p-4">
+              <p className="text-xs text-ink-muted">Revenue (period)</p>
               <p className="text-2xl font-semibold mt-1">
                 {kpis.revenue_by_currency?.length
                   ? kpis.revenue_by_currency
@@ -139,16 +139,14 @@ export function OrgOverviewPage() {
                     : formatMoney(Number(kpis.total_revenue), kpis.currency || 'USD')}
               </p>
             </div>
-            <div className="rounded-lg border border-[var(--app-border)] p-4">
-              <p className="text-xs text-[var(--text-muted)]">Active Branch Accounts</p>
+            <div className="rounded-lg border border-line p-4">
+              <p className="text-xs text-ink-muted">Active Branch Accounts</p>
               <p className="text-2xl font-semibold mt-1">{kpis.active_branch_accounts}</p>
             </div>
           </div>
         ) : null}
 
-        {isLoading && (
-          <p className="text-sm text-[var(--text-muted)]">{t('org.loadingBranches')}</p>
-        )}
+        {isLoading && <p className="text-sm text-ink-muted">{t('org.loadingBranches')}</p>}
 
         <div className="grid gap-4 sm:grid-cols-2">
           {branches.map((branch) => {
@@ -163,25 +161,25 @@ export function OrgOverviewPage() {
             return (
               <div
                 key={b.id}
-                className="rounded-lg border border-[var(--app-border)] p-4 hover:border-[var(--primary)] transition-colors"
+                className="rounded-lg border border-line p-4 hover:border-[var(--primary)] transition-colors"
               >
                 <div className="flex items-start gap-3">
-                  <Building2 className="h-5 w-5 text-[var(--text-muted)] shrink-0 mt-0.5" />
+                  <Building2 className="h-5 w-5 text-ink-muted shrink-0 mt-0.5" />
                   <div className="flex-1 min-w-0">
                     <div className="font-medium flex items-center gap-2">
                       {b.name}
                       {b.is_main_branch && (
-                        <span className="text-xs rounded bg-[var(--surface-muted)] px-1.5 py-0.5">
+                        <span className="text-xs rounded bg-surface-muted px-1.5 py-0.5">
                           {t('org.main')}
                         </span>
                       )}
                       {b.is_branch_active === false && (
-                        <span className="text-xs rounded bg-amber-100 text-amber-900 px-1.5 py-0.5">
+                        <span className="text-xs rounded bg-amber-pale text-amber px-1.5 py-0.5">
                           {t('org.inactive')}
                         </span>
                       )}
                     </div>
-                    <p className="text-sm text-[var(--text-muted)] mt-1">
+                    <p className="text-sm text-ink-muted mt-1">
                       {t('org.staffOrders', {
                         staff: b.staff_count ?? 0,
                         orders: b.order_count ?? 0,
@@ -199,7 +197,7 @@ export function OrgOverviewPage() {
                       {canManageOrg && (
                         <Link
                           to={`/app/org/branches/${b.id}`}
-                          className="inline-flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--brand)]"
+                          className="inline-flex items-center gap-1 text-ink-muted hover:text-brand"
                         >
                           <Settings className="h-3.5 w-3.5" />
                           {t('org.invitations')}

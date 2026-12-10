@@ -106,7 +106,7 @@ export function AddToOrderingListButton({
       <Button size="sm" variant="secondary" disabled={creating} onClick={handleCreateAndAdd}>
         + New list
       </Button>
-      <Link to={`/app/quick-lists?supplier=${supplierId}`} className="text-xs text-[var(--brand)]">
+      <Link to={`/app/quick-lists?supplier=${supplierId}`} className="text-xs text-brand">
         View my ordering lists
       </Link>
       <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>

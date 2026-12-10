@@ -1,12 +1,7 @@
 import { cn } from '../../lib/utils'
 
 function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn('skeleton-shimmer rounded-md bg-[var(--app-border)]', className)}
-      {...props}
-    />
-  )
+  return <div className={cn('skeleton-shimmer rounded-md bg-surface-mid', className)} {...props} />
 }
 
 /** Standard table-row loading placeholder: `rows` lines of `columns` cells. */

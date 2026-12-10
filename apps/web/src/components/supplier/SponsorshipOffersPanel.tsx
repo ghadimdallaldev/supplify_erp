@@ -63,8 +63,8 @@ export function SponsorshipOffersPanel() {
   }
   if (isError) {
     return (
-      <div className="rounded-xl border border-[var(--app-border)] p-4 mb-4 text-center text-sm">
-        <p className="text-[var(--text-muted)]">Could not load sponsorship offers.</p>
+      <div className="rounded-xl border border-line p-4 mb-4 text-center text-sm">
+        <p className="text-ink-muted">Could not load sponsorship offers.</p>
         <Button size="sm" variant="outline" className="mt-2" onClick={() => refetch()}>
           Retry
         </Button>
@@ -93,12 +93,12 @@ export function SponsorshipOffersPanel() {
           return (
             <div
               key={offer.id}
-              className="rounded-lg border border-[var(--app-border)] p-3 space-y-3"
+              className="rounded-lg border border-line p-3 space-y-3"
               data-testid={`sponsorship-offer-${offer.id}`}
             >
               <div>
                 <p className="font-medium">{offer.supplier_name || 'Supplier'}</p>
-                <p className="text-xs text-[var(--text-muted)] mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   Status: <span className="font-medium">{offer.status}</span>
                   {offer.offer_expires_at && offer.status === 'offered'
                     ? ` · Offer expires ${new Date(offer.offer_expires_at).toLocaleDateString()}`
@@ -113,7 +113,7 @@ export function SponsorshipOffersPanel() {
                     </label>
                     <select
                       id={`plan-${offer.id}`}
-                      className="mt-1 w-full rounded-md border border-[var(--app-border)] bg-transparent px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-md border border-line bg-transparent px-3 py-2 text-sm"
                       value={selectedPlanId || ''}
                       onChange={(e) =>
                         setPlanByOffer((prev) => ({ ...prev, [offer.id]: e.target.value }))
@@ -126,7 +126,7 @@ export function SponsorshipOffersPanel() {
                       ))}
                     </select>
                   </div>
-                  <p className="text-sm text-[var(--text)]">
+                  <p className="text-sm text-ink">
                     {offer.supplier_name || 'Your supplier'} will pay for your first month on the{' '}
                     {selectedPlan?.name || 'selected'} plan after your free trial. After the
                     sponsored month ends, your subscription will continue at ${monthly.toFixed(2)}{' '}
@@ -172,7 +172,7 @@ export function SponsorshipOffersPanel() {
                 </>
               )}
               {offer.status !== 'offered' && (
-                <p className="text-sm text-[var(--text-muted)]">
+                <p className="text-sm text-ink-muted">
                   {offer.status === 'payment_pending' &&
                     'Waiting for the supplier to pay the one-time sponsorship invoice.'}
                   {offer.status === 'scheduled' &&
