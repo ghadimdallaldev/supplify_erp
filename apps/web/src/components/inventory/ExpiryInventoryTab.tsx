@@ -24,7 +24,7 @@ const STATUS_OPTIONS = [
 function statusBadge(status: string) {
   if (status === 'expired') return <Badge variant="destructive">Expired</Badge>
   if (status === 'expiring_soon')
-    return <Badge className="bg-amber-100 text-amber-900">Expiring soon</Badge>
+    return <Badge className="bg-amber-pale text-amber">Expiring soon</Badge>
   return <Badge variant="secondary">Safe</Badge>
 }
 
@@ -137,7 +137,7 @@ export function ExpiryInventoryTab() {
 
       {suppliers.length > 0 && (
         <div className="flex flex-wrap gap-2 items-center">
-          <span className="text-xs text-[var(--text-muted)]">Supplier:</span>
+          <span className="text-xs text-ink-muted">Supplier:</span>
           <Button
             size="sm"
             variant={supplierFilter === 'ALL' ? 'default' : 'outline'}
@@ -159,13 +159,13 @@ export function ExpiryInventoryTab() {
       )}
 
       {lots.length === 0 ? (
-        <p className="text-sm text-[var(--text-muted)] py-8 text-center rounded-xl border border-dashed border-[var(--app-border)]">
+        <p className="text-sm text-ink-muted py-8 text-center rounded-xl border border-dashed border-line">
           No tracked expiry lots yet. Add during receiving or manually above.
         </p>
       ) : (
-        <div className="rounded-xl border border-[var(--app-border)] overflow-hidden">
+        <div className="rounded-xl border border-line overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="bg-[var(--surface-muted)] text-left text-xs text-[var(--text-muted)]">
+            <thead className="bg-surface-muted text-start text-xs text-ink-muted">
               <tr>
                 <th className="p-3">Item</th>
                 <th className="p-3">Qty</th>
@@ -188,16 +188,14 @@ export function ExpiryInventoryTab() {
                   status: string
                   batchLotNumber?: string
                 }) => (
-                  <tr key={lot.id} className="border-t border-[var(--app-border)]">
+                  <tr key={lot.id} className="border-t border-line">
                     <td className="p-3">
                       <div className="font-medium">{lot.itemName}</div>
                       {lot.productSku && (
-                        <div className="text-xs text-[var(--text-muted)]">{lot.productSku}</div>
+                        <div className="text-xs text-ink-muted">{lot.productSku}</div>
                       )}
                       {lot.batchLotNumber && (
-                        <div className="text-xs text-[var(--text-muted)]">
-                          Lot: {lot.batchLotNumber}
-                        </div>
+                        <div className="text-xs text-ink-muted">Lot: {lot.batchLotNumber}</div>
                       )}
                     </td>
                     <td className="p-3">
@@ -211,7 +209,7 @@ export function ExpiryInventoryTab() {
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="text-red-600"
+                          className="text-red"
                           onClick={() => handleDelete(lot.id)}
                         >
                           Remove

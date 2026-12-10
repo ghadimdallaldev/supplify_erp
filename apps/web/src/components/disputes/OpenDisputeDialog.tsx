@@ -170,7 +170,7 @@ export function OpenDisputeDialog({
         ) : (
           <div className="space-y-4">
             {ineligible && (
-              <p className="text-sm text-amber-700 dark:text-amber-400 rounded-md border border-amber-200 px-3 py-2">
+              <p className="text-sm text-amber dark:text-amber rounded-md border border-amber-mid/40 px-3 py-2">
                 {disputeEligibilityMessage(orderStatus)}
               </p>
             )}
@@ -217,7 +217,7 @@ export function OpenDisputeDialog({
                     return (
                       <div
                         key={item.orderItemId}
-                        className="flex flex-wrap items-start gap-2 text-sm border-b border-[var(--app-border)] pb-2 last:border-0"
+                        className="flex flex-wrap items-start gap-2 text-sm border-b border-line pb-2 last:border-0"
                       >
                         <input
                           type="checkbox"
@@ -232,7 +232,7 @@ export function OpenDisputeDialog({
                         />
                         <div className="flex-1 min-w-[140px]">
                           <p className="font-medium">{item.productName}</p>
-                          <p className="text-[var(--text-muted)] text-xs">
+                          <p className="text-ink-muted text-xs">
                             {t('openDialog.ordered')}: {item.quantityOrdered} {unit} ·{' '}
                             {t('openDialog.received')}:{' '}
                             <Input
@@ -266,7 +266,7 @@ export function OpenDisputeDialog({
                     )
                   })}
                 </div>
-                <p className="text-xs text-[var(--text-muted)] mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   {t('openDialog.linesSelected', { count: includedCount })}
                 </p>
               </div>

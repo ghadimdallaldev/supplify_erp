@@ -49,15 +49,15 @@ function SummaryCard({
     tone === 'warn'
       ? 'text-[var(--red)]'
       : tone === 'muted'
-        ? 'text-[var(--text-muted)]'
+        ? 'text-ink-muted'
         : 'text-[var(--text)]'
 
   return (
     <div
-      className="rounded-md border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2"
+      className="rounded-md border border-line bg-surface px-3 py-2"
       data-testid={`image-import-stat-${label.toLowerCase().replace(/\s+/g, '-')}`}
     >
-      <p className="text-xs text-[var(--text-muted)]">{label}</p>
+      <p className="text-xs text-ink-muted">{label}</p>
       <p className={`text-lg font-semibold tabular-nums ${valueClass}`}>{formatNumber(value)}</p>
     </div>
   )
@@ -85,10 +85,10 @@ function PreviewDetailSection({
   if (!rows.length) return null
 
   return (
-    <div className="rounded-md border border-[var(--app-border)]" data-testid={testId}>
+    <div className="rounded-md border border-line" data-testid={testId}>
       <button
         type="button"
-        className="flex w-full items-center justify-between px-3 py-2 text-left text-sm font-medium hover:bg-[var(--bg)]"
+        className="flex w-full items-center justify-between px-3 py-2 text-start text-sm font-medium hover:bg-canvas"
         onClick={() => setExpanded((prev) => !prev)}
         aria-expanded={expanded}
       >
@@ -96,18 +96,18 @@ function PreviewDetailSection({
           {title} ({rows.length})
         </span>
         {expanded ? (
-          <ChevronUp className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+          <ChevronUp className="h-4 w-4 shrink-0 text-ink-muted" />
         ) : (
-          <ChevronDown className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+          <ChevronDown className="h-4 w-4 shrink-0 text-ink-muted" />
         )}
       </button>
       {expanded && (
-        <div className="max-h-40 overflow-x-auto border-t border-[var(--app-border)]">
+        <div className="max-h-40 overflow-x-auto border-t border-line">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[var(--brand-ultra)] border-b">
+              <tr className="bg-brand-ultra border-b">
                 {columns.map((col) => (
-                  <th key={col.key} className="px-3 py-2 text-left font-medium">
+                  <th key={col.key} className="px-3 py-2 text-start font-medium">
                     {col.label}
                   </th>
                 ))}
@@ -448,11 +448,11 @@ export function ProductImageImportDialog({ open, onOpenChange }: ProductImageImp
                 disabled={uploading || isProgressPhase}
                 className="cursor-pointer"
               />
-              <p className="text-sm text-[var(--text-muted)]">
+              <p className="text-sm text-ink-muted">
                 <Trans i18nKey="imageImport.zipSkuHint" ns="products" />
               </p>
               {zipFile && (
-                <p className="text-sm text-[var(--text-muted)]">
+                <p className="text-sm text-ink-muted">
                   {t('imageImport.fileInfo', {
                     name: zipFile.name,
                     size: formatNumber(zipFile.size / 1024, { maximumFractionDigits: 1 }),
@@ -484,14 +484,14 @@ export function ProductImageImportDialog({ open, onOpenChange }: ProductImageImp
                 disabled={uploading || isProgressPhase}
                 className="cursor-pointer"
               />
-              <p className="text-sm text-[var(--text-muted)]">
+              <p className="text-sm text-ink-muted">
                 <Trans i18nKey="imageImport.mappingHint" ns="products" />
               </p>
             </div>
           </TabsContent>
 
           <TabsContent value="url_csv" className="pt-2">
-            <div className="rounded-md border border-[var(--app-border)] bg-[var(--brand-ultra)] p-4 text-sm text-[var(--brand-mid)]">
+            <div className="rounded-md border border-line bg-brand-ultra p-4 text-sm text-brand-mid">
               <p className="font-medium text-[var(--text)]">{t('imageImport.urlCsvTitle')}</p>
               <p className="mt-2">
                 <Trans i18nKey="imageImport.urlCsvDescription" ns="products" />
@@ -501,12 +501,10 @@ export function ProductImageImportDialog({ open, onOpenChange }: ProductImageImp
         </Tabs>
 
         {tab !== 'url_csv' && (
-          <div className="flex items-center justify-between rounded-md border border-[var(--app-border)] px-3 py-2">
+          <div className="flex items-center justify-between rounded-md border border-line px-3 py-2">
             <div>
               <p className="text-sm font-medium">{t('imageImport.replaceExisting')}</p>
-              <p className="text-xs text-[var(--text-muted)]">
-                {t('imageImport.replaceExistingHint')}
-              </p>
+              <p className="text-xs text-ink-muted">{t('imageImport.replaceExistingHint')}</p>
             </div>
             <Switch
               checked={replaceExisting}
@@ -518,7 +516,7 @@ export function ProductImageImportDialog({ open, onOpenChange }: ProductImageImp
         )}
 
         {(uploading || isPreviewing) && (
-          <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+          <div className="flex items-center gap-2 text-sm text-ink-muted">
             <Loader2 className="h-4 w-4 animate-spin" />
             {uploading ? t('imageImport.uploading') : t('imageImport.buildingPreview')}
           </div>
@@ -555,7 +553,7 @@ export function ProductImageImportDialog({ open, onOpenChange }: ProductImageImp
               />
             </div>
             {preview.summary.skippedExisting > 0 && (
-              <p className="text-sm text-[var(--text-muted)]">
+              <p className="text-sm text-ink-muted">
                 {t('imageImport.skippedExisting', { count: preview.summary.skippedExisting })}
               </p>
             )}
@@ -592,14 +590,14 @@ export function ProductImageImportDialog({ open, onOpenChange }: ProductImageImp
           <div className="space-y-3" data-testid="image-import-progress">
             <div className="flex items-center justify-between text-sm">
               <span className="font-medium capitalize">{job.status}…</span>
-              <span className="text-[var(--text-muted)]">
+              <span className="text-ink-muted">
                 {t('imageImport.filesProgress', {
                   processed: job.processed,
                   total: job.total_files,
                 })}
               </span>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-[var(--app-border)]">
+            <div className="h-2 overflow-hidden rounded-full bg-line">
               <div
                 className="h-full bg-[var(--brand)] transition-all duration-300"
                 style={{ width: `${progressPercent}%` }}
@@ -610,7 +608,7 @@ export function ProductImageImportDialog({ open, onOpenChange }: ProductImageImp
 
         {isCompletePhase && job && (
           <div
-            className="space-y-2 rounded-md border border-[var(--app-border)] px-3 py-2 text-sm"
+            className="space-y-2 rounded-md border border-line px-3 py-2 text-sm"
             data-testid="image-import-summary"
           >
             <p>

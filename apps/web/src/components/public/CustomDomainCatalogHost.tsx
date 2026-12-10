@@ -47,8 +47,8 @@ export function CustomDomainCatalogHost({ children }: { children: ReactNode }) {
 
   if (isError || !data?.slug) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[var(--brand-ultra)] p-6 text-center">
-        <p className="text-sm text-[var(--text-mid)]">
+      <div className="flex min-h-dvh items-center justify-center bg-brand-ultra p-6 text-center">
+        <p className="text-sm text-ink-mid">
           This domain is not configured for a Supplify catalog yet.
         </p>
       </div>

@@ -114,12 +114,12 @@ export function CategoryCombobox({
                   size="sm"
                 />
                 <span className="truncate">{localizedName(selected.leaf, i18n.language)}</span>
-                <span className="truncate text-xs text-[var(--text-muted)]">
+                <span className="truncate text-xs text-ink-muted">
                   {localizedName(selected.dept, i18n.language)}
                 </span>
               </span>
             ) : (
-              <span className="text-[var(--text-muted)]">{t('form.selectCategory')}</span>
+              <span className="text-ink-muted">{t('form.selectCategory')}</span>
             )}
             <ChevronsUpDown className="ms-2 h-4 w-4 shrink-0 opacity-60" aria-hidden="true" />
           </Button>
@@ -158,7 +158,7 @@ export function CategoryCombobox({
 
       {suggestions.length > 0 ? (
         <div className="flex flex-wrap items-center gap-1.5" aria-live="polite">
-          <span className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)]">
+          <span className="inline-flex items-center gap-1 text-xs text-ink-muted">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             {t('form.suggested')}
           </span>
@@ -174,11 +174,11 @@ export function CategoryCombobox({
                   'rounded-full border px-2.5 py-0.5 text-xs transition-colors duration-150',
                   active
                     ? 'border-[var(--brand)] bg-[var(--brand-pale)] text-[var(--brand-mid)]'
-                    : 'border-[var(--app-border)] text-[var(--text-mid)] hover:bg-[var(--app-bg-subtle)]'
+                    : 'border-line text-ink-mid hover:bg-subtle'
                 )}
               >
                 {localizedName({ name: s.name, name_ar: s.name_ar }, i18n.language)}
-                <span className="ms-1 text-[var(--text-muted)]">
+                <span className="ms-1 text-ink-muted">
                   ·{' '}
                   {localizedName(
                     { name: s.departmentName, name_ar: s.departmentNameAr },

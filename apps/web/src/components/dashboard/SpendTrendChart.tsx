@@ -2,6 +2,8 @@ import type { ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ResponsiveContainer, BarChart, Bar, CartesianGrid, Tooltip, XAxis } from 'recharts'
 import { formatCurrency } from '../../utils/format'
+import { chartTheme } from '../../lib/chartTheme'
+import { ChartTooltipContent } from '../ui/chart-tooltip'
 
 const ChartBar = Bar as unknown as ComponentType<any>
 const ChartTooltip = Tooltip as unknown as ComponentType<any>
@@ -39,31 +41,25 @@ export function SpendTrendChart({ data }: SpendTrendChartProps) {
           margin={{ top: 8, right: 8, left: 8, bottom: 0 }}
           maxBarSize={28}
         >
-          <CartesianGrid vertical={false} stroke="var(--app-border)" strokeDasharray="3 4" />
+          <CartesianGrid vertical={false} stroke={chartTheme.grid} strokeDasharray="3 4" />
           <XAxis
             dataKey="name"
             tickFormatter={formatDate}
             tickLine={false}
             axisLine={false}
             minTickGap={24}
-            tick={{ fontSize: 11, fill: 'var(--text-muted)' }}
+            tick={chartTheme.tick}
           />
           <ChartBar
             dataKey="value"
-            fill="var(--brand)"
+            fill={chartTheme.series[0]}
             radius={[4, 4, 0, 0]}
             isAnimationActive={false}
           />
           <ChartTooltip
-            cursor={{ fill: 'var(--app-bg-subtle)' }}
+            cursor={chartTheme.cursor}
             labelFormatter={formatDate}
-            contentStyle={{
-              background: 'var(--surface)',
-              border: '1px solid var(--app-border)',
-              borderRadius: 9,
-              fontSize: 11,
-              color: 'var(--text)',
-            }}
+            content={<ChartTooltipContent />}
             formatter={(v: number | string) => [
               formatCurrency(Number(v)),
               t('widgets.spendTrend.tooltipLabel'),

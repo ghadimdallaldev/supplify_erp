@@ -88,40 +88,40 @@ export function RestaurantMemberInviteModal({ open, onClose }: Props) {
             </DialogHeader>
             <div className="space-y-3">
               {rolesLoading ? (
-                <p className="text-sm text-[var(--text-muted)]">Loading roles…</p>
+                <p className="text-sm text-ink-muted">Loading roles…</p>
               ) : rolesForbidden ? (
-                <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-3 py-2">
+                <p className="text-sm text-amber bg-amber-pale border border-amber-mid/40 rounded-md px-3 py-2">
                   You don&apos;t have permission to invite team members. Ask an owner or manager, or
                   upgrade if team management is locked on your plan.
                 </p>
               ) : roles.length === 0 ? (
-                <p className="text-sm text-[var(--text-muted)]">
+                <p className="text-sm text-ink-muted">
                   No roles are configured yet. Save your restaurant profile and try again, or
                   contact support if this persists.
                 </p>
               ) : null}
               <label className="block text-sm">
-                <span className="text-[var(--text-muted)]">Full name</span>
+                <span className="text-ink-muted">Full name</span>
                 <input
-                  className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-md border border-line px-3 py-2 text-sm"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                 />
               </label>
               <label className="block text-sm">
-                <span className="text-[var(--text-muted)]">
+                <span className="text-ink-muted">
                   Email (required — invitee must sign up with this address)
                 </span>
                 <input
                   type="email"
                   required
-                  className="mt-1 w-full rounded-md border border-[var(--app-border)] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-md border border-line px-3 py-2 text-sm"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </label>
               <label className="block text-sm">
-                <span className="text-[var(--text-muted)]">Role</span>
+                <span className="text-ink-muted">Role</span>
                 <Select
                   value={roleId}
                   onValueChange={(value) => {
@@ -140,9 +140,7 @@ export function RestaurantMemberInviteModal({ open, onClose }: Props) {
                   </SelectTrigger>
                 </Select>
                 {selectedRoleName && ROLE_HELP[selectedRoleName] && (
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">
-                    {ROLE_HELP[selectedRoleName]}
-                  </p>
+                  <p className="mt-1 text-xs text-ink-muted">{ROLE_HELP[selectedRoleName]}</p>
                 )}
               </label>
               <Button
@@ -161,12 +159,12 @@ export function RestaurantMemberInviteModal({ open, onClose }: Props) {
           <>
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-green-600" />
+                <CheckCircle2 className="h-5 w-5 text-mint" />
                 Invitation Sent
               </DialogTitle>
             </DialogHeader>
             <div className="space-y-3">
-              <p className="text-sm text-[var(--text-muted)]">
+              <p className="text-sm text-ink-muted">
                 An invitation has been sent to <strong>{email}</strong>. They&apos;ll receive an
                 email with a link to join.
               </p>

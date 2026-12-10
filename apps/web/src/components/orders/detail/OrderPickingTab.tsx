@@ -60,12 +60,12 @@ function TransferPanel({
   }
 
   return (
-    <div className="rounded-lg border border-[var(--app-border)] p-4 space-y-3">
+    <div className="rounded-lg border border-line p-4 space-y-3">
       <div>
         <p className="font-semibold">
           {assignment.order_item_id ? 'Item fulfillment leg' : 'Order fulfillment leg'}
         </p>
-        <p className="text-sm text-[var(--text-muted)]">
+        <p className="text-sm text-ink-muted">
           Transfer only this warehouse leg. Other supplier or warehouse lines remain unchanged.
         </p>
       </div>
@@ -76,7 +76,7 @@ function TransferPanel({
           </Label>
           <select
             id={`transfer-warehouse-${assignment.id}`}
-            className="w-full rounded-md border border-[var(--app-border)] bg-background px-3 py-2 text-sm"
+            className="w-full rounded-md border border-line bg-background px-3 py-2 text-sm"
             value={targetWarehouseId}
             onChange={(event) => setTargetWarehouseId(event.target.value)}
           >
@@ -170,7 +170,7 @@ export function OrderPickingTab({ orderId }: OrderPickingTabProps) {
             <CardDescription>{t('pickingTab.description')}</CardDescription>
           </div>
           <Button onClick={() => handlePrintPackingSlip()}>
-            <Printer className="h-4 w-4 mr-2" />
+            <Printer className="h-4 w-4 me-2" />
             {t('pickingTab.printPickingList')}
           </Button>
         </div>
@@ -203,28 +203,24 @@ export function OrderPickingTab({ orderId }: OrderPickingTabProps) {
               <div key={item.id || idx} className="border rounded-lg p-4">
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
                   <div>
-                    <p className="text-sm font-medium text-[var(--text-muted)]">
-                      {t('pickingTab.product')}
-                    </p>
+                    <p className="text-sm font-medium text-ink-muted">{t('pickingTab.product')}</p>
                     <p className="font-semibold">{item.product_name}</p>
-                    <p className="text-xs text-[var(--text-muted)] mt-1">
+                    <p className="text-xs text-ink-muted mt-1">
                       {t('pickingTab.sku', { sku: item.product_sku })}
                     </p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-[var(--text-muted)]">
-                      {t('pickingTab.quantity')}
-                    </p>
+                    <p className="text-sm font-medium text-ink-muted">{t('pickingTab.quantity')}</p>
                     <p className="text-lg font-bold">{item.quantity}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-[var(--text-muted)]">
+                    <p className="text-sm font-medium text-ink-muted">
                       {t('pickingTab.warehouseLocation')}
                     </p>
                     <p className="font-medium">{warehouseLabel}</p>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-[var(--text-muted)]">
+                    <p className="text-sm font-medium text-ink-muted">
                       {t('pickingTab.lotExpiry')}
                     </p>
                     <p className="text-sm">—</p>
@@ -232,7 +228,7 @@ export function OrderPickingTab({ orderId }: OrderPickingTabProps) {
                 </div>
                 {item.picking_notes && (
                   <div className="mt-3 pt-3 border-t">
-                    <p className="text-sm font-medium text-[var(--text-muted)]">
+                    <p className="text-sm font-medium text-ink-muted">
                       {t('pickingTab.pickingNotes')}
                     </p>
                     <p className="text-sm">{item.picking_notes}</p>

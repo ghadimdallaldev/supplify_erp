@@ -419,16 +419,16 @@ export function InvoicesPage() {
             !apiIntegrationsEnabled ? null : isRestaurant ? (
               <Button variant="outline" onClick={handleExportCsv} disabled={exportingCsv}>
                 {exportingCsv ? (
-                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                  <Loader2 className="h-4 w-4 me-2 animate-spin" />
                 ) : (
-                  <Download className="h-4 w-4 mr-2" />
+                  <Download className="h-4 w-4 me-2" />
                 )}
                 {t('page.exportCsv')}
               </Button>
             ) : (
               <div className="flex min-w-0 flex-wrap items-end gap-2">
                 <div>
-                  <Label htmlFor="export-from" className="text-xs text-[var(--text-mid)]">
+                  <Label htmlFor="export-from" className="text-xs text-ink-mid">
                     {t('page.from')}
                   </Label>
                   <Input
@@ -440,7 +440,7 @@ export function InvoicesPage() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="export-to" className="text-xs text-[var(--text-mid)]">
+                  <Label htmlFor="export-to" className="text-xs text-ink-mid">
                     {t('page.to')}
                   </Label>
                   <Input
@@ -452,7 +452,7 @@ export function InvoicesPage() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="export-type" className="text-xs text-[var(--text-mid)]">
+                  <Label htmlFor="export-type" className="text-xs text-ink-mid">
                     {t('page.export')}
                   </Label>
                   <Select
@@ -468,9 +468,9 @@ export function InvoicesPage() {
                 </div>
                 <Button variant="outline" onClick={handleExportCsv} disabled={exportingCsv}>
                   {exportingCsv ? (
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    <Loader2 className="h-4 w-4 me-2 animate-spin" />
                   ) : (
-                    <Download className="h-4 w-4 mr-2" />
+                    <Download className="h-4 w-4 me-2" />
                   )}
                   {t('page.export')}
                 </Button>

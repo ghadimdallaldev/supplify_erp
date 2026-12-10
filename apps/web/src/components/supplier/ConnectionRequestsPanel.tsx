@@ -34,10 +34,10 @@ export function ConnectionRequestsPanel() {
   if (isError) {
     return (
       <div
-        className="rounded-xl border border-[var(--app-border)] p-4 mb-4 text-center text-sm"
+        className="rounded-xl border border-line p-4 mb-4 text-center text-sm"
         data-testid="connection-requests-error"
       >
-        <p className="text-[var(--text-muted)]">Could not load connection requests.</p>
+        <p className="text-ink-muted">Could not load connection requests.</p>
         <Button size="sm" variant="outline" className="mt-2" onClick={() => refetch()}>
           Retry
         </Button>
@@ -89,7 +89,7 @@ export function ConnectionRequestsPanel() {
           }) => (
             <div
               key={req.id}
-              className="flex flex-col gap-3 rounded-lg border border-[var(--app-border)] p-3 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-3 rounded-lg border border-line p-3 sm:flex-row sm:items-center sm:justify-between"
               data-testid={`connection-request-${req.id}`}
             >
               <div className="min-w-0">
@@ -99,7 +99,7 @@ export function ConnectionRequestsPanel() {
                 >
                   {req.supplier_name}
                 </Link>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                <p className="text-xs text-ink-muted mt-0.5">
                   Expires {new Date(req.expires_at).toLocaleDateString()}
                 </p>
               </div>
@@ -119,7 +119,7 @@ export function ConnectionRequestsPanel() {
                   disabled={accepting || declining}
                   data-testid={`decline-connection-${req.id}`}
                 >
-                  <X className="h-3.5 w-3.5 mr-1" />
+                  <X className="h-3.5 w-3.5 me-1" />
                   Decline
                 </Button>
               </div>

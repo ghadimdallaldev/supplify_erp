@@ -23,30 +23,21 @@ export function AppPanel({
   return (
     <section
       data-testid={testId}
-      className={cn(
-        'min-w-0 overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]',
-        className
-      )}
+      className={cn('min-w-0 overflow-hidden rounded-lg border border-line bg-surface', className)}
     >
-      <header className="border-b border-[var(--app-border)] px-4 py-3 sm:px-5">
+      <header className="border-b border-line px-4 py-3 sm:px-5">
         <div
           className={cn('flex items-center justify-between gap-3', description && 'items-start')}
         >
           <div className="min-w-0">
-            <h2 className={cn('text-sm font-semibold text-[var(--text)]', titleClassName)}>
-              {title}
-            </h2>
-            {description ? (
-              <p className="mt-0.5 text-sm text-[var(--text-mid)]">{description}</p>
-            ) : null}
+            <h2 className={cn('text-base font-semibold text-ink', titleClassName)}>{title}</h2>
+            {description ? <p className="mt-0.5 text-sm text-ink-mid">{description}</p> : null}
           </div>
           {action ? <div className="shrink-0">{action}</div> : null}
         </div>
       </header>
       <div className="p-4 sm:p-5">{children}</div>
-      {footer ? (
-        <div className="border-t border-[var(--app-border)] px-4 py-3 sm:px-5">{footer}</div>
-      ) : null}
+      {footer ? <div className="border-t border-line px-4 py-3 sm:px-5">{footer}</div> : null}
     </section>
   )
 }
@@ -68,30 +59,28 @@ export function SummaryMetric({
 }) {
   const valueClass =
     tone === 'mint'
-      ? 'text-[var(--mint)]'
+      ? 'text-mint'
       : tone === 'amber'
-        ? 'text-[var(--amber)]'
+        ? 'text-amber'
         : tone === 'danger'
-          ? 'text-[var(--red)]'
+          ? 'text-red'
           : tone === 'brand'
-            ? 'text-[var(--brand-mid)]'
-            : 'text-[var(--text)]'
+            ? 'text-brand'
+            : 'text-ink'
 
   const content = (
     <>
-      <p className="text-xs font-medium text-[var(--text-mid)]">{label}</p>
-      <p className={cn('mt-1 text-2xl font-semibold tabular-nums leading-none', valueClass)}>
-        {value}
-      </p>
-      {hint ? <p className="mt-1.5 text-xs text-[var(--text-mid)] line-clamp-2">{hint}</p> : null}
+      <p className="text-xs font-medium text-ink-muted">{label}</p>
+      <p className={cn('order-first font-mono text-2xl font-semibold', valueClass)}>{value}</p>
+      {hint ? <p className="mt-1.5 text-xs text-ink-mid line-clamp-2">{hint}</p> : null}
     </>
   )
 
   const shellClass = cn(
-    'min-w-0 px-4 py-3.5 sm:px-5',
+    'flex min-w-0 flex-col gap-1 bg-surface px-4 py-3.5 sm:px-5',
     onClick &&
-      'cursor-pointer transition-colors hover:bg-[var(--app-bg-subtle)]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand-mid)]',
-    active && 'bg-[var(--brand-ultra)]/50'
+      'cursor-pointer transition-colors duration-ui hover:bg-surface-mid focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+    active && 'bg-brand-pale'
   )
 
   if (onClick) {
@@ -149,16 +138,11 @@ export function SummaryStrip({
     <section
       data-testid={testId}
       className={cn(
-        'overflow-hidden rounded-md border border-[var(--app-border)] bg-[var(--surface)] shadow-[0_1px_2px_rgba(15,23,42,0.04)]',
+        'overflow-hidden rounded-lg border border-line bg-surface shadow-xs',
         className
       )}
     >
-      <div
-        className={cn(
-          'grid divide-x divide-y divide-[var(--app-border)] sm:divide-y-0',
-          gridColsClass
-        )}
-      >
+      <div className={cn('grid gap-px bg-line', gridColsClass)}>
         {metrics.map((metric) => (
           <SummaryMetric key={metric.label} {...metric} />
         ))}

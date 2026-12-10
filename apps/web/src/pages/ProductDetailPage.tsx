@@ -87,7 +87,7 @@ export function ProductDetailPage() {
           breadcrumb={
             <Button variant="outline" size="sm" asChild>
               <Link to="/app/products">
-                <ArrowLeft className="h-4 w-4 mr-2" />
+                <ArrowLeft className="h-4 w-4 me-2" />
                 {t('detail.backToProducts')}
               </Link>
             </Button>
@@ -119,7 +119,7 @@ export function ProductDetailPage() {
         breadcrumb={
           <Button variant="outline" size="sm" asChild>
             <Link to="/app/products">
-              <ArrowLeft className="h-4 w-4 mr-2" />
+              <ArrowLeft className="h-4 w-4 me-2" />
               {t('detail.backToProducts')}
             </Link>
           </Button>
@@ -128,7 +128,7 @@ export function ProductDetailPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="space-y-4">
-          <div className="aspect-square bg-[var(--brand-ultra)] rounded-lg flex items-center justify-center">
+          <div className="aspect-square bg-brand-ultra rounded-lg flex items-center justify-center">
             {product.image_url ? (
               <img
                 src={product.image_url}
@@ -136,7 +136,7 @@ export function ProductDetailPage() {
                 className="w-full h-full object-cover rounded-lg"
               />
             ) : (
-              <Package className="h-24 w-24 text-[var(--text-muted)]" />
+              <Package className="h-24 w-24 text-ink-muted" />
             )}
           </div>
         </div>
@@ -162,19 +162,19 @@ export function ProductDetailPage() {
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
                 <div>
-                  <p className="font-medium text-[var(--text-muted)]">{t('detail.sku')}</p>
+                  <p className="font-medium text-ink-muted">{t('detail.sku')}</p>
                   <p>{product.sku}</p>
                 </div>
                 <div>
-                  <p className="font-medium text-[var(--text-muted)]">{t('detail.supplier')}</p>
+                  <p className="font-medium text-ink-muted">{t('detail.supplier')}</p>
                   <p>{product.supplier_name}</p>
                 </div>
                 <div>
-                  <p className="font-medium text-[var(--text-muted)]">{t('detail.unit')}</p>
+                  <p className="font-medium text-ink-muted">{t('detail.unit')}</p>
                   <p>{product.unit || t('detail.notAvailable')}</p>
                 </div>
                 <div>
-                  <p className="font-medium text-[var(--text-muted)]">{t('detail.stock')}</p>
+                  <p className="font-medium text-ink-muted">{t('detail.stock')}</p>
                   <p>
                     {(() => {
                       const { qty, inStock } = restaurantStock(product)

@@ -84,7 +84,7 @@ export function QuoteRequestsPage() {
       )}
 
       {!isLoading && requests.length > 0 && (
-        <ul className="divide-y divide-[var(--app-border)] overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
+        <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
           {requests.map((req) => {
             const title = t('requests.cardTitle', {
               date: formatDate(req.createdAt) || '—',
@@ -92,11 +92,11 @@ export function QuoteRequestsPage() {
             return (
               <li
                 key={req.id}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3.5 focus-within:bg-[var(--brand-ultra)]/50 sm:grid-cols-[minmax(0,1fr)_7rem_auto] sm:gap-4 sm:px-5"
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3.5 focus-within:bg-brand-ultra/50 sm:grid-cols-[minmax(0,1fr)_7rem_auto] sm:gap-4 sm:px-5"
               >
                 <div className="min-w-0">
-                  <h2 className="text-sm font-semibold leading-snug text-[var(--text)]">{title}</h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[var(--text-mid)]">
+                  <h2 className="text-sm font-semibold leading-snug text-ink">{title}</h2>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-mid">
                     {[
                       t('requests.items', { count: req.itemCount ?? 0 }),
                       t('requests.suppliers', { count: req.supplierCount ?? 0 }),
@@ -104,7 +104,7 @@ export function QuoteRequestsPage() {
                     ].join(' · ')}
                   </p>
                   {req.note && (
-                    <p className="mt-1 break-words text-sm text-[var(--text-muted)]">{req.note}</p>
+                    <p className="mt-1 break-words text-sm text-ink-muted">{req.note}</p>
                   )}
                 </div>
                 <Badge

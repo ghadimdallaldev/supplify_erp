@@ -417,19 +417,19 @@ export function AdminTenantsTab({
           </div>
         )}
 
-        <div className="mb-4 rounded-md border border-[var(--app-border)] bg-[var(--surface)] p-4">
-          <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+        <div className="mb-4 rounded-md border border-line bg-surface p-4">
+          <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-ink-muted">
             <Filter className="h-3.5 w-3.5" />
             Filters
           </div>
           <div className="grid gap-3 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.7fr)_auto]">
             <div className="relative min-w-0">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
                 aria-hidden
               />
               <Input
-                className="h-10 pl-9"
+                className="h-10 ps-9"
                 placeholder={
                   showSuppliersOnly
                     ? t('tenants.searchSuppliersPlaceholder')
@@ -470,7 +470,7 @@ export function AdminTenantsTab({
                 className="h-10"
                 onClick={clearFilters}
               >
-                <X className="mr-1.5 h-4 w-4" />
+                <X className="me-1.5 h-4 w-4" />
                 Clear
               </Button>
             )}
@@ -489,7 +489,7 @@ export function AdminTenantsTab({
               testId="admin-tenants-suppliers"
               footer={
                 suppliersFetching && !suppliersLoading ? (
-                  <p className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+                  <p className="flex items-center gap-2 text-xs text-ink-muted">
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     {t('tenants.updatingSuppliers')}
                   </p>
@@ -506,7 +506,7 @@ export function AdminTenantsTab({
                 <AdminLoadingSkeleton rows={6} />
               ) : filteredSuppliers.length === 0 ? (
                 <AdminEmptyState
-                  icon={<Building2 className="h-8 w-8 text-[var(--text-muted)]" />}
+                  icon={<Building2 className="h-8 w-8 text-ink-muted" />}
                   title={
                     hasActiveFilters
                       ? t('tenants.emptySuppliersFilteredTitle')
@@ -531,14 +531,14 @@ export function AdminTenantsTab({
                     {filteredSuppliers.map((supplier) => (
                       <article
                         key={supplier.id}
-                        className="rounded-xl border border-[var(--app-border)] p-4 space-y-3"
+                        className="rounded-xl border border-line p-4 space-y-3"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
                             <p className="truncate font-medium text-[var(--text)]">
                               {supplier.name}
                             </p>
-                            <p className="truncate text-xs text-[var(--text-muted)]">
+                            <p className="truncate text-xs text-ink-muted">
                               {supplier.contact_email}
                             </p>
                           </div>
@@ -552,7 +552,7 @@ export function AdminTenantsTab({
                                 t('common.freeTrial', { defaultValue: 'Free Trial' })
                             )}
                           </Badge>
-                          <span className="text-[var(--text-muted)]">
+                          <span className="text-ink-muted">
                             {supplier.product_count || 0} products · {supplier.warehouse_count || 0}{' '}
                             warehouses
                           </span>
@@ -634,7 +634,7 @@ export function AdminTenantsTab({
                   >
                     <table className="w-full min-w-[880px] text-sm">
                       <thead>
-                        <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                        <tr className="border-b border-line bg-subtle/60 text-start text-xs font-semibold text-ink-muted">
                           <th className="px-4 py-3">{t('common.supplier')}</th>
                           <th className="px-4 py-3">{t('common.table.plan')}</th>
                           <th className="px-4 py-3">{t('common.table.status')}</th>
@@ -662,21 +662,21 @@ export function AdminTenantsTab({
                           >
                             Revenue
                           </th>
-                          <th className="px-4 py-3 text-right">{t('common.table.actions')}</th>
+                          <th className="px-4 py-3 text-end">{t('common.table.actions')}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[var(--app-border)]">
                         {filteredSuppliers.map((supplier) => (
                           <tr
                             key={supplier.id}
-                            className="transition-colors hover:bg-[var(--brand-ultra)]/35"
+                            className="transition-colors hover:bg-brand-ultra/35"
                           >
                             <td className="px-4 py-3.5">
                               <div className="min-w-0">
                                 <p className="truncate font-medium text-[var(--text)]">
                                   {supplier.name}
                                 </p>
-                                <p className="truncate text-xs text-[var(--text-muted)]">
+                                <p className="truncate text-xs text-ink-muted">
                                   {supplier.contact_email}
                                 </p>
                               </div>
@@ -695,7 +695,7 @@ export function AdminTenantsTab({
                             </td>
                             <td
                               className={cn(
-                                'hidden px-4 py-3.5 text-[var(--text-muted)]',
+                                'hidden px-4 py-3.5 text-ink-muted',
                                 responsiveDataListClasses.columnSecondary
                               )}
                             >
@@ -703,7 +703,7 @@ export function AdminTenantsTab({
                             </td>
                             <td
                               className={cn(
-                                'hidden px-4 py-3.5 text-[var(--text-muted)]',
+                                'hidden px-4 py-3.5 text-ink-muted',
                                 responsiveDataListClasses.columnTertiary
                               )}
                             >
@@ -711,7 +711,7 @@ export function AdminTenantsTab({
                             </td>
                             <td
                               className={cn(
-                                'hidden px-4 py-3.5 tabular-nums text-[var(--text-muted)]',
+                                'hidden px-4 py-3.5 tabular-nums text-ink-muted',
                                 responsiveDataListClasses.columnSecondary
                               )}
                             >
@@ -794,7 +794,7 @@ export function AdminTenantsTab({
                   </TableScroll>
 
                   {!suppliersLoading && (suppliersForUi?.length ?? 0) < suppliersTotal && (
-                    <div className="mt-4 flex justify-center border-t border-[var(--app-border)] pt-4">
+                    <div className="mt-4 flex justify-center border-t border-line pt-4">
                       <Button
                         type="button"
                         variant="outline"
@@ -804,7 +804,7 @@ export function AdminTenantsTab({
                       >
                         {suppliersFetching ? (
                           <>
-                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            <Loader2 className="me-2 h-4 w-4 animate-spin" />
                             Loading…
                           </>
                         ) : (
@@ -832,7 +832,7 @@ export function AdminTenantsTab({
               testId="admin-tenants-restaurants"
               footer={
                 restaurantsFetching && !restaurantsLoading ? (
-                  <p className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+                  <p className="flex items-center gap-2 text-xs text-ink-muted">
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     {t('tenants.updatingRestaurants')}
                   </p>
@@ -849,7 +849,7 @@ export function AdminTenantsTab({
                 <AdminLoadingSkeleton rows={6} />
               ) : filteredRestaurants.length === 0 ? (
                 <AdminEmptyState
-                  icon={<Users className="h-8 w-8 text-[var(--text-muted)]" />}
+                  icon={<Users className="h-8 w-8 text-ink-muted" />}
                   title={
                     hasActiveFilters
                       ? t('tenants.emptyRestaurantsFilteredTitle')
@@ -874,14 +874,14 @@ export function AdminTenantsTab({
                     {filteredRestaurants.map((restaurant) => (
                       <article
                         key={restaurant.id}
-                        className="rounded-xl border border-[var(--app-border)] p-4 space-y-3"
+                        className="rounded-xl border border-line p-4 space-y-3"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
                             <p className="truncate font-medium text-[var(--text)]">
                               {restaurant.name}
                             </p>
-                            <p className="truncate text-xs text-[var(--text-muted)]">
+                            <p className="truncate text-xs text-ink-muted">
                               {restaurant.contact_email}
                             </p>
                           </div>
@@ -895,7 +895,7 @@ export function AdminTenantsTab({
                                 t('common.freeTrial', { defaultValue: 'Free Trial' })
                             )}
                           </Badge>
-                          <span className="text-[var(--text-muted)]">
+                          <span className="text-ink-muted">
                             {restaurant.orders_last_30d || 0} orders (30d) ·{' '}
                             {formatCurrency(restaurant.total_spent)} spent
                           </span>
@@ -977,7 +977,7 @@ export function AdminTenantsTab({
                   >
                     <table className="w-full min-w-[760px] text-sm">
                       <thead>
-                        <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                        <tr className="border-b border-line bg-subtle/60 text-start text-xs font-semibold text-ink-muted">
                           <th className="px-4 py-3">{t('common.restaurant')}</th>
                           <th className="px-4 py-3">{t('common.table.plan')}</th>
                           <th className="px-4 py-3">{t('common.table.status')}</th>
@@ -997,21 +997,21 @@ export function AdminTenantsTab({
                           >
                             Total spent
                           </th>
-                          <th className="px-4 py-3 text-right">{t('common.table.actions')}</th>
+                          <th className="px-4 py-3 text-end">{t('common.table.actions')}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[var(--app-border)]">
                         {filteredRestaurants.map((restaurant) => (
                           <tr
                             key={restaurant.id}
-                            className="transition-colors hover:bg-[var(--brand-ultra)]/35"
+                            className="transition-colors hover:bg-brand-ultra/35"
                           >
                             <td className="px-4 py-3.5">
                               <div className="min-w-0">
                                 <p className="truncate font-medium text-[var(--text)]">
                                   {restaurant.name}
                                 </p>
-                                <p className="truncate text-xs text-[var(--text-muted)]">
+                                <p className="truncate text-xs text-ink-muted">
                                   {restaurant.contact_email}
                                 </p>
                               </div>
@@ -1030,7 +1030,7 @@ export function AdminTenantsTab({
                             </td>
                             <td
                               className={cn(
-                                'hidden px-4 py-3.5 text-[var(--text-muted)]',
+                                'hidden px-4 py-3.5 text-ink-muted',
                                 responsiveDataListClasses.columnSecondary
                               )}
                             >
@@ -1038,7 +1038,7 @@ export function AdminTenantsTab({
                             </td>
                             <td
                               className={cn(
-                                'hidden px-4 py-3.5 tabular-nums text-[var(--text-muted)]',
+                                'hidden px-4 py-3.5 tabular-nums text-ink-muted',
                                 responsiveDataListClasses.columnSecondary
                               )}
                             >
@@ -1121,7 +1121,7 @@ export function AdminTenantsTab({
                   </TableScroll>
 
                   {!restaurantsLoading && (restaurantsForUi?.length ?? 0) < restaurantsTotal && (
-                    <div className="mt-4 flex justify-center border-t border-[var(--app-border)] pt-4">
+                    <div className="mt-4 flex justify-center border-t border-line pt-4">
                       <Button
                         type="button"
                         variant="outline"
@@ -1131,7 +1131,7 @@ export function AdminTenantsTab({
                       >
                         {restaurantsFetching ? (
                           <>
-                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            <Loader2 className="me-2 h-4 w-4 animate-spin" />
                             Loading…
                           </>
                         ) : (

@@ -73,27 +73,21 @@ export function MyContractPricesPage() {
           />
         ) : null}
 
-        <section className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4">
+        <section className="rounded-xl border border-line bg-surface p-4">
           <div className="mb-3 flex items-center gap-2">
             <Filter className="h-4 w-4 text-[var(--brand-mid)]" aria-hidden />
-            <p className="text-sm font-semibold text-[var(--text)]">{t('myPrices.searchFilter')}</p>
+            <p className="text-sm font-semibold text-ink">{t('myPrices.searchFilter')}</p>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="w-full">
-              <Label
-                htmlFor="contract-price-search"
-                className="text-xs font-medium text-[var(--text-mid)]"
-              >
+              <Label htmlFor="contract-price-search" className="text-xs font-medium text-ink-mid">
                 {t('myPrices.search')}
               </Label>
               <div className="relative mt-1">
-                <Search
-                  className="absolute left-2.5 top-2.5 h-4 w-4 text-[var(--text-mid)]"
-                  aria-hidden
-                />
+                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-ink-mid" aria-hidden />
                 <Input
                   id="contract-price-search"
-                  className="pl-9"
+                  className="ps-9"
                   placeholder={t('myPrices.searchPlaceholder')}
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -101,10 +95,7 @@ export function MyContractPricesPage() {
               </div>
             </div>
             <div className="w-full">
-              <Label
-                htmlFor="contract-price-supplier"
-                className="text-xs font-medium text-[var(--text-mid)]"
-              >
+              <Label htmlFor="contract-price-supplier" className="text-xs font-medium text-ink-mid">
                 {t('myPrices.supplier')}
               </Label>
               <Select value={supplierFilter} onValueChange={setSupplierFilter}>
@@ -120,7 +111,7 @@ export function MyContractPricesPage() {
             </div>
           </div>
           {summary.length > 0 ? (
-            <div className="mt-4 border-t border-[var(--app-border)] pt-4">
+            <div className="mt-4 border-t border-line pt-4">
               <SupplierPriceFilter
                 summary={summary}
                 selectedSupplierId={supplierFilter}
@@ -130,11 +121,11 @@ export function MyContractPricesPage() {
           ) : null}
         </section>
 
-        <section className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
-          <div className="flex items-center justify-between gap-3 border-b border-[var(--app-border)] px-4 py-3 sm:px-5">
-            <h2 className="text-sm font-semibold text-[var(--text)]">{t('myPrices.priceList')}</h2>
+        <section className="overflow-hidden rounded-xl border border-line bg-surface">
+          <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
+            <h2 className="text-sm font-semibold text-ink">{t('myPrices.priceList')}</h2>
             {!showInitialLoad && pricing.length > 0 ? (
-              <p className="text-xs tabular-nums text-[var(--text-muted)]">
+              <p className="text-xs tabular-nums text-ink-muted">
                 {t('myPrices.product', { count: pricing.length })}
               </p>
             ) : null}
@@ -143,7 +134,7 @@ export function MyContractPricesPage() {
           {isError ? (
             <div className="flex flex-col items-center gap-3 px-4 py-12 text-center sm:px-5">
               <AlertCircle className="h-8 w-8 text-[var(--red)]" aria-hidden />
-              <p className="max-w-md text-sm text-[var(--text-mid)]">
+              <p className="max-w-md text-sm text-ink-mid">
                 {getApiErrorMessage(error, t('myPrices.loadError'))}
               </p>
               <Button variant="outline" size="sm" onClick={() => refetch()}>
@@ -188,7 +179,7 @@ export function MyContractPricesPage() {
               renderCard={(row) => <MyContractPriceRow row={row} />}
               tableHeader={
                 <thead>
-                  <tr className="border-b border-[var(--app-border)] text-left text-[var(--text-mid)]">
+                  <tr className="border-b border-line text-start text-ink-mid">
                     <th className="px-4 py-3 font-medium">{t('myPrices.table.supplier')}</th>
                     <th className="px-4 py-3 font-medium">{t('myPrices.table.product')}</th>
                     <th className="px-4 py-3 font-medium">{t('myPrices.table.yourPrice')}</th>
@@ -224,7 +215,7 @@ export function MyContractPricesPage() {
           )}
 
           {isFetching && !showInitialLoad && pricing.length > 0 ? (
-            <p className="border-t border-[var(--app-border)] py-2 text-center text-xs text-[var(--text-muted)]">
+            <p className="border-t border-line py-2 text-center text-xs text-ink-muted">
               {t('myPrices.updating')}
             </p>
           ) : null}

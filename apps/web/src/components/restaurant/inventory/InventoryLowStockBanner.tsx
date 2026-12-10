@@ -30,9 +30,7 @@ export function InventoryLowStockBanner({
     <div
       className={cn(
         'flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between',
-        urgent
-          ? 'border-[var(--red)]/30 bg-[var(--red-pale)]/50'
-          : 'border-[var(--amber-mid)]/30 bg-[var(--amber-pale)]/40',
+        urgent ? 'border-red/30 bg-red-pale/50' : 'border-amber-mid/30 bg-amber-pale/40',
         className
       )}
       role="status"
@@ -52,7 +50,7 @@ export function InventoryLowStockBanner({
         </span>
         <div className="min-w-0">
           <p className="font-semibold text-[var(--text)]">{t('alerts.attentionTitle')}</p>
-          <p className="text-sm text-[var(--text-muted)]">
+          <p className="text-sm text-ink-muted">
             {urgent
               ? t('alerts.attentionOutOfStock', { out: outOfStockCount, low: lowStockCount })
               : t('alerts.attentionLowStock', { count: lowStockCount })}
@@ -65,12 +63,12 @@ export function InventoryLowStockBanner({
         </Button>
         {onReorder ? (
           <Button type="button" variant="outline" size="sm" onClick={onReorder}>
-            <ShoppingCart className="mr-1.5 h-4 w-4" />
+            <ShoppingCart className="me-1.5 h-4 w-4" />
             {t('alerts.reorderAssist')}
           </Button>
         ) : null}
         <Button type="button" size="sm" onClick={onScrollToItems}>
-          <ArrowDown className="mr-1.5 h-4 w-4" />
+          <ArrowDown className="me-1.5 h-4 w-4" />
           {t('alerts.viewItems')}
         </Button>
       </div>

@@ -26,7 +26,7 @@ export function QuickActionGrid({
           onClick={() => onNavigateTab(tab)}
         >
           <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
-          <span className="min-w-0 text-left">{label}</span>
+          <span className="min-w-0 text-start">{label}</span>
         </Button>
       ))}
     </div>

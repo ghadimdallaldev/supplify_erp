@@ -20,6 +20,7 @@ import { OrderDisputeBanner } from '../components/disputes/OrderDisputeBanner'
 import { OpenDisputeDialog } from '../components/disputes/OpenDisputeDialog'
 import { RequirePermission } from '../components/RequirePermission'
 import { Badge } from '../components/ui/badge'
+import { StatusBadge } from '../components/ui/status-badge'
 import { Button } from '../components/ui/button'
 import { SummaryStrip } from '../components/ui/app-panel'
 import { DetailPageSkeleton } from '../components/ui/detail-page-skeleton'
@@ -38,7 +39,6 @@ import { formatCurrency } from '../utils/format'
 import { formatDate } from '../i18n/formatters'
 import {
   VALID_ORDER_TABS,
-  getOrderStatusColor,
   OrderDetailTabLoading,
   resolveOrderCancellationBanner,
   resolveOrderStatusLabel,
@@ -212,10 +212,10 @@ export function OrderDetailPage() {
     <RequirePermission permission="ORDERS_VIEW" title="order details">
       <PageShell data-testid="order-detail-page">
         {cancellationBanner && (
-          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
+          <div className="rounded-lg border border-red-mid/40 bg-red-pale px-4 py-3 text-sm text-red">
             <strong>{cancellationBanner.title}</strong>
             {cancellationBanner.reason && (
-              <p className="mt-1 text-red-800 whitespace-pre-wrap">{cancellationBanner.reason}</p>
+              <p className="mt-1 text-red whitespace-pre-wrap">{cancellationBanner.reason}</p>
             )}
           </div>
         )}
@@ -223,9 +223,9 @@ export function OrderDetailPage() {
           <OrderDisputeBanner orderId={order.id} disputes={allDisputes} isSupplier={isSupplier} />
         )}
         {isReplacementOrder && (
-          <div className="rounded-lg border border-sky-300 bg-sky-50 px-4 py-3 text-sm text-sky-950 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-100">
+          <div className="rounded-lg border border-info-mid bg-info-pale px-4 py-3 text-sm text-info dark:border-info-mid dark:bg-info-mid/40 dark:text-info">
             <strong>{t('detail.replacementBannerTitle')}</strong>
-            <p className="mt-1 text-sky-900/90 dark:text-sky-200/90">
+            <p className="mt-1 text-info/90 dark:text-info/90">
               {t('detail.replacementBannerDescription')}
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
@@ -250,6 +250,7 @@ export function OrderDetailPage() {
         )}
 
         <PageHeader
+          className="[&_h1]:font-mono"
           breadcrumb={
             <Button variant="ghost" size="sm" className="-ms-2 self-start shrink-0 px-2" asChild>
               <Link to="/app/orders">
@@ -267,9 +268,7 @@ export function OrderDetailPage() {
                   {t('detail.replacement')}
                 </Badge>
               )}
-              <Badge variant={getOrderStatusColor(order.status)} className="px-2.5 py-1 text-xs">
-                {statusLabel}
-              </Badge>
+              <StatusBadge status={order.status} label={statusLabel} />
               {!isSupplier && order.status === 'PLACED' && (
                 <Button
                   size="sm"

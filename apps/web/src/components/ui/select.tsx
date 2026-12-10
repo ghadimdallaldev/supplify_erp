@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { cn } from '../../lib/utils'
 import { ChevronDown } from 'lucide-react'
+import { fieldControlClass } from './filter-control'
 
 const SelectContext = React.createContext<{
   value?: string
@@ -79,8 +80,8 @@ const SelectTrigger = React.forwardRef<
         value={selectValue ?? ''}
         onChange={handleChange}
         className={cn(
-          'flex h-10 w-full cursor-pointer appearance-none rounded-lg border border-[var(--app-border-mid)] bg-[var(--surface)] px-3 py-2 pe-10 text-sm text-[var(--text)] transition-colors duration-150 file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-[var(--text-muted)] hover:border-[var(--brand-light)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)]/30 focus-visible:border-[var(--brand-mid)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[var(--app-border-mid)]',
-          'min-w-0 max-w-full',
+          fieldControlClass,
+          'field-select flex h-10 cursor-pointer appearance-none py-2 ps-3 pe-10',
           className
         )}
         {...props}
@@ -89,7 +90,7 @@ const SelectTrigger = React.forwardRef<
         {options}
         {!options && children}
       </select>
-      <ChevronDown className="absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 pointer-events-none text-[var(--text-muted)]" />
+      <ChevronDown className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-ink-muted" />
     </div>
   )
 })

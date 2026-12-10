@@ -65,7 +65,7 @@ export function NewConversationDialog({
 
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+            className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
             aria-hidden
           />
           <Input
@@ -77,13 +77,13 @@ export function NewConversationDialog({
             }
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="h-10 pl-8"
+            className="h-10 ps-8"
           />
         </div>
 
-        <div className="max-h-[min(50vh,360px)] overflow-y-auto rounded-xl border border-[var(--app-border)]">
+        <div className="max-h-[min(50vh,360px)] overflow-y-auto rounded-xl border border-line">
           {isLoading ? (
-            <div className="flex items-center justify-center gap-2 p-10 text-sm text-[var(--text-mid)]">
+            <div className="flex items-center justify-center gap-2 p-10 text-sm text-ink-mid">
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
               {isSupplier
                 ? t('newConversation.loadingRestaurants')
@@ -91,14 +91,14 @@ export function NewConversationDialog({
             </div>
           ) : participants.length === 0 ? (
             <div className="space-y-2 p-10 text-center">
-              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[var(--brand-pale)] text-[var(--brand-mid)]">
+              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-brand-pale text-brand-mid">
                 {isSupplier ? (
                   <Store className="h-5 w-5" aria-hidden />
                 ) : (
                   <Building2 className="h-5 w-5" aria-hidden />
                 )}
               </div>
-              <p className="text-sm text-[var(--text-mid)]">
+              <p className="text-sm text-ink-mid">
                 {search.trim()
                   ? isSupplier
                     ? t('newConversation.noRestaurantsMatch')
@@ -118,9 +118,9 @@ export function NewConversationDialog({
                       type="button"
                       disabled={isCreating}
                       onClick={() => onSelectParticipant(participant.id)}
-                      className="chat-list-item flex w-full items-center gap-3 px-3 py-3 text-left disabled:opacity-60"
+                      className="chat-list-item flex w-full items-center gap-3 px-3 py-3 text-start disabled:opacity-60"
                     >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-pale)] text-sm font-semibold text-[var(--brand-mid)]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-pale text-sm font-semibold text-brand-mid">
                         {initial}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -128,7 +128,7 @@ export function NewConversationDialog({
                           {participant.name}
                         </p>
                         {participant.contact_email ? (
-                          <p className="truncate text-xs text-[var(--text-muted)]">
+                          <p className="truncate text-xs text-ink-muted">
                             {participant.contact_email}
                           </p>
                         ) : null}

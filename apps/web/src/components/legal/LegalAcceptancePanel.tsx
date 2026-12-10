@@ -244,43 +244,41 @@ export function LegalAcceptancePanel({
   return (
     <div
       data-testid="legal-acceptance-panel"
-      className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] shadow-sm overflow-hidden"
+      className="rounded-xl border border-line bg-surface shadow-sm overflow-hidden"
     >
       <button
         type="button"
-        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-start focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--brand-mid)] sm:px-5"
+        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-start focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-mid sm:px-5"
         onClick={() => setExpanded((e) => !e)}
         aria-expanded={expanded}
         aria-controls={panelId}
       >
         <span className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--brand-pale)]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-pale">
             <Shield className="h-5 w-5 text-[var(--brand-mid)]" aria-hidden />
           </span>
           <span>
-            <span className="block text-sm font-semibold text-[var(--text)]">
-              {t('acceptance.title')}
-            </span>
-            <span className="block text-xs text-[var(--text-muted)]">
+            <span className="block text-sm font-semibold text-ink">{t('acceptance.title')}</span>
+            <span className="block text-xs text-ink-muted">
               {t('acceptance.version', { version: LEGAL_PACK_VERSION })}
             </span>
           </span>
         </span>
         {expanded ? (
-          <ChevronUp className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+          <ChevronUp className="h-4 w-4 shrink-0 text-ink-muted" />
         ) : (
-          <ChevronDown className="h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+          <ChevronDown className="h-4 w-4 shrink-0 text-ink-muted" />
         )}
       </button>
 
       <div
         id={panelId}
         hidden={!expanded}
-        className="space-y-4 border-t border-[var(--app-border)] px-4 py-4 sm:px-5"
+        className="space-y-4 border-t border-line px-4 py-4 sm:px-5"
       >
-        <p className="text-xs leading-relaxed text-[var(--text-muted)]">{t('acceptance.notice')}</p>
+        <p className="text-xs leading-relaxed text-ink-muted">{t('acceptance.notice')}</p>
 
-        <ul className="space-y-1.5 text-xs text-[var(--text-muted)]">
+        <ul className="space-y-1.5 text-xs text-ink-muted">
           {requiredSlugs.map((slug) => (
             <li key={slug} className="flex items-center gap-2">
               <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden />
@@ -298,7 +296,7 @@ export function LegalAcceptancePanel({
         </ul>
 
         <div className="space-y-3">
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
+          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 has-[:checked]:border-brand has-[:checked]:bg-brand-pale/40">
             <input
               type="checkbox"
               className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
@@ -307,7 +305,7 @@ export function LegalAcceptancePanel({
               onChange={(e) => setAttestation('platform', e.target.checked)}
               data-testid="legal-accept-platform"
             />
-            <span className="text-sm text-[var(--text)]">
+            <span className="text-sm text-ink">
               <Trans
                 ns="legal"
                 i18nKey="acceptance.platform"
@@ -320,7 +318,7 @@ export function LegalAcceptancePanel({
           </label>
 
           {!isConsumer && (
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 has-[:checked]:border-brand has-[:checked]:bg-brand-pale/40">
               <input
                 type="checkbox"
                 className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
@@ -329,7 +327,7 @@ export function LegalAcceptancePanel({
                 onChange={(e) => setAttestation('policies', e.target.checked)}
                 data-testid="legal-accept-policies"
               />
-              <span className="text-sm text-[var(--text)]">
+              <span className="text-sm text-ink">
                 <Trans
                   ns="legal"
                   i18nKey="acceptance.policies"
@@ -344,7 +342,7 @@ export function LegalAcceptancePanel({
           )}
 
           {variant === 'registration' && accountType && !isConsumer && (
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 has-[:checked]:border-brand has-[:checked]:bg-brand-pale/40">
               <input
                 type="checkbox"
                 className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
@@ -353,7 +351,7 @@ export function LegalAcceptancePanel({
                 onChange={(e) => setAttestation('role', e.target.checked)}
                 data-testid="legal-accept-role"
               />
-              <span className="text-sm text-[var(--text)]">
+              <span className="text-sm text-ink">
                 <Trans
                   ns="legal"
                   i18nKey="acceptance.role"
@@ -364,7 +362,7 @@ export function LegalAcceptancePanel({
           )}
 
           {variant === 'registration' && !isConsumer && (
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-[var(--app-border)] p-3 has-[:checked]:border-[var(--brand)] has-[:checked]:bg-[var(--brand-pale)]/40">
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 has-[:checked]:border-brand has-[:checked]:bg-brand-pale/40">
               <input
                 type="checkbox"
                 className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
@@ -373,7 +371,7 @@ export function LegalAcceptancePanel({
                 onChange={(e) => setAttestation('mobile', e.target.checked)}
                 data-testid="legal-accept-mobile"
               />
-              <span className="text-sm text-[var(--text)]">
+              <span className="text-sm text-ink">
                 <Trans
                   ns="legal"
                   i18nKey="acceptance.mobile"
@@ -383,7 +381,7 @@ export function LegalAcceptancePanel({
             </label>
           )}
 
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border-2 border-[var(--brand)]/30 bg-[var(--brand-ultra)] p-3 has-[:checked]:border-[var(--brand)]">
+          <label className="flex cursor-pointer items-start gap-3 rounded-lg border-2 border-brand/30 bg-brand-ultra p-3 has-[:checked]:border-brand">
             <input
               type="checkbox"
               className="mt-1 h-4 w-4 shrink-0 rounded border-[var(--app-border)]"
@@ -392,7 +390,7 @@ export function LegalAcceptancePanel({
               onChange={(e) => onElectronicSignedChange(e.target.checked)}
               data-testid="legal-accept-electronic"
             />
-            <span className="text-sm font-medium text-[var(--text)]">
+            <span className="text-sm font-medium text-ink">
               {t(
                 isConsumer ? 'acceptance.electronicConsumer' : 'acceptance.electronicOrganization'
               )}
@@ -401,7 +399,7 @@ export function LegalAcceptancePanel({
         </div>
 
         {!canSubmit && (accountType || variant === 'invite') && (
-          <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+          <p className="text-xs text-amber bg-amber-pale border border-amber-mid/40 rounded-lg px-3 py-2">
             {t('acceptance.completeRequired')}
           </p>
         )}

@@ -13,8 +13,9 @@ export function SupplifyLogo({
   theme = 'light',
   tagline = true,
 }: SupplifyLogoProps) {
-  const wordmarkColor = theme === 'dark' ? '#ffffff' : '#1e0b3a'
-  const taglineColor = theme === 'dark' ? 'rgba(255,255,255,0.5)' : '#8b7aaa'
+  const wordmarkColor = theme === 'dark' ? 'var(--on-brand)' : 'var(--text)'
+  const taglineColor =
+    theme === 'dark' ? 'color-mix(in oklab, var(--on-brand) 80%, transparent)' : 'var(--text-muted)'
 
   const mark = (
     <img
@@ -40,11 +41,11 @@ export function SupplifyLogo({
         <div
           style={{
             fontSize: wordmarkSize,
-            fontWeight: 800,
+            fontWeight: 640,
             color: wordmarkColor,
-            letterSpacing: '-0.04em',
+            letterSpacing: 'calc(-0.02em * var(--tracking-scale, 1))',
             lineHeight: 1.1,
-            fontFamily: "'Inter', system-ui, sans-serif",
+            fontFamily: 'var(--font-sans)',
           }}
         >
           Supplify
@@ -55,8 +56,7 @@ export function SupplifyLogo({
               fontSize: taglineSize,
               fontWeight: 500,
               color: taglineColor,
-              letterSpacing: '0.02em',
-              fontFamily: "'Inter', system-ui, sans-serif",
+              fontFamily: 'var(--font-sans)',
             }}
           >
             Enterprise ERP

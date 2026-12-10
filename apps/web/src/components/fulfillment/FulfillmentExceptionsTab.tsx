@@ -73,10 +73,10 @@ export function FulfillmentExceptionsTab({ warehouseId }: Props) {
   return (
     <section
       data-testid="fulfillment-exceptions-tab"
-      className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]"
+      className="overflow-hidden rounded-xl border border-line bg-surface"
     >
-      <header className="border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
-        <h2 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[var(--text)]">
+      <header className="border-b border-line px-4 py-4 sm:px-5">
+        <h2 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink">
           <AlertCircle className="h-4 w-4 text-[var(--brand-mid)]" aria-hidden />
           {t('exceptions.title')}
           {openCount > 0 && (
@@ -85,7 +85,7 @@ export function FulfillmentExceptionsTab({ warehouseId }: Props) {
             </Badge>
           )}
         </h2>
-        <p className="mt-0.5 text-xs text-[var(--text-mid)]">{t('exceptions.subtitle')}</p>
+        <p className="mt-0.5 text-xs text-ink-mid">{t('exceptions.subtitle')}</p>
       </header>
       <div className="p-4 sm:p-5">
         {isLoading ? (
@@ -96,7 +96,7 @@ export function FulfillmentExceptionsTab({ warehouseId }: Props) {
           </div>
         ) : isError ? (
           <div className="py-10 text-center" data-testid="exceptions-error" role="alert">
-            <p className="text-sm text-[var(--text-muted)]">{t('exceptions.loadFailed')}</p>
+            <p className="text-sm text-ink-muted">{t('exceptions.loadFailed')}</p>
             <Button
               type="button"
               variant="outline"
@@ -109,25 +109,22 @@ export function FulfillmentExceptionsTab({ warehouseId }: Props) {
           </div>
         ) : exceptions.length === 0 ? (
           <div
-            className="rounded-xl border border-dashed border-[var(--app-border)] bg-[var(--brand-ultra)] py-12 text-center"
+            className="rounded-xl border border-dashed border-line bg-brand-ultra py-12 text-center"
             data-testid="exceptions-empty"
           >
-            <AlertCircle className="mx-auto mb-3 h-9 w-9 text-[var(--text-muted)]" aria-hidden />
-            <p className="text-sm text-[var(--text-mid)]">{t('exceptions.empty')}</p>
+            <AlertCircle className="mx-auto mb-3 h-9 w-9 text-ink-muted" aria-hidden />
+            <p className="text-sm text-ink-mid">{t('exceptions.empty')}</p>
           </div>
         ) : (
           <>
             <div className="space-y-3 lg:hidden" data-testid="exceptions-cards">
               {exceptions.map((ex) => (
-                <article
-                  key={ex.id}
-                  className="rounded-xl border border-[var(--app-border)] p-4 space-y-3"
-                >
+                <article key={ex.id} className="rounded-xl border border-line p-4 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="font-medium">{ex.exceptionType.replace(/_/g, ' ')}</p>
                       {ex.description && (
-                        <p className="text-xs text-[var(--text-muted)] mt-0.5">{ex.description}</p>
+                        <p className="text-xs text-ink-muted mt-0.5">{ex.description}</p>
                       )}
                     </div>
                     <Badge variant={ex.status === 'open' ? 'destructive' : 'secondary'}>
@@ -136,21 +133,15 @@ export function FulfillmentExceptionsTab({ warehouseId }: Props) {
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-sm">
                     <div>
-                      <p className="text-xs text-[var(--text-muted)]">
-                        {t('exceptions.table.order')}
-                      </p>
+                      <p className="text-xs text-ink-muted">{t('exceptions.table.order')}</p>
                       <p className="font-mono text-xs">{ex.orderLabel}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-[var(--text-muted)]">
-                        {t('exceptions.table.restaurant')}
-                      </p>
+                      <p className="text-xs text-ink-muted">{t('exceptions.table.restaurant')}</p>
                       <p>{ex.restaurantName || '—'}</p>
                     </div>
                     <div className="col-span-2">
-                      <p className="text-xs text-[var(--text-muted)]">
-                        {t('exceptions.table.created')}
-                      </p>
+                      <p className="text-xs text-ink-muted">{t('exceptions.table.created')}</p>
                       <p>
                         {ex.createdAt
                           ? new Date(ex.createdAt).toLocaleString(undefined, {
@@ -220,7 +211,7 @@ export function FulfillmentExceptionsTab({ warehouseId }: Props) {
             <TableScroll aria-label={t('exceptions.title')} className="hidden lg:block">
               <table className="w-full min-w-[640px] text-sm" data-testid="exceptions-table">
                 <thead>
-                  <tr className="border-b text-left text-[var(--text-muted)]">
+                  <tr className="border-b text-start text-ink-muted">
                     <th className="p-2 font-medium">{t('exceptions.table.type')}</th>
                     <th
                       className={cn('p-2 font-medium', responsiveDataListClasses.columnSecondary)}
@@ -240,19 +231,16 @@ export function FulfillmentExceptionsTab({ warehouseId }: Props) {
                     <th className={cn('p-2 font-medium', responsiveDataListClasses.columnTertiary)}>
                       {t('exceptions.table.created')}
                     </th>
-                    <th className="p-2 font-medium text-right">{t('exceptions.table.action')}</th>
+                    <th className="p-2 font-medium text-end">{t('exceptions.table.action')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {exceptions.map((ex) => (
-                    <tr
-                      key={ex.id}
-                      className="border-b border-[var(--app-border)] hover:bg-[var(--brand-ultra)]"
-                    >
+                    <tr key={ex.id} className="border-b border-line hover:bg-brand-ultra">
                       <td className="p-2">
                         <span className="font-medium">{ex.exceptionType.replace(/_/g, ' ')}</span>
                         {ex.description && (
-                          <p className="text-xs text-[var(--text-muted)] mt-0.5 line-clamp-2">
+                          <p className="text-xs text-ink-muted mt-0.5 line-clamp-2">
                             {ex.description}
                           </p>
                         )}
@@ -291,7 +279,7 @@ export function FulfillmentExceptionsTab({ warehouseId }: Props) {
                       </td>
                       <td
                         className={cn(
-                          'p-2 text-[var(--text-muted)] whitespace-nowrap',
+                          'p-2 text-ink-muted whitespace-nowrap',
                           responsiveDataListClasses.columnTertiary
                         )}
                       >
@@ -304,7 +292,7 @@ export function FulfillmentExceptionsTab({ warehouseId }: Props) {
                             })
                           : '—'}
                       </td>
-                      <td className="p-2 text-right">
+                      <td className="p-2 text-end">
                         <div className="flex flex-col items-end gap-2">
                           {ex.orderId && (
                             <Button variant="outline" size="sm" asChild>

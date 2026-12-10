@@ -45,12 +45,12 @@ function formatUserLabel(userId?: string, role?: string): string {
 }
 
 function statusCodeTone(code?: number): string {
-  if (!code) return 'bg-[var(--app-bg-subtle)] text-[var(--text-mid)] border-[var(--app-border)]'
+  if (!code) return 'bg-subtle text-ink-mid border-line'
   if (code >= 500)
     return 'bg-[var(--red-pale)] text-[var(--red)] border-[color-mix(in_srgb,var(--red)_35%,transparent)]'
   if (code >= 400)
     return 'bg-[var(--amber-pale)] text-[var(--amber)] border-[color-mix(in_srgb,var(--amber)_35%,transparent)]'
-  return 'bg-[var(--app-bg-subtle)] text-[var(--text-mid)] border-[var(--app-border)]'
+  return 'bg-subtle text-ink-mid border-line'
 }
 
 export function AdminHealthTab({ active }: AdminHealthTabProps) {
@@ -237,7 +237,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                           key={label}
                           className={cn(
                             'rounded-lg p-3',
-                            alert ? 'bg-[var(--red-pale)]' : 'bg-[var(--app-bg-subtle)]'
+                            alert ? 'bg-[var(--red-pale)]' : 'bg-subtle'
                           )}
                         >
                           <p
@@ -248,7 +248,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                           >
                             {value}
                           </p>
-                          <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                          <p className="mt-0.5 text-xs text-ink-muted">
                             {label}
                             {note ? ` (${note})` : ''}
                           </p>
@@ -256,13 +256,13 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                       ))}
                     </div>
                     <div className="mt-4">
-                      <div className="mb-1 flex justify-between text-xs text-[var(--text-muted)]">
+                      <div className="mb-1 flex justify-between text-xs text-ink-muted">
                         <span>{t('health.poolUtilization')}</span>
                         <span>{poolUtilization}%</span>
                       </div>
-                      <div className="h-2 overflow-hidden rounded-full bg-[var(--app-border)]">
+                      <div className="h-2 overflow-hidden rounded-full bg-line">
                         <div
-                          className="h-2 rounded-full bg-[var(--brand)]"
+                          className="h-2 rounded-full bg-brand"
                           style={{ width: `${Math.min(100, poolUtilization)}%` }}
                         />
                       </div>
@@ -270,7 +270,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                   </>
                 ) : (
                   <AdminEmptyState
-                    icon={<Database className="h-8 w-8 text-[var(--text-muted)]" />}
+                    icon={<Database className="h-8 w-8 text-ink-muted" />}
                     title={t('health.poolMetricsUnavailableTitle')}
                     description={t('health.poolMetricsUnavailableDescription')}
                   />
@@ -287,16 +287,16 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                     {emailFailures.map((e, i) => (
                       <article
                         key={e.id || i}
-                        className="rounded-xl border border-[var(--app-border)] p-4 space-y-2"
+                        className="rounded-xl border border-line p-4 space-y-2"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <Badge
                             variant="outline"
-                            className="border-[color-mix(in_srgb,var(--amber)_35%,transparent)] bg-[var(--amber-pale)] text-xs font-medium text-[var(--amber)]"
+                            className="border-[color-mix(in_srgb,var(--amber)_35%,transparent)] bg-amber-pale text-xs font-medium text-amber"
                           >
                             {e.eventType}
                           </Badge>
-                          <time className="text-xs text-[var(--text-muted)]">
+                          <time className="text-xs text-ink-muted">
                             {formatAdminDateTime(e.createdAt)}
                           </time>
                         </div>
@@ -313,7 +313,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                   >
                     <table className="w-full min-w-[640px] text-sm">
                       <thead>
-                        <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                        <tr className="border-b border-line bg-subtle/60 text-start text-xs font-semibold text-ink-muted">
                           <th className="px-4 py-3">{t('common.table.time')}</th>
                           <th className="px-4 py-3">{t('common.table.event')}</th>
                           <th
@@ -329,17 +329,14 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                       </thead>
                       <tbody className="divide-y divide-[var(--app-border)]">
                         {emailFailures.map((e, i) => (
-                          <tr
-                            key={e.id || i}
-                            className="transition-colors hover:bg-[var(--brand-ultra)]/35"
-                          >
-                            <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[var(--text-muted)]">
+                          <tr key={e.id || i} className="transition-colors hover:bg-brand-ultra/35">
+                            <td className="whitespace-nowrap px-4 py-3.5 text-xs text-ink-muted">
                               {formatAdminDateTime(e.createdAt)}
                             </td>
                             <td className="px-4 py-3.5">
                               <Badge
                                 variant="outline"
-                                className="border-[color-mix(in_srgb,var(--amber)_35%,transparent)] bg-[var(--amber-pale)] text-xs font-medium text-[var(--amber)]"
+                                className="border-[color-mix(in_srgb,var(--amber)_35%,transparent)] bg-amber-pale text-xs font-medium text-amber"
                               >
                                 {e.eventType}
                               </Badge>
@@ -363,9 +360,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                       </tbody>
                     </table>
                   </TableScroll>
-                  <p className="mt-3 text-xs text-[var(--text-muted)]">
-                    {t('health.emailCollectorsNote')}
-                  </p>
+                  <p className="mt-3 text-xs text-ink-muted">{t('health.emailCollectorsNote')}</p>
                 </AppPanel>
               )}
 
@@ -384,7 +379,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                 testId="admin-health-api-errors"
                 footer={
                   healthFetching && !healthLoading ? (
-                    <p className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+                    <p className="flex items-center gap-2 text-xs text-ink-muted">
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       {t('common.updating')}
                     </p>
@@ -397,7 +392,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                       healthData ? (
                         <CheckCircle2 className="h-8 w-8 text-[var(--mint)]" />
                       ) : (
-                        <Activity className="h-8 w-8 text-[var(--text-muted)]" />
+                        <Activity className="h-8 w-8 text-ink-muted" />
                       )
                     }
                     title={
@@ -411,18 +406,18 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                   />
                 ) : (
                   <>
-                    <div className="mb-4 rounded-md border border-[var(--app-border)] bg-[var(--surface)] p-4">
-                      <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                    <div className="mb-4 rounded-md border border-line bg-surface p-4">
+                      <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-ink-muted">
                         <Filter className="h-3.5 w-3.5" />
                         {t('health.filterErrors')}
                       </div>
                       <div className="relative min-w-0">
                         <Search
-                          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+                          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
                           aria-hidden
                         />
                         <Input
-                          className="h-10 pl-9"
+                          className="h-10 ps-9"
                           placeholder={t('health.searchPlaceholder')}
                           value={errorSearch}
                           onChange={(e) => setErrorSearch(e.target.value)}
@@ -433,7 +428,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
 
                     {filteredApiErrors.length === 0 ? (
                       <AdminEmptyState
-                        icon={<AlertCircle className="h-8 w-8 text-[var(--text-muted)]" />}
+                        icon={<AlertCircle className="h-8 w-8 text-ink-muted" />}
                         title={t('health.noSearchMatchTitle')}
                         description={t('health.noSearchMatchDescription')}
                         action={
@@ -453,7 +448,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                           {filteredApiErrors.map((e, i) => (
                             <article
                               key={e.id || i}
-                              className="rounded-xl border border-[var(--app-border)] p-4 space-y-2"
+                              className="rounded-xl border border-line p-4 space-y-2"
                             >
                               <div className="flex items-start justify-between gap-2">
                                 <Badge
@@ -462,13 +457,11 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                                 >
                                   {e.statusCode || e.type || '—'}
                                 </Badge>
-                                <time className="text-xs text-[var(--text-muted)]">
+                                <time className="text-xs text-ink-muted">
                                   {formatAdminDateTime(e.createdAt ?? e.created_at)}
                                 </time>
                               </div>
-                              <p className="font-mono text-xs text-[var(--text-muted)]">
-                                {e.method || '—'}
-                              </p>
+                              <p className="font-mono text-xs text-ink-muted">{e.method || '—'}</p>
                               <p className="text-sm truncate" title={e.message}>
                                 {e.message || '—'}
                               </p>
@@ -481,7 +474,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                         >
                           <table className="w-full min-w-[880px] text-sm">
                             <thead>
-                              <tr className="border-b border-[var(--app-border)] bg-[var(--app-bg-subtle)]/60 text-left text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                              <tr className="border-b border-line bg-subtle/60 text-start text-xs font-semibold text-ink-muted">
                                 <th className="px-4 py-3">{t('common.table.time')}</th>
                                 <th className="px-4 py-3">{t('common.table.method')}</th>
                                 <th className="px-4 py-3">{t('common.table.status')}</th>
@@ -524,15 +517,15 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                               {filteredApiErrors.map((e, i) => (
                                 <tr
                                   key={e.id || i}
-                                  className="transition-colors hover:bg-[var(--brand-ultra)]/35"
+                                  className="transition-colors hover:bg-brand-ultra/35"
                                 >
                                   <td
-                                    className="whitespace-nowrap px-4 py-3.5 text-xs text-[var(--text-muted)]"
+                                    className="whitespace-nowrap px-4 py-3.5 text-xs text-ink-muted"
                                     title={e.createdAt ? String(e.createdAt) : undefined}
                                   >
                                     {formatAdminDateTime(e.createdAt ?? e.created_at)}
                                   </td>
-                                  <td className="px-4 py-3.5 font-mono text-xs text-[var(--text-muted)]">
+                                  <td className="px-4 py-3.5 font-mono text-xs text-ink-muted">
                                     {e.method || '—'}
                                   </td>
                                   <td className="px-4 py-3.5">
@@ -547,14 +540,14 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                                         {e.statusCode}
                                       </Badge>
                                     ) : (
-                                      <span className="text-xs text-[var(--text-muted)]">
+                                      <span className="text-xs text-ink-muted">
                                         {e.type || '—'}
                                       </span>
                                     )}
                                   </td>
                                   <td
                                     className={cn(
-                                      'hidden max-w-[180px] truncate px-4 py-3.5 text-[var(--text-muted)]',
+                                      'hidden max-w-[180px] truncate px-4 py-3.5 text-ink-muted',
                                       responsiveDataListClasses.columnTertiary
                                     )}
                                     title={e.source}
@@ -563,7 +556,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                                   </td>
                                   <td
                                     className={cn(
-                                      'hidden max-w-[120px] truncate px-4 py-3.5 font-mono text-xs text-[var(--text-muted)]',
+                                      'hidden max-w-[120px] truncate px-4 py-3.5 font-mono text-xs text-ink-muted',
                                       responsiveDataListClasses.columnSecondary
                                     )}
                                     title={e.requestId}
@@ -572,7 +565,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                                   </td>
                                   <td
                                     className={cn(
-                                      'hidden max-w-[140px] truncate px-4 py-3.5 text-xs text-[var(--text-muted)]',
+                                      'hidden max-w-[140px] truncate px-4 py-3.5 text-xs text-ink-muted',
                                       responsiveDataListClasses.columnTertiary
                                     )}
                                     title={
@@ -585,7 +578,7 @@ export function AdminHealthTab({ active }: AdminHealthTabProps) {
                                   </td>
                                   <td
                                     className={cn(
-                                      'hidden max-w-[120px] truncate px-4 py-3.5 text-xs text-[var(--text-muted)]',
+                                      'hidden max-w-[120px] truncate px-4 py-3.5 text-xs text-ink-muted',
                                       responsiveDataListClasses.columnTertiary
                                     )}
                                     title={

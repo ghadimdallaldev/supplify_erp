@@ -111,6 +111,6 @@
     "failedDeleteConversation": "فشل حذف المحادثة",
     "fileTooLarge": "{{fileName}} كبير جداً (الحد الأقصى 10 ميجابايت)",
     "failedSendMessage": "فشل إرسال الرسالة",
-    "orderReferenceMessage": "📦 طلب #{{id}}"
+    "orderReferenceMessage": "طلب #{{id}}"
   }
 }

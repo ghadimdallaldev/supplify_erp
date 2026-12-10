@@ -300,8 +300,8 @@ export function AdminUsageTab({
       )}
 
       {statusFilter !== 'all' && (
-        <div className="flex items-center gap-2 rounded-lg border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2 text-sm">
-          <Filter className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+        <div className="flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-sm">
+          <Filter className="h-3.5 w-3.5 text-ink-muted" />
           <span>
             {t('usage.tab.filteringBy')} <strong>{usageStatusLabel(statusFilter, t)}</strong>
           </span>
@@ -309,10 +309,10 @@ export function AdminUsageTab({
             type="button"
             variant="ghost"
             size="sm"
-            className="ml-auto h-7"
+            className="ms-auto h-7"
             onClick={() => setStatusFilter('all')}
           >
-            <X className="mr-1 h-3.5 w-3.5" />
+            <X className="me-1 h-3.5 w-3.5" />
             {t('usage.tab.clearFilter')}
           </Button>
         </div>
@@ -358,7 +358,7 @@ export function AdminUsageTab({
                   onClick={() => setSupplierListOffset((o) => o + ADMIN_TENANT_PAGE_SIZE)}
                   disabled={suppliersFetching}
                 >
-                  {suppliersFetching ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                  {suppliersFetching ? <Loader2 className="me-2 h-4 w-4 animate-spin" /> : null}
                   {t('usage.tab.supplierPanel.loadMore', {
                     loaded: suppliersForUi?.length ?? 0,
                     total: suppliersTotal,
@@ -402,7 +402,7 @@ export function AdminUsageTab({
                   onClick={() => setRestaurantListOffset((o) => o + ADMIN_TENANT_PAGE_SIZE)}
                   disabled={restaurantsFetching}
                 >
-                  {restaurantsFetching ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                  {restaurantsFetching ? <Loader2 className="me-2 h-4 w-4 animate-spin" /> : null}
                   {t('usage.tab.restaurantPanel.loadMore', {
                     loaded: restaurantsForUi?.length ?? 0,
                     total: restaurantsTotal,

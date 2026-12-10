@@ -48,7 +48,7 @@ export function ChatHeader({
   const initial = (participantName.trim().charAt(0) || '?').toUpperCase()
 
   return (
-    <CardHeader className="shrink-0 space-y-3 border-b border-[var(--app-border)] bg-[var(--surface)] py-3">
+    <CardHeader className="shrink-0 space-y-3 border-b border-line bg-surface py-3">
       <div className="flex items-center gap-3">
         {onBack ? (
           <Button
@@ -65,26 +65,22 @@ export function ChatHeader({
 
         <div
           aria-hidden
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-pale)] text-sm font-semibold text-[var(--brand-mid)]"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-pale text-sm font-semibold text-brand-mid"
         >
           {initial}
         </div>
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            {isPinned ? (
-              <Pin className="h-3.5 w-3.5 shrink-0 fill-current text-[var(--brand-mid)]" />
-            ) : null}
-            <h2 className="truncate text-base font-semibold text-[var(--text)]">
-              {participantName}
-            </h2>
+            {isPinned ? <Pin className="h-3.5 w-3.5 shrink-0 fill-current text-brand-mid" /> : null}
+            <h2 className="truncate text-base font-semibold text-ink">{participantName}</h2>
           </div>
-          <p className="text-xs text-[var(--text-mid)]">
+          <p className="text-xs text-ink-mid">
             {otherPartyTyping ? (
               <span className="text-[var(--brand-mid)]">{t('header.typing')}</span>
             ) : connected ? (
               <span className="inline-flex items-center gap-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--mint)]" aria-hidden />
+                <span className="h-1.5 w-1.5 rounded-full bg-mint" aria-hidden />
                 {t('header.connected')}
               </span>
             ) : (
@@ -111,7 +107,7 @@ export function ChatHeader({
 
           <div className="relative hidden md:block">
             <Search
-              className="pointer-events-none absolute start-2 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+              className="pointer-events-none absolute start-2 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
               aria-hidden
             />
             <Input
@@ -125,7 +121,7 @@ export function ChatHeader({
               <button
                 type="button"
                 onClick={() => onSearchChange('')}
-                className="absolute end-2 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text)]"
+                className="absolute end-2 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink"
                 aria-label={t('header.clearMessageSearchAria')}
               >
                 <X className="h-4 w-4" />
@@ -146,14 +142,14 @@ export function ChatHeader({
               <MoreVertical className="h-4 w-4" />
             </Button>
             {showMenu ? (
-              <div className="absolute end-0 top-9 z-50 w-44 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-1">
+              <div className="absolute end-0 top-9 z-50 w-44 rounded-xl border border-line bg-surface p-1">
                 <button
                   type="button"
                   onClick={() => {
                     onPin()
                     onToggleMenu()
                   }}
-                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--text)] transition-colors hover:bg-[var(--brand-ultra)]"
+                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink transition-colors hover:bg-brand-ultra"
                 >
                   {isPinned ? (
                     <>
@@ -171,7 +167,7 @@ export function ChatHeader({
                     onArchive()
                     onToggleMenu()
                   }}
-                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--text)] transition-colors hover:bg-[var(--brand-ultra)]"
+                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink transition-colors hover:bg-brand-ultra"
                 >
                   <Archive className="h-4 w-4" /> {t('header.archive')}
                 </button>
@@ -182,7 +178,7 @@ export function ChatHeader({
                     onDelete()
                     onToggleMenu()
                   }}
-                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[var(--red)] transition-colors hover:bg-[var(--red-pale)]"
+                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red transition-colors hover:bg-red-pale"
                 >
                   <Trash2 className="h-4 w-4" /> {t('header.delete')}
                 </button>
@@ -194,7 +190,7 @@ export function ChatHeader({
 
       <div className="relative md:hidden">
         <Search
-          className="pointer-events-none absolute start-2 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]"
+          className="pointer-events-none absolute start-2 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
           aria-hidden
         />
         <Input

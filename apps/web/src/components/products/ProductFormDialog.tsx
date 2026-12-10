@@ -148,17 +148,17 @@ export function ProductFormDialog({
               productName={productForm.name}
             />
             {productForm.pendingCategoryRequest ? (
-              <p className="text-xs text-[var(--text-muted)]" aria-live="polite">
+              <p className="text-xs text-ink-muted" aria-live="polite">
                 {t('categoryRequest.pending', {
                   name: productForm.pendingCategoryRequest.proposedName,
                 })}
               </p>
             ) : missingCategory ? (
-              <p className="text-xs text-[var(--amber)]">{t('form.chooseCategory')}</p>
+              <p className="text-xs text-amber">{t('form.chooseCategory')}</p>
             ) : null}
             <button
               type="button"
-              className="text-xs font-medium text-[var(--brand-mid)] hover:underline"
+              className="text-xs font-medium text-brand-mid hover:underline"
               onClick={() => setRequestOpen(true)}
             >
               {t('categoryRequest.open')}
@@ -178,8 +178,8 @@ export function ProductFormDialog({
                       onClick={() => toggleShelf(shelf.id)}
                       className={
                         on
-                          ? 'rounded-full border border-[var(--brand)] bg-[var(--brand-pale)] px-3 py-1 text-xs font-medium text-[var(--brand-mid)]'
-                          : 'rounded-full border border-[var(--app-border)] px-3 py-1 text-xs text-[var(--text-mid)] hover:bg-[var(--app-bg-subtle)]'
+                          ? 'rounded-full border border-brand bg-brand-pale px-3 py-1 text-xs font-medium text-brand-mid'
+                          : 'rounded-full border border-line px-3 py-1 text-xs text-ink-mid hover:bg-subtle'
                       }
                     >
                       {localizedName(shelf, i18n.language)}
@@ -305,7 +305,7 @@ export function ProductFormDialog({
             )}
             {tagsData?.tags && tagsData.tags.length > 0 && (
               <div className="mt-2">
-                <p className="text-xs text-[var(--text-muted)] mb-1">{t('form.suggestedTags')}</p>
+                <p className="text-xs text-ink-muted mb-1">{t('form.suggestedTags')}</p>
                 <div className="flex flex-wrap gap-1">
                   {tagsData.tags.slice(0, 10).map((tag) => (
                     <Badge
@@ -346,7 +346,7 @@ export function ProductFormDialog({
                 </div>
               )}
             </div>
-            <p className="text-sm text-[var(--text-muted)]">{t('form.imageHint')}</p>
+            <p className="text-sm text-ink-muted">{t('form.imageHint')}</p>
           </div>
         </div>
         <DialogFooter>

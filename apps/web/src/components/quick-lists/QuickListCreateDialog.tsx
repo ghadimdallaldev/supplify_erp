@@ -54,8 +54,8 @@ export function QuickListCreateDialog(props: any) {
             />
           </div>
 
-          <div className="rounded-md border border-[var(--app-border)] bg-[var(--brand-ultra)] p-4">
-            <p className="text-sm text-[var(--brand-mid)]">
+          <div className="rounded-md border border-line bg-brand-ultra p-4">
+            <p className="text-sm text-brand-mid">
               <strong>{t('quickLists.createDialog.tipLabel')}</strong>{' '}
               {t('quickLists.createDialog.tipBody')}
             </p>

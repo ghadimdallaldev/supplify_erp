@@ -122,7 +122,7 @@ export function StaffPortalAccessPanel({
 
   if (!canManage) {
     return (
-      <p className={cn('text-xs text-[var(--text-muted)]', compact ? 'mt-1' : 'mt-2')}>
+      <p className={cn('text-xs text-ink-muted', compact ? 'mt-1' : 'mt-2')}>
         {t('portalAccess.readOnly', { status: label })}
         {portal?.lastLoginAt
           ? t('portalAccess.readOnlyLastLogin', {
@@ -137,16 +137,12 @@ export function StaffPortalAccessPanel({
     <div
       className={cn(
         'space-y-2',
-        compact
-          ? 'mt-3 border-t border-[var(--app-border)] pt-3'
-          : 'mt-3 w-full border-t border-[var(--app-border)] pt-3'
+        compact ? 'mt-3 border-t border-line pt-3' : 'mt-3 w-full border-t border-line pt-3'
       )}
     >
       <div className="space-y-1">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-medium text-[var(--text-mid)]">
-            {t('portalAccess.sectionTitle')}
-          </span>
+          <span className="text-xs font-medium text-ink-mid">{t('portalAccess.sectionTitle')}</span>
           <Badge
             variant={badgeVariant}
             className={magicLinkOnly ? 'bg-[var(--brand-pale)] text-[var(--brand-mid)]' : undefined}
@@ -154,7 +150,7 @@ export function StaffPortalAccessPanel({
             {label}
           </Badge>
           {portal?.lastLoginAt ? (
-            <span className="text-xs text-[var(--text-muted)]">
+            <span className="text-xs text-ink-muted">
               {t('portalAccess.lastLogin', {
                 date: new Date(portal.lastLoginAt).toLocaleDateString(),
               })}
@@ -162,9 +158,7 @@ export function StaffPortalAccessPanel({
           ) : null}
         </div>
         {!compact ? (
-          <p className="text-xs leading-relaxed text-[var(--text-muted)]">
-            {t('portalAccess.sectionHint')}
-          </p>
+          <p className="text-xs leading-relaxed text-ink-muted">{t('portalAccess.sectionHint')}</p>
         ) : null}
       </div>
       <div className="flex flex-wrap gap-2">

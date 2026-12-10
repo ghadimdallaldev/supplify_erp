@@ -59,6 +59,7 @@ export function ConfirmDialog({
             className="w-full sm:w-auto"
             onClick={() => void onConfirm()}
             disabled={loading}
+            aria-busy={loading || undefined}
           >
             {confirmLabel ?? t('actions.confirm')}
           </Button>

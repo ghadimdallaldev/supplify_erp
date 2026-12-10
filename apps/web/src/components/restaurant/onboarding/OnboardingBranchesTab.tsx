@@ -130,22 +130,22 @@ export function OnboardingBranchesTab() {
                   setShowAddBranchDialog(true)
                 }}
               >
-                <Plus className="h-4 w-4 mr-2" />
+                <Plus className="h-4 w-4 me-2" />
                 {t('restaurantBranches.actions.addBranch')}
               </Button>
             </div>
           </CardHeader>
           <CardContent>
             {!canAddBranch && (
-              <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+              <div className="mb-4 rounded-lg border border-amber-mid/40 bg-amber-pale px-4 py-3 text-sm text-amber">
                 {formatBranchGateMessage(branchGate)}
               </div>
             )}
             {branches.length === 0 ? (
-              <div className="text-center py-12 border-2 border-dashed border-[var(--app-border-mid)] rounded-lg">
-                <FileText className="h-16 w-16 text-[var(--text-muted)] mx-auto mb-4" />
-                <p className="text-[var(--text-muted)]">{t('restaurantBranches.empty.title')}</p>
-                <p className="text-sm text-[var(--text-muted)] mt-2">
+              <div className="text-center py-12 border-2 border-dashed border-line-strong rounded-lg">
+                <FileText className="h-16 w-16 text-ink-muted mx-auto mb-4" />
+                <p className="text-ink-muted">{t('restaurantBranches.empty.title')}</p>
+                <p className="text-sm text-ink-muted mt-2">
                   {t('restaurantBranches.empty.description')}
                 </p>
               </div>
@@ -154,11 +154,11 @@ export function OnboardingBranchesTab() {
                 {branches.map((branch: any) => (
                   <div
                     key={branch.id}
-                    className="flex items-center justify-between border rounded-lg p-4 hover:bg-[var(--brand-ultra)] transition-colors"
+                    className="flex items-center justify-between border rounded-lg p-4 hover:bg-brand-ultra transition-colors"
                   >
                     <div className="flex-1">
                       <p className="font-medium mb-2">{branch.name}</p>
-                      <div className="flex items-center gap-4 text-sm text-[var(--text-muted)]">
+                      <div className="flex items-center gap-4 text-sm text-ink-muted">
                         {branch.contact_phone && (
                           <span className="flex items-center gap-1">
                             <Phone className="h-3 w-3" />

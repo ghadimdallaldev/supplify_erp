@@ -206,8 +206,8 @@ export function TeamRolesPanel({
       <CardContent className="space-y-4">
         {isSupplier && advancedRolesEnabled && <WarehouseStaffAccess />}
         {teamMembersLoading ? (
-          <div className="flex items-center justify-center py-8 text-[var(--text-muted)]">
-            <Loader2 className="h-5 w-5 animate-spin mr-2" />
+          <div className="flex items-center justify-center py-8 text-ink-muted">
+            <Loader2 className="h-5 w-5 animate-spin me-2" />
             Loading…
           </div>
         ) : (
@@ -218,14 +218,11 @@ export function TeamRolesPanel({
                   {roleUsers.map((u) => (
                     <div
                       key={u.id}
-                      className={cn(
-                        splitRowClass,
-                        'items-start rounded-lg border border-[var(--app-border)] p-4'
-                      )}
+                      className={cn(splitRowClass, 'items-start rounded-lg border border-line p-4')}
                     >
                       <div className="min-w-0">
                         <p className="font-medium">{u.display_name || u.email}</p>
-                        <p className="text-xs text-[var(--text-muted)]">{u.email}</p>
+                        <p className="text-xs text-ink-muted">{u.email}</p>
                       </div>
                       <Select
                         value={u.role_id || ''}
@@ -254,7 +251,7 @@ export function TeamRolesPanel({
                   data-testid="team-roles-table"
                 >
                   <table className="w-full min-w-[320px] text-sm">
-                    <thead className="bg-[var(--brand-ultra)] text-left">
+                    <thead className="bg-brand-ultra text-start">
                       <tr>
                         <th className="p-3 font-medium">User</th>
                         <th className="hidden xl:table-cell p-3 font-medium">Email</th>
@@ -266,9 +263,9 @@ export function TeamRolesPanel({
                         <tr key={u.id} className="border-t">
                           <td className="p-3">
                             <p className="font-medium">{u.display_name || u.email}</p>
-                            <p className="text-xs text-[var(--text-muted)] xl:hidden">{u.email}</p>
+                            <p className="text-xs text-ink-muted xl:hidden">{u.email}</p>
                           </td>
-                          <td className="hidden xl:table-cell p-3 text-sm text-[var(--text-muted)]">
+                          <td className="hidden xl:table-cell p-3 text-sm text-ink-muted">
                             {u.email}
                           </td>
                           <td className="p-3">
@@ -303,9 +300,7 @@ export function TeamRolesPanel({
             )}
 
             {teamMembers.length === 0 && !(advancedRolesEnabled && roleUsers.length > 0) ? (
-              <p className="text-sm text-[var(--text-muted)] text-center py-6">
-                No team contacts yet.
-              </p>
+              <p className="text-sm text-ink-muted text-center py-6">No team contacts yet.</p>
             ) : !advancedRolesEnabled && teamMembers.length > 0 ? (
               <div className="space-y-3">
                 {teamMembers.map((member) => (
@@ -315,7 +310,7 @@ export function TeamRolesPanel({
                   >
                     <div>
                       <p className="font-medium">{member.name}</p>
-                      <p className="text-sm text-[var(--text-muted)]">{member.email}</p>
+                      <p className="text-sm text-ink-muted">{member.email}</p>
                       {!advancedRolesEnabled && (
                         <Badge variant="outline" className="mt-1 capitalize">
                           {member.role || 'viewer'}
@@ -369,14 +364,14 @@ export function TeamRolesPanel({
                 </CardDescription>
               </div>
               <Button onClick={openCreateRole} className="w-full shrink-0 sm:w-auto">
-                <Plus className="h-4 w-4 mr-2" />
+                <Plus className="h-4 w-4 me-2" />
                 New Role
               </Button>
             </CardHeader>
             <CardContent>
               {rolesLoading || usersLoading ? (
-                <div className="flex items-center py-8 justify-center text-[var(--text-muted)]">
-                  <Loader2 className="h-5 w-5 animate-spin mr-2" />
+                <div className="flex items-center py-8 justify-center text-ink-muted">
+                  <Loader2 className="h-5 w-5 animate-spin me-2" />
                   Loading roles…
                 </div>
               ) : roles.length === 0 ? (
@@ -385,7 +380,7 @@ export function TeamRolesPanel({
                   description="Create a custom role to tailor access for your team."
                   action={
                     <Button onClick={openCreateRole}>
-                      <Plus className="h-4 w-4 mr-2" />
+                      <Plus className="h-4 w-4 me-2" />
                       New role
                     </Button>
                   }
@@ -397,11 +392,11 @@ export function TeamRolesPanel({
                     return (
                       <div
                         key={role.id}
-                        className="overflow-hidden rounded-lg border border-[var(--app-border)] bg-[var(--surface)]"
+                        className="overflow-hidden rounded-lg border border-line bg-surface"
                       >
                         <button
                           type="button"
-                          className="w-full flex items-center gap-3 p-4 text-left transition-colors hover:bg-[var(--brand-ultra)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-mid)]/30"
+                          className="w-full flex items-center gap-3 p-4 text-start transition-colors hover:bg-brand-ultra focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-mid/30"
                           onClick={() => setExpandedRoleId(expanded ? null : role.id)}
                         >
                           {expanded ? (
@@ -412,12 +407,10 @@ export function TeamRolesPanel({
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
                               <span className="font-medium">{role.name}</span>
-                              {role.is_system && (
-                                <Lock className="h-3.5 w-3.5 text-[var(--text-muted)]" />
-                              )}
+                              {role.is_system && <Lock className="h-3.5 w-3.5 text-ink-muted" />}
                               <Badge variant="secondary">{role.user_count ?? 0} users</Badge>
                             </div>
-                            <p className="text-sm text-[var(--text-muted)] truncate">
+                            <p className="text-sm text-ink-muted truncate">
                               {role.description || permissionSummary(role.permissions)}
                             </p>
                           </div>

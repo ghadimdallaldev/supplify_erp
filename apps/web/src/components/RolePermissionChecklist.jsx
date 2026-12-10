@@ -41,7 +41,7 @@ export function RolePermissionChecklist({
   return (
     <div className="space-y-3">
       {noneSelected && !disabled && (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
+        <div className="rounded-lg border border-amber-mid/40 bg-amber-pale px-3 py-2.5 text-sm text-amber">
           Select at least one permission for this role.
         </div>
       )}
@@ -51,11 +51,11 @@ export function RolePermissionChecklist({
         return (
           <div
             key={domain}
-            className="rounded-lg border border-[var(--app-border)] bg-[var(--app-bg-subtle)] p-3 space-y-2.5 sm:p-4"
+            className="rounded-lg border border-line bg-subtle p-3 space-y-2.5 sm:p-4"
           >
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <p className="font-semibold text-sm text-[var(--text)]">{domain}</p>
-              <div className="flex items-center justify-between gap-2 text-xs text-[var(--text-muted)] sm:justify-end">
+              <p className="font-semibold text-sm text-ink">{domain}</p>
+              <div className="flex items-center justify-between gap-2 text-xs text-ink-muted sm:justify-end">
                 <span className="shrink-0">Select all</span>
                 <Switch
                   checked={allOn}
@@ -64,7 +64,7 @@ export function RolePermissionChecklist({
                   aria-label={`Select all ${domain} permissions`}
                 />
                 {!allOn && someOn && (
-                  <span className="rounded-md bg-[var(--brand-pale)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--brand)]">
+                  <span className="rounded-md bg-brand-pale px-1.5 py-0.5 text-[10px] font-semibold text-brand">
                     Partial
                   </span>
                 )}
@@ -74,7 +74,7 @@ export function RolePermissionChecklist({
               {keys.map((key) => (
                 <label
                   key={key}
-                  className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-md border border-transparent px-2 py-2 text-sm transition-colors hover:border-[var(--app-border)] hover:bg-[var(--surface)] sm:min-h-0"
+                  className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-md border border-transparent px-2 py-2 text-sm transition-colors hover:border-line hover:bg-surface sm:min-h-0"
                 >
                   <input
                     type="checkbox"
@@ -83,9 +83,7 @@ export function RolePermissionChecklist({
                     disabled={disabled}
                     onChange={(e) => togglePermission(key, e.target.checked)}
                   />
-                  <span className="leading-snug text-[var(--text-mid)]">
-                    {labelForPermission(key)}
-                  </span>
+                  <span className="leading-snug text-ink-mid">{labelForPermission(key)}</span>
                 </label>
               ))}
             </div>

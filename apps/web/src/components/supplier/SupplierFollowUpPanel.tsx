@@ -19,9 +19,9 @@ import { useState } from 'react'
 import { ReorderReminderReviewDialog, type ReminderDraft } from './ReorderReminderReviewDialog'
 
 const URGENCY_STYLES: Record<string, string> = {
-  HIGH: 'bg-red-100 text-red-800',
-  MEDIUM: 'bg-amber-100 text-amber-900',
-  LOW: 'bg-slate-100 text-slate-700',
+  HIGH: 'bg-red-pale text-red',
+  MEDIUM: 'bg-amber-pale text-amber',
+  LOW: 'bg-surface-mid text-ink-mid',
 }
 
 export function SupplierFollowUpPanel({ className }: { className?: string }) {
@@ -110,9 +110,7 @@ export function SupplierFollowUpPanel({ className }: { className?: string }) {
         </CardHeader>
         <CardContent>
           {suggestions.length === 0 ? (
-            <p className="text-sm text-[var(--text-muted)] text-center py-4">
-              {t('followUp.empty')}
-            </p>
+            <p className="text-sm text-ink-muted text-center py-4">{t('followUp.empty')}</p>
           ) : (
             <ul className="divide-y divide-[var(--app-border)]">
               {suggestions.map((item) => (
@@ -134,12 +132,10 @@ export function SupplierFollowUpPanel({ className }: { className?: string }) {
                               })}
                         </Badge>
                       </div>
-                      <p className="text-xs text-[var(--text-muted)] mt-1">{item.reasonLabel}</p>
-                      {item.detail && (
-                        <p className="text-xs text-[var(--text-mid)] mt-0.5">{item.detail}</p>
-                      )}
+                      <p className="text-xs text-ink-muted mt-1">{item.reasonLabel}</p>
+                      {item.detail && <p className="text-xs text-ink-mid mt-0.5">{item.detail}</p>}
                       {item.orderCount != null && (
-                        <p className="text-xs text-[var(--text-muted)] mt-1">
+                        <p className="text-xs text-ink-muted mt-1">
                           {t('followUp.evidence', {
                             count: item.orderCount,
                             interval: item.avgDaysBetween,
@@ -148,7 +144,7 @@ export function SupplierFollowUpPanel({ className }: { className?: string }) {
                         </p>
                       )}
                       {item.dataQuality === 'poor' && (
-                        <p className="text-xs text-[var(--text-muted)] mt-1">
+                        <p className="text-xs text-ink-muted mt-1">
                           {t('followUp.limitedHistory')}
                         </p>
                       )}
@@ -156,7 +152,7 @@ export function SupplierFollowUpPanel({ className }: { className?: string }) {
                     <div className="flex flex-wrap gap-1 shrink-0">
                       <Button variant="outline" size="sm" asChild>
                         <Link to={`/app/orders?restaurant=${item.restaurantId}`}>
-                          <History className="h-3.5 w-3.5 mr-1" />
+                          <History className="h-3.5 w-3.5 me-1" />
                           {t('followUp.history')}
                         </Link>
                       </Button>
@@ -166,7 +162,7 @@ export function SupplierFollowUpPanel({ className }: { className?: string }) {
                         disabled={drafting && busyRestaurantId === item.restaurantId}
                         onClick={() => handleMessage(item.restaurantId, false)}
                       >
-                        <Bell className="h-3.5 w-3.5 mr-1" />
+                        <Bell className="h-3.5 w-3.5 me-1" />
                         {t('followUp.reminder')}
                       </Button>
                       <Button
@@ -178,7 +174,7 @@ export function SupplierFollowUpPanel({ className }: { className?: string }) {
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
                         ) : (
                           <>
-                            <MessageCircle className="h-3.5 w-3.5 mr-1" />
+                            <MessageCircle className="h-3.5 w-3.5 me-1" />
                             {t('followUp.message')}
                           </>
                         )}

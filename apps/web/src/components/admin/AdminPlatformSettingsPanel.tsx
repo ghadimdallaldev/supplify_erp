@@ -63,7 +63,7 @@ export function AdminPlatformSettingsPanel({
         className={`space-y-4 max-w-sm ${variant === 'compact' ? 'px-4 pb-4 pt-0' : ''}`}
       >
         {isLoading ? (
-          <Loader2 className="h-5 w-5 animate-spin text-[var(--text-muted)]" />
+          <Loader2 className="h-5 w-5 animate-spin text-ink-muted" />
         ) : (
           <>
             <div>
@@ -77,7 +77,7 @@ export function AdminPlatformSettingsPanel({
                 onChange={(e) => setDays(e.target.value)}
                 className="mt-1"
               />
-              <p className="text-xs text-[var(--text-muted)] mt-1">
+              <p className="text-xs text-ink-muted mt-1">
                 {t('platformSettings.trialLengthDaysHelp')}
               </p>
             </div>

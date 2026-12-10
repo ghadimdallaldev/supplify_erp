@@ -259,7 +259,7 @@ export function ContractPricingPage() {
           actions={
             canManage ? (
               <Button onClick={openCreate}>
-                <Plus className="h-4 w-4 mr-2" />
+                <Plus className="h-4 w-4 me-2" />
                 {t('pricing.addContractPrice')}
               </Button>
             ) : undefined
@@ -274,10 +274,10 @@ export function ContractPricingPage() {
             <div className="w-full lg:min-w-[200px] lg:flex-1">
               <Label htmlFor="search">{t('pricing.search')}</Label>
               <div className="relative mt-1">
-                <Search className="absolute left-2 top-2.5 h-4 w-4 text-[var(--text-muted)]" />
+                <Search className="absolute left-2 top-2.5 h-4 w-4 text-ink-muted" />
                 <Input
                   id="search"
-                  className="pl-8"
+                  className="ps-8"
                   placeholder={t('pricing.searchPlaceholder')}
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -320,7 +320,7 @@ export function ContractPricingPage() {
                 <Loader2 className="h-8 w-8 animate-spin text-[var(--brand)]" />
               </div>
             ) : pricing.length === 0 ? (
-              <p className="text-center py-12 text-[var(--text-muted)]">{t('pricing.empty')}</p>
+              <p className="text-center py-12 text-ink-muted">{t('pricing.empty')}</p>
             ) : (
               <ResponsiveDataList<ContractPricingRow>
                 items={pricing as ContractPricingRow[]}
@@ -336,9 +336,7 @@ export function ContractPricingPage() {
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <p className="font-medium">{String(row.product_name)}</p>
-                          <p className="text-xs text-[var(--text-muted)]">
-                            {String(row.product_sku ?? '')}
-                          </p>
+                          <p className="text-xs text-ink-muted">{String(row.product_sku ?? '')}</p>
                           <p className="mt-1 text-sm">{String(row.restaurant_name)}</p>
                         </div>
                         <Badge variant={isEffectivelyActive ? 'default' : 'secondary'}>
@@ -347,7 +345,7 @@ export function ContractPricingPage() {
                       </div>
                       <div className="grid grid-cols-2 gap-2 text-sm">
                         <div>
-                          <p className="text-xs text-[var(--text-muted)]">{t('pricing.catalog')}</p>
+                          <p className="text-xs text-ink-muted">{t('pricing.catalog')}</p>
                           <p>
                             {row.catalog_price != null
                               ? contractMoney(Number(row.catalog_price), row.currency)
@@ -355,9 +353,7 @@ export function ContractPricingPage() {
                           </p>
                         </div>
                         <div>
-                          <p className="text-xs text-[var(--text-muted)]">
-                            {t('pricing.contract')}
-                          </p>
+                          <p className="text-xs text-ink-muted">{t('pricing.contract')}</p>
                           <p className="font-semibold">
                             {contractMoney(Number(row.price), row.currency)}
                           </p>
@@ -371,7 +367,7 @@ export function ContractPricingPage() {
                             className="flex-1"
                             onClick={() => openEdit(row)}
                           >
-                            <Pencil className="mr-1 h-3 w-3" />
+                            <Pencil className="me-1 h-3 w-3" />
                             {t('pricing.edit')}
                           </Button>
                           {isEffectivelyActive && (
@@ -381,7 +377,7 @@ export function ContractPricingPage() {
                               className="flex-1"
                               onClick={() => handleDeactivate(String(row.id))}
                             >
-                              <Ban className="mr-1 h-3 w-3" />
+                              <Ban className="me-1 h-3 w-3" />
                               {t('pricing.deactivate')}
                             </Button>
                           )}
@@ -392,7 +388,7 @@ export function ContractPricingPage() {
                 }}
                 tableHeader={
                   <thead>
-                    <tr className="border-b border-[var(--app-border)] text-left text-[var(--text-muted)]">
+                    <tr className="border-b border-line text-start text-ink-muted">
                       <th className="px-4 py-3 font-medium">{t('pricing.restaurant')}</th>
                       <th className="px-4 py-3 font-medium">{t('pricing.product')}</th>
                       <th
@@ -429,11 +425,11 @@ export function ContractPricingPage() {
                   const isEffectivelyActive =
                     displayStatus === 'active' || displayStatus === 'scheduled'
                   return (
-                    <tr className="border-b border-[var(--app-border)]">
+                    <tr className="border-b border-line">
                       <td className="px-4 py-3">{String(row.restaurant_name)}</td>
                       <td className="px-4 py-3">
                         <div>{String(row.product_name)}</div>
-                        <div className="text-xs text-[var(--text-muted)]">
+                        <div className="text-xs text-ink-muted">
                           {String(row.product_sku ?? '')}
                         </div>
                       </td>
@@ -445,7 +441,7 @@ export function ContractPricingPage() {
                       <td className="px-4 py-3 font-semibold">
                         {contractMoney(Number(row.price), row.currency)}
                         {row.contract_discount_percentage != null && (
-                          <Badge variant="outline" className="ml-2 text-xs">
+                          <Badge variant="outline" className="ms-2 text-xs">
                             {t('pricing.discountOff', {
                               percent: row.contract_discount_percentage,
                             })}
@@ -454,7 +450,7 @@ export function ContractPricingPage() {
                       </td>
                       <td
                         className={cn(
-                          'px-4 py-3 text-xs text-[var(--text-muted)]',
+                          'px-4 py-3 text-xs text-ink-muted',
                           responsiveDataListClasses.columnTertiary
                         )}
                       >
@@ -503,7 +499,7 @@ export function ContractPricingPage() {
           </CardContent>
         </Card>
 
-        <p className="text-xs text-[var(--text-muted)]">{t('pricing.futureNote')}</p>
+        <p className="text-xs text-ink-muted">{t('pricing.futureNote')}</p>
 
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogContent size="md">
@@ -531,14 +527,14 @@ export function ContractPricingPage() {
                 <Label>{t('pricing.product')}</Label>
                 {!editingId ? (
                   <div className="relative mt-1 mb-2">
-                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
+                    <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
                     <Input
                       placeholder={t('pricing.dialog.searchProducts', {
                         defaultValue: 'Search products by name or SKU',
                       })}
                       value={productSearch}
                       onChange={(e) => setProductSearch(e.target.value)}
-                      className="pl-10"
+                      className="ps-10"
                     />
                   </div>
                 ) : null}
@@ -573,7 +569,7 @@ export function ContractPricingPage() {
                     >
                       Previous
                     </Button>
-                    <span className="text-xs text-[var(--text-muted)]">
+                    <span className="text-xs text-ink-muted">
                       {products.length
                         ? `${productOffset + 1}–${productOffset + products.length}`
                         : '0'}
@@ -641,9 +637,7 @@ export function ContractPricingPage() {
                     disabled={!form.contractEndDate}
                   />
                   <label
-                    className={
-                      'mt-2 flex min-h-[44px] items-center gap-2 text-sm text-[var(--text-mid)]'
-                    }
+                    className={'mt-2 flex min-h-[44px] items-center gap-2 text-sm text-ink-mid'}
                   >
                     <input
                       type={'checkbox'}
@@ -693,7 +687,7 @@ export function ContractPricingPage() {
               </Button>
               {canManage && (
                 <Button onClick={handleSave} disabled={creating || updating}>
-                  {(creating || updating) && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
+                  {(creating || updating) && <Loader2 className="h-4 w-4 me-2 animate-spin" />}
                   {t('pricing.dialog.save')}
                 </Button>
               )}

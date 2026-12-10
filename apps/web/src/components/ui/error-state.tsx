@@ -18,22 +18,20 @@ export function ErrorState({
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg border border-[var(--app-border)] bg-[var(--surface)] px-4 py-4 sm:px-5',
+        'flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg border border-line bg-surface p-4 sm:px-5',
         className
       )}
     >
       <div className="flex min-w-0 flex-1 items-start gap-3" role="alert">
         <div
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--red-pale)] text-[var(--red)]"
+          className="grid size-9 shrink-0 place-items-center rounded-lg bg-surface-mid text-red [&>svg]:size-5"
           aria-hidden
         >
-          {icon ?? <AlertCircle className="h-5 w-5" />}
+          {icon ?? <AlertCircle />}
         </div>
         <div className="min-w-0 break-words py-0.5">
-          <p className="text-sm font-semibold text-[var(--text)]">{title}</p>
-          {description && (
-            <p className="mt-0.5 text-sm leading-relaxed text-[var(--text-mid)]">{description}</p>
-          )}
+          <p className="text-sm font-semibold text-ink">{title}</p>
+          {description && <p className="mt-0.5 text-sm text-ink-muted">{description}</p>}
         </div>
       </div>
       {action && <div className="action-bar basis-full ps-12 sm:basis-auto sm:ps-0">{action}</div>}

@@ -40,7 +40,7 @@ export function BranchDetailPage() {
   if (isLoading) {
     return (
       <PageShell data-testid="branch-detail-page">
-        <p className="text-sm text-[var(--text-muted)]">{t('detail.loading')}</p>
+        <p className="text-sm text-ink-muted">{t('detail.loading')}</p>
       </PageShell>
     )
   }
@@ -62,7 +62,7 @@ export function BranchDetailPage() {
         title={branch.name}
         description={t('detail.settingsDescription')}
         breadcrumb={
-          <Link to="/app/org" className="text-sm text-[var(--brand)] hover:underline">
+          <Link to="/app/org" className="text-sm text-brand hover:underline">
             {t('detail.organization')}
           </Link>
         }

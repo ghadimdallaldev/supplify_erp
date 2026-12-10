@@ -153,7 +153,7 @@ export function PublicReservationWaitlistOffer({ action }: { action: OfferAction
       <PublicPanel className="grid w-full gap-3 rounded-2xl">
         {action === 'accept' ? (
           <Button
-            className="consumer-pressable min-h-11 w-full bg-[var(--brand-mid)] hover:bg-[var(--brand)]"
+            className="consumer-pressable min-h-11 w-full bg-[var(--brand-solid)] hover:bg-[var(--brand-solid-hover)]"
             disabled={accepting}
             onClick={handleAccept}
           >

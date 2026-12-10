@@ -150,7 +150,7 @@ export function SupplierBusinessTab() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+      <div className="flex items-center gap-2 text-sm text-ink-muted">
         <Loader2 className="h-4 w-4 animate-spin" />
         {t('business.loading')}
       </div>
@@ -177,7 +177,7 @@ export function SupplierBusinessTab() {
               {dayRows.map(({ dayKey, hours }) => (
                 <div
                   key={dayKey}
-                  className="flex flex-col gap-3 p-3 border rounded-lg hover:bg-[var(--brand-ultra)] sm:flex-row sm:items-center sm:gap-4"
+                  className="flex flex-col gap-3 p-3 border rounded-lg hover:bg-brand-ultra sm:flex-row sm:items-center sm:gap-4"
                 >
                   <div className="w-full font-medium sm:w-28">{t(`business.days.${dayKey}`)}</div>
                   <div className="flex flex-wrap items-center gap-2 sm:gap-4">
@@ -188,7 +188,7 @@ export function SupplierBusinessTab() {
                       disabled={hours.closed || isBusy}
                       onChange={(event) => updateDay(dayKey, { open: event.target.value })}
                     />
-                    <span className="text-[var(--text-muted)]">{t('business.to')}</span>
+                    <span className="text-ink-muted">{t('business.to')}</span>
                     <Input
                       type="time"
                       className="w-full min-w-[7rem] flex-1 sm:w-32 sm:flex-none"
@@ -201,7 +201,7 @@ export function SupplierBusinessTab() {
                     type="button"
                     variant={hours.closed ? 'default' : 'outline'}
                     size="sm"
-                    className="w-full sm:ml-auto sm:w-auto"
+                    className="w-full sm:ms-auto sm:w-auto"
                     disabled={isBusy}
                     onClick={() => toggleDayClosed(dayKey)}
                   >
@@ -221,7 +221,7 @@ export function SupplierBusinessTab() {
                 {t('business.lastOrder.badge', { defaultValue: 'Delivery timing' })}
               </Badge>
             </div>
-            <p className="text-sm text-[var(--text-muted)]">
+            <p className="text-sm text-ink-muted">
               {t('business.lastOrder.description', {
                 defaultValue:
                   'Choose no cutoff (restaurants can order anytime for the next day) or a cutoff that rolls delivery to tomorrow, day-after, or a period you set.',
@@ -234,7 +234,7 @@ export function SupplierBusinessTab() {
                 </Label>
                 <select
                   id="last-order-mode"
-                  className="flex h-10 w-full rounded-md border border-[var(--app-border)] bg-transparent px-3 text-sm"
+                  className="flex h-10 w-full rounded-md border border-line bg-transparent px-3 text-sm"
                   value={form.lastOrderMode ?? 'none'}
                   disabled={isBusy}
                   onChange={(event) =>
@@ -279,7 +279,7 @@ export function SupplierBusinessTab() {
                 </Label>
                 <select
                   id="last-order-cutoff-type"
-                  className="flex h-10 w-full rounded-md border border-[var(--app-border)] bg-transparent px-3 text-sm"
+                  className="flex h-10 w-full rounded-md border border-line bg-transparent px-3 text-sm"
                   value={form.lastOrderCutoffType ?? 'absolute_time'}
                   disabled={isBusy || form.lastOrderMode !== 'cutoff'}
                   onChange={(event) =>
@@ -383,7 +383,7 @@ export function SupplierBusinessTab() {
                     }))
                   }
                 />
-                <p className="text-xs text-[var(--text-muted)]">{t('business.minOrderHint')}</p>
+                <p className="text-xs text-ink-muted">{t('business.minOrderHint')}</p>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="pod-required">
@@ -391,7 +391,7 @@ export function SupplierBusinessTab() {
                 </Label>
                 <label
                   htmlFor="pod-required"
-                  className="flex min-h-[44px] items-center gap-2 text-sm text-[var(--text-mid)]"
+                  className="flex min-h-[44px] items-center gap-2 text-sm text-ink-mid"
                 >
                   <input
                     id="pod-required"
@@ -422,7 +422,7 @@ export function SupplierBusinessTab() {
                     setForm((prev) => ({ ...prev, paymentTerms: event.target.value }))
                   }
                 />
-                <p className="text-xs text-[var(--text-muted)]">{t('business.paymentTermsHint')}</p>
+                <p className="text-xs text-ink-muted">{t('business.paymentTermsHint')}</p>
               </div>
               <div className="space-y-2 md:col-span-2">
                 <Label htmlFor="return-policy">{t('business.returnPolicy')}</Label>
@@ -455,9 +455,9 @@ export function SupplierBusinessTab() {
 
           <Button type="button" onClick={() => void handleSave()} disabled={isBusy}>
             {isSaving ? (
-              <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+              <Loader2 className="h-4 w-4 me-2 animate-spin" />
             ) : (
-              <Save className="h-4 w-4 mr-2" />
+              <Save className="h-4 w-4 me-2" />
             )}
             {t('business.save')}
           </Button>

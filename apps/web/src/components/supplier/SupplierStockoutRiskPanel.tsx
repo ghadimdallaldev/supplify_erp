@@ -25,30 +25,28 @@ export function SupplierStockoutRiskPanel() {
 
   return (
     <section
-      className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-3.5"
+      className="rounded-xl border border-line bg-surface p-3.5"
       data-testid="supplier-stockout-risks"
     >
-      <h2 className="text-[15px] font-extrabold text-[var(--text)]">
+      <h2 className="text-base font-extrabold text-[var(--text)]">
         {t('commandCenter.stockoutRisks.title')}
       </h2>
-      <p className="mt-1 text-xs text-[var(--text-muted)]">
+      <p className="mt-1 text-xs text-ink-muted">
         {t('commandCenter.stockoutRisks.description', { horizon: data?.horizonDays ?? 14 })}
       </p>
       {isLoading ? (
-        <p className="mt-3 text-xs text-[var(--text-muted)]">
-          {t('commandCenter.stockoutRisks.loading')}
-        </p>
+        <p className="mt-3 text-xs text-ink-muted">{t('commandCenter.stockoutRisks.loading')}</p>
       ) : data?.risks?.length ? (
         <ul className="mt-3 list-none space-y-2 p-0">
           {data.risks.map((risk) => (
-            <li key={risk.productId} className="rounded-lg border border-[var(--app-border)] p-2.5">
+            <li key={risk.productId} className="rounded-lg border border-line p-2.5">
               <Link
                 to={`/app/products/${risk.productId}`}
-                className="text-sm font-semibold text-[var(--brand)] hover:underline"
+                className="text-sm font-semibold text-brand hover:underline"
               >
                 {risk.productName}
               </Link>
-              <p className="mt-1 text-xs text-[var(--text-muted)]">
+              <p className="mt-1 text-xs text-ink-muted">
                 {t('commandCenter.stockoutRisks.item', {
                   available: risk.availableQty,
                   shortfall: risk.shortfallQty,

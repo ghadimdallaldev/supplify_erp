@@ -90,13 +90,13 @@ export function ConsumerRewardsPage() {
       <div className="flex items-center justify-between">
         <Button variant="ghost" size="sm" asChild>
           <Link to={`/order/${slug}`}>
-            <ArrowLeft className="mr-1 h-4 w-4" />
+            <ArrowLeft className="me-1 h-4 w-4" />
             {t('common.back')}
           </Link>
         </Button>
         {isAuthenticated && (
           <Button variant="outline" size="sm" onClick={handleLogout}>
-            <LogOut className="mr-1 h-4 w-4" />
+            <LogOut className="me-1 h-4 w-4" />
             {t('common.signOut')}
           </Button>
         )}
@@ -170,7 +170,7 @@ export function ConsumerRewardsPage() {
                       ? `/order/${slug}/receipt/${order.receipt_token}`
                       : `/order/${slug}/orders`
                   }
-                  className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-lg border p-3 transition hover:border-[var(--brand-light)]"
+                  className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-lg border p-3 transition hover:border-brand-light"
                 >
                   <div className="min-w-0 break-words">
                     <p className="text-sm font-medium">{order.order_number}</p>
@@ -204,7 +204,7 @@ export function ConsumerRewardsPage() {
                       {new Date(entry.created_at).toLocaleString()}
                     </p>
                   </div>
-                  <div className="text-right">
+                  <div className="text-end">
                     <Badge variant={entry.points_delta >= 0 ? 'default' : 'secondary'}>
                       {entry.points_delta >= 0 ? '+' : ''}
                       {entry.points_delta} {t('common.pts')}

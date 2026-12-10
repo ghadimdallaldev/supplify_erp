@@ -16,8 +16,8 @@ type ProductCatalogTableProps = {
   canAdjustStock?: boolean
 }
 
-const thClass = cn('border-b border-[var(--app-border)] text-start', tableHeadCellClass)
-const tdClass = 'border-b border-[var(--app-border)] align-middle'
+const thClass = cn('border-b border-line text-start', tableHeadCellClass)
+const tdClass = 'border-b border-line align-middle'
 
 export function ProductCatalogTable({
   filteredProducts,
@@ -65,7 +65,7 @@ export function ProductCatalogTable({
         />
       )}
       tableHeader={
-        <thead className="bg-[var(--brand-ultra)]/80">
+        <thead className="bg-brand-ultra/80">
           <tr>
             <th className={thClass}>{t('catalog.product')}</th>
             <th className={thClass}>{t('catalog.category')}</th>

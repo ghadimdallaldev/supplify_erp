@@ -115,7 +115,7 @@ export function StaffAnnouncementsTab() {
                 }
               />
             </div>
-            <label className="flex items-center gap-2 text-sm text-[var(--text)]">
+            <label className="flex items-center gap-2 text-sm text-ink">
               <input
                 type="checkbox"
                 checked={announcementForm.requireAck}
@@ -134,9 +134,9 @@ export function StaffAnnouncementsTab() {
         description={t('announcements.publishedDescription')}
       >
         {announcementsLoading ? (
-          <p className="text-sm text-[var(--text-mid)]">{t('announcements.loading')}</p>
+          <p className="text-sm text-ink-mid">{t('announcements.loading')}</p>
         ) : announcements.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[var(--app-border)] bg-[var(--brand-ultra)]/40 p-6 text-center text-sm text-[var(--text-mid)]">
+          <div className="rounded-xl border border-dashed border-line bg-brand-ultra/40 p-6 text-center text-sm text-ink-mid">
             <p>{t('announcements.empty')}</p>
           </div>
         ) : (
@@ -144,12 +144,12 @@ export function StaffAnnouncementsTab() {
             {announcements.map((announcement) => (
               <li
                 key={announcement.id}
-                className="space-y-2 px-4 py-4 transition-colors hover:bg-[var(--brand-ultra)]/50 sm:px-5"
+                className="space-y-2 px-4 py-4 transition-colors hover:bg-brand-ultra/50 sm:px-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-sm font-semibold text-[var(--text)]">{announcement.title}</p>
-                    <p className="text-xs text-[var(--text-mid)]">
+                    <p className="text-sm font-semibold text-ink">{announcement.title}</p>
+                    <p className="text-xs text-ink-mid">
                       {format(new Date(announcement.publishedAt), 'MMM d, yyyy · p')}
                     </p>
                   </div>
@@ -161,9 +161,9 @@ export function StaffAnnouncementsTab() {
                       : t('shared.info')}
                   </Badge>
                 </div>
-                <p className="text-sm text-[var(--text-mid)]">{announcement.body}</p>
+                <p className="text-sm text-ink-mid">{announcement.body}</p>
                 {announcement.audience?.roles ? (
-                  <p className="text-xs text-[var(--text-mid)]">
+                  <p className="text-xs text-ink-mid">
                     {t('shared.audiencePrefix', {
                       roles: (announcement.audience.roles as string[]).join(', '),
                     })}

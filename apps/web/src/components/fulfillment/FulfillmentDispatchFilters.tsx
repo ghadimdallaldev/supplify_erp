@@ -31,17 +31,17 @@ export function FulfillmentDispatchFilters({ filters, onChange, onClear, drivers
   return (
     <div
       data-testid="fulfillment-dispatch-filters"
-      className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] p-4"
+      className="rounded-xl border border-line bg-surface p-4"
     >
       <div className="mb-3 flex items-center gap-2">
         <Filter className="h-4 w-4 text-[var(--brand-mid)]" aria-hidden />
-        <p className="text-sm font-semibold text-[var(--text)]">{t('dispatch.filters.title')}</p>
+        <p className="text-sm font-semibold text-ink">{t('dispatch.filters.title')}</p>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] lg:items-end">
         <div className="min-w-0">
           <label
             htmlFor="dispatch-filter-date"
-            className="mb-1 block text-xs font-medium text-[var(--text-mid)]"
+            className="mb-1 block text-xs font-medium text-ink-mid"
           >
             {t('dispatch.filters.date')}
           </label>
@@ -56,7 +56,7 @@ export function FulfillmentDispatchFilters({ filters, onChange, onClear, drivers
         </div>
 
         <div className="min-w-0">
-          <span className="mb-1 block text-xs font-medium text-[var(--text-mid)]">
+          <span className="mb-1 block text-xs font-medium text-ink-mid">
             {t('dispatch.filters.status')}
           </span>
           <Select value={filters.status} onValueChange={(status) => set({ status })}>
@@ -74,7 +74,7 @@ export function FulfillmentDispatchFilters({ filters, onChange, onClear, drivers
         </div>
 
         <div className="min-w-0">
-          <span className="mb-1 block text-xs font-medium text-[var(--text-mid)]">
+          <span className="mb-1 block text-xs font-medium text-ink-mid">
             {t('dispatch.filters.driver')}
           </span>
           <Select value={filters.driverId} onValueChange={(driverId) => set({ driverId })}>
@@ -97,7 +97,7 @@ export function FulfillmentDispatchFilters({ filters, onChange, onClear, drivers
         <div className="min-w-0">
           <label
             htmlFor="dispatch-filter-area"
-            className="mb-1 block text-xs font-medium text-[var(--text-mid)]"
+            className="mb-1 block text-xs font-medium text-ink-mid"
           >
             {t('dispatch.filters.area')}
           </label>

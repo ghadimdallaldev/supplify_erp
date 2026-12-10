@@ -229,6 +229,10 @@
     "emptyValue": "-"
   },
   "roleUnknown": "unknown",
+  "branding": {
+    "colors": "Brand colors",
+    "colorsHelp": "Your primary color sets the color of buttons, links and selected items. Supplify adjusts it for contrast in both themes and uses the accent color when no primary color is set. You can upload a logo above. Custom domains are not yet supported."
+  },
   "toast": {
     "brandingUpdated": "Branding updated",
     "brandingSaveFailed": "Failed to save branding",

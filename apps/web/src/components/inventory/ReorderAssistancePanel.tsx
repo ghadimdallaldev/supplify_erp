@@ -49,10 +49,10 @@ import type {
 } from '../../types/reorder'
 
 const URGENCY_STYLES: Record<string, string> = {
-  URGENT: 'bg-red-100 text-red-800 border-red-200',
-  HIGH: 'bg-amber-100 text-amber-900 border-amber-200',
-  MEDIUM: 'bg-slate-100 text-slate-800 border-slate-200',
-  LOW: 'bg-slate-50 text-slate-600 border-slate-100',
+  URGENT: 'bg-red-pale text-red border-red-mid/40',
+  HIGH: 'bg-amber-pale text-amber border-amber-mid/40',
+  MEDIUM: 'bg-surface-mid text-ink border-line',
+  LOW: 'bg-surface-mid text-ink-mid border-line',
 }
 
 function resolveItemForecast(
@@ -106,14 +106,14 @@ function resolveQty(item: ReorderAssistanceItem, recommendation?: ReorderAiRecom
 }
 
 const REASON_STYLES: Record<string, string> = {
-  low_stock: 'bg-red-50 text-red-700',
-  near_expiry: 'bg-amber-50 text-amber-800',
-  expired: 'bg-red-50 text-red-700',
+  low_stock: 'bg-red-pale text-red',
+  near_expiry: 'bg-amber-pale text-amber',
+  expired: 'bg-red-pale text-red',
   cadence: 'bg-[var(--brand-ultra)] text-[var(--brand)]',
-  frequent: 'bg-emerald-50 text-emerald-800',
-  quick_list: 'bg-blue-50 text-blue-800',
-  not_ordered_recently: 'bg-slate-50 text-slate-700',
-  forecast: 'bg-violet-50 text-violet-800',
+  frequent: 'bg-mint-pale text-mint',
+  quick_list: 'bg-info-pale text-info',
+  not_ordered_recently: 'bg-surface-mid text-ink-mid',
+  forecast: 'bg-brand-pale text-brand',
 }
 
 export type ReorderAssistancePanelProps = {
@@ -544,7 +544,7 @@ export function ReorderAssistancePanel({
                 {t('guidance.aiReview')}
               </Button>
             )}
-            <span className="text-xs text-[var(--text-muted)]">
+            <span className="text-xs text-ink-muted">
               {t('guidance.showing', {
                 count: visible.length,
                 total: data?.total || suggestions.length,
@@ -583,9 +583,9 @@ export function ReorderAssistancePanel({
                   }
                 >
                   {isExplaining ? (
-                    <Loader2 className="h-3.5 w-3.5 mr-1 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 me-1 animate-spin" />
                   ) : (
-                    <HelpCircle className="h-3.5 w-3.5 mr-1" />
+                    <HelpCircle className="h-3.5 w-3.5 me-1" />
                   )}
                   {t('guidance.why')}
                 </Button>
@@ -630,7 +630,7 @@ export function ReorderAssistancePanel({
                     </Button>
                   </div>
                   {!assistantAvailable && !canAskLlm && (
-                    <p className="text-xs text-[var(--text-muted)]">
+                    <p className="text-xs text-ink-muted">
                       Keyword matching only — enable AI platform for purchase-language assist
                     </p>
                   )}
@@ -641,10 +641,10 @@ export function ReorderAssistancePanel({
                   className={cn(
                     'text-xs',
                     aiUsageAtCap
-                      ? 'text-amber-700 font-medium'
+                      ? 'text-amber font-medium'
                       : aiUsageWarning
-                        ? 'text-amber-600'
-                        : 'text-[var(--text-muted)]'
+                        ? 'text-amber'
+                        : 'text-ink-muted'
                   )}
                 >
                   {aiUsageMeter.display}/{aiUsageMeter.limit} AI assists {aiUsagePeriodLabel}
@@ -656,7 +656,7 @@ export function ReorderAssistancePanel({
         </CardHeader>
         <CardContent>
           {visible.length === 0 ? (
-            <p className="text-sm text-[var(--text-muted)] text-center py-4">
+            <p className="text-sm text-ink-muted text-center py-4">
               {t(
                 search || actionFilter !== 'all' || supplierFilter !== 'all'
                   ? 'guidance.noMatches'
@@ -702,7 +702,7 @@ export function ReorderAssistancePanel({
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-medium text-sm text-[var(--text)] truncate">
+                          <span className="font-medium text-sm text-ink truncate">
                             {item.productName || item.productId || item.id}
                           </span>
                           <Badge
@@ -720,8 +720,8 @@ export function ReorderAssistancePanel({
                               className={cn(
                                 'text-xs',
                                 rec?.source === 'ai'
-                                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                                  : 'bg-violet-50 text-violet-800 border-violet-200'
+                                  ? 'bg-mint-pale text-mint border-mint-mid/40'
+                                  : 'bg-brand-pale text-brand border-brand-mid/40'
                               )}
                               data-testid="recommendation-source-label"
                             >
@@ -731,7 +731,7 @@ export function ReorderAssistancePanel({
                           {confidenceLabel && (
                             <Badge
                               variant="outline"
-                              className="text-xs bg-violet-50 text-violet-800 border-violet-200"
+                              className="text-xs bg-brand-pale text-brand border-brand-mid/40"
                             >
                               {confidenceLabel}
                             </Badge>
@@ -739,7 +739,7 @@ export function ReorderAssistancePanel({
                           {(showForecastBadges || rec?.deliveryDate) && reorderByLabel && (
                             <Badge
                               variant="outline"
-                              className="text-xs bg-violet-50 text-violet-700 border-violet-100"
+                              className="text-xs bg-brand-pale text-brand border-brand-mid/40"
                             >
                               {t('guidance.orderBy')}: {reorderByLabel}
                             </Badge>
@@ -755,11 +755,11 @@ export function ReorderAssistancePanel({
                             {item.reasonLabel}
                           </span>
                           {(rec?.supplierName || item.supplierName) && (
-                            <span className="text-xs text-[var(--text-muted)]">
+                            <span className="text-xs text-ink-muted">
                               {rec?.supplierName || item.supplierName}
                             </span>
                           )}
-                          <span className="text-xs text-[var(--text-muted)]">
+                          <span className="text-xs text-ink-muted">
                             {t('guidance.suggested')}: {item.action === 'manual_review' ? '—' : qty}
                             {item.productUnit ? ` ${item.productUnit}` : ''}
                             {getAction(item)
@@ -768,7 +768,7 @@ export function ReorderAssistancePanel({
                           </span>
                         </div>
                         {item.currentQty != null && (
-                          <dl className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-[var(--bg)] p-3 text-xs sm:grid-cols-4">
+                          <dl className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-canvas p-3 text-xs sm:grid-cols-4">
                             {(
                               [
                                 ['onHand', item.currentQty],
@@ -778,9 +778,7 @@ export function ReorderAssistancePanel({
                               ] as const
                             ).map(([label, value]) => (
                               <div key={label}>
-                                <dt className="text-[var(--text-muted)]">
-                                  {t(`guidance.${label}`)}
-                                </dt>
+                                <dt className="text-ink-muted">{t(`guidance.${label}`)}</dt>
                                 <dd className="mt-1 font-medium">
                                   {value == null
                                     ? t('guidance.unknown')
@@ -794,34 +792,32 @@ export function ReorderAssistancePanel({
                           </dl>
                         )}
                         {item.stockScope && (
-                          <p className="mt-1 text-xs text-[var(--text-muted)]">
+                          <p className="mt-1 text-xs text-ink-muted">
                             {t(`guidance.scope.${item.stockScope}`)}
                           </p>
                         )}
                         {item.warnings?.map((warning) => (
-                          <p key={warning} className="mt-1 text-xs text-amber-800">
+                          <p key={warning} className="mt-1 text-xs text-amber">
                             {t(`guidance.warnings.${warning}`, { defaultValue: warning })}
                           </p>
                         ))}
-                        {rec?.summary && (
-                          <p className="mt-1.5 text-xs text-[var(--text)]">{rec.summary}</p>
-                        )}
+                        {rec?.summary && <p className="mt-1.5 text-xs text-ink">{rec.summary}</p>}
                         {rec?.reasoning && rec.reasoning.length > 0 && (
-                          <ul className="mt-1 list-disc pl-4 text-xs text-[var(--text-muted)]">
+                          <ul className="mt-1 list-disc ps-4 text-xs text-ink-muted">
                             {rec.reasoning.slice(0, 4).map((reason, idx) => (
                               <li key={idx}>{reason}</li>
                             ))}
                           </ul>
                         )}
                         {rec?.warnings && rec.warnings.length > 0 && (
-                          <ul className="mt-1 text-xs text-amber-700">
+                          <ul className="mt-1 text-xs text-amber">
                             {rec.warnings.slice(0, 3).map((warning, idx) => (
                               <li key={idx}>{warning}</li>
                             ))}
                           </ul>
                         )}
                         {rec?.alternatives && rec.alternatives.length > 0 && (
-                          <p className="mt-1 text-xs text-[var(--text-muted)]">
+                          <p className="mt-1 text-xs text-ink-muted">
                             Alternatives:{' '}
                             {rec.alternatives
                               .map(
@@ -841,7 +837,7 @@ export function ReorderAssistancePanel({
                           <>
                             <Button variant="outline" size="sm" asChild>
                               <Link to={`/app/products/${item.productId}`}>
-                                <ExternalLink className="h-3.5 w-3.5 mr-1" />
+                                <ExternalLink className="h-3.5 w-3.5 me-1" />
                                 {t('guidance.view')}
                               </Link>
                             </Button>
@@ -855,7 +851,7 @@ export function ReorderAssistancePanel({
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                               ) : (
                                 <>
-                                  <ListPlus className="h-3.5 w-3.5 mr-1" />
+                                  <ListPlus className="h-3.5 w-3.5 me-1" />
                                   {t('guidance.list')}
                                 </>
                               )}
@@ -866,7 +862,7 @@ export function ReorderAssistancePanel({
                                   to={`/app/products/${item.productId}`}
                                   state={{ addToCartQty: qty }}
                                 >
-                                  <ShoppingCart className="h-3.5 w-3.5 mr-1" />
+                                  <ShoppingCart className="h-3.5 w-3.5 me-1" />
                                   {t('guidance.cart')}
                                 </Link>
                               </Button>
@@ -941,10 +937,7 @@ export function ReorderAssistancePanel({
           {askResult && (
             <ul className="space-y-3">
               {askResult.matchedProducts.map((match) => (
-                <li
-                  key={match.productId}
-                  className="rounded-md border border-[var(--app-border)] p-3 space-y-2"
-                >
+                <li key={match.productId} className="rounded-md border border-line p-3 space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="font-medium text-sm">
@@ -952,7 +945,7 @@ export function ReorderAssistancePanel({
                           suggestions.find((s) => s.productId === match.productId)?.productName ||
                           'Product'}
                       </p>
-                      <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                      <p className="text-xs text-ink-muted mt-0.5">
                         Suggested qty: {match.qty}
                         {match.confidence != null &&
                           ` · ${formatForecastConfidence(match.confidence)}`}
@@ -967,15 +960,15 @@ export function ReorderAssistancePanel({
                       onClick={() => handleAskAddToList(match)}
                     >
                       {askBusyProductId === match.productId ? (
-                        <Loader2 className="h-3.5 w-3.5 mr-1 animate-spin" />
+                        <Loader2 className="h-3.5 w-3.5 me-1 animate-spin" />
                       ) : (
-                        <ListPlus className="h-3.5 w-3.5 mr-1" />
+                        <ListPlus className="h-3.5 w-3.5 me-1" />
                       )}
                       Add to list
                     </Button>
                     <Button variant="default" size="sm" asChild>
                       <Link to={`/app/products/${match.productId}`}>
-                        <ExternalLink className="h-3.5 w-3.5 mr-1" />
+                        <ExternalLink className="h-3.5 w-3.5 me-1" />
                         View product
                       </Link>
                     </Button>
@@ -1005,12 +998,9 @@ export function ReorderAssistancePanel({
                   {explainResult.items.map((item) => {
                     const product = suggestions.find((s) => s.productId === item.productId)
                     return (
-                      <li
-                        key={item.productId}
-                        className="rounded-md border border-[var(--app-border)] p-2"
-                      >
+                      <li key={item.productId} className="rounded-md border border-line p-2">
                         <p className="font-medium">{product?.productName || item.productId}</p>
-                        <p className="text-[var(--text-muted)] mt-0.5">{item.rationale}</p>
+                        <p className="text-ink-muted mt-0.5">{item.rationale}</p>
                       </li>
                     )
                   })}

@@ -13,7 +13,7 @@ export function InviteEmailMismatchCard({ invitedEmail, sessionEmail, invitePath
 
   return (
     <div className="space-y-4">
-      <div className="space-y-1 text-sm text-[var(--text-muted)]">
+      <div className="space-y-1 text-sm text-ink-muted">
         <p>
           You&apos;re signed in as: <strong>{sessionEmail}</strong>
         </p>
@@ -21,7 +21,7 @@ export function InviteEmailMismatchCard({ invitedEmail, sessionEmail, invitePath
           This invitation is for: <strong>{invitedEmail}</strong>
         </p>
       </div>
-      <p className="text-sm text-[var(--text-muted)]">
+      <p className="text-sm text-ink-muted">
         To accept this invitation, you need to sign out of your current account first.
       </p>
       <div className="flex gap-2">

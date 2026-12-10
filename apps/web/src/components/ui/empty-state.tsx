@@ -17,24 +17,22 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex min-w-0 flex-col items-center justify-center rounded-lg border border-dashed border-[var(--app-border-mid)] bg-[var(--app-bg-subtle)] px-4 py-7 text-center sm:px-6 sm:py-9',
+        'flex min-w-0 flex-col items-center justify-center rounded-lg border border-line bg-surface px-4 py-7 text-center sm:px-6 sm:py-8',
         className
       )}
     >
       <div role="status" className="min-w-0 break-words">
         {icon && (
           <div
-            className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--app-border)] bg-[var(--brand-pale)] text-[var(--brand-mid)]"
+            className="mx-auto mb-3 grid size-10 place-items-center rounded-lg border border-line bg-surface-mid text-ink-muted [&>svg]:size-5"
             aria-hidden
           >
             {icon}
           </div>
         )}
-        <p className="text-sm font-semibold text-[var(--text)]">{title}</p>
+        <p className="text-base font-semibold text-ink">{title}</p>
         {description && (
-          <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-[var(--text-mid)]">
-            {description}
-          </p>
+          <p className="mx-auto mt-1 max-w-prose text-sm text-ink-muted">{description}</p>
         )}
       </div>
       {action && <div className="action-bar mt-4 justify-center">{action}</div>}

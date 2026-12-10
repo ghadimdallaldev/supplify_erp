@@ -211,7 +211,7 @@ export function SupplierWarehousesTab() {
       <div className="space-y-4">
         <Card>
           <CardContent className="py-8 text-center">
-            <p className="text-[var(--text-muted)] mb-3">{t('warehouses.upgradeRequired')}</p>
+            <p className="text-ink-muted mb-3">{t('warehouses.upgradeRequired')}</p>
             <Button
               variant="outline"
               onClick={() =>
@@ -310,31 +310,29 @@ export function SupplierWarehousesTab() {
                 setShowAddWarehouse(true)
               }}
             >
-              <Warehouse className="h-4 w-4 mr-2" />
+              <Warehouse className="h-4 w-4 me-2" />
               {t('warehouses.addWarehouse')}
             </Button>
           </div>
         </CardHeader>
         <CardContent>
           {!canAddWarehouse && (
-            <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <div className="mb-4 rounded-lg border border-amber-mid/40 bg-amber-pale px-4 py-3 text-sm text-amber">
               {formatWarehouseGateMessage(warehouseGate)}
             </div>
           )}
           <div className="space-y-3">
             {(warehousesData?.warehouses ?? []).length === 0 ? (
-              <div className="text-center py-12 border-2 border-dashed border-[var(--app-border-mid)] rounded-lg">
-                <Warehouse className="h-12 w-12 mx-auto text-[var(--text-muted)] mb-2" />
-                <p className="text-[var(--text-muted)]">{t('warehouses.noWarehouses')}</p>
-                <p className="text-sm text-[var(--text-muted)] mt-1">
-                  {t('warehouses.noWarehousesHint')}
-                </p>
+              <div className="text-center py-12 border-2 border-dashed border-line-strong rounded-lg">
+                <Warehouse className="h-12 w-12 mx-auto text-ink-muted mb-2" />
+                <p className="text-ink-muted">{t('warehouses.noWarehouses')}</p>
+                <p className="text-sm text-ink-muted mt-1">{t('warehouses.noWarehousesHint')}</p>
               </div>
             ) : (
               (warehousesData?.warehouses ?? []).map((wh: any) => (
                 <div
                   key={wh.id}
-                  className="border rounded-lg p-4 hover:bg-[var(--brand-ultra)] transition-colors"
+                  className="border rounded-lg p-4 hover:bg-brand-ultra transition-colors"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
@@ -349,7 +347,7 @@ export function SupplierWarehousesTab() {
                         )}
                       </div>
                       {formatAddressLine(wh.address) && (
-                        <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+                        <div className="flex items-center gap-2 text-sm text-ink-muted">
                           <MapPin className="h-4 w-4" />
                           <span>{formatAddressLine(wh.address)}</span>
                         </div>
@@ -370,7 +368,7 @@ export function SupplierWarehousesTab() {
                         )}
                       {canWriteWarehouses && (
                         <Button variant="outline" size="sm" onClick={() => openEditWarehouse(wh)}>
-                          <Pencil className="h-4 w-4 mr-2" />
+                          <Pencil className="h-4 w-4 me-2" />
                           {t('warehouses.editWarehouse')}
                         </Button>
                       )}
@@ -392,7 +390,7 @@ export function SupplierWarehousesTab() {
                         size="sm"
                         onClick={() => setZonesWarehouse({ id: wh.id, name: wh.name })}
                       >
-                        <MapPinned className="h-4 w-4 mr-2" />
+                        <MapPinned className="h-4 w-4 me-2" />
                         {t('warehouses.manageZones')}
                       </Button>
                     </div>
@@ -414,7 +412,7 @@ export function SupplierWarehousesTab() {
           side="right"
           className="flex w-full flex-col gap-4 overflow-hidden sm:max-w-lg"
         >
-          <SheetHeader className="shrink-0 text-left">
+          <SheetHeader className="shrink-0 text-start">
             <SheetTitle>{t('warehouses.sheetTitle')}</SheetTitle>
             <SheetDescription>
               {zonesWarehouse
@@ -526,7 +524,7 @@ export function SupplierWarehousesTab() {
               disabled={isCreatingWarehouse || isUpdatingWarehouse}
             >
               {isCreatingWarehouse || isUpdatingWarehouse ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="me-2 h-4 w-4 animate-spin" />
               ) : null}
               {editingWarehouseId ? t('warehouses.addDialog.save') : t('warehouses.addWarehouse')}
             </Button>

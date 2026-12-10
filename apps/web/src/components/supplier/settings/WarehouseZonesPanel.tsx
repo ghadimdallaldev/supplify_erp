@@ -260,7 +260,7 @@ export function WarehouseZonesPanel({ warehouseId, canWrite = false }: Props) {
                   value={form.postal_codes}
                   onChange={(e) => setForm({ ...form, postal_codes: e.target.value })}
                 />
-                <p className="text-xs text-[var(--text-muted)]">{t('zones.postalCodesHint')}</p>
+                <p className="text-xs text-ink-muted">{t('zones.postalCodesHint')}</p>
               </div>
             )}
             <div className="space-y-2">
@@ -324,13 +324,11 @@ export function WarehouseZonesPanel({ warehouseId, canWrite = false }: Props) {
               </>
             )}
             {form.zone_type === 'polygon' && (
-              <p className="text-xs text-[var(--text-muted)] sm:col-span-2">
-                {t('zones.polygonKept')}
-              </p>
+              <p className="text-xs text-ink-muted sm:col-span-2">{t('zones.polygonKept')}</p>
             )}
           </div>
           <Button type="submit" disabled={isSaving}>
-            {isSaving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+            {isSaving ? <Loader2 className="me-2 h-4 w-4 animate-spin" /> : null}
             {editingId ? t('zones.saveChanges') : t('zones.addZone')}
           </Button>
         </form>
@@ -339,18 +337,18 @@ export function WarehouseZonesPanel({ warehouseId, canWrite = false }: Props) {
       <div className="space-y-3">
         <h4 className="text-sm font-medium">{t('zones.listTitle')}</h4>
         {isLoading && (
-          <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+          <div className="flex items-center gap-2 text-sm text-ink-muted">
             <Loader2 className="h-4 w-4 animate-spin" />
             {t('zones.loading')}
           </div>
         )}
         {isError && (
-          <p className="text-sm text-red-600" role="alert">
+          <p className="text-sm text-red" role="alert">
             {t('zones.loadFailed')}
           </p>
         )}
         {!isLoading && !isError && zones.length === 0 && (
-          <div className="rounded-lg border border-dashed p-6 text-center text-sm text-[var(--text-muted)]">
+          <div className="rounded-lg border border-dashed p-6 text-center text-sm text-ink-muted">
             <MapPinned className="mx-auto mb-2 h-8 w-8 opacity-50" />
             {t('zones.empty')}
           </div>
@@ -368,8 +366,8 @@ export function WarehouseZonesPanel({ warehouseId, canWrite = false }: Props) {
                   <Badge variant="secondary">{t('zones.inactive')}</Badge>
                 )}
               </div>
-              <p className="text-sm text-[var(--text-muted)]">{zoneSummary(zone, t)}</p>
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-sm text-ink-muted">{zoneSummary(zone, t)}</p>
+              <p className="text-xs text-ink-muted">
                 {t('zones.minOrderFee', {
                   min: formatPrice(zone.min_order_amount),
                   fee: formatPrice(zone.delivery_fee),

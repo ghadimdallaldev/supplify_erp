@@ -225,11 +225,11 @@ export function DriverDispatchBoard({
     return (
       <div
         data-testid="dispatch-board-error"
-        className="rounded-xl border border-[var(--app-border)] bg-[var(--surface)] py-12 text-center"
+        className="rounded-xl border border-line bg-surface py-12 text-center"
         role="alert"
       >
         <AlertTriangle className="mx-auto mb-2 h-8 w-8 text-[var(--red)]" />
-        <p className="text-sm text-[var(--text-muted)]">{t('dispatch.loadFailed')}</p>
+        <p className="text-sm text-ink-muted">{t('dispatch.loadFailed')}</p>
         {onRetry && (
           <Button type="button" variant="outline" size="sm" className="mt-3" onClick={onRetry}>
             {t('common:actions.retry')}
@@ -267,18 +267,18 @@ export function DriverDispatchBoard({
     <TooltipProvider delayDuration={300}>
       <div className="space-y-4">
         {canPlanRoutes && (
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--surface)] px-4 py-3">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3">
             <Button
               size="sm"
               data-testid="create-route-button"
               disabled={selectedOrders.length === 0}
               onClick={() => setCreateRouteOpen(true)}
             >
-              <Route className="mr-1.5 h-4 w-4" />
+              <Route className="me-1.5 h-4 w-4" />
               {t('dispatch.createRoute', { count: selectedOrders.length })}
             </Button>
             {selectedOrders.length === 0 && (
-              <p className="text-xs text-[var(--text-mid)]">{t('dispatch.createRouteHint')}</p>
+              <p className="text-xs text-ink-mid">{t('dispatch.createRouteHint')}</p>
             )}
           </div>
         )}
@@ -345,10 +345,10 @@ export function DriverDispatchBoard({
         {isEmpty ? (
           <div
             data-testid="dispatch-board-empty"
-            className="rounded-xl border border-dashed border-[var(--app-border)] bg-[var(--brand-ultra)] px-4 py-12 text-center"
+            className="rounded-xl border border-dashed border-line bg-brand-ultra px-4 py-12 text-center"
           >
-            <PackageOpen className="mx-auto mb-3 h-9 w-9 text-[var(--text-muted)]" aria-hidden />
-            <p className="text-sm text-[var(--text-mid)]">
+            <PackageOpen className="mx-auto mb-3 h-9 w-9 text-ink-muted" aria-hidden />
+            <p className="text-sm text-ink-mid">
               {filtersActive ? t('dispatch.emptyFiltered') : t('dispatch.emptyDefault')}
             </p>
             {filtersActive && onClearFilters && (
@@ -409,7 +409,7 @@ export function DriverDispatchBoard({
                       <div className="flex flex-wrap gap-2">
                         {order.assignment?.status === 'rescheduled' ? (
                           <>
-                            <Badge variant="outline" className="border-amber-400 text-amber-700">
+                            <Badge variant="outline" className="border-amber-mid text-amber">
                               {t('dispatch.rescheduled')}
                             </Badge>
                             <Button
@@ -488,7 +488,7 @@ export function DriverDispatchBoard({
                             disabled={updatingStatus}
                             onClick={() => advanceStatus(order, 'delivered')}
                           >
-                            <CheckCircle className="mr-1 h-3 w-3" />
+                            <CheckCircle className="me-1 h-3 w-3" />
                             {t('dispatch.markDelivered')}
                           </Button>
                           <Button
@@ -531,7 +531,7 @@ export function DriverDispatchBoard({
                     className={
                       order.has_pod
                         ? 'border-[var(--mint)] text-[var(--mint)]'
-                        : 'border-amber-400 text-amber-600'
+                        : 'border-amber-mid text-amber'
                     }
                   >
                     {order.has_pod ? t('dispatch.podOnFile') : t('dispatch.noPod')}
@@ -578,7 +578,7 @@ export function DriverDispatchBoard({
                     {t('common:actions.cancel')}
                   </Button>
                   <Button onClick={handleAssign} disabled={assigning || !selectedDriverId}>
-                    {assigning && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {assigning && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
                     {t('dispatch.assignDialog.assign')}
                   </Button>
                 </DialogFooter>
@@ -685,18 +685,16 @@ function DispatchColumn({
 }) {
   const { t } = useTranslation('fulfillment')
   return (
-    <section className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--surface)]">
-      <header className="flex items-center justify-between gap-2 border-b border-[var(--app-border)] px-4 py-3">
-        <h3 className="text-sm font-semibold text-[var(--text)]">{title}</h3>
-        <span className="inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-full bg-[var(--brand-pale)] px-2 text-xs font-semibold tabular-nums text-[var(--brand-mid)]">
+    <section className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-surface">
+      <header className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
+        <h3 className="text-sm font-semibold text-ink">{title}</h3>
+        <span className="inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-full bg-brand-pale px-2 text-xs font-semibold tabular-nums text-brand-mid">
           {count}
         </span>
       </header>
       <div className="max-h-[min(70vh,720px)] flex-1 divide-y divide-[var(--app-border)] overflow-y-auto overflow-x-hidden">
         {count === 0 ? (
-          <p className="py-8 text-center text-sm text-[var(--text-muted)]">
-            {t('dispatch.columns.empty')}
-          </p>
+          <p className="py-8 text-center text-sm text-ink-muted">{t('dispatch.columns.empty')}</p>
         ) : (
           children
         )}

@@ -19,7 +19,7 @@ type AlertSlot = {
 }
 
 const bannerStackClass =
-  'mx-3 flex min-h-0 flex-col gap-1.5 border-b border-[var(--app-border)]/30 pb-2 pt-2 sm:mx-6'
+  'mx-3 flex min-h-0 flex-col gap-1.5 border-b border-line/30 pb-2 pt-2 sm:mx-6'
 
 type LayoutTenantAlertsProps = {
   showOfflineBanner?: boolean
@@ -124,7 +124,7 @@ export function LayoutTenantAlerts(props: LayoutTenantAlertsProps) {
             action={
               <button
                 type="button"
-                className="font-medium text-amber-950 underline hover:no-underline"
+                className="font-medium text-amber underline hover:no-underline"
                 onClick={() =>
                   navigate(
                     e ? settingsFeaturesTabPath(e.tenantType) : '/app/settings?tab=subscription'
@@ -162,7 +162,7 @@ export function LayoutTenantAlerts(props: LayoutTenantAlertsProps) {
             action={
               <button
                 type="button"
-                className="font-medium text-amber-950 underline hover:no-underline"
+                className="font-medium text-amber underline hover:no-underline"
                 onClick={() => navigate(settingsFeaturesTabPath(e.tenantType))}
               >
                 View in Settings
@@ -188,7 +188,7 @@ export function LayoutTenantAlerts(props: LayoutTenantAlertsProps) {
               <div className="flex flex-col gap-1 sm:items-end">
                 <button
                   type="button"
-                  className="font-medium text-amber-950 underline hover:no-underline"
+                  className="font-medium text-amber underline hover:no-underline"
                   onClick={() =>
                     navigate(
                       e ? settingsFeaturesTabPath(e.tenantType) : '/app/settings?tab=subscription'
@@ -199,7 +199,7 @@ export function LayoutTenantAlerts(props: LayoutTenantAlertsProps) {
                 </button>
                 <button
                   type="button"
-                  className="font-medium text-amber-950 underline hover:no-underline"
+                  className="font-medium text-amber underline hover:no-underline"
                   onClick={() => {
                     onRecordConversionEvent({
                       eventType: 'OPEN_UPGRADE',
@@ -244,7 +244,7 @@ export function LayoutTenantAlerts(props: LayoutTenantAlertsProps) {
             description={
               <>
                 Your current subscription does not include:{' '}
-                <span className="font-medium text-slate-900">
+                <span className="font-medium text-ink">
                   {planTierDisabledFeatures.map((x) => x.label).join(', ')}
                 </span>
                 . Upgrade to a higher tier to unlock them.
@@ -253,7 +253,7 @@ export function LayoutTenantAlerts(props: LayoutTenantAlertsProps) {
             action={
               <button
                 type="button"
-                className="font-medium text-slate-900 underline hover:no-underline"
+                className="font-medium text-ink underline hover:no-underline"
                 onClick={() =>
                   openBrowseUpgrade(dispatch, {
                     currentPlan: e?.plan?.name,
@@ -281,7 +281,7 @@ export function LayoutTenantAlerts(props: LayoutTenantAlertsProps) {
             action={
               <button
                 type="button"
-                className="font-medium text-[var(--text)] underline hover:no-underline"
+                className="font-medium text-ink underline hover:no-underline"
                 onClick={() => {
                   onRecordConversionEvent({ eventType: 'VIEW_PLANS' })
                   openBrowseUpgrade(dispatch, {
@@ -332,10 +332,10 @@ export function LayoutTenantAlerts(props: LayoutTenantAlertsProps) {
           <div className="flex justify-center">
             <button
               type="button"
-              className="inline-flex items-center gap-1 text-sm font-medium text-[var(--text-muted)] underline hover:no-underline"
+              className="inline-flex items-center gap-1 text-sm font-medium text-ink-muted underline hover:no-underline"
               onClick={() => setExpanded(false)}
             >
-              <ChevronUp className="h-4 w-4" aria-hidden />
+              <ChevronUp className="size-4" aria-hidden />
               Show fewer alerts
             </button>
           </div>
@@ -350,11 +350,11 @@ export function LayoutTenantAlerts(props: LayoutTenantAlertsProps) {
       <div className="flex justify-center">
         <button
           type="button"
-          className="inline-flex items-center gap-1 rounded-md border border-[var(--app-border)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg)]"
+          className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-medium text-ink hover:bg-canvas"
           onClick={() => setExpanded(true)}
           data-testid="layout-view-all-alerts"
         >
-          <ChevronDown className="h-4 w-4" aria-hidden />
+          <ChevronDown className="size-4" aria-hidden />
           View all alerts ({alerts.length})
         </button>
       </div>

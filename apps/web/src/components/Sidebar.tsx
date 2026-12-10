@@ -128,7 +128,7 @@ export function Sidebar({
       aria-label={t('sidebar.mainNavAriaLabel')}
       tabIndex={-1}
       className={[
-        'workspace-sidebar flex h-dvh shrink-0 flex-col border-e border-[var(--app-border)] font-sans',
+        'workspace-sidebar glass-thick lg:glass-thin flex h-dvh shrink-0 flex-col border-e font-sans',
         'fixed inset-y-0 start-0 z-50 w-[min(100vw-3rem,16rem)] lg:sticky lg:w-56 lg:translate-x-0 xl:w-[15rem]',
         'motion-safe:transition-transform motion-safe:duration-200',
         mobileOpen
@@ -136,11 +136,11 @@ export function Sidebar({
           : 'max-lg:invisible max-lg:-translate-x-full max-lg:rtl:translate-x-full',
       ].join(' ')}
     >
-      <div className="workspace-sidebar-brand flex min-h-14 shrink-0 items-center gap-2 border-b border-[var(--app-border)] px-3">
+      <div className="workspace-sidebar-brand flex min-h-14 shrink-0 items-center gap-2 border-b border-line px-3">
         <span aria-hidden="true">
           <SupplifyLogo size={28} variant="mark" />
         </span>
-        <span className="workspace-sidebar-wordmark flex-1 text-base font-bold tracking-tight text-[var(--text)]">
+        <span className="workspace-sidebar-wordmark flex-1 text-base font-bold tracking-tight text-ink">
           Supplify
         </span>
         {onMobileClose && (
@@ -155,7 +155,7 @@ export function Sidebar({
         )}
         <button
           type="button"
-          className="workspace-sidebar-toggle erp-pressable hidden size-8 shrink-0 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--surface-mid)] hover:text-[var(--text)] lg:inline-flex"
+          className="workspace-sidebar-toggle erp-pressable hidden size-8 shrink-0 items-center justify-center rounded-lg text-ink-muted hover:bg-surface-mid hover:text-ink lg:inline-flex"
           aria-label={t(collapsed ? 'sidebar.expand' : 'sidebar.collapse')}
           aria-controls="workspace-sidebar-sections"
           title={t(collapsed ? 'sidebar.expand' : 'sidebar.collapse')}
@@ -186,11 +186,11 @@ export function Sidebar({
         ))}
       </nav>
 
-      <div className="border-t border-[var(--app-border)] p-3 lg:hidden [&>div]:max-w-none [&>div]:w-full [&_select]:max-w-none">
+      <div className="border-t border-line p-3 lg:hidden [&>div]:max-w-none [&>div]:w-full [&_select]:max-w-none">
         <BranchSwitcher />
       </div>
 
-      <div className="workspace-sidebar-account flex shrink-0 items-center gap-2 border-t border-[var(--app-border)] px-3.5 py-2.5">
+      <div className="workspace-sidebar-account flex shrink-0 items-center gap-2 border-t border-line px-3.5 py-2.5">
         <div
           style={{
             width: 32,
@@ -227,10 +227,10 @@ export function Sidebar({
         {planLabel && (
           <span
             className={cn(
-              'workspace-sidebar-identity shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold',
+              'workspace-sidebar-identity shrink-0 rounded-md border px-1.5 py-0.5 text-2xs font-semibold',
               planCode === 'free'
-                ? 'border-[var(--amber-mid)]/40 bg-[var(--amber-pale)] text-[var(--amber)]'
-                : 'border-[var(--app-border)] bg-[var(--app-bg-subtle)] text-[var(--text-mid)]'
+                ? 'border-amber-mid/40 bg-amber-pale text-amber'
+                : 'border-line bg-subtle text-ink-mid'
             )}
           >
             {formatPlanDisplayName(planCode, planLabel)}

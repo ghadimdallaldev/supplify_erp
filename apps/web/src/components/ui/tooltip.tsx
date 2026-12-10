@@ -3,7 +3,17 @@ import * as TooltipPrimitive from '@radix-ui/react-tooltip'
 
 import { cn } from '../../lib/utils'
 
-const TooltipProvider = TooltipPrimitive.Provider
+const TooltipProvider = ({
+  delayDuration = 350,
+  skipDelayDuration = 300,
+  ...props
+}: React.ComponentProps<typeof TooltipPrimitive.Provider>) => (
+  <TooltipPrimitive.Provider
+    delayDuration={delayDuration}
+    skipDelayDuration={skipDelayDuration}
+    {...props}
+  />
+)
 
 const Tooltip = TooltipPrimitive.Root
 
@@ -19,15 +29,10 @@ const TooltipContent = React.forwardRef<
       sideOffset={sideOffset}
       data-instant={instant ? '' : undefined}
       className={cn(
-        'z-[400] overflow-hidden rounded-md border border-[var(--app-border)] bg-[var(--surface)] px-3 py-1.5 text-xs text-[var(--text)] shadow-md',
+        'glass-regular z-[400] overflow-hidden rounded-md border px-3 py-1.5 text-xs text-ink',
         'origin-[var(--radix-tooltip-content-transform-origin)]',
-        'transition-[transform,opacity] duration-150 ease-out',
-        'data-[state=delayed-open]:animate-none data-[state=instant-open]:animate-none',
-        'data-[state=closed]:opacity-0 data-[state=closed]:scale-[0.97]',
-        'data-[state=delayed-open]:opacity-100 data-[state=delayed-open]:scale-100',
-        'data-[state=instant-open]:opacity-100 data-[state=instant-open]:scale-100',
-        'data-[instant]:duration-0',
-        'motion-reduce:transition-none motion-reduce:scale-100',
+        'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:duration-exit ease-out',
+        'data-[instant]:animate-none motion-reduce:animate-none',
         className
       )}
       {...props}
