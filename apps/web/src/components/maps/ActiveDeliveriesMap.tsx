@@ -146,7 +146,7 @@ export function ActiveDeliveriesMap({
           data-testid="active-deliveries-map-canvas"
         />
         <div
-          className="pointer-events-none absolute bottom-2 start-2 z-[500] flex flex-wrap gap-2 text-[10px]"
+          className="pointer-events-none absolute bottom-2 start-2 z-[500] flex flex-wrap gap-2 text-2xs"
           data-testid="active-deliveries-map-legend"
         >
           <span className="rounded bg-white/90 px-1.5 py-0.5 shadow dark:bg-black/70">

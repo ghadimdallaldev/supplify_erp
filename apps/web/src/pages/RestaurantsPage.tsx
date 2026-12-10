@@ -522,7 +522,7 @@ export function RestaurantsPage() {
                       <p className="text-lg sm:text-xl font-bold tabular-nums">
                         {restaurant.totalOrders || 0}
                       </p>
-                      <p className="text-[10px] sm:text-xs text-ink-muted mt-0.5">
+                      <p className="text-2xs sm:text-xs text-ink-muted mt-0.5">
                         {t('list.orders')}
                       </p>
                     </div>
@@ -530,7 +530,7 @@ export function RestaurantsPage() {
                       <p className="text-lg sm:text-xl font-bold tabular-nums truncate">
                         {formatCurrency(restaurant.totalSpent, { maximumFractionDigits: 0 })}
                       </p>
-                      <p className="text-[10px] sm:text-xs text-ink-muted mt-0.5">
+                      <p className="text-2xs sm:text-xs text-ink-muted mt-0.5">
                         {t('list.revenue')}
                       </p>
                     </div>
@@ -542,7 +542,7 @@ export function RestaurantsPage() {
                             ).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
                           : t('list.notAvailable')}
                       </p>
-                      <p className="text-[10px] sm:text-xs text-ink-muted mt-0.5">
+                      <p className="text-2xs sm:text-xs text-ink-muted mt-0.5">
                         {t('list.lastOrder')}
                       </p>
                     </div>

@@ -269,16 +269,14 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
             title={`${orderRef} ${event.counterpartName ?? ''} ${formattedAmount}`}
           >
             <div className="flex items-center gap-1 min-w-0">
-              <span className="font-mono text-[10px] font-semibold text-[var(--text)] shrink-0">
+              <span className="font-mono text-2xs font-semibold text-[var(--text)] shrink-0">
                 {orderRef}
               </span>
               {statusLabel ? (
-                <span className="text-[9px] truncate text-ink-muted">{statusLabel}</span>
+                <span className="text-2xs truncate text-ink-muted">{statusLabel}</span>
               ) : null}
             </div>
-            <p className="text-[10px] text-ink-mid truncate leading-tight">
-              {event.counterpartName}
-            </p>
+            <p className="text-2xs text-ink-mid truncate leading-tight">{event.counterpartName}</p>
           </div>
         )
       }
@@ -292,7 +290,7 @@ export function CalendarView({ role = 'RESTAURANT', isAdmin = false }: CalendarV
               {event.type?.replace(/_/g, ' ') || t('eventCard.order')}
             </span>
             {event.status && (
-              <span className="text-[10px] rounded-full bg-white/70 px-2 py-0.5 font-medium text-ink-mid shadow-sm">
+              <span className="text-2xs rounded-full bg-white/70 px-2 py-0.5 font-medium text-ink-mid shadow-sm">
                 {statusLabel}
               </span>
             )}

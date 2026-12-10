@@ -161,7 +161,7 @@ export function AdminTopBar({ selectedTab, canAdminTab, onOpenMobileNav }: Admin
             )}
           </nav>
           <h1
-            className="truncate text-sm font-semibold leading-tight text-ink sm:text-[15px]"
+            className="truncate text-sm font-semibold leading-tight text-ink sm:text-base"
             title={pageSubtitle}
           >
             {pageTitle}

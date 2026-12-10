@@ -69,7 +69,7 @@ export function OrderStatusStepper({
               </div>
               <span
                 className={cn(
-                  'mt-1.5 max-w-[4.5rem] text-center text-[10px] font-medium leading-tight sm:max-w-none sm:text-xs',
+                  'mt-1.5 max-w-[4.5rem] text-center text-2xs font-medium leading-tight sm:max-w-none sm:text-xs',
                   active && 'text-[var(--brand-mid)]',
                   done && 'text-foreground',
                   (upcoming || cancelled) && 'text-muted-foreground'

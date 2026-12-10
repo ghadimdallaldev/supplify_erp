@@ -1124,7 +1124,7 @@ export function MenuAdminPage() {
                                             {formatPrice(Number(item.base_price))}
                                           </span>
                                           {!item.is_available ? (
-                                            <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                                            <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-2xs text-muted-foreground">
                                               {t('common.off')}
                                             </span>
                                           ) : null}

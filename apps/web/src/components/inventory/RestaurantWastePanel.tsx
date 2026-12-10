@@ -249,7 +249,7 @@ export function RestaurantWastePanel({
                         title={`${dateLabel}: ${formatCurrency(cost)}`}
                       />
                     </div>
-                    <span className="text-[10px] text-ink-muted text-center leading-tight">
+                    <span className="text-2xs text-ink-muted text-center leading-tight">
                       {dateLabel.split(',')[0]}
                     </span>
                   </div>

@@ -332,7 +332,7 @@ export function SuppliersPage() {
               >
                 <Filter className="h-4 w-4 me-1.5" />
                 {t('list.filters.all')}
-                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-[10px]">
+                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-2xs">
                   {stats.total}
                 </Badge>
               </Button>
@@ -345,7 +345,7 @@ export function SuppliersPage() {
               >
                 <Heart className="h-4 w-4 me-1.5" />
                 {t('list.filters.following')}
-                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-[10px]">
+                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-2xs">
                   {stats.followed}
                 </Badge>
               </Button>
@@ -358,7 +358,7 @@ export function SuppliersPage() {
               >
                 <Sparkles className="h-4 w-4 me-1.5" />
                 {t('list.filters.new')}
-                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-[10px]">
+                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-2xs">
                   {stats.newSuppliers}
                 </Badge>
               </Button>
@@ -371,7 +371,7 @@ export function SuppliersPage() {
               >
                 <Tag className="h-4 w-4 me-1.5" />
                 {t('list.filters.onSale')}
-                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-[10px]">
+                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-2xs">
                   {stats.onSale}
                 </Badge>
               </Button>
@@ -501,24 +501,24 @@ export function SuppliersPage() {
                         </CardTitle>
                         <CardStatusBadges className="shrink-0 max-w-[45%] justify-end">
                           {isNew && (
-                            <Badge className="bg-mint-solid text-on-brand flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
+                            <Badge className="bg-mint-solid text-on-brand flex items-center gap-1 shadow-sm text-2xs px-1.5 py-0">
                               <Sparkles className="h-3 w-3 shrink-0" />
                               {t('list.badges.new')}
                             </Badge>
                           )}
                           {supplier.is_featured && (
-                            <Badge className="bg-amber-solid text-on-brand flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
+                            <Badge className="bg-amber-solid text-on-brand flex items-center gap-1 shadow-sm text-2xs px-1.5 py-0">
                               {t('list.badges.featured')}
                             </Badge>
                           )}
                           {supplier.has_store_deal && supplier.store_deal_label && (
-                            <Badge className="bg-red-solid text-on-brand flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
+                            <Badge className="bg-red-solid text-on-brand flex items-center gap-1 shadow-sm text-2xs px-1.5 py-0">
                               <Tag className="h-3 w-3 shrink-0" />
                               {supplier.store_deal_label}
                             </Badge>
                           )}
                           {isRestaurant && supplier.is_followed && (
-                            <Badge className="bg-brand-solid text-on-brand flex items-center gap-1 shadow-sm text-[10px] px-1.5 py-0">
+                            <Badge className="bg-brand-solid text-on-brand flex items-center gap-1 shadow-sm text-2xs px-1.5 py-0">
                               <Heart className="h-3 w-3 fill-current shrink-0" />
                               {t('list.badges.following')}
                             </Badge>

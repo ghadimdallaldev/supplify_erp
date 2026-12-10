@@ -192,16 +192,14 @@ export function AttentionPanel({
             <div className="flex items-start justify-between gap-2">
               <p className="text-sm font-semibold">{item.label}</p>
               <span
-                className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold ${badgeStyles[item.severity]}`}
+                className={`shrink-0 rounded px-1.5 py-0.5 text-2xs font-semibold ${badgeStyles[item.severity]}`}
               >
                 {t(`attention.severity.${item.severity}`)}
               </span>
             </div>
             {item.detail && <p className="mt-0.5 text-xs opacity-80">{item.detail}</p>}
             {item.actionLabel && (
-              <p className="mt-1 text-[10px] font-medium underline opacity-70">
-                {item.actionLabel}
-              </p>
+              <p className="mt-1 text-2xs font-medium underline opacity-70">{item.actionLabel}</p>
             )}
           </button>
         ))

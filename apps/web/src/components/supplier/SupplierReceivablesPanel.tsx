@@ -276,7 +276,7 @@ export function SupplierReceivablesPanel() {
                         </td>
                         <td className="px-3 py-2">
                           <span
-                            className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${badge.className}`}
+                            className={`rounded px-1.5 py-0.5 text-2xs font-bold ${badge.className}`}
                           >
                             {badge.label}
                           </span>

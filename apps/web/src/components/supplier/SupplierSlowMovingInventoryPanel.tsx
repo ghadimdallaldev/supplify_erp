@@ -23,7 +23,7 @@ export function SupplierSlowMovingInventoryPanel() {
       className="rounded-xl border border-line bg-surface p-3.5"
       data-testid="supplier-slow-moving-inventory"
     >
-      <h2 className="text-[15px] font-extrabold text-[var(--text)]">
+      <h2 className="text-base font-extrabold text-[var(--text)]">
         {t('commandCenter.slowMoving.title')}
       </h2>
       <p className="mt-1 text-xs text-ink-muted">{t('commandCenter.slowMoving.description')}</p>

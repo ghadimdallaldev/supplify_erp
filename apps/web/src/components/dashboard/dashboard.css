@@ -266,7 +266,7 @@
 
 .dashboard-trend-value {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: 1.875rem;
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.025em;
@@ -276,7 +276,7 @@
 
 .dashboard-trend-caption {
   margin: 4px 0 0;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
 }
 

@@ -54,12 +54,12 @@ export function MyContractPriceRow({ row }: { row: MyContractPriceRowData }) {
           ) : null}
           <div className="mt-2 flex flex-wrap items-center gap-2">
             {row.agreement_type ? (
-              <Badge variant="outline" className="text-[10px]">
+              <Badge variant="outline" className="text-2xs">
                 {String(row.agreement_type)}
               </Badge>
             ) : null}
             {row.min_order_quantity != null ? (
-              <Badge variant="outline" className="text-[10px]">
+              <Badge variant="outline" className="text-2xs">
                 Min {row.min_order_quantity}
               </Badge>
             ) : null}
@@ -137,12 +137,12 @@ export function MyContractPriceTableRow({ row }: { row: MyContractPriceRowData }
       <td className={cn('px-4 py-3', responsiveDataListClasses.columnTertiary)}>
         <div className="flex flex-wrap gap-1">
           {row.agreement_type ? (
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-2xs">
               {String(row.agreement_type)}
             </Badge>
           ) : null}
           {row.min_order_quantity != null ? (
-            <Badge variant="outline" className="text-[10px]">
+            <Badge variant="outline" className="text-2xs">
               Min {row.min_order_quantity}
             </Badge>
           ) : null}

@@ -103,7 +103,7 @@ export function DealsPerformanceSummary({ title, days = 30 }: Props) {
                 <span className="flex min-w-0 items-center gap-2 font-medium text-[var(--text)]">
                   <span
                     aria-hidden
-                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-pale text-[10px] font-semibold text-brand-mid"
+                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-pale text-2xs font-semibold text-brand-mid"
                   >
                     {index + 1}
                   </span>

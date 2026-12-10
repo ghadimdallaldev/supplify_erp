@@ -68,7 +68,7 @@ export function SupplierDealRow({
               <h3 className="truncate text-sm font-semibold text-ink">{String(p.name)}</h3>
               <StatusBadge status={status} label={formatDealStatusLabel(p.status)} />
               {p.is_promoted ? (
-                <Badge variant="secondary" className="gap-1 text-[10px]">
+                <Badge variant="secondary" className="gap-1 text-2xs">
                   <Megaphone className="h-3 w-3" />
                   {t('supplierRow.sponsored')}
                 </Badge>

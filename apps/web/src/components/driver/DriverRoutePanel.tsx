@@ -101,7 +101,7 @@ function StopDetails({ stop, highlight }: { stop: DeliveryRouteStop; highlight?:
       <div
         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
           routeStopIsComplete(stop.status)
-            ? 'bg-mint-pale text-mint dark:bg-mint-mid dark:text-mint'
+            ? 'bg-mint-pale text-mint'
             : highlight
               ? 'bg-brand-solid text-on-brand'
               : 'bg-brand-ultra text-ink-muted'
@@ -110,7 +110,7 @@ function StopDetails({ stop, highlight }: { stop: DeliveryRouteStop; highlight?:
         {stop.sequenceNumber}
       </div>
       <div className="min-w-0 flex-1 space-y-1">
-        {highlight ? <p className="text-[10px] font-bold text-brand-mid">Next stop</p> : null}
+        {highlight ? <p className="text-2xs font-bold text-brand-mid">Next stop</p> : null}
         <p className="font-semibold leading-snug">{stop.restaurantName}</p>
         <p className="font-mono text-xs text-ink-muted">
           {stop.orderNumber ?? formatOrderRef(stop.orderId)}

@@ -698,7 +698,7 @@ export function QuickListsPage() {
               >
                 <Filter className="h-4 w-4 me-1.5" />
                 {t('quickLists.filterAll')}
-                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-[10px]">
+                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-2xs">
                   {stats.total}
                 </Badge>
               </Button>
@@ -710,7 +710,7 @@ export function QuickListsPage() {
               >
                 <Clock className="h-4 w-4 me-1.5" />
                 {t('quickLists.filterScheduled')}
-                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-[10px]">
+                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-2xs">
                   {stats.scheduled}
                 </Badge>
               </Button>
@@ -722,7 +722,7 @@ export function QuickListsPage() {
               >
                 <Package className="h-4 w-4 me-1.5" />
                 {t('quickLists.filterManual')}
-                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-[10px]">
+                <Badge variant="secondary" className="ms-1.5 px-1.5 py-0 text-2xs">
                   {stats.total - stats.scheduled}
                 </Badge>
               </Button>
@@ -820,7 +820,7 @@ export function QuickListsPage() {
                     </div>
                     <CardStatusBadges className="shrink-0 max-w-[45%] justify-end">
                       {list.is_scheduled && list.status === 'ACTIVE' && (
-                        <Badge className="bg-mint-solid text-on-brand flex items-center gap-1 text-[10px] px-1.5 py-0">
+                        <Badge className="bg-mint-solid text-on-brand flex items-center gap-1 text-2xs px-1.5 py-0">
                           <Clock className="h-3 w-3 shrink-0" />
                           {t('quickLists.statusScheduled')}
                         </Badge>
@@ -828,7 +828,7 @@ export function QuickListsPage() {
                       {list.is_scheduled && list.status === 'PAUSED' && (
                         <Badge
                           variant="secondary"
-                          className="flex items-center gap-1 text-[10px] px-1.5 py-0"
+                          className="flex items-center gap-1 text-2xs px-1.5 py-0"
                         >
                           <Pause className="h-3 w-3 shrink-0" />
                           {t('quickLists.statusPaused')}

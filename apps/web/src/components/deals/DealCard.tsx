@@ -94,12 +94,12 @@ function DealBadges({
   return (
     <div className="flex flex-row flex-wrap items-center justify-end gap-1 shrink-0 max-w-full">
       {isSponsored ? (
-        <Badge variant="secondary" className="gap-1 text-[10px]">
+        <Badge variant="secondary" className="gap-1 text-2xs">
           <Megaphone className="h-3 w-3" />
           {t('labels.sponsored')}
         </Badge>
       ) : null}
-      {deal.is_featured ? <Badge className="text-[10px]">{t('labels.featured')}</Badge> : null}
+      {deal.is_featured ? <Badge className="text-2xs">{t('labels.featured')}</Badge> : null}
     </div>
   )
 }

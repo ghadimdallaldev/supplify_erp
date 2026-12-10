@@ -23,7 +23,7 @@ export function MenuItemTagBadges({
   if (!allergenList.length && !dietaryList.length) return null
 
   const badgeClass =
-    size === 'xs' ? 'text-[10px] px-1.5 py-0 font-normal' : 'text-xs px-2 py-0.5 font-normal'
+    size === 'xs' ? 'text-2xs px-1.5 py-0 font-normal' : 'text-xs px-2 py-0.5 font-normal'
 
   return (
     <div className={cn('mt-1.5 flex flex-wrap gap-1', className)}>

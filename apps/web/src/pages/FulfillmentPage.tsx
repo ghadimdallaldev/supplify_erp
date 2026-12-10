@@ -117,7 +117,7 @@ export function FulfillmentPage() {
                   status="OVERDUE"
                   label={String(exceptionsResponse?.openCount)}
                   showDot={false}
-                  className="ms-0.5 min-h-5 min-w-[1.25rem] justify-center rounded-full px-1 py-0 text-[10px] leading-none"
+                  className="ms-0.5 min-h-5 min-w-[1.25rem] justify-center rounded-full px-1 py-0 text-2xs leading-none"
                 />
               )}
             </TabsTrigger>

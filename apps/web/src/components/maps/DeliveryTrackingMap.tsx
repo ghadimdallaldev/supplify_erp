@@ -107,7 +107,7 @@ export function DeliveryTrackingMap({
       <div className="relative overflow-hidden rounded-lg border border-line">
         {live && (
           <span
-            className="absolute start-2 top-2 z-[500] inline-flex items-center gap-1 rounded-full bg-mint-solid px-2 py-0.5 text-[10px] font-semibold text-on-brand shadow"
+            className="absolute start-2 top-2 z-[500] inline-flex items-center gap-1 rounded-full bg-mint-solid px-2 py-0.5 text-2xs font-semibold text-on-brand shadow"
             data-testid="delivery-tracking-map-live"
           >
             <Radio className="h-3 w-3" aria-hidden />
@@ -134,7 +134,7 @@ export function DeliveryTrackingMap({
           aria-label={t('tracking.map.mapAriaLabel')}
         />
         <div
-          className="pointer-events-none absolute bottom-1 start-1 z-[500] flex flex-wrap gap-2 px-1 text-[10px]"
+          className="pointer-events-none absolute bottom-1 start-1 z-[500] flex flex-wrap gap-2 px-1 text-2xs"
           data-testid="delivery-tracking-map-legend"
         >
           {hasDriver ? (

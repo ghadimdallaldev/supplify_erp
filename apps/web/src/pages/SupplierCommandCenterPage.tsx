@@ -564,7 +564,7 @@ export function SupplierCommandCenterPage() {
                     <Link
                       to={item.href}
                       data-testid={`priority-${item.id}`}
-                      className="flex items-center justify-between gap-2 rounded-[10px] border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2.5 text-[13px] font-semibold text-[var(--text)] no-underline hover:border-[var(--brand-light)]"
+                      className="flex items-center justify-between gap-2 rounded-[10px] border border-[var(--app-border)] bg-[var(--surface)] px-3 py-2.5 text-sm font-semibold text-[var(--text)] no-underline hover:border-[var(--brand-light)]"
                     >
                       {item.id === 'overdue-invoices'
                         ? t('commandCenter.previews.overdue', {
@@ -638,7 +638,7 @@ export function SupplierCommandCenterPage() {
                 href="/app/invoices"
                 viewAllLabel={t('commandCenter.previews.viewAll')}
               >
-                <div className="text-[13px] font-bold">
+                <div className="text-sm font-bold">
                   {t('commandCenter.previews.unpaid', {
                     amount: formatReceivablesAmount(
                       previews?.receivables?.unpaidTotal,
@@ -735,7 +735,7 @@ export function SupplierCommandCenterPage() {
             data-testid="reorder-opportunities"
             className="rounded-xl border border-line bg-surface p-3.5"
           >
-            <h2 className="text-[15px] font-extrabold mb-2.5 flex items-center gap-2 text-[var(--text)]">
+            <h2 className="text-base font-extrabold mb-2.5 flex items-center gap-2 text-[var(--text)]">
               <Users size={16} />
               {t('commandCenter.reorder.title')}
               {(kpis?.customersDueReorder ?? 0) > 0 && (
@@ -769,7 +769,7 @@ export function SupplierCommandCenterPage() {
                       data-testid={`reorder-customer-${c.restaurantId}`}
                       className="rounded-[10px] border border-[var(--app-border)] bg-[var(--surface)] p-3"
                     >
-                      <div className="font-bold text-[13px]">{c.restaurantName}</div>
+                      <div className="font-bold text-sm">{c.restaurantName}</div>
                       <ul className="mt-2 text-xs text-ink-muted space-y-1 list-disc ps-4">
                         <li>
                           {t('commandCenter.reorder.usuallyOrdersEvery', {
@@ -824,7 +824,7 @@ export function SupplierCommandCenterPage() {
             data-testid="at-risk-expected-orders"
             className="rounded-xl border border-line bg-surface p-3.5"
           >
-            <h2 className="text-[15px] font-extrabold mb-2.5 flex items-center gap-2 text-[var(--text)]">
+            <h2 className="text-base font-extrabold mb-2.5 flex items-center gap-2 text-[var(--text)]">
               <AlertTriangle size={16} className="text-amber" />
               {t('commandCenter.atRisk.title')}
             </h2>
@@ -854,13 +854,13 @@ export function SupplierCommandCenterPage() {
             data-testid="preview-boosted-deals"
             className="rounded-xl border border-line bg-surface p-3.5"
           >
-            <h2 className="text-[15px] font-extrabold mb-2 flex items-center gap-2">
+            <h2 className="text-base font-extrabold mb-2 flex items-center gap-2">
               <Tag size={16} />
               {t('commandCenter.boostedDeals.title')}
             </h2>
             {previews?.boostedDeals ? (
               <>
-                <p className="text-[13px] m-0">
+                <p className="text-sm m-0">
                   {t('commandCenter.boostedDeals.summary', {
                     active: previews.boostedDeals.activeBoostedDeals,
                     views: previews.boostedDeals.totalViews,
@@ -884,7 +884,7 @@ export function SupplierCommandCenterPage() {
           <Link
             to="/app/disputes"
             data-testid="preview-disputes"
-            className="text-[13px] flex items-center gap-2 text-[var(--red)] font-semibold"
+            className="text-sm flex items-center gap-2 text-[var(--red)] font-semibold"
           >
             <Scale size={14} />
             {t('commandCenter.alerts.disputes', { count: kpis!.openDisputes })}
@@ -894,7 +894,7 @@ export function SupplierCommandCenterPage() {
           <Link
             to="/app/fulfillment"
             data-testid="preview-fulfillment-alerts"
-            className="text-[13px] flex items-center gap-2 text-amber font-semibold"
+            className="text-sm flex items-center gap-2 text-amber font-semibold"
           >
             <Warehouse size={14} />
             {t('commandCenter.alerts.fulfillment', { count: kpis!.fulfillmentAlerts })}
@@ -927,7 +927,7 @@ function PreviewCard({
   return (
     <div data-testid={testId} className="rounded-xl border border-line bg-surface p-3.5">
       <div className="flex justify-between items-center mb-2">
-        <span className="text-[13px] font-extrabold">{title}</span>
+        <span className="text-sm font-extrabold">{title}</span>
         <Link to={href} className="text-[11px] text-[var(--brand)] font-semibold no-underline">
           {viewAllLabel}
         </Link>

@@ -105,7 +105,7 @@ export function DealBoostPackagePicker({
                 </div>
                 <div className="text-end shrink-0">
                   <p className="text-lg font-bold tabular-nums">${Number(opt.amount).toFixed(0)}</p>
-                  <p className="text-[10px] text-ink-muted">{t('boostPackagePicker.oneTime')}</p>
+                  <p className="text-2xs text-ink-muted">{t('boostPackagePicker.oneTime')}</p>
                 </div>
               </div>
             </button>

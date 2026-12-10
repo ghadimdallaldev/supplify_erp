@@ -325,14 +325,14 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
                 <div className="mb-3 flex items-start justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <h3 className="text-base font-bold text-ink">{plan.name}</h3>
-                    <Badge variant="outline" className="text-[10px]">
+                    <Badge variant="outline" className="text-2xs">
                       {plan.tenant_type === 'RESTAURANT'
                         ? t('common.restaurant')
                         : t('common.supplier')}
                     </Badge>
                     {plan.code?.toLowerCase() === 'free' &&
                       platformSettings?.freeSandboxDays != null && (
-                        <Badge variant="secondary" className="text-[10px]">
+                        <Badge variant="secondary" className="text-2xs">
                           {t('plans.trialDaysBadge', { count: platformSettings.freeSandboxDays })}
                         </Badge>
                       )}
@@ -358,7 +358,7 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
                   <p className="mb-3 line-clamp-2 text-xs text-ink-muted">{plan.description}</p>
                 )}
                 <div className="mb-3 space-y-1">
-                  <p className="text-[10px] font-semibold text-ink-muted">
+                  <p className="text-2xs font-semibold text-ink-muted">
                     {t('plans.limitsFeaturesCount', {
                       limits: plan.limits ? Object.keys(plan.limits).length : 0,
                       features: plan.features ? Object.keys(plan.features).length : 0,
@@ -384,7 +384,7 @@ export function AdminPlansTab({ active }: AdminPlansTabProps) {
                   )}
                   {(plan.limits && Object.keys(plan.limits).length > 3) ||
                   (plan.features && Object.keys(plan.features).length > 0) ? (
-                    <p className="text-[10px] text-ink-muted">{t('plans.editForFullDetails')}</p>
+                    <p className="text-2xs text-ink-muted">{t('plans.editForFullDetails')}</p>
                   ) : null}
                 </div>
                 {plan.updated_at && (

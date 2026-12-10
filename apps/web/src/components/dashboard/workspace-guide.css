@@ -91,7 +91,7 @@
 
 .workspace-guide-count {
   margin: 8px 0 0;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
@@ -192,7 +192,7 @@
 }
 
 .workspace-guide-step-of {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
@@ -242,7 +242,7 @@
 .workspace-guide-step-description {
   margin: 8px 0 0;
   max-width: 46ch;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--text-mid);
 }

@@ -92,7 +92,7 @@ export function DriverDeliveriesHeader({
         <div className="flex flex-wrap items-center gap-2">
           {pendingLocationCount > 0 ? (
             <span
-              className="inline-flex items-center rounded-full border border-amber-mid bg-amber-pale px-3 py-1.5 text-xs font-semibold text-amber dark:border-amber-mid dark:bg-amber-mid dark:text-amber"
+              className="inline-flex items-center rounded-full border border-amber-mid bg-amber-pale px-3 py-1.5 text-xs font-semibold text-amber"
               data-testid="driver-gps-pending-count"
             >
               {t('driverDeliveries.header.pendingLocations', { count: pendingLocationCount })}
@@ -111,7 +111,7 @@ export function DriverDeliveriesHeader({
                 trackingActive
                   ? 'bg-mint-solid text-on-brand'
                   : permissionDenied || gpsError
-                    ? 'border border-amber-mid bg-amber-pale text-amber dark:border-amber-mid dark:bg-amber-mid dark:text-amber'
+                    ? 'border border-amber-mid bg-amber-pale text-amber'
                     : 'border border-line bg-surface text-ink-muted'
               }`}
               data-testid="driver-gps-tracking-badge"

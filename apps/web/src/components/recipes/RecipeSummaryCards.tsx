@@ -118,7 +118,7 @@ export function RecipeSummaryCards({
                     {card.value}
                   </p>
                   {card.sub ? (
-                    <p className="mt-0.5 text-[10px] text-ink-muted sm:text-xs">{card.sub}</p>
+                    <p className="mt-0.5 text-2xs text-ink-muted sm:text-xs">{card.sub}</p>
                   ) : null}
                 </div>
                 <span

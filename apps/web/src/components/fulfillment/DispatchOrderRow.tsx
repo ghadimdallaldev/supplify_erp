@@ -101,16 +101,12 @@ export function DispatchOrderRow({
             <Badge
               variant={tracking?.isStale ? 'outline' : 'secondary'}
               data-testid="dispatch-gps-status"
-              className="text-[10px]"
+              className="text-2xs"
             >
               {gpsLabel}
             </Badge>
             {order.warehouse_name || order.warehouse_code ? (
-              <Badge
-                variant="outline"
-                data-testid="dispatch-warehouse-badge"
-                className="text-[10px]"
-              >
+              <Badge variant="outline" data-testid="dispatch-warehouse-badge" className="text-2xs">
                 {order.multi_warehouse
                   ? `${order.warehouse_name || order.warehouse_code} (+${Math.max(0, (order.warehouse_count || 1) - 1)})`
                   : order.warehouse_name || order.warehouse_code}

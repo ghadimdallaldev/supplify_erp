@@ -156,19 +156,19 @@ export function ReservationAnalyticsPanel({
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="rounded-lg border bg-brand-ultra px-3 py-2">
-            <p className="text-[10px] text-ink-muted">{t('analytics.stats.totalCovers')}</p>
+            <p className="text-2xs text-ink-muted">{t('analytics.stats.totalCovers')}</p>
             <p className="text-lg font-bold text-ink">{totals.covers}</p>
           </div>
           <div className="rounded-lg border px-3 py-2">
-            <p className="text-[10px] text-ink-muted">{t('analytics.stats.confirmed')}</p>
+            <p className="text-2xs text-ink-muted">{t('analytics.stats.confirmed')}</p>
             <p className="text-lg font-bold text-mint">{totals.confirmed}</p>
           </div>
           <div className="rounded-lg border px-3 py-2">
-            <p className="text-[10px] text-ink-muted">{t('analytics.stats.cancelled')}</p>
+            <p className="text-2xs text-ink-muted">{t('analytics.stats.cancelled')}</p>
             <p className="text-lg font-bold text-red">{totals.cancelled}</p>
           </div>
           <div className="rounded-lg border px-3 py-2">
-            <p className="text-[10px] text-ink-muted">{t('analytics.stats.waitlisted')}</p>
+            <p className="text-2xs text-ink-muted">{t('analytics.stats.waitlisted')}</p>
             <p className="text-lg font-bold text-amber">{totals.waitlisted}</p>
           </div>
         </div>

@@ -333,7 +333,7 @@ export function AdminSubscriptionsTab({ active, onOpenChangePlan }: AdminSubscri
                     {needsAttention(sub) && (
                       <Badge
                         variant="outline"
-                        className="border-[color-mix(in_srgb,var(--amber)_35%,transparent)] bg-[var(--amber-pale)] text-[10px] font-medium text-[var(--amber)]"
+                        className="border-[color-mix(in_srgb,var(--amber)_35%,transparent)] bg-[var(--amber-pale)] text-2xs font-medium text-[var(--amber)]"
                       >
                         {t('subscriptions.needsAttentionBadge')}
                       </Badge>
@@ -430,7 +430,7 @@ export function AdminSubscriptionsTab({ active, onOpenChangePlan }: AdminSubscri
                           {needsAttention(sub) && (
                             <Badge
                               variant="outline"
-                              className="mt-1.5 border-[color-mix(in_srgb,var(--amber)_35%,transparent)] bg-[var(--amber-pale)] text-[10px] font-medium text-[var(--amber)]"
+                              className="mt-1.5 border-[color-mix(in_srgb,var(--amber)_35%,transparent)] bg-[var(--amber-pale)] text-2xs font-medium text-[var(--amber)]"
                             >
                               {t('subscriptions.needsAttentionBadge')}
                             </Badge>

@@ -2,9 +2,9 @@ import { useTranslation } from 'react-i18next'
 import { cn } from '../../lib/utils'
 
 const STATUS_STYLES: Record<string, string> = {
-  HEALTHY: 'bg-mint-pale text-mint dark:bg-mint-mid dark:text-mint',
-  WARNING: 'bg-amber-pale text-amber dark:bg-amber-mid dark:text-amber',
-  MISSING_DATA: 'bg-red-pale text-red dark:bg-red-mid dark:text-red',
+  HEALTHY: 'bg-mint-pale text-mint',
+  WARNING: 'bg-amber-pale text-amber',
+  MISSING_DATA: 'bg-red-pale text-red',
 }
 
 export function RecipeStatusBadge({ status }: { status: string }) {

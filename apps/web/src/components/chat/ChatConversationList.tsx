@@ -220,7 +220,7 @@ export function ChatConversationList({
                         </span>
                       ) : null}
                       {unread ? (
-                        <span className="mt-1.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-brand-solid px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-on-brand">
+                        <span className="mt-1.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-brand-solid px-1.5 py-0.5 text-2xs font-semibold tabular-nums text-on-brand">
                           {conv.unread_count}
                         </span>
                       ) : null}

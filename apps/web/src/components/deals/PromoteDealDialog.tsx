@@ -147,7 +147,7 @@ export function PromoteDealDialog({
                       <p className="text-lg font-bold tabular-nums">
                         ${Number(opt.amount).toFixed(0)}
                       </p>
-                      <p className="text-[10px] text-ink-muted">{t('promoteDialog.oneTime')}</p>
+                      <p className="text-2xs text-ink-muted">{t('promoteDialog.oneTime')}</p>
                     </div>
                   </div>
                 </button>

@@ -197,7 +197,7 @@ export function SupplierRunSheetPage() {
                         <Link
                           to={item.href}
                           data-testid={`run-sheet-priority-${item.id}`}
-                          className="flex items-center justify-between gap-2 rounded-[10px] border border-line bg-surface px-3 py-2.5 text-[13px] font-semibold text-ink no-underline transition-colors hover:border-brand-light hover:bg-brand-ultra/30 print:pointer-events-none"
+                          className="flex items-center justify-between gap-2 rounded-[10px] border border-line bg-surface px-3 py-2.5 text-sm font-semibold text-ink no-underline transition-colors hover:border-brand-light hover:bg-brand-ultra/30 print:pointer-events-none"
                         >
                           {item.title}
                           <ArrowRight
@@ -207,7 +207,7 @@ export function SupplierRunSheetPage() {
                           />
                         </Link>
                       ) : (
-                        <div className="rounded-[10px] border border-[var(--app-border)] px-3 py-2.5 text-[13px] font-semibold text-[var(--text)]">
+                        <div className="rounded-[10px] border border-[var(--app-border)] px-3 py-2.5 text-sm font-semibold text-[var(--text)]">
                           {item.title}
                         </div>
                       )}
@@ -544,7 +544,7 @@ function SectionHeading({
   return (
     <h2
       className={cn(
-        'mb-2.5 flex items-center gap-2 text-[15px] font-extrabold text-[var(--text)]',
+        'mb-2.5 flex items-center gap-2 text-base font-extrabold text-[var(--text)]',
         className
       )}
     >
@@ -569,12 +569,12 @@ function PanelHeader({
   return (
     <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
       {Icon ? (
-        <h2 className="flex items-center gap-2 text-[15px] font-extrabold text-[var(--text)]">
+        <h2 className="flex items-center gap-2 text-base font-extrabold text-[var(--text)]">
           <Icon className="h-4 w-4 shrink-0 text-[var(--brand-mid)]" aria-hidden />
           {title}
         </h2>
       ) : (
-        <h2 className="text-[15px] font-extrabold text-[var(--text)]">{title}</h2>
+        <h2 className="text-base font-extrabold text-[var(--text)]">{title}</h2>
       )}
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>

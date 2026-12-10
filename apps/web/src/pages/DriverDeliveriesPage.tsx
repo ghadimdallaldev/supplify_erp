@@ -399,7 +399,7 @@ export function DriverDeliveriesPage() {
 
         {(gpsError || permissionDenied) && (
           <p
-            className="rounded-xl border border-amber-mid/40 bg-amber-pale px-3 py-2 text-base text-amber dark:border-amber-mid dark:bg-amber-mid dark:text-amber"
+            className="rounded-xl border border-amber-mid/40 bg-amber-pale px-3 py-2 text-base text-amber"
             data-testid="driver-gps-error"
             role="alert"
           >

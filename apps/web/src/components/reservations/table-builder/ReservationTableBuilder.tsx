@@ -546,7 +546,7 @@ export function ReservationTableBuilder({
         >
           {serviceInfo ? (
             <span
-              className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 rounded-full px-2 py-0.5 text-[9px] font-bold text-white shadow"
+              className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 rounded-full px-2 py-0.5 text-2xs font-bold text-white shadow"
               style={{ backgroundColor: borderColor }}
             >
               {serviceStatusStyles[serviceInfo.status]?.label ?? serviceInfo.status}
@@ -555,7 +555,7 @@ export function ReservationTableBuilder({
 
           {/* Inactive overlay */}
           {isInactive && (
-            <span className="absolute inset-0 flex items-center justify-center rounded-[inherit] bg-line-strong/60 text-[10px] font-bold text-ink-mid">
+            <span className="absolute inset-0 flex items-center justify-center rounded-[inherit] bg-line-strong/60 text-2xs font-bold text-ink-mid">
               {t('common.inactive')}
             </span>
           )}
@@ -565,7 +565,7 @@ export function ReservationTableBuilder({
               <span className="max-w-full truncate rounded-full bg-white/90 px-2 py-1 text-[11px] font-semibold text-ink shadow">
                 {serviceInfo.customerName}
               </span>
-              <span className="mt-1 text-[10px] font-medium text-ink-muted">
+              <span className="mt-1 text-2xs font-medium text-ink-muted">
                 {t('tableBuilder.tableGuests', { count: serviceInfo.partySize, name: table.name })}
               </span>
             </>
@@ -574,7 +574,7 @@ export function ReservationTableBuilder({
               <span className="rounded-full bg-white/80 px-2 py-1 text-[11px] font-semibold text-ink-mid shadow">
                 {table.name}
               </span>
-              <span className="mt-1 text-[10px] font-medium text-ink-muted">
+              <span className="mt-1 text-2xs font-medium text-ink-muted">
                 {t('common.guests', { count: table.capacity })}
               </span>
             </>
@@ -585,7 +585,7 @@ export function ReservationTableBuilder({
               <Badge
                 key={f}
                 variant="outline"
-                className="border-white/60 bg-white/80 text-[9px] font-medium text-ink-muted"
+                className="border-white/60 bg-white/80 text-2xs font-medium text-ink-muted"
               >
                 {featureLabel(f)}
               </Badge>

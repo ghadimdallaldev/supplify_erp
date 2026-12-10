@@ -53,7 +53,7 @@ function TeamSummaryStat({
     <div className="rounded-xl border border-line bg-surface px-3 py-3 sm:px-4">
       <p className="text-xs text-ink-muted">{label}</p>
       <p className="mt-0.5 text-xl font-semibold tabular-nums text-ink">{value}</p>
-      {hint ? <p className="mt-0.5 text-[10px] text-ink-muted">{hint}</p> : null}
+      {hint ? <p className="mt-0.5 text-2xs text-ink-muted">{hint}</p> : null}
     </div>
   )
 }
@@ -95,10 +95,7 @@ function StaffMemberRow({
               {renderStaffStatus(member.status, t)}
               <Badge
                 variant={isOnShift ? 'default' : 'outline'}
-                className={cn(
-                  'text-[10px]',
-                  isOnShift && 'bg-[var(--mint)] hover:bg-[var(--mint)]'
-                )}
+                className={cn('text-2xs', isOnShift && 'bg-[var(--mint)] hover:bg-[var(--mint)]')}
               >
                 {isOnShift ? t('team.onShift') : t('team.offShift')}
               </Badge>
@@ -181,7 +178,7 @@ function TimeEntryRow({ entry }: { entry: StaffTimeEntry }) {
         <Badge
           variant="outline"
           className={cn(
-            'shrink-0 text-[10px]',
+            'shrink-0 text-2xs',
             isOpen
               ? 'border-[var(--amber)] bg-[var(--amber-pale)] text-[var(--amber)]'
               : 'border-[var(--mint)] bg-[var(--mint-pale)] text-[var(--mint)]'

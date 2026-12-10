@@ -633,20 +633,16 @@ export function DashboardWidgetGrid(props: any) {
                 </Link>
               }
             >
-              <div style={{ display: 'flex', gap: 16, fontSize: 13 }}>
+              <div className="flex gap-4">
                 <div>
-                  <div style={{ color: 'var(--text-muted)', fontSize: 11 }}>
-                    {t('widgets.expiry.expiringSoon')}
-                  </div>
-                  <div style={{ fontWeight: 800, fontSize: 20 }}>
+                  <div className="text-2xs text-ink-muted">{t('widgets.expiry.expiringSoon')}</div>
+                  <div className="font-mono text-xl font-bold">
                     {expirySummaryData.summary.expiringSoonCount ?? 0}
                   </div>
                 </div>
                 <div>
-                  <div style={{ color: 'var(--text-muted)', fontSize: 11 }}>
-                    {t('widgets.expiry.expired')}
-                  </div>
-                  <div style={{ fontWeight: 800, fontSize: 20, color: 'var(--danger, #b91c1c)' }}>
+                  <div className="text-2xs text-ink-muted">{t('widgets.expiry.expired')}</div>
+                  <div className="font-mono text-xl font-bold text-red">
                     {expirySummaryData.summary.expiredCount ?? 0}
                   </div>
                 </div>

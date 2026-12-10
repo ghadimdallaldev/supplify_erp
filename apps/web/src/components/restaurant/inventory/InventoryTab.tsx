@@ -574,9 +574,7 @@ export function InventoryTab({
                   {t('summary.totalProducts')}
                 </p>
                 <p className="text-xl font-bold sm:text-2xl">{summary.total}</p>
-                <p className="mt-0.5 text-[10px] text-ink-muted sm:text-xs">
-                  {t('summary.tracked')}
-                </p>
+                <p className="mt-0.5 text-2xs text-ink-muted sm:text-xs">{t('summary.tracked')}</p>
               </div>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-pale sm:h-11 sm:w-11">
                 <Package className="h-5 w-5 text-[var(--brand-mid)] sm:h-6 sm:w-6" />
@@ -597,7 +595,7 @@ export function InventoryTab({
               <div className="min-w-0">
                 <p className="truncate text-xs text-ink-muted sm:text-sm">{t('summary.inStock')}</p>
                 <p className="text-xl font-bold text-mint sm:text-2xl">{summary.inStock}</p>
-                <p className="mt-0.5 text-[10px] text-ink-muted sm:text-xs">
+                <p className="mt-0.5 text-2xs text-ink-muted sm:text-xs">
                   {formatStockShare(summary.inStock, summary.total)} {t('summary.ofTotal')}
                 </p>
               </div>
@@ -622,7 +620,7 @@ export function InventoryTab({
                   {t('summary.lowStock')}
                 </p>
                 <p className="text-xl font-bold text-amber sm:text-2xl">{summary.lowStock}</p>
-                <p className="mt-0.5 text-[10px] text-ink-muted sm:text-xs">
+                <p className="mt-0.5 text-2xs text-ink-muted sm:text-xs">
                   {formatStockShare(summary.lowStock, summary.total)} {t('summary.ofTotal')}
                 </p>
               </div>
@@ -647,7 +645,7 @@ export function InventoryTab({
                   {t('summary.outOfStock')}
                 </p>
                 <p className="text-xl font-bold text-red sm:text-2xl">{summary.outOfStock}</p>
-                <p className="mt-0.5 text-[10px] text-ink-muted sm:text-xs">
+                <p className="mt-0.5 text-2xs text-ink-muted sm:text-xs">
                   {formatStockShare(summary.outOfStock, summary.total)} {t('summary.ofTotal')}
                 </p>
               </div>
@@ -674,7 +672,7 @@ export function InventoryTab({
             <div className="min-w-0 sm:col-span-2 lg:col-span-1">
               <label
                 htmlFor="inventory-search"
-                className="mb-1 block text-[10px] font-semibold text-ink-muted"
+                className="mb-1 block text-2xs font-semibold text-ink-muted"
               >
                 {t('filters.search')}
               </label>
@@ -701,7 +699,7 @@ export function InventoryTab({
             </div>
 
             <div className="min-w-0">
-              <span className="mb-1 block text-[10px] font-semibold text-ink-muted">
+              <span className="mb-1 block text-2xs font-semibold text-ink-muted">
                 {t('filters.category')}
               </span>
               <Select value={categoryFilter} onValueChange={setCategoryFilter}>
@@ -720,7 +718,7 @@ export function InventoryTab({
             </div>
 
             <div className="min-w-0">
-              <span className="mb-1 block text-[10px] font-semibold text-ink-muted">
+              <span className="mb-1 block text-2xs font-semibold text-ink-muted">
                 {t('filters.supplier')}
               </span>
               <Select value={supplierFilter} onValueChange={setSupplierFilter}>
@@ -739,7 +737,7 @@ export function InventoryTab({
             </div>
 
             <div className="min-w-0">
-              <span className="mb-1 block text-[10px] font-semibold text-ink-muted">
+              <span className="mb-1 block text-2xs font-semibold text-ink-muted">
                 {t('filters.status')}
               </span>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
@@ -762,7 +760,7 @@ export function InventoryTab({
             </div>
 
             <div className="min-w-0">
-              <span className="mb-1 block text-[10px] font-semibold text-ink-muted">
+              <span className="mb-1 block text-2xs font-semibold text-ink-muted">
                 {t('filters.sortBy')}
               </span>
               <Select value={sortBy} onValueChange={(v) => setSortBy(v as SortOption)}>

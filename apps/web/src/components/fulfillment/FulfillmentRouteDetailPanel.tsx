@@ -159,7 +159,7 @@ function RouteStopCard({
           <div
             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold sm:h-8 sm:w-8 sm:text-xs ${
               stop.status === 'DELIVERED'
-                ? 'bg-mint-pale text-mint dark:bg-mint-mid dark:text-mint'
+                ? 'bg-mint-pale text-mint'
                 : isNext
                   ? 'bg-brand-solid text-on-brand'
                   : 'bg-brand-ultra text-ink-muted'
@@ -169,7 +169,7 @@ function RouteStopCard({
           </div>
           <div className="min-w-0 flex-1 space-y-1">
             {isNext ? (
-              <p className="text-[10px] font-bold text-brand-mid">{t('routeDetail.nextStop')}</p>
+              <p className="text-2xs font-bold text-brand-mid">{t('routeDetail.nextStop')}</p>
             ) : null}
             <p className="font-semibold leading-snug">{stop.restaurantName}</p>
             <p className="text-sm text-ink-muted">

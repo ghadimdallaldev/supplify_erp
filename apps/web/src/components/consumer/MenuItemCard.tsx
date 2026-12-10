@@ -92,7 +92,7 @@ export function MenuItemCard({
             <div className="min-w-0">
               <p className="break-words font-medium leading-snug text-[var(--text)]">{item.name}</p>
               {soldOut ? (
-                <Badge variant="secondary" className="mt-1 text-[10px]">
+                <Badge variant="secondary" className="mt-1 text-2xs">
                   {t('menuItem.soldOut')}
                 </Badge>
               ) : null}

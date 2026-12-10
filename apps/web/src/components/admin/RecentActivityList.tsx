@@ -77,9 +77,9 @@ export function RecentActivityList({
                 {event.status && <AdminStatusBadge status={event.status} />}
               </div>
               {event.subtitle && (
-                <p className="truncate text-[10px] text-ink-muted">{event.subtitle}</p>
+                <p className="truncate text-2xs text-ink-muted">{event.subtitle}</p>
               )}
-              <p className="text-[10px] text-ink-muted">{formatAdminDateTime(event.occurred_at)}</p>
+              <p className="text-2xs text-ink-muted">{formatAdminDateTime(event.occurred_at)}</p>
             </div>
           </li>
         )

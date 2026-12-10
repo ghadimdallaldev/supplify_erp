@@ -138,7 +138,7 @@ export function EffectiveLimitsTable({
                   {row.override ? (
                     <span title={row.override.reason ?? undefined}>
                       {row.override.value}
-                      <span className="ms-1 text-[10px]">({row.override.scope})</span>
+                      <span className="ms-1 text-2xs">({row.override.scope})</span>
                     </span>
                   ) : (
                     '—'

@@ -31,7 +31,7 @@ export function SupplierWeeklyIntelligenceSummaryPanel() {
       data-testid="supplier-weekly-intelligence-summary"
       className="rounded-xl border border-line bg-surface p-3.5"
     >
-      <h2 className="text-[15px] font-extrabold">{t('commandCenter.weeklySummary.title')}</h2>
+      <h2 className="text-base font-extrabold">{t('commandCenter.weeklySummary.title')}</h2>
       <p className="mt-1 text-xs text-ink-muted">{t('commandCenter.weeklySummary.description')}</p>
       {data && (
         <p className="mt-3 text-xs text-ink-muted">

@@ -105,6 +105,24 @@ body.login-pf {
   letter-spacing: -0.03em;
 }
 
+#kc-locale {
+  inset-inline: auto 24px;
+  inline-size: max-content;
+  max-inline-size: 45%;
+  text-align: end;
+}
+
+#kc-locale #kc-locale-wrapper {
+  text-align: end;
+}
+
+#kc-current-locale-link {
+  display: inline-flex;
+  min-block-size: 40px;
+  align-items: center;
+  color: var(--s-muted);
+}
+
 /* Phones: the form is the page. No card chrome eating the width. */
 .login-pf-page .card-pf {
   width: 100%;
@@ -172,6 +190,7 @@ body.login-pf {
   font-size: 14px;
   font-weight: 500;
   line-height: 1.3;
+  text-align: start;
 }
 
 .login-pf-page

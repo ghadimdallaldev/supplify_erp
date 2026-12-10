@@ -461,7 +461,7 @@ export function UpgradeModal() {
                         scope="col"
                         className="border-b border-e border-line bg-canvas p-3 text-start align-bottom sm:p-4"
                       >
-                        <span className="text-[10px] font-medium text-ink-muted">Compare</span>
+                        <span className="text-2xs font-medium text-ink-muted">Compare</span>
                       </th>
                       {plans.map((plan, i) => {
                         const code = (plan.code || '').toLowerCase()
@@ -495,12 +495,12 @@ export function UpgradeModal() {
                                   {planLabel}
                                 </span>
                                 {isCurrent && (
-                                  <span className="rounded-full bg-brand-solid px-2 py-0.5 text-[10px] font-semibold text-on-brand">
+                                  <span className="rounded-full bg-brand-solid px-2 py-0.5 text-2xs font-semibold text-on-brand">
                                     Your plan
                                   </span>
                                 )}
                                 {isRecommended && (
-                                  <span className="rounded-full bg-mint-solid px-2 py-0.5 text-[10px] font-semibold text-on-brand">
+                                  <span className="rounded-full bg-mint-solid px-2 py-0.5 text-2xs font-semibold text-on-brand">
                                     Recommended
                                   </span>
                                 )}
@@ -642,7 +642,7 @@ export function UpgradeModal() {
                                           strokeWidth={2.5}
                                         />
                                         {cell.caption && (
-                                          <span className="max-w-[7rem] text-center text-[10px] leading-tight text-ink-muted">
+                                          <span className="max-w-[7rem] text-center text-2xs leading-tight text-ink-muted">
                                             {cell.caption}
                                           </span>
                                         )}

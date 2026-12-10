@@ -33,7 +33,7 @@ export function SupplierWarehousePerformancePanel() {
       className="rounded-xl border border-line bg-surface p-3.5"
       data-testid="supplier-warehouse-performance"
     >
-      <h2 className="text-[15px] font-extrabold text-[var(--text)]">
+      <h2 className="text-base font-extrabold text-[var(--text)]">
         {t('commandCenter.warehousePerformance.title')}
       </h2>
       <p className="mt-1 text-xs text-ink-muted">

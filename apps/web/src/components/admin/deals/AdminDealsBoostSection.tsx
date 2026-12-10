@@ -239,7 +239,7 @@ export function AdminDealsBoostSection() {
                           <p className="mt-1 max-w-xl text-xs text-ink-muted">
                             {String(tier.description || '')}
                           </p>
-                          <p className="mt-2 font-mono text-[10px] text-ink-muted">{key}</p>
+                          <p className="mt-2 font-mono text-2xs text-ink-muted">{key}</p>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="font-semibold tabular-nums">

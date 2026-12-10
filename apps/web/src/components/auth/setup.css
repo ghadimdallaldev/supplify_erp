@@ -18,7 +18,7 @@
   }
 
   .entry-layout--setup .entry-story-copy h2 {
-    font-size: clamp(2.25rem, min(5.5vw, 8.7svh), 6.25rem);
+    font-size: clamp(2.25rem, min(5.5vw, 8.7svh), 3.75rem);
   }
 }
 
@@ -36,7 +36,7 @@
 }
 
 .entry-layout--setup .setup-title {
-  font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+  font-size: clamp(2.25rem, 3.6vw, 3.75rem);
   line-height: 1.04;
   text-wrap: balance;
 }
@@ -107,7 +107,7 @@
   border-radius: 999px;
   background: var(--surface);
   color: var(--text-muted);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
   transition:
@@ -170,7 +170,7 @@
 .setup-step-title {
   margin: 0;
   padding: 0;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 650;
   line-height: 1.4;
   color: var(--text);
@@ -181,7 +181,7 @@
 }
 
 .setup-step-count {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
@@ -275,13 +275,13 @@
 }
 
 .setup-role-label {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 650;
   color: var(--text);
 }
 
 .setup-role-description {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.45;
   color: var(--text-muted);
 }
@@ -322,14 +322,14 @@
 
 .legal-entry-notice {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.55;
   color: var(--text-muted);
 }
 
 .legal-entry-docs {
   margin: 10px 0 0;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.7;
   color: var(--text-muted);
 }

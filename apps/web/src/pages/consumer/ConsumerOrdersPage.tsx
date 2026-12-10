@@ -117,7 +117,7 @@ function OrderCard({
         </div>
         <Badge
           variant={order.status === 'CANCELLED' ? 'destructive' : 'secondary'}
-          className="shrink-0 text-[10px]"
+          className="shrink-0 text-2xs"
         >
           {statusLabel(order.status, t, order.fulfillment_type)}
         </Badge>
@@ -141,7 +141,7 @@ function OrderCard({
                             type="button"
                             size="sm"
                             variant="ghost"
-                            className="h-6 px-1.5 text-[10px] font-bold text-destructive hover:text-destructive"
+                            className="h-6 px-1.5 text-2xs font-bold text-destructive hover:text-destructive"
                             disabled={item86ing === menuItemId}
                             onClick={() => on86Item(menuItemId, line.item_name)}
                             title={t('orders.eightySixHint', { name: line.item_name })}
@@ -152,7 +152,7 @@ function OrderCard({
                             type="button"
                             size="sm"
                             variant="ghost"
-                            className="h-6 px-1.5 text-[10px] font-bold text-mint"
+                            className="h-6 px-1.5 text-2xs font-bold text-mint"
                             disabled={item86ing === menuItemId}
                             onClick={() => onRestoreItem(menuItemId, line.item_name)}
                             title={t('orders.restoreHint', {

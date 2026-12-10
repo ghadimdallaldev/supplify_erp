@@ -235,7 +235,7 @@ export function PaymentModal() {
                 >
                   <p className="text-xs font-medium text-ink-muted">Monthly</p>
                   <p className="text-lg font-bold">{formatMoney(monthlyPrice)}</p>
-                  <p className="text-[10px] text-ink-muted">Billed every month</p>
+                  <p className="text-2xs text-ink-muted">Billed every month</p>
                 </button>
                 <button
                   type="button"
@@ -249,13 +249,13 @@ export function PaymentModal() {
                   <div className="flex items-center justify-between gap-1">
                     <p className="text-xs font-medium text-ink-muted">Yearly</p>
                     {yearlySavings > 0 && (
-                      <Badge variant="outline" className="text-[10px] border-mint-mid text-mint">
+                      <Badge variant="outline" className="text-2xs border-mint-mid text-mint">
                         Save {formatMoney(yearlySavings)}
                       </Badge>
                     )}
                   </div>
                   <p className="text-lg font-bold">{formatMoney(yearlyPrice)}</p>
-                  <p className="text-[10px] text-ink-muted">Auto-renews annually</p>
+                  <p className="text-2xs text-ink-muted">Auto-renews annually</p>
                 </button>
               </div>
             </div>
@@ -364,7 +364,7 @@ export function PaymentModal() {
                     />
                   </div>
                 </div>
-                <p className="text-[10px] text-ink-muted flex items-center gap-1">
+                <p className="text-2xs text-ink-muted flex items-center gap-1">
                   <Lock className="h-3 w-3" />
                   CVV is not stored. It is sent only to the payment gateway during authorization.
                 </p>
